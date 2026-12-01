@@ -613,6 +613,28 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
         text: "La Caisse d'escompte du commerce dénonce dans sa pétition à Bonaparte « une invasion déguisée » et « une calamité publique ». Les rapports de police enregistrent la colère des marchands accusant la Banque de ne « servir qu'à escompter le papier des banquiers » et d'avoir « ouvert la large route des banqueroutes »."
       }
     ]
+  },
+  {
+    id: "BF-025",
+    title: "L'hyperinflation des assignats (1789–1796) — chiffres des émissions (Ramel) et dépréciation",
+    cote: "L. Salefranque, Journal de la Société statistique de Paris, t. 39 (1898), pp. 97–100 (Numdam)",
+    depot: "Numdam (Société statistique de Paris, d'après Ramel & tableaux an V)",
+    date: "1789–1796 (publié 1898)",
+    period: "1800-1815",
+    nature: "Source statistique historique sur les émissions d'assignats",
+    layer: "interpretation",
+    status: "lu",
+    url: "https://www.numdam.org/item/JSFS_1898__39__97_0.pdf",
+    summary:
+      "Documente la dérive des assignats : bons hypothécaires à 5 % gagés sur 400 M de biens nationaux (déc. 1789), transformés en papier-monnaie à cours forcé sans intérêt (sept. 1790), puis poussés jusqu'à 45 581 412 018 F émis au 19 février 1796 (d'après le ministre Ramel), faisant tomber 100 livres d'assignats à 0,50 livre en métal (-99,5 %).",
+    limits: "Les tableaux départementaux de dépréciation (loi du 5 messidor an V) varient légèrement d'un département à l'autre ; les chiffres de Paris/Seine sont à recouper sur l'arrêté du département de la Seine.",
+    excerpts: [
+      {
+        label: "L'emballement de 400 millions à 45,58 milliards",
+        locator: "JSSP 1898, p. 97",
+        text: "De 400 millions, le maximum est porté à 1 200 millions (déc. 1790), puis 2 400 millions (oct. 1792), 3 067 millions (janv. 1793), 4 116 millions (août 1793), 8 milliards (début 1794), 30 milliards (1795) et au 19 février 1796 exactement 45 581 412 018 fr., d'après Ramel."
+      }
+    ]
   }
 ]
 

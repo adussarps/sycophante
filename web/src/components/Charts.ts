@@ -1512,3 +1512,105 @@ export const HorizontalTimelineSvg = <M>(
       })
     )
 }
+
+/**
+ * Graphique 11 : Hyperinflation des assignats (1790–1796)
+ * Barres vermillon = Émissions cumulées (milliards, d'après Ramel / JSSP 1898)
+ * Courbe laiton = Valeur en métal de 100 livres d'assignats (de 97 l. à 0,50 l.)
+ */
+export const AssignatsCrashSvg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 920
+  const H = 245
+  const padL = 56
+  const padR = 62
+  const padT = 26
+  const padB = 40
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+
+  const pts: ReadonlyArray<{
+    readonly lbl: string
+    readonly issuedBn: number
+    readonly val100: number
+  }> = [
+    { lbl: "Déc. 1790", issuedBn: 1.2, val100: 97 },
+    { lbl: "Janv. 1792", issuedBn: 2.0, val100: 89 },
+    { lbl: "Janv. 1793", issuedBn: 3.1, val100: 75 },
+    { lbl: "Août 1793", issuedBn: 4.1, val100: 47 },
+    { lbl: "Déb. 1794", issuedBn: 8.0, val100: 40 },
+    { lbl: "Janv. 1795", issuedBn: 14.0, val100: 25 },
+    { lbl: "Mi-1795", issuedBn: 30.0, val100: 5 },
+    { lbl: "Févr. 1796", issuedBn: 45.6, val100: 0.5 }
+  ]
+
+  const step = plotW / pts.length
+  const xOf = (i: number): number => padL + i * step + step / 2
+  const yVal = (v: number): number => padT + plotH - (v / 100) * plotH
+  const yIss = (bn: number): number => padT + plotH - (bn / 50) * plotH
+
+  const lineStr = pts.map((p, i) => `${fmt(xOf(i))},${fmt(yVal(p.val100))}`).join(" ")
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Effondrement des assignats de 1790 à 1796 : 45,6 milliards émis, valeur tombée à 0,50 livre"
+    })
+    .children(
+      ...[0, 25, 50, 75, 100].flatMap((v) => {
+        const y = yVal(v)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: v === 0 ? C.axis : C.grid, "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: C.gold, "font-size": "10", "font-family": "var(--mono)" }).children(`${v} l.`)
+        ]
+      }),
+      ...[0, 15, 30, 45].map((bn) =>
+        h.svgText.attrs({ x: String(W - padR + 8), y: fmt(yIss(bn) + 3.5), "text-anchor": "start", fill: C.redBright, "font-size": "10", "font-family": "var(--mono)" }).children(`${bn} Md`)
+      ),
+      ...pts.map((p, i) => {
+        const cx = xOf(i)
+        const by = yIss(p.issuedBn)
+        const barW = Math.max(22, step * 0.44)
+        return h.g.class("svg-year-group").on("click", onOpenSource("BF-025")).children(
+          h.rect.attrs({
+            x: fmt(cx - barW / 2),
+            y: fmt(by),
+            width: fmt(barW),
+            height: fmt(Math.max(3, padT + plotH - by)),
+            rx: "3",
+            fill: C.red,
+            opacity: "0.55"
+          }),
+          h.svgText.attrs({
+            x: fmt(cx),
+            y: String(padT + plotH + 18),
+            "text-anchor": "middle",
+            fill: C.soft,
+            "font-size": "9.5",
+            "font-family": "var(--mono)"
+          }).children(p.lbl)
+        )
+      }),
+      h.polyline.attrs({ points: lineStr, fill: "none", stroke: C.gold, "stroke-width": "2.8", "stroke-linejoin": "round" }),
+      ...pts.map((p, i) => {
+        const cx = xOf(i)
+        const cy = yVal(p.val100)
+        return h.g.attrs({ "pointer-events": "none" }).children(
+          h.circle.attrs({ cx: fmt(cx), cy: fmt(cy), r: "4.4", fill: C.gold }),
+          h.svgText.attrs({
+            x: fmt(cx),
+            y: fmt(cy - 8),
+            "text-anchor": "middle",
+            fill: C.gold,
+            "font-size": "9.5",
+            "font-weight": "700",
+            "font-family": "var(--mono)"
+          }).children(p.val100 < 1 ? "0,50 l." : `${p.val100} l.`)
+        )
+      })
+    )
+}

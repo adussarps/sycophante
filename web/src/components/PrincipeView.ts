@@ -9,7 +9,7 @@ import {
   MONOPOLY_LOSERS,
   RATE_TABLE_1796_1800
 } from "../data/principeAndFounders.ts"
-import { LeveragePrincipleSvg } from "./Charts.ts"
+import { AssignatsCrashSvg, LeveragePrincipleSvg } from "./Charts.ts"
 import { GradeBadge, SourceChipRow } from "./SourceChips.ts"
 
 export const PrincipeMessage = UiSchema.TaggedEnum({
@@ -127,6 +127,17 @@ export const PrincipeView = PrincipeDef.make({
               SourceChipRow(h, st.sourceIds, openSource)
             )
           )
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("Zoom · La faillite des assignats (1789–1796) & la contrainte extérieure"),
+          h.h3.children("Première grande hyperinflation moderne : 45,6 milliards émis, -99,5 % de valeur — et aucun étranger n'en veut"),
+          h.p.class("section-sub").children(
+            "Un État n'est jamais infiniment riche : il arbitre entre le court terme (imprimer pour gagner la guerre aujourd'hui) et le long terme (détruire sa monnaie). Surtout, pour importer du blé ou des armes de l'étranger, personne n'accepte un papier-monnaie déprécié — d'où le recours forcé du Comité de salut public à Perregaux (50 M en lettres de change étrangères, févr. 1794). Barres rouges : milliards d'assignats émis (Ramel / JSSP 1898) ; courbe or : valeur en métal de 100 livres d'assignats."
+          )
+        ),
+        h.div.class("chart-card").children(
+          AssignatsCrashSvg(h, openSource),
+          SourceChipRow(h, ["BF-025", "POL-001", "ARC-001"], openSource)
         )
       ),
       h.section.class("wrap", "section-block").children(
