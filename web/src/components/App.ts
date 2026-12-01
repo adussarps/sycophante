@@ -1,0 +1,221 @@
+import { Command, Subscription, UiSchema } from "@effect/ui"
+import { Html } from "@effect/ui/html"
+import { Effect, Schema } from "effect"
+import { SOURCES } from "../data/banqueDeFrance.ts"
+import { DissectionView } from "./DissectionView.ts"
+import { SeriesView } from "./SeriesView.ts"
+import { SourceDrawer } from "./SourceDrawer.ts"
+import { SourcesView } from "./SourcesView.ts"
+import { SyntheseView } from "./SyntheseView.ts"
+
+export const TabId = Schema.Literals([
+  "synthese",
+  "dissection",
+  "chiffres",
+  "sources"
+])
+export type TabId = typeof TabId.Type
+
+export const parseHashToTab = (rawHash: string): TabId => {
+  const h = rawHash.replace(/^#/, "").toLowerCase().trim()
+  if (h === "dissection" || h === "confrontation") return "dissection"
+  if (h === "chiffres" || h === "series" || h === "actionnaires") return "chiffres"
+  if (h === "sources" || h === "bordereau" || h === "archives") return "sources"
+  return "synthese"
+}
+
+const SyncHash = Command.make(
+  "SyncHash",
+  { args: { tab: TabId, scrollTop: Schema.Boolean } },
+  ({ tab, scrollTop }) =>
+    Effect.sync(() => {
+      if (typeof window === "undefined") return
+      const target = `#${tab}`
+      if (window.location.hash !== target) {
+        window.history.replaceState(null, "", target)
+      }
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: "instant" })
+      }
+    })
+)
+
+const LockBodyScroll = Command.make(
+  "LockBodyScroll",
+  { args: { locked: Schema.Boolean } },
+  ({ locked }) =>
+    Effect.sync(() => {
+      if (typeof document === "undefined") return
+      document.body.style.overflow = locked ? "hidden" : ""
+    })
+)
+
+export const AppMessage = UiSchema.TaggedEnum({
+  ClickedTab: { tab: TabId },
+  ChangedHash: { tab: TabId },
+  OpenedSource: { sourceId: Schema.String },
+  ClosedSource: {}
+})
+
+const AppDef = Html.component({
+  name: "App",
+  props: Schema.Struct({
+    initialTab: TabId
+  }),
+  model: Schema.Struct({
+    tab: TabId,
+    activeSourceId: Schema.NullOr(Schema.String)
+  }),
+  message: AppMessage
+})
+
+const TABS: ReadonlyArray<{
+  readonly id: TabId
+  readonly label: string
+  readonly shortLabel: string
+}> = [
+  { id: "synthese", label: "Fiche d'enquête", shortLabel: "Enquête" },
+  { id: "dissection", label: "Table de dissection", shortLabel: "Dissection" },
+  { id: "chiffres", label: "Chiffres & actionnaires", shortLabel: "Chiffres" },
+  { id: "sources", label: `Sources brutes (${SOURCES.length})`, shortLabel: `Sources (${SOURCES.length})` }
+]
+
+export const App = AppDef.make({
+  init: ($) => ({
+    tab: $.props.initialTab,
+    activeSourceId: null
+  }),
+  update: {
+    ClickedTab: ($, { tab }) =>
+      $.evolve({ tab }).run(
+        SyncHash.make({ tab, scrollTop: true }).pipe(Command.asNoop)
+      ),
+    ChangedHash: ($, { tab }) =>
+      tab === $.model.tab ? $.model : $.evolve({ tab }),
+    OpenedSource: ($, { sourceId }) =>
+      $.evolve({ activeSourceId: sourceId }).run(
+        LockBodyScroll.make({ locked: true }).pipe(Command.asNoop)
+      ),
+    ClosedSource: ($) =>
+      $.evolve({ activeSourceId: null }).run(
+        LockBodyScroll.make({ locked: false }).pipe(Command.asNoop)
+      )
+  },
+  subscriptions: () => [
+    Subscription.direct<undefined, typeof AppMessage.Type>(
+      "HashAndEsc",
+      undefined,
+      undefined,
+      (_ctx, controls) => {
+        if (typeof window === "undefined") return () => {}
+        const onHash = () => {
+          controls.emit(
+            AppMessage.ChangedHash({ tab: parseHashToTab(window.location.hash) })
+          )
+        }
+        const onKey = (ev: KeyboardEvent) => {
+          if (ev.key === "Escape") {
+            controls.emit(AppMessage.ClosedSource())
+          }
+        }
+        window.addEventListener("hashchange", onHash)
+        window.addEventListener("keydown", onKey)
+        return () => {
+          window.removeEventListener("hashchange", onHash)
+          window.removeEventListener("keydown", onKey)
+        }
+      }
+    )
+  ],
+  view: (h, model) =>
+    h.div.class("app-shell").children(
+      h.nav
+        .class("topbar")
+        .attrs({ "aria-label": "Navigation principale" })
+        .children(
+          h.div.class("topbar-inner").children(
+            h.button
+              .class("brand")
+              .attrs({ type: "button" })
+              .on("click", AppMessage.ClickedTab({ tab: "synthese" }))
+              .children(
+                h.span.class("brand-greek").children("αὐτοψία"),
+                h.span.class("brand-name").children("autopsia")
+              ),
+            h.div
+              .class("nav-tabs")
+              .attrs({ role: "tablist" })
+              .children(
+                ...TABS.map((t) => {
+                  const active = model.tab === t.id
+                  return h.button
+                    .class("nav-tab", active && "is-active")
+                    .attrs({
+                      type: "button",
+                      role: "tab",
+                      "aria-selected": active ? "true" : "false"
+                    })
+                    .on("click", AppMessage.ClickedTab({ tab: t.id }))
+                    .children(
+                      h.span.class("nav-tab-full").children(t.label),
+                      h.span.class("nav-tab-short").children(t.shortLabel)
+                    )
+                })
+              )
+          )
+        ),
+      h.main.attrs({ id: "contenu" }).children(
+        model.tab === "synthese" &&
+          SyntheseView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId }),
+              RequestedJumpTab: ({ tab }) =>
+                AppMessage.ClickedTab({ tab: parseHashToTab(tab) })
+            }
+          }),
+        model.tab === "dissection" &&
+          DissectionView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+        model.tab === "chiffres" &&
+          SeriesView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+        model.tab === "sources" &&
+          SourcesView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          })
+      ),
+      h.footer.class("site-footer").children(
+        h.div.class("wrap", "footer-inner").children(
+          h.span.children(
+            "autopsia (αὐτοψία : voir de ses propres yeux) · Enquête Banque de France · Pôle 1 (1800–1815) · Aucune cote sans source qui l'atteste."
+          ),
+          h.button
+            .class("footer-link-btn")
+            .attrs({ type: "button" })
+            .on("click", AppMessage.ClickedTab({ tab: "sources" }))
+            .children("Bordereau & sources brutes")
+        )
+      ),
+      model.activeSourceId !== null &&
+        SourceDrawer(h, {
+          props: { sourceId: model.activeSourceId },
+          onEmit: {
+            RequestedClose: () => AppMessage.ClosedSource(),
+            RequestedSelect: ({ sourceId }) =>
+              AppMessage.OpenedSource({ sourceId })
+          }
+        })
+    )
+})
