@@ -52,6 +52,111 @@ export interface PrivateArchiveLead {
   readonly url: string
 }
 
+export interface GlossaryItem {
+  readonly term: string
+  readonly plainDefinition: string
+  readonly whyItMatters: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface FallenFate {
+  readonly actor: string
+  readonly event: string
+  readonly whatHappenedToWealth: string
+  readonly whoGotIt: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export const GLOSSARY_ITEMS: ReadonlyArray<GlossaryItem> = [
+  {
+    term: "Escompte & lettre de change",
+    plainDefinition:
+      "Un fabricant vend des marchandises payables dans 90 jours contre une promesse écrite (lettre de change). La banque lui achète cette créance aujourd'hui, moins un intérêt (l'escompte, ex. 5 %).",
+    whyItMatters:
+      "Ce n'est pas que « faire de l'argent avec de l'argent » : c'est acheter du temps pour que les salaires et les matières premières tournent sans attendre 3 mois. Sous le Directoire, ce temps coûtait 24–36 %/an.",
+    sourceIds: ["BF-001", "BF-004"]
+  },
+  {
+    term: "Banque ordinaire vs Banque d'émission",
+    plainDefinition:
+      "Une banque ordinaire prête l'argent qu'elle possède (capital + dépôts). Une banque d'émission paie les traites avec ses propres billets en papier, payables à vue en métal.",
+    whyItMatters:
+      "C'est le saut du seigneuriage : avec 1 F d'or ou d'argent en cave, elle peut faire circuler 3 à 5 F de billets portant intérêt — « faire de l'argent avec de la confiance », jusqu'au jour où la confiance rompt.",
+    sourceIds: ["BF-001", "BF-024"]
+  },
+  {
+    term: "Barrière des trois signatures",
+    plainDefinition:
+      "Règle statutaire (1800, art. 5 ; 1808, art. 11) : la Banque n'accepte à l'escompte que des traites garanties par au moins trois signataires notoirement solvables à ≤ 90 jours.",
+    whyItMatters:
+      "Protège la Banque contre les impayés, mais exclut les petits et moyens commerçants qui doivent payer un banquier (souvent un régent) pour ajouter sa 3e signature et se refinancer à 4–5 %.",
+    sourceIds: ["BF-001", "BF-004", "ARC-002"]
+  },
+  {
+    term: "Convertibilité à vue vs Cours forcé",
+    plainDefinition:
+      "Convertible à vue = tout porteur peut exiger au guichet l'échange du billet contre des pièces d'argent ou d'or. Cours forcé = l'État dispense la banque de rembourser en métal (comme de 1914 à 1928).",
+    whyItMatters:
+      "En 1800–1815, la convertibilité est la limite physique qui empêche la planche à billets infinie (crises de 1805 et 1814). En 1925 (cours forcé), le frein physique disparaît et est remplacé par le plafond légal voté par le Parlement.",
+    sourceIds: ["BF-001", "BF-017", "P2-001"]
+  },
+  {
+    term: "Obligations des receveurs généraux",
+    plainDefinition:
+      "Billets souscrits d'avance par les collecteurs d'impôts départementaux sur les recettes fiscales futures de l'année.",
+    whyItMatters:
+      "En les faisant escompter par la Banque de France (80 M sur 97 M du portefeuille en déc. 1805, pris à 6 % quand le marché exige 12–18 %), l'État transforme la Banque en avanceur d'impôts — et vide ses caves.",
+    sourceIds: ["BF-001", "BF-017", "BF-020"]
+  },
+  {
+    term: "Rente 5 % consolidés & Majorat",
+    plainDefinition:
+      "La rente 5 % est la dette publique perpétuelle de l'État. Le majorat (décrets 1808) permet d'immobiliser des actions de la Banque comme un domaine noble inaliénable et insaisissable.",
+    whyItMatters:
+      "Dès 1803 (art. 8–9), l'État oblige la Banque à placer ses profits excédentaires en rentes 5 % ; en 1808 (art. 5–7), il ancre les actions de la Banque dans le patrimoine de la nouvelle noblesse impériale.",
+    sourceIds: ["BF-002", "BF-004"]
+  }
+]
+
+export const FALLEN_FATES: ReadonlyArray<FallenFate> = [
+  {
+    actor: "Caisse d'escompte du commerce & caisses concurrentes (1802–1803)",
+    event: "Fermeture militaire (27 déc. 1802) puis suppression par l'art. 30 (14 avr. 1803)",
+    whatHappenedToWealth:
+      "Les actionnaires de la Caisse d'escompte du commerce ne sont pas spoliés de tout leur capital : l'établissement est absorbé par fusion forcée dans la Banque de France (dont le capital passe de 30 à 45 M F), tandis que Comptoir commercial et Factorerie doivent retirer tous leurs billets avant le 24 sept. 1803.",
+    whoGotIt:
+      "La Banque de France récupère le monopole parisien et la clientèle d'émission ; les marchands moyens perdent définitivement leur caisse d'escompte à 2 signatures.",
+    sourceIds: ["BF-002", "ARC-002"]
+  },
+  {
+    actor: "Jacques & Juliette Récamier",
+    event: "Faillite le 12 novembre 1805 (bilan déposé le 1er févr. 1806, AP D11U3 33)",
+    whatHappenedToWealth:
+      "Jacques abandonne tous ses biens à ses créanciers (qui le maintiennent à la tête de la liquidation) ; Juliette vend ses bijoux et garde seulement sa propriété propre d'Épinay. La fortune bancaire est anéantie.",
+    whoGotIt:
+      "Les créanciers se partagent l'actif liquidé ; le somptueux hôtel de la rue du Mont-Blanc (ex-Necker) est loué puis vendu le 1er septembre 1808 au banquier François-Dominique Mosselmann.",
+    sourceIds: ["POL-002", "CAP-001"]
+  },
+  {
+    actor: "Médard Desprez",
+    event: "Biens confisqués par décret impérial (6 avril 1806) · Faillite 26 nov. 1807 (13,13 M F)",
+    whatHappenedToWealth:
+      "Détenait 17,6 % du capital de la Banque en 1805 et 105 M d'engagements : ses biens personnels et fonciers sont saisis par l'État pour couvrir le débet des Négociants réunis ; il fait de la prison pour dettes à Sainte-Pélagie et finit ruiné.",
+    whoGotIt:
+      "Le Trésor impérial (saisies directes sous Mollien) et les créanciers de la liquidation ; ses parts à la Banque sont dispersées.",
+    sourceIds: ["BF-018", "CAP-001"]
+  },
+  {
+    actor: "Gabriel-Julien Ouvrard",
+    event: "Débet arrêté à 141–142 M F (janv. 1806) · Prison à Sainte-Pélagie (1809) & Vincennes (1810–1813)",
+    whatHappenedToWealth:
+      "L'État lui confisque ses créances espagnoles et l'empêche de solder le château du Raincy ; il passe des années en détention. Mais il met une partie de ses actifs à l'abri et rebondit sous la Restauration (indemnités de guerre 1815–1818) avant de mourir ruiné à Londres en 1846.",
+    whoGotIt:
+      "Le Trésor récupère les traites espagnoles ; les banquiers Hope & Co. (Amsterdam) et Baring (Londres) encaissent les plus gros profits du montage des piastres entre 1806 et 1808.",
+    sourceIds: ["CAP-001", "ARC-001"]
+  }
+]
+
 export const HISTORICAL_PRECEDENTS: ReadonlyArray<PrecedentStage> = [
   {
     id: "law",

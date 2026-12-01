@@ -562,6 +562,37 @@ button {
 }
 
 /* Principe & Monopole */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 14px;
+}
+
+.glossary-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.glossary-term {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  color: var(--gold);
+}
+
+.glossary-why {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  padding: 8px 11px;
+  border-radius: 4px;
+}
+
 .force-timeline {
   display: grid;
   gap: 14px;

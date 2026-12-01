@@ -2,6 +2,8 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import {
+  FALLEN_FATES,
+  GLOSSARY_ITEMS,
   HISTORICAL_PRECEDENTS,
   MONOPOLY_FORCE_STEPS,
   MONOPOLY_LOSERS
@@ -35,6 +37,28 @@ export const PrincipeView = PrincipeDef.make({
       PrincipeMessage.ClickedSource({ sourceId })
 
     return h.div.class("view-principe").children(
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Chapitre 0 · Définitions & mécanique de base"),
+          h.h2.children("Pourquoi crée-t-on une banque d'émission ? Faire de l'argent avec du temps — et de la confiance"),
+          h.p.class("section-sub").children(
+            "Avant de juger le pouvoir de la Banque de France, il faut comprendre ce qu'elle fait concrètement. Six définitions sans jargon, chacune reliée à ses textes d'origine."
+          )
+        ),
+        h.div.class("glossary-grid").children(
+          ...GLOSSARY_ITEMS.map((g) =>
+            h.article.class("glossary-card").children(
+              h.h3.class("glossary-term").children(g.term),
+              h.p.class("essay-p").children(g.plainDefinition),
+              h.p.class("glossary-why").children(
+                h.strong.children("Pourquoi c'est décisif : "),
+                g.whyItMatters
+              ),
+              SourceChipRow(h, g.sourceIds, openSource)
+            )
+          )
+        )
+      ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
           h.div.class("kicker").children("Chapitre I · De John Law aux assignats (1716–1800)"),
@@ -84,10 +108,10 @@ export const PrincipeView = PrincipeDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Chapitre III · La formation du monopole par la force (1797–1803)"),
-          h.h2.children("Raid bancaire, descente militaire du 27 décembre 1802 et article 30 de la loi de 1803"),
+          h.div.class("kicker").children("Chapitre III · Le troc du monopole (1803) & la force publique"),
+          h.h2.children("Contre quoi Bonaparte cède le monopole — et comment la troupe détruit les concurrents"),
           h.p.class("section-sub").children(
-            "Le monopole d'émission ne s'est pas imposé par la supériorité naturelle de la Banque de France : entre 1797 et 1802, sa rivale — la Caisse d'escompte du commerce — croît plus vite qu'elle auprès des marchands parisiens. Il a fallu la troupe et la loi pour l'abattre."
+            "Le 15 mars 1803, Bonaparte écrit à Mollien : « Je ne veux pas de trois banques en concurrence ; ces machines sont toujours inquiétantes. » Le monopole n'est pas un cadeau gratuit : c'est un échange (baisse du taux à 4–6 %, profits excédentaires bloqués en rentes d'État art. 8–9, escompte des obligations fiscales, et un seul interlocuteur disciplinable) imposé par la troupe et la loi."
           )
         ),
         h.div.class("force-timeline").children(
@@ -106,10 +130,10 @@ export const PrincipeView = PrincipeDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Chapitre IV · Qui paie l'addition du monopole ?"),
-          h.h2.children("Les trois catégories de perdants documentées dans les archives"),
+          h.div.class("kicker").children("Chapitre IV · Perdants, faillis & que deviennent leurs fortunes ?"),
+          h.h2.children("Les trois catégories de perdants — et où va l'argent des banques fermées ou liquidées"),
           h.p.class("section-sub").children(
-            "Chaque monopole dessine une frontière entre ceux qui accèdent directement au réescompte à 4–5 % et ceux qui paient la marge d'intermédiation."
+            "À mesure que la guerre reprend (1805–1814), la « bonne affaire » devient dangereuse : le pouvoir bascule vers Napoléon (qui entre lui-même au capital avec sa famille : 1 000 actions + 1 170 pour Clary), et certains régents tombent."
           )
         ),
         h.div.class("losers-grid").children(
@@ -123,6 +147,54 @@ export const PrincipeView = PrincipeDef.make({
               h.blockquote.class("claim-quote").children(l.archiveVoice),
               SourceChipRow(h, l.sourceIds, openSource)
             )
+          )
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("Suivi patrimonial des liquidés"),
+          h.h3.children("Que deviennent concrètement leurs biens et leurs banques ?")
+        ),
+        h.div.class("two-col").children(
+          ...FALLEN_FATES.map((ff) =>
+            h.article.class("card", "card-banque-power").children(
+              h.div.class("milestone-date").children(ff.event),
+              h.h3.children(ff.actor),
+              h.p.class("essay-p").children(
+                h.strong.children("Sort de la fortune : "),
+                ff.whatHappenedToWealth
+              ),
+              h.p.class("essay-p").children(
+                h.strong.children("Qui récupère l'actif : "),
+                ff.whoGotIt
+              ),
+              SourceChipRow(h, ff.sourceIds, openSource)
+            )
+          )
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Chapitre V · Mythe vs réalité des « 200 familles » (1800 → 1936)"),
+          h.h2.children("Est-ce vrai dès le début ? Oui en droit, non comme dynastie figée"),
+          h.p.class("section-sub").children(
+            "La règle des « 200 plus forts actionnaires » naît mot pour mot le 13 février 1800 — mais l'expression politique « les 200 familles » n'apparaît que 134 ans plus tard, le 28 octobre 1934."
+          )
+        ),
+        h.div.class("two-col").children(
+          h.article.class("card", "card-state-power").children(
+            h.div.class("milestone-date").children("1800–1815 · Ce qui est vrai dès le début"),
+            h.h3.children("Un cens actionnarial inscrit dès l'article 7 des Statuts du 13 févr. 1800"),
+            h.p.class("essay-p").children(
+              "Dès l'origine, seuls les 200 plus forts propriétaires d'actions de nationalité française composent l'Assemblée générale (art. 7–8 de 1800 ; art. 10–14 de 1803) et élisent les 15 régents. Mais sous l'Empire, ces 200 ne sont pas une caste fermée de banquiers : y siègent la famille impériale (Napoléon 3e actionnaire avec 1 000 actions, Clary 2e avec 1 170), des sénateurs, des notaires et des rentiers — tandis que le 1er actionnaire (un fonds hollandais, 1 260 actions) est privé de vote car étranger, et que les dirigeants réunis ne détiennent que ~6,7 % du capital en 1808."
+            ),
+            SourceChipRow(h, ["BF-001", "BF-002", "BF-019"], openSource)
+          ),
+          h.article.class("card", "card-memoire").children(
+            h.div.class("milestone-date").children("1934–1936 · Ce qui change un siècle plus tard"),
+            h.h3.children("Du slogan de Daladier (28 oct. 1934) au noyau réel des dynasties survivantes"),
+            h.p.class("essay-p").children(
+              "En 1936, la Banque compte ~40 000 actionnaires mais seuls les 200 plus gros votent encore : le 28 octobre 1934 au congrès radical de Nantes, Édouard Daladier lance la formule « deux cents familles sont maîtresses de l'économie et de la politique française ». En réalité, les 200 de 1936 mêlent personnes morales (compagnies d'assurances, banques), rentiers provinciaux et un noyau dur très réel de dynasties — dont certaines tiennent leur fauteuil depuis Napoléon (Mallet 1800–1936, Hottinguer 1803–1936, Davillier), rejointes par Rothschild (1855) et Wendel (1913). La loi du 24 juillet 1936 y met fin (1 actionnaire = 1 voix, sans procuration)."
+            ),
+            SourceChipRow(h, ["P2-001", "P2-002", "P2-003", "CAP-001"], openSource)
           )
         )
       )
