@@ -2,11 +2,16 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
+import { PARALLEL_TIMELINE } from "../data/principeAndFounders.ts"
 import { SourceChipRow } from "./SourceChips.ts"
+
+const EraFilter = Schema.Literals(["all", "empire", "entre_deux_guerres"])
+type EraFilter = typeof EraFilter.Type
 
 export const SyntheseMessage = UiSchema.TaggedEnum({
   ClickedSource: { sourceId: Schema.String },
-  ClickedJumpTab: { tab: Schema.String }
+  ClickedJumpTab: { tab: Schema.String },
+  ClickedEra: { era: EraFilter }
 })
 
 export const SyntheseEvents = UiSchema.TaggedEnum({
@@ -16,23 +21,31 @@ export const SyntheseEvents = UiSchema.TaggedEnum({
 
 const SyntheseDef = Html.component({
   name: "SyntheseView",
-  model: Schema.Struct({}),
+  model: Schema.Struct({
+    era: EraFilter
+  }),
   message: SyntheseMessage,
   events: SyntheseEvents
 })
 
 export const SyntheseView = SyntheseDef.make({
-  init: () => ({}),
+  init: () => ({
+    era: "all" as EraFilter
+  }),
   update: {
     ClickedSource: ($, { sourceId }) =>
       $.emit(SyntheseEvents.RequestedOpenSource({ sourceId })),
     ClickedJumpTab: ($, { tab }) =>
-      $.emit(SyntheseEvents.RequestedJumpTab({ tab }))
+      $.emit(SyntheseEvents.RequestedJumpTab({ tab })),
+    ClickedEra: ($, { era }) => $.evolve({ era })
   },
-  view: (h) => {
+  view: (h, model) => {
     const inq = BANQUE_DE_FRANCE_INQUIRY
     const openSource = (sourceId: string) =>
       SyntheseMessage.ClickedSource({ sourceId })
+    const timeline = PARALLEL_TIMELINE.filter(
+      (t) => model.era === "all" || t.era === model.era
+    )
 
     return h.div.class("view-synthese").children(
       h.header.class("hero").children(
@@ -113,6 +126,90 @@ export const SyntheseView = SyntheseDef.make({
             .attrs({ type: "button" })
             .on("click", SyntheseMessage.ClickedJumpTab({ tab: "pole2" }))
             .children("Pôle 2 (1924–1936) & 69 notes Lacroix-Riz →")
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("1 bis. Les lieux du pouvoir · De l'Hôtel Massiac à l'Hôtel de Toulouse"),
+          h.h2.children("Un siège princier acheté sur les réserves par décret impérial (6 mars 1808)"),
+          h.p.class("section-sub").children(
+            "Installée de 1800 à 1808 dans l'ancien hôtel Massiac (place des Victoires, apporté par la Caisse des comptes courants), la Banque rachète par décret impérial du 6 mars 1808 l'Hôtel de Toulouse (construit par François Mansart, rue de La Vrillière) — siège toujours occupé aujourd'hui."
+          )
+        ),
+        h.div.class("arch-gallery").children(
+          h.figure.class("arch-fig").children(
+            h.img
+              .class("arch-img")
+              .attrs({
+                src: "./images/hotel-toulouse-entree.jpg",
+                alt: "Porte d'entrée de la cour d'honneur de la Banque de France, ancien hôtel de La Vrillière / Toulouse, 1 rue La Vrillière",
+                loading: "lazy"
+              }),
+            h.figcaption.class("arch-cap").children(
+              h.strong.children("Hôtel de Toulouse · 1 rue La Vrillière"),
+              " — Porte de la cour d'honneur. Acheté par décret impérial du 6 mars 1808 (art. 17 du décret du 16 janv. : « un palais proportionné à la grandeur de son établissement »). Photo d'archive Musée Carnavalet (CC0)."
+            )
+          ),
+          h.figure.class("arch-fig").children(
+            h.img
+              .class("arch-img")
+              .attrs({
+                src: "./images/plan-turgot-toulouse.png",
+                alt: "Plan de Turgot (~1737) montrant la place des Victoires et l'Hôtel de Toulouse",
+                loading: "lazy"
+              }),
+            h.figcaption.class("arch-cap").children(
+              h.strong.children("Plan de Turgot (~1737)"),
+              " — À gauche la Place des Victoires (Hôtel Massiac, siège de la Caisse des comptes courants puis de la Banque 1800–1808) ; juste à côté, l'Hôtel de Toulouse (siège depuis 1808). Wikimedia Commons (CC BY-SA 3.0)."
+            )
+          )
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("1 ter. Frise chronologique parallèle (1720–1945)"),
+          h.h2.children("Histoire politique & guerres en miroir de l'histoire de la Banque"),
+          h.p.class("section-sub").children(
+            "Chaque crise ou mutation de la Banque répond directement à un choc politique ou militaire extérieur. Cliquez sur un jalon pour ouvrir la pièce brute correspondante."
+          )
+        ),
+        h.div.class("filter-bar").children(
+          h.div.class("filter-group").children(
+            h.span.class("filter-label").children("Séquence :"),
+            ...([
+              ["all", `Frise complète (${PARALLEL_TIMELINE.length} jalons)`],
+              ["empire", "1720–1814 (De Law à Waterloo)"],
+              ["entre_deux_guerres", "1925–1945 (Cartel, Front populaire & Nationalisation)"]
+            ] as const).map(([id, label]) =>
+              h.button
+                .class("filter-pill", model.era === id && "is-active")
+                .attrs({ type: "button" })
+                .on("click", SyntheseMessage.ClickedEra({ era: id }))
+                .children(label)
+            )
+          )
+        ),
+        h.div.class("dual-timeline").children(
+          h.div.class("dt-header").children(
+            h.span.class("dt-col-label").children("Année"),
+            h.span.class("dt-col-label").children("Histoire politique, guerres & ruptures"),
+            h.span.class("dt-col-label").children("Impact direct sur la Banque de France & la monnaie")
+          ),
+          ...timeline.map((row) =>
+            h.button
+              .class("dt-row", `dt-${row.impact}`)
+              .attrs({ type: "button" })
+              .on("click", openSource(row.sourceId))
+              .children(
+                h.span.class("dt-year").children(row.year),
+                h.span.class("dt-macro").children(row.macroEvent),
+                h.span.class("dt-arrow").children("⇄"),
+                h.span.class("dt-bank").children(
+                  row.bankEvent,
+                  h.span.class("dt-src-tag").children(` [${row.sourceId}]`)
+                )
+              )
+          )
         )
       ),
       h.section.class("wrap", "section-block").children(

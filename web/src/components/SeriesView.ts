@@ -3,10 +3,12 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
 import {
+  BilletsVsPortefeuilleSvg,
   CapitalOrigin1800Svg,
   ConstraintSvgChart,
   DividendSvgChart,
   MoneyLeverageSvgChart,
+  RenteVsShareSvg,
   SpecieRangeSvgChart
 } from "./Charts.ts"
 import { GradeBadge, SourceChipRow } from "./SourceChips.ts"
@@ -149,6 +151,28 @@ export const SeriesView = SeriesDef.make({
         h.div.class("chart-card").children(
           MoneyLeverageSvgChart(h, series, selected.yearLabel, selectYear),
           SourceChipRow(h, ["BF-001", "BF-017", "POL-002", "BF-020"], openSource)
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("Expansion monétaire · Billets en circulation vs Portefeuille (1800–1815)"),
+          h.h3.children("Comment le billet du franc germinal conquiert Paris (23 M → 134 M en 1812) puis s'effondre en 1814"),
+          h.p.class("section-sub").children(
+            "Ligne verte : circulation maximale de billets (M F). Pointillés bleus : portefeuille d'escompte maximal (M F). En 1812, la circulation (134 M) décroche complètement du portefeuille commercial (42 M) sous l'effet des avances permanentes à l'État."
+          )
+        ),
+        h.div.class("chart-card").children(
+          BilletsVsPortefeuilleSvg(h, series, selected.yearLabel, selectYear),
+          SourceChipRow(h, ["BF-020", "BF-019"], openSource)
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("Confiance souveraine vs Bourse · Rente 5 % consolidés et Action BdF (1799–1815)"),
+          h.h3.children("La rente d'État passe de 7 F (1799) à 93,4 F (août 1807), tandis que l'action BdF encaisse la capture de mai 1806 (1 078 F)"),
+          h.p.class("section-sub").children(
+            "Pointillés bleus (axe gauche) : cours attestés de la rente 5 % consolidés. Ligne or (axe droit) : cours attestés de l'action Banque de France (nominal 1 000 F). Point rouge : chute à 1 077,50 F le 8 mai 1806 relevée dans Fouché (n° 1094) cinq jours avant le discours apaisant de Crétet."
+          )
+        ),
+        h.div.class("chart-card").children(
+          RenteVsShareSvg(h, openSource),
+          SourceChipRow(h, ["POL-002", "BF-020", "BF-016"], openSource)
         ),
         h.div.class("section-head", "sub-chart-head").children(
           h.div.class("kicker").children("Thermomètre de liquidité · Encaisse métallique min / max"),

@@ -6,10 +6,11 @@ import {
   GLOSSARY_ITEMS,
   HISTORICAL_PRECEDENTS,
   MONOPOLY_FORCE_STEPS,
-  MONOPOLY_LOSERS
+  MONOPOLY_LOSERS,
+  RATE_TABLE_1796_1800
 } from "../data/principeAndFounders.ts"
 import { LeveragePrincipleSvg } from "./Charts.ts"
-import { SourceChipRow } from "./SourceChips.ts"
+import { GradeBadge, SourceChipRow } from "./SourceChips.ts"
 
 export const PrincipeMessage = UiSchema.TaggedEnum({
   ClickedSource: { sourceId: Schema.String }
@@ -55,6 +56,40 @@ export const PrincipeView = PrincipeDef.make({
                 g.whyItMatters
               ),
               SourceChipRow(h, g.sourceIds, openSource)
+            )
+          )
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("Vérification sur les taux (1796–1800) · Déflation, pas inflation !"),
+          h.h3.children("Pourquoi empruntait-on à 1,5–3 % par mois (18–36 %/an) à la fin du Directoire ?"),
+          h.p.class("section-sub").children(
+            "Après la destruction des assignats (1796), la France ne souffre plus d'inflation papier mais d'une violente déflation et pénurie de pièces d'argent. Ce taux écrasant mesure la rareté du métal + le risque de faillite — et explique la rente d'arbitrage des banquiers ayant accès au réescompte de la Banque à 0,5 %/mois (6 %/an)."
+          )
+        ),
+        h.div.class("table-scroll").children(
+          h.table.class("data-table").children(
+            h.thead.children(
+              h.tr.children(
+                h.th.children("Marché / acteur (1796–1800)"),
+                h.th.children("Taux mensuel"),
+                h.th.children("Équivalent annuel"),
+                h.th.children("Statut"),
+                h.th.children("Source & explication")
+              )
+            ),
+            h.tbody.children(
+              ...RATE_TABLE_1796_1800.map((r) =>
+                h.tr.on("click", openSource(r.sourceId)).children(
+                  h.td.children(h.strong.children(r.market)),
+                  h.td.class("mono", "cell-accent").children(r.monthlyRate),
+                  h.td.class("mono").children(r.annualizedRate),
+                  h.td.children(GradeBadge(h, r.status)),
+                  h.td.children(
+                    h.strong.children(`${r.source} : `),
+                    r.note
+                  )
+                )
+              )
             )
           )
         )
@@ -195,6 +230,19 @@ export const PrincipeView = PrincipeDef.make({
               "En 1936, la Banque compte ~40 000 actionnaires mais seuls les 200 plus gros votent encore : le 28 octobre 1934 au congrès radical de Nantes, Édouard Daladier lance la formule « deux cents familles sont maîtresses de l'économie et de la politique française ». En réalité, les 200 de 1936 mêlent personnes morales (compagnies d'assurances, banques), rentiers provinciaux et un noyau dur très réel de dynasties — dont certaines tiennent leur fauteuil depuis Napoléon (Mallet 1800–1936, Hottinguer 1803–1936, Davillier), rejointes par Rothschild (1855) et Wendel (1913). La loi du 24 juillet 1936 y met fin (1 actionnaire = 1 voix, sans procuration)."
             ),
             SourceChipRow(h, ["P2-001", "P2-002", "P2-003", "CAP-001"], openSource)
+          )
+        ),
+        h.figure.class("arch-fig", "arch-fig-wide", "mt-16").children(
+          h.img
+            .class("arch-img", "arch-img-tall")
+            .attrs({
+              src: "./images/ag-banque-1852.jpg",
+              alt: "Gravure de l'Assemblée générale des 200 actionnaires de la Banque de France dans la Galerie dorée, 29 janvier 1852",
+              loading: "lazy"
+            }),
+          h.figcaption.class("arch-cap").children(
+            h.strong.children("Assemblée générale des 200 plus forts actionnaires (29 janvier 1852, Galerie dorée de l'Hôtel de Toulouse)"),
+            " — Gravure d'époque (Domaine public, Wikimedia Commons). Le dispositif statutaire de l'art. 7 du 13 février 1800 reste identique jusqu'à la loi du 24 juillet 1936."
           )
         )
       )

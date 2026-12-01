@@ -6,7 +6,7 @@ import {
   FOUNDER_PORTRAITS,
   PRIVATE_ARCHIVE_LEADS
 } from "../data/principeAndFounders.ts"
-import { FortunesSvgChart } from "./Charts.ts"
+import { FortunesSvgChart, WealthTrajectorySvg } from "./Charts.ts"
 import { SourceChipRow } from "./SourceChips.ts"
 
 const PortraitFilter = Schema.Literals(["all", "equilibriste", "tacticien", "speculateur"])
@@ -147,6 +147,24 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
         h.div.class("section-head").children(
           h.div.class("kicker").children("2. Fortunes notariales vs Krachs & Trois guerres fratricides"),
           h.h2.children("Ce qu'ils gagnent, ce qu'ils perdent — et comment ils s'entre-dévorent")
+        ),
+        h.div.class("chart-card").children(
+          h.div.class("chart-legend").children(
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-green").children(),
+              "Actifs réels en France (foncier, mines, industrie)"
+            ),
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-gold").children(),
+              "Capitaux / flux hors de France (Antigua, Londres, Amsterdam)"
+            ),
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-treasury").children(),
+              "Krachs de crédit & confiscations (passif / saisies)"
+            )
+          ),
+          WealthTrajectorySvg(h, openSource),
+          SourceChipRow(h, ["CAP-001", "BF-019", "POL-002"], openSource)
         ),
         h.div.class("chart-card").children(
           FortunesSvgChart(h, inq.capitalists, openSource)

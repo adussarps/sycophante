@@ -1043,3 +1043,310 @@ export const MoneyLeverageSvgChart = <M>(
       })
     )
 }
+
+/**
+ * Graphique 8 : Monnaie & Crédit — Billets max en circulation vs Portefeuille d'escompte (1800-1815)
+ */
+export const BilletsVsPortefeuilleSvg = <M>(
+  h: Html.H<M>,
+  series: ReadonlyArray<AnnualPoint>,
+  selectedYear: string,
+  onSelect: (yearLabel: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 240
+  const padL = 52
+  const padR = 24
+  const padT = 26
+  const padB = 38
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+  const maxY = 160
+  const step = plotW / series.length
+  const xOf = (i: number): number => padL + i * step + step / 2
+  const yOf = (v: number): number => padT + plotH - (v / maxY) * plotH
+
+  // Portefeuille max issu de Courtois Annexe M (analyses/02)
+  const portMax = [21, 34, 67, 72, 76, 93, 71, 71, 106, 131, 149, 135, 42, 58, 33, 43]
+  const notesLine = series.map((pt, i) => `${fmt(xOf(i))},${fmt(yOf(pt.notesMaxM))}`).join(" ")
+  const portLine = series.map((_pt, i) => `${fmt(xOf(i))},${fmt(yOf(portMax[i] ?? 0))}`).join(" ")
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Billets maximum en circulation comparés au portefeuille maximum (1800-1815)"
+    })
+    .children(
+      ...[0, 40, 80, 120, 150].flatMap((t) => {
+        const y = yOf(t)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: t === 0 ? C.axis : C.grid, "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: C.muted, "font-size": "10", "font-family": "var(--mono)" }).children(`${t} M`)
+        ]
+      }),
+      h.polyline.attrs({ points: portLine, fill: "none", stroke: C.blue, "stroke-width": "2.2", "stroke-dasharray": "5 3" }),
+      h.polyline.attrs({ points: notesLine, fill: "none", stroke: C.green, "stroke-width": "2.6" }),
+      ...series.map((pt, i) => {
+        const cx = xOf(i)
+        const isSel = pt.yearLabel === selectedYear
+        const pVal = portMax[i] ?? 0
+        return h.g.class("svg-year-group", isSel && "is-selected").on("click", onSelect(pt.yearLabel)).children(
+          h.rect.attrs({ x: fmt(padL + i * step + 2), y: String(padT), width: fmt(step - 4), height: String(plotH + 26), rx: "4", fill: isSel ? C.greenSoft : "transparent" }),
+          h.circle.attrs({ cx: fmt(cx), cy: fmt(yOf(pVal)), r: "3.4", fill: C.surface, stroke: C.blue, "stroke-width": "1.8" }),
+          h.circle.attrs({ cx: fmt(cx), cy: fmt(yOf(pt.notesMaxM)), r: isSel ? "5.2" : "3.8", fill: C.green }),
+          (i === 5 || i === 10 || i === 12 || i === 14 || isSel) &&
+            h.svgText.attrs({ x: fmt(cx), y: fmt(yOf(pt.notesMaxM) - 8), "text-anchor": "middle", fill: C.green, "font-size": "9.5", "font-weight": "700", "font-family": "var(--mono)" }).children(`${pt.notesMaxM}M`),
+          h.svgText.attrs({ x: fmt(cx), y: String(padT + plotH + 18), "text-anchor": "middle", fill: isSel ? C.ink : C.soft, "font-size": "10", "font-weight": isSel ? "700" : "500", "font-family": "var(--mono)" }).children(pt.yearLabel)
+        )
+      })
+    )
+}
+
+/**
+ * Graphique 9 : Rente 5 % consolidés vs Cours de l'action Banque de France (points attestés 1799-1815)
+ */
+export const RenteVsShareSvg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 250
+  const padL = 52
+  const padR = 58
+  const padT = 28
+  const padB = 42
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+
+  const xOfYear = (yr: number): number => padL + ((yr - 1799) / (1815 - 1799)) * plotW
+  const yRente = (f: number): number => padT + plotH - (f / 100) * plotH
+  const yShare = (f: number): number => padT + plotH - ((f - 900) / 650) * plotH
+
+  // Points strictement attestés (Courtois 1877, Fournier de Flaix 1880, Fouché t.2 1805-1806)
+  const rentePts: ReadonlyArray<{ readonly yr: number; readonly val: number; readonly lbl: string; readonly src: string }> = [
+    { yr: 1799.0, val: 7.0, lbl: "7 F (1799)", src: "BF-020" },
+    { yr: 1799.85, val: 11.38, lbl: "11,4 F (Brumaire)", src: "BF-020" },
+    { yr: 1805.7, val: 53.7, lbl: "53,7 F (sept. 05)", src: "POL-002" },
+    { yr: 1806.35, val: 61.9, lbl: "61,9 F (mai 06)", src: "POL-002" },
+    { yr: 1807.65, val: 93.4, lbl: "93,4 F (pic août 07)", src: "BF-020" },
+    { yr: 1813.02, val: 80.2, lbl: "80,2 F (janv. 13)", src: "BF-020" },
+    { yr: 1813.7, val: 71.0, lbl: "71 F (1813)", src: "BF-020" }
+  ]
+
+  const sharePts: ReadonlyArray<{ readonly yr: number; readonly val: number; readonly lbl: string; readonly src: string }> = [
+    { yr: 1800.15, val: 1000, lbl: "1 000 F (pair)", src: "BF-001" },
+    { yr: 1800.7, val: 1450, lbl: "1 450 F", src: "BF-020" },
+    { yr: 1804.5, val: 1187.5, lbl: "1 188 F", src: "BF-020" },
+    { yr: 1805.75, val: 1243, lbl: "1 243 F (sept. 05)", src: "POL-002" },
+    { yr: 1806.35, val: 1077.5, lbl: "1 078 F (8 mai 06)", src: "POL-002" },
+    { yr: 1807.5, val: 1430, lbl: "1 430 F (1807)", src: "BF-020" },
+    { yr: 1810.5, val: 1295, lbl: "1 295 F", src: "BF-020" },
+    { yr: 1815.5, val: 1228, lbl: "1 228 F (1815)", src: "BF-020" }
+  ]
+
+  const renteStr = rentePts.map((p) => `${fmt(xOfYear(p.yr))},${fmt(yRente(p.val))}`).join(" ")
+  const shareStr = sharePts.map((p) => `${fmt(xOfYear(p.yr))},${fmt(yShare(p.val))}`).join(" ")
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Évolution comparée de la rente 5 % consolidés et de l'action Banque de France (1799-1815)"
+    })
+    .children(
+      ...[0, 25, 50, 75, 100].flatMap((t) => {
+        const y = yRente(t)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: t === 0 ? C.axis : C.grid, "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: C.blue, "font-size": "10", "font-family": "var(--mono)" }).children(`${t} F`)
+        ]
+      }),
+      ...[1000, 1200, 1400].map((s) =>
+        h.svgText.attrs({ x: String(W - padR + 8), y: fmt(yShare(s) + 3.5), "text-anchor": "start", fill: C.gold, "font-size": "10", "font-family": "var(--mono)" }).children(`${s} F`)
+      ),
+      ...[1799, 1801, 1803, 1805, 1807, 1809, 1811, 1813, 1815].map((yr) =>
+        h.svgText.attrs({ x: fmt(xOfYear(yr)), y: String(padT + plotH + 18), "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--mono)" }).children(String(yr))
+      ),
+      h.polyline.attrs({ points: renteStr, fill: "none", stroke: C.blue, "stroke-width": "2.4", "stroke-dasharray": "4 3" }),
+      h.polyline.attrs({ points: shareStr, fill: "none", stroke: C.gold, "stroke-width": "2.6" }),
+      ...rentePts.map((p) =>
+        h.g.class("svg-year-group").on("click", onOpenSource(p.src)).children(
+          h.circle.attrs({ cx: fmt(xOfYear(p.yr)), cy: fmt(yRente(p.val)), r: "4.2", fill: C.blue }),
+          (p.val === 7.0 || p.val === 93.4 || p.val === 71.0) &&
+            h.svgText.attrs({ x: fmt(xOfYear(p.yr)), y: fmt(yRente(p.val) - 8), "text-anchor": "middle", fill: C.blue, "font-size": "9.5", "font-weight": "700", "font-family": "var(--mono)" }).children(p.lbl)
+        )
+      ),
+      ...sharePts.map((p) =>
+        h.g.class("svg-year-group").on("click", onOpenSource(p.src)).children(
+          h.circle.attrs({ cx: fmt(xOfYear(p.yr)), cy: fmt(yShare(p.val)), r: "4.6", fill: p.val === 1077.5 ? C.red : C.gold }),
+          (p.val === 1450 || p.val === 1077.5 || p.val === 1430 || p.val === 1228) &&
+            h.svgText.attrs({
+              x: fmt(xOfYear(p.yr)),
+              y: fmt(p.val === 1077.5 ? yShare(p.val) + 15 : yShare(p.val) - 8),
+              "text-anchor": "middle",
+              fill: p.val === 1077.5 ? C.redBright : C.gold,
+              "font-size": "9.5",
+              "font-weight": "700",
+              "font-family": "var(--mono)"
+            }).children(p.lbl)
+        )
+      )
+    )
+}
+
+/**
+ * Graphique 10 : Trajectoires de fortunes attestées dans le temps (1780-1847)
+ * Distingue strictement : actifs en France (émeraude), actifs/flux hors-France (laiton), krachs papier/crédit (vermillon).
+ */
+export const WealthTrajectorySvg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 310
+  const padL = 62
+  const padR = 135
+  const padT = 30
+  const padB = 42
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+  const xOf = (yr: number): number => padL + ((yr - 1780) / (1848 - 1780)) * plotW
+  // Échelle signée en √(|M F|) de -25 M (krachs) à +12 M (fortunes nettes) — Ouvrard annoté hors-échelle (-141,5 M)
+  const zeroY = padT + plotH * 0.56
+  const yOf = (signedM: number): number => {
+    if (signedM >= 0) {
+      return zeroY - (Math.sqrt(Math.min(signedM, 13)) / Math.sqrt(13)) * (zeroY - padT - 10)
+    }
+    return zeroY + (Math.sqrt(Math.min(-signedM, 24)) / Math.sqrt(24)) * (padT + plotH - zeroY - 8)
+  }
+
+  interface Track {
+    readonly name: string
+    readonly color: string
+    readonly tag: string
+    readonly src: string
+    readonly pts: ReadonlyArray<{ readonly yr: number; readonly val: number; readonly lbl?: string }>
+  }
+
+  const tracks: ReadonlyArray<Track> = [
+    {
+      name: "Delessert (France · sucre & banque)",
+      color: C.green,
+      tag: "> 11 M (1847)",
+      src: "CAP-001",
+      pts: [
+        { yr: 1801, val: 1.0, lbl: "Passy 1801" },
+        { yr: 1812, val: 4.5, lbl: "Baron 1812" },
+        { yr: 1847, val: 11.2, lbl: "> 11 M F" }
+      ]
+    },
+    {
+      name: "Claude Périer (France · Vizille & Anzin)",
+      color: "#6ee0ad",
+      tag: "~5,8 M (1801)",
+      src: "CAP-001",
+      pts: [
+        { yr: 1780, val: 1.02, lbl: "Vizille 1,02 M" },
+        { yr: 1795, val: 3.2, lbl: "Anzin 1795" },
+        { yr: 1801, val: 5.8, lbl: "~5,8 M F" }
+      ]
+    },
+    {
+      name: "Hottinguer (hors-FR Antigua → Paris)",
+      color: C.gold,
+      tag: "4,0 M (1841)",
+      src: "CAP-001",
+      pts: [
+        { yr: 1793, val: 2.5, lbl: "Dot 100k £" },
+        { yr: 1841, val: 4.0, lbl: "4,0 M (DQ7)" }
+      ]
+    },
+    {
+      name: "Napoléon (actions BdF seules)",
+      color: C.blue,
+      tag: "1 000 act. (1808)",
+      src: "BF-019",
+      pts: [
+        { yr: 1800, val: 0.03 },
+        { yr: 1808, val: 1.2, lbl: "1 000 act." }
+      ]
+    },
+    {
+      name: "Desprez (confiscation & faillite)",
+      color: C.redBright,
+      tag: "-13,1 M (1807)",
+      src: "CAP-001",
+      pts: [
+        { yr: 1805, val: 7.9, lbl: "17,6 % BdF" },
+        { yr: 1806.3, val: -4.0 },
+        { yr: 1807.9, val: -13.13, lbl: "-13,1 M" }
+      ]
+    },
+    {
+      name: "Récamier (krach nov. 1805)",
+      color: C.red,
+      tag: "-21 M / -9,6 M",
+      src: "POL-002",
+      pts: [
+        { yr: 1798, val: 2.0, lbl: "Hôtel 1798" },
+        { yr: 1805.9, val: -21.0, lbl: "-21 M (ou -9,6)" }
+      ]
+    }
+  ]
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Trajectoires de fortunes attestées et krachs de 1780 à 1847"
+    })
+    .children(
+      // Ligne zéro
+      h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(zeroY), y2: fmt(zeroY), stroke: C.axis, "stroke-width": "1.5" }),
+      h.svgText.attrs({ x: String(padL - 8), y: fmt(zeroY + 3.5), "text-anchor": "end", fill: C.ink, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children("0 F"),
+      ...[10, 5, 1, -5, -15, -21].flatMap((v) => {
+        const y = yOf(v)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: C.grid, "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: v < 0 ? C.redBright : C.muted, "font-size": "9.5", "font-family": "var(--mono)" }).children(`${v > 0 ? "+" : ""}${v} M`)
+        ]
+      }),
+      ...[1780, 1790, 1800, 1805, 1810, 1820, 1830, 1840, 1847].map((yr) =>
+        h.svgText.attrs({ x: fmt(xOf(yr)), y: String(padT + plotH + 18), "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--mono)" }).children(String(yr))
+      ),
+      h.svgText.attrs({ x: String(padL + 6), y: "16", fill: C.muted, "font-size": "9.5", "font-style": "italic", "font-family": "var(--sans)" }).children("Points attestés uniquement (lignes pointillées entre bornes) · Hors-échelle : débet Ouvrard = -141,5 M F en 1806 · Rothschild Francfort = 0,058 M en 1808"),
+      ...tracks.map((tr) => {
+        const linePts = tr.pts.map((p) => `${fmt(xOf(p.yr))},${fmt(yOf(p.val))}`).join(" ")
+        const last = tr.pts[tr.pts.length - 1]!
+        return h.g.class("svg-year-group").on("click", onOpenSource(tr.src)).children(
+          h.polyline.attrs({ points: linePts, fill: "none", stroke: tr.color, "stroke-width": "2.2", "stroke-dasharray": "5 3" }),
+          ...tr.pts.map((p) =>
+            h.g.children(
+              h.circle.attrs({ cx: fmt(xOf(p.yr)), cy: fmt(yOf(p.val)), r: "4.4", fill: tr.color }),
+              p.lbl !== undefined &&
+                h.svgText.attrs({
+                  x: fmt(xOf(p.yr) + 6),
+                  y: fmt(yOf(p.val) - 5),
+                  fill: tr.color,
+                  "font-size": "9",
+                  "font-weight": "700",
+                  "font-family": "var(--mono)"
+                }).children(p.lbl)
+            )
+          ),
+          h.svgText.attrs({
+            x: String(W - padR + 8),
+            y: fmt(yOf(last.val) + 3),
+            fill: tr.color,
+            "font-size": "9.5",
+            "font-weight": "700",
+            "font-family": "var(--sans)"
+          }).children(tr.name.split(" (")[0] ?? tr.name)
+        )
+      })
+    )
+}

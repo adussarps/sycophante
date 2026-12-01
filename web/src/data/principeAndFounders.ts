@@ -67,6 +67,179 @@ export interface FallenFate {
   readonly sourceIds: ReadonlyArray<string>
 }
 
+export interface RateComparisonRow {
+  readonly market: string
+  readonly monthlyRate: string
+  readonly annualizedRate: string
+  readonly status: "primaire_lu" | "secondaire_a_verifier"
+  readonly source: string
+  readonly note: string
+  readonly sourceId: string
+}
+
+export interface TimelinePair {
+  readonly year: string
+  readonly era: "empire" | "entre_deux_guerres"
+  readonly macroEvent: string
+  readonly bankEvent: string
+  readonly impact: "choc" | "tournant" | "construction"
+  readonly sourceId: string
+}
+
+export const RATE_TABLE_1796_1800: ReadonlyArray<RateComparisonRow> = [
+  {
+    market: "Banque de France (jour 1, 21 févr. 1800) & Caisse des comptes courants (1796)",
+    monthlyRate: "0,5 % / mois",
+    annualizedRate: "6 % / an",
+    status: "primaire_lu",
+    source: "PVCG 2 ventôse an VIII (21 févr. 1800, p. 4, via Gobin 2025)",
+    note: "« Le taux d'escompte est réglé quant à présent à demi pour-cent par mois. » Réservé au papier à 3 signatures solvables.",
+    sourceId: "BF-001"
+  },
+  {
+    market: "Banquiers privés à Paris (marché commercial courant)",
+    monthlyRate: "1,5 à 3 % / mois",
+    annualizedRate: "18 à 36 % / an",
+    status: "secondaire_a_verifier",
+    source: "Louis Bergeron (chap. IV, § 6) & Alain Plessis (2000)",
+    note: "Non pas de l'inflation, mais une violente déflation / pénurie de pièces métalliques après la mort des assignats (1796) : 3 à 6 fois plus cher que la Banque.",
+    sourceId: "BF-024"
+  },
+  {
+    market: "Trésor public (escompte des obligations fiscales à court terme)",
+    monthlyRate: "1 à 2 % / mois",
+    annualizedRate: "12 à 24 % / an",
+    status: "secondaire_a_verifier",
+    source: "Mollien (Cour des comptes 2018) & Dix Négociants réunis (1800)",
+    note: "En 1802, Bonaparte exige de ramener le taux des banquiers du Trésor de 2 %/mois à 1 %/mois.",
+    sourceId: "BF-008"
+  },
+  {
+    market: "Prêts usuraires / papier très risqué (pics de panique)",
+    monthlyRate: "3 à 7 % / mois",
+    annualizedRate: "36 à 84 % / an",
+    status: "secondaire_a_verifier",
+    source: "Gobin 2025 & chroniques du 18 Brumaire",
+    note: "Taux extrêmes hors papier de 1er ordre avant le plafonnement légal de l'intérêt par la loi du 3 septembre 1807 (5 % civil / 6 % commercial).",
+    sourceId: "ARC-002"
+  }
+]
+
+export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
+  {
+    year: "1720",
+    era: "empire",
+    macroEvent: "Krach du Système de John Law (Régence)",
+    bankEvent: "Faillite de la Banque royale : le mot « banque » devient tabou pour 80 ans",
+    impact: "choc",
+    sourceId: "BF-024"
+  },
+  {
+    year: "1776",
+    era: "empire",
+    macroEvent: "Réformes de Turgot sous Louis XVI",
+    bankEvent: "Création de la Caisse d'Escompte (4 %, 40 M de billets en 1783 ; panique dès 6 M promis au Trésor)",
+    impact: "construction",
+    sourceId: "BF-024"
+  },
+  {
+    year: "1796",
+    era: "empire",
+    macroEvent: "Mort des assignats (planche brûlée place Vendôme) & crise de déflation métallique",
+    bankEvent: "Projet avorté (févr.) puis Caisse des comptes courants (29 juin, Perregaux, Mallet, Le Couteulx)",
+    impact: "construction",
+    sourceId: "CAP-001"
+  },
+  {
+    year: "1799",
+    era: "empire",
+    macroEvent: "Coup d'État du 18 Brumaire (9 nov.) · Rente 5 % à 11,38 F · Trésor vide (167 kF)",
+    bankEvent: "24 nov. : les 12 banquiers n'avancent que 3 M sur 12 M ; Le Couteulx & Perregaux nommés sénateurs",
+    impact: "tournant",
+    sourceId: "CAP-001"
+  },
+  {
+    year: "1800",
+    era: "empire",
+    macroEvent: "Consolidation du Consulat & défiance marchande anti-État (police 19–23 janv.)",
+    bankEvent: "Arrêté du 18 janv. (dépôts publics 5 M actions + 5 M compte) · Statuts privés du 13 févr. · 0,5 %/mois",
+    impact: "tournant",
+    sourceId: "BF-001"
+  },
+  {
+    year: "1802–03",
+    era: "empire",
+    macroEvent: "Paix d'Amiens (1802), puis rupture avec l'Angleterre (1803) & Franc germinal (7 avr.)",
+    bankEvent: "Fermeture militaire de la Caisse d'escompte du commerce (27 déc. 1802) · Monopole Paris & art. 30 (14 avr. 1803)",
+    impact: "tournant",
+    sourceId: "BF-002"
+  },
+  {
+    year: "1805",
+    era: "empire",
+    macroEvent: "Troisième Coalition · Trafalgar (21 oct.) · Vienne (13 nov.) · Austerlitz (2 déc.)",
+    bankEvent: "Encaisse à ~1,2 M (23 sept.), Perregaux dans la queue (28 sept.), purge Delessert (8 nov.), faillite Récamier (12 nov.)",
+    impact: "choc",
+    sourceId: "BF-017"
+  },
+  {
+    year: "1806",
+    era: "empire",
+    macroEvent: "Conseil des Tuileries (27 janv. : renvoi Barbé-Marbois) · Blocus continental (nov.)",
+    bankEvent: "Loi du 22 avril : capture exécutive (Gouverneur à veto art. 19) · Action plonge à 1 077,50 F le 8 mai",
+    impact: "choc",
+    sourceId: "BF-003"
+  },
+  {
+    year: "1808",
+    era: "empire",
+    macroEvent: "Apogée impérial · Guerre d'Espagne · Majorats de la noblesse d'Empire",
+    bankEvent: "Statuts définitifs (16 janv., plancher 6 % art. 21) · Achat Hôtel de Toulouse (6 mars) · Napoléon 3e actionnaire",
+    impact: "construction",
+    sourceId: "BF-004"
+  },
+  {
+    year: "1812–14",
+    era: "empire",
+    macroEvent: "Campagne de Russie (1812), Allemagne (1813), Invasion alliée & abdication (avr. 1814)",
+    bankEvent: "Sucre de Passy Delessert (janv. 1812) · Avances au Trésor record : 343 M (1813) & 317 % des escomptes (1814)",
+    impact: "choc",
+    sourceId: "BF-020"
+  },
+  {
+    year: "1925",
+    era: "entre_deux_guerres",
+    macroEvent: "Cartel des gauches (Édouard Herriot) · Cours forcé du franc depuis 1914",
+    bankEvent: "6–9 avr. : visite Élysée (Robineau, Rothschild, Wendel), publication du bilan réel 43,00 Mds → chute d'Herriot (10 avr.)",
+    impact: "choc",
+    sourceId: "P2-001"
+  },
+  {
+    year: "1928",
+    era: "entre_deux_guerres",
+    macroEvent: "Raymond Poincaré · Fin du cours forcé et stabilisation légale",
+    bankEvent: "Loi monétaire du 25 juin (franc Poincaré) après menace de démission d'Émile Moreau ; couverture-or 35 %",
+    impact: "tournant",
+    sourceId: "BF-011"
+  },
+  {
+    year: "1936",
+    era: "entre_deux_guerres",
+    macroEvent: "Victoire du Front populaire (Léon Blum, mai) · Grèves & accords Matignon",
+    bankEvent: "Zéro veto (+24 Mds à 2 ‰ le 18 juin) · Loi du 24 juillet : fin des 200 familles & exclusion des banquiers",
+    impact: "tournant",
+    sourceId: "P2-003"
+  },
+  {
+    year: "1945",
+    era: "entre_deux_guerres",
+    macroEvent: "Libération & programme du Conseil national de la Résistance",
+    bankEvent: "Loi du 2 décembre 1945 : nationalisation intégrale du capital de la Banque de France",
+    impact: "tournant",
+    sourceId: "P2-003"
+  }
+]
+
 export const GLOSSARY_ITEMS: ReadonlyArray<GlossaryItem> = [
   {
     term: "Escompte & lettre de change",
