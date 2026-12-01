@@ -37,3 +37,4 @@ Voir `corpus/`. Chaque document porte sa cote, son dépôt et son statut.
 | --- | --- | --- |
 | 2026-12-01 | Ouverture du dépôt `autopsia`, ossature du corpus | — |
 | 2026-12-01 | Collecte vérifiée des fonds (BdF, AN, police) et imprimés (Gallica, Légifrance, Yale) | 79 références archivistiques vérifiées + 14 entrées localisées dans `bordereau.csv` ; 3 corrections majeures (`72AJ` vs `AJ/41`, `F/30` scindée avec le CAEF, Préfecture de police détruite avant 1871) |
+| 2026-12-01 | Chantier 1 : lecture intégrale des 5 textes (1800-1808) et confrontation à la mémoire officielle (Villeroy 2025, Cretet 1806, Sénat 1993) | Établi sur pièces normatives : l'arrêté du 28 nivôse an VIII ne crée pas la Banque ; capture exécutive et juridictionnelle en 1806 (art. 9, 10, 16, 19, 21). Voir `analyses/01-textes-fondateurs-vs-memoire.md` |
