@@ -12,6 +12,7 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | --- | --- |
 | `question.md` | Fiche d'enquête : question, thèses adverses, verdict, doute |
 | `bordereau.csv` | Suivi pièce par pièce (`a_localiser` → `localisé` → `lu` → `confronté`) |
+| `bordereau-lacroix-riz.csv` | Extraction des 69 notes Banque de France de *Léon Blum haïssait-il la finance ?* (`9 confronte`, `14 localise`, `46 cite`) |
 | `livres.md` | Ouvrages à consulter ou à se procurer, classés par priorité |
 | `corpus/imprime.md` | Sources primaires imprimées en accès libre (Gallica, Légifrance, Yale) |
 | `corpus/banque-de-france.md` | Archives historiques de la Banque de France (SPAHI) |
@@ -21,6 +22,7 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/02-crise-1805-1806-et-serie-chiffree.md` | 141 séances 1805-1806, 3 PV manuscrits lus + série chiffrée 1800-1815 |
 | `analyses/03-bilan-actionnaires-1800-1815.md` | Dividendes, cours, rente 5 %, dilution de 1806 : ce que gagnent et perdent les actionnaires |
 | `analyses/04-confrontation-guillemin-lacroix-riz.md` | Confrontation sur pièces : Henri Guillemin et Annie Lacroix-Riz (périmètre 1800-1815) |
+| `analyses/05-pole2-1924-1936-et-bordereau-lacroix-riz.md` | Pôle 2 (1924-1936) : PV d'avril 1925 et mai-juillet 1936, loi du 24 juillet 1936 et audit chiffré du bordereau Lacroix-Riz |
 | `analyses/06-pouvoir-du-capital-et-genese-brumaire.md` | Genèse avant Brumaire (1776-1799), financement du 18 Brumaire, prosopographie des régents et pouvoir du capital sous l'Empire |
 
 Méthode générale : [`../../methode.md`](../../methode.md).
