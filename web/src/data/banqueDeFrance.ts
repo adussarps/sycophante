@@ -13,6 +13,10 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "confronte",
     url: "https://www.bourseducollectionneur.com/app/uploads/2019/10/L%C3%89GISLATION-de-la-BANQUE-de-FRANCE.pdf",
     secondaryUrl: "https://elischolar.library.yale.edu/cgi/viewcontent.cgi?article=1986&context=ypfs-documents2",
+    facsimile: {
+      src: "./images/facsimiles/arrete-28-nivose-1800.jpg",
+      caption: "Fac-similé p. 1 du recueil Législation de la Banque de France : texte intégral en 5 articles de l'arrêté du 28 nivôse an VIII (18 janvier 1800) — aucun article ne crée la Banque."
+    },
     summary:
       "L'arrêté du 18 janvier 1800 ne crée pas la Banque : il y verse les fonds de la Caisse d'Amortissement (cautionnements des receveurs généraux). Les statuts du 13 février sont un contrat privé signé par des banquiers et enregistré au Tribunal de commerce, sans monopole et sans aucun représentant de l'État.",
     gap: "La mémoire officielle (Villeroy 2025, Sénat 1993) attribue à Bonaparte la création le 18 janvier 1800.",
@@ -42,6 +46,10 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "confronte",
     url: "https://gallica.bnf.fr/ark:/12148/bpt6k9600392j",
     secondaryUrl: "https://www.bourseducollectionneur.com/app/uploads/2019/10/L%C3%89GISLATION-de-la-BANQUE-de-FRANCE.pdf",
+    facsimile: {
+      src: "./images/facsimiles/billet-1000f-germinal.jpg",
+      caption: "Spécimen d'époque : billet de 1 000 francs Germinal (1803), coupure réservée au grand négoce (art. 4 : coupure minimale de 500 F). Domaine public."
+    },
     summary:
       "Première loi sur la Banque : monopole d'émission à Paris pour 15 ans et liquidation forcée des banques concurrentes (art. 30). En échange : capital porté à 45 M, dividende plafonné à 6 %, et tout l'excédent converti en rentes 5 % consolidés (dette publique) incessibles (art. 8–9). La direction reste 100 % privée.",
     gap: "Généralement réduite à l'octroi du monopole ; on oublie la capture des profits excédentaires en rentes d'État (art. 8–9) et la mise à mort légale des concurrents (art. 30).",
@@ -71,6 +79,10 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "confronte",
     url: "https://gallica.bnf.fr/ark:/12148/bpt6k9600392j",
     secondaryUrl: "https://elischolar.library.yale.edu/ypfs-documents2/994/",
+    facsimile: {
+      src: "./images/facsimiles/loi-22-avril-1806-art19.jpg",
+      caption: "Fac-similé p. 16 de la loi du 22 avril 1806 : art. 19 (droit de veto absolu du Gouverneur) et art. 21 (juridiction sans recours du Conseil d'État)."
+    },
     summary:
       "Acte de capture institutionnelle après la crise de 1805 : suppression du Comité central privé, nomination d'un Gouverneur et de 2 Sous-Gouverneurs assermentés à l'Empereur, droit de veto absolu du Gouverneur sur toute délibération et tout escompte (art. 19), 3 receveurs généraux imposés parmi les 15 régents (art. 9), discipline interne transférée au Conseil d'État sans recours (art. 21). Contrepartie : privilège prorogé jusqu'en 1843 et dividende déplafonné.",
     gap: "Euphémisée par Crétet (1806) et Villeroy de Galhau (2025) en « simple substitution » ou « renforcement d'influence », et entièrement omise par les thèses d'une Banque souveraine sur l'Empire (Guillemin, Lacroix-Riz).",
@@ -202,6 +214,10 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     layer: "interpretation",
     status: "lu",
     url: "https://archive.org/details/histoiredesbanqu00couruoft",
+    facsimile: {
+      src: "./images/facsimiles/courtois-1881-annexe-m.jpg",
+      caption: "Scan original d'Alphonse Courtois, Histoire des banques en France (1881, Annexe M, p. 344) : série complète An VIII–1847 et avertissement N.B. sur les années antérieures à 1820. Internet Archive."
+    },
     summary:
       "Fournit la série continue complète des 16 exercices (An VIII – 1815) : escomptes, avances au Trésor, encaisse min/max, portefeuille, circulation, dividendes et taux d'escompte. Comporte un avertissement méthodologique décisif sur la confusion des escomptes gouvernementaux avant 1820.",
     limits: "Statut secondaire_a_verifier tant que chaque exercice n'est pas contrôlé sur les comptes rendus Gallica et les Situations générales quotidiennes (1245200215).",
@@ -268,6 +284,10 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     layer: "trace",
     status: "confronte",
     url: "https://archive.org/details/lapolicesecrte02hautuoft",
+    facsimile: {
+      src: "./images/facsimiles/fouche-bulletin-309-1805.jpg",
+      caption: "Scan original d'Ernest d'Hauterive, La Police secrète du Premier Empire (t. 2, 1913, p. 103) : bulletin de Fouché n° 309 du 28 sept. 1805 (arrestation de 2 commissionnaires de Perregaux, intervention de Laffitte — avec en note 1 la correction marginale de la main de Fouché !). Internet Archive."
+    },
     summary:
       "L'envers du décor que les PV cachent : arrestation le 28 sept. 1805 de deux commissionnaires de la maison Perregaux dans la queue devant la Banque (Laffitte vient se disculper), exportations de numéraire par Fould/Worms, émissaires de la Cour aux guichets, dénonciation de Delessert à Hambourg, faillite Récamier et plongeon de l'action à 1 077,50 F le 8 mai 1806 cinq jours avant le discours de Crétet.",
     gap: "Montre les doubles jeux privés des régents et l'accueil glacial de la loi de 1806 en Bourse, totalement absents des PV et du discours de Crétet.",
@@ -375,6 +395,10 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     layer: "trace",
     status: "confronte",
     url: "https://www.bourseducollectionneur.com/app/uploads/2019/10/L%C3%89GISLATION-de-la-BANQUE-de-FRANCE.pdf",
+    facsimile: {
+      src: "./images/facsimiles/loi-24-juillet-1936.jpg",
+      caption: "Fac-similé p. 207 de la loi du 24 juillet 1936 (Front populaire) : ouverture de l'Assemblée générale à tous les actionnaires français (fin des « 200 familles ») et statut du Gouverneur."
+    },
     summary:
       "Abolit les « 200 familles » à l'AG (1 actionnaire = 1 voix, vote personnel obligatoire sans procuration par décret du 13 août art. 8), évince expressément les banquiers du Conseil général (20 conseillers, dont CGT, personnel et 9 représentants de la Nation), impose le réescompte illimité des bons ≤ 3 mois (art. 13) — mais laisse la propriété privée des actions intacte jusqu'à la nationalisation du 2 décembre 1945.",
     gap: "Corrige deux erreurs de Lacroix-Riz : le Comité permanent est créé par l'art. 11 (non « art. III ») et les procurations en AG sont interdites par l'art. 8 du décret du 13 août.",
@@ -625,6 +649,10 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     layer: "interpretation",
     status: "lu",
     url: "https://www.numdam.org/item/JSFS_1898__39__97_0.pdf",
+    facsimile: {
+      src: "./images/facsimiles/assignat-original.jpg",
+      caption: "Spécimen original : assignat de 400 livres (21 septembre 1792), émis en plein emballement vers 45,58 milliards. Domaine public."
+    },
     summary:
       "Documente la dérive des assignats : bons hypothécaires à 5 % gagés sur 400 M de biens nationaux (déc. 1789), transformés en papier-monnaie à cours forcé sans intérêt (sept. 1790), puis poussés jusqu'à 45 581 412 018 F émis au 19 février 1796 (d'après le ministre Ramel), faisant tomber 100 livres d'assignats à 0,50 livre en métal (-99,5 %).",
     limits: "Les tableaux départementaux de dépréciation (loi du 5 messidor an V) varient légèrement d'un département à l'autre ; les chiffres de Paris/Seine sont à recouper sur l'arrêté du département de la Seine.",

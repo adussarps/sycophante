@@ -6,3 +6,4 @@ web/dist/
 *.jpg
 *.png
 !web/public/images/*
+!web/public/images/facsimiles/*

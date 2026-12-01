@@ -44,6 +44,11 @@ export interface RawExcerpt {
   readonly text: string
 }
 
+export interface SourceFacsimile {
+  readonly src: string
+  readonly caption: string
+}
+
 export interface SourcePiece {
   readonly id: string
   readonly title: string
@@ -56,6 +61,7 @@ export interface SourcePiece {
   readonly status: VerificationStatus
   readonly url: string
   readonly secondaryUrl?: string
+  readonly facsimile?: SourceFacsimile
   readonly summary: string
   readonly gap?: string
   readonly limits: string

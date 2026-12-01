@@ -92,6 +92,31 @@ export const SourceDrawer = SourceDrawerDef.make({
                   })
                   .children("Copie / miroir vérifié ↗")
             ),
+            piece.facsimile !== undefined &&
+              h.section.class("drawer-section").children(
+                h.h3.children("Fac-similé de la pièce originale (cliquer pour agrandir)"),
+                h.figure.class("facsimile-fig").children(
+                  h.a
+                    .attrs({
+                      href: piece.facsimile.src,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      title: "Ouvrir l'image en pleine taille"
+                    })
+                    .children(
+                      h.img
+                        .class("facsimile-img")
+                        .attrs({
+                          src: piece.facsimile.src,
+                          alt: piece.facsimile.caption,
+                          loading: "lazy"
+                        })
+                    ),
+                  h.figcaption.class("facsimile-cap").children(
+                    piece.facsimile.caption
+                  )
+                )
+              ),
             h.section.class("drawer-section").children(
               h.h3.children("Ce que la pièce établit"),
               h.p.children(piece.summary)

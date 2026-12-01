@@ -130,9 +130,9 @@ export const SourcesView = SourcesDef.make({
                 h.span.children(` · ${s.depot} · ${s.date}`)
               ),
               h.p.class("source-card-summary").children(s.summary),
-              s.excerpts.length > 0 &&
+              (s.excerpts.length > 0 || s.facsimile !== undefined) &&
                 h.div.class("source-card-excerpt-pill").children(
-                  `${s.excerpts.length} extrait${s.excerpts.length > 1 ? "s" : ""} brut${s.excerpts.length > 1 ? "s" : ""} verbatim disponible${s.excerpts.length > 1 ? "s" : ""}`
+                  `${s.facsimile !== undefined ? "Fac-similé original + " : ""}${s.excerpts.length} extrait${s.excerpts.length > 1 ? "s" : ""} brut${s.excerpts.length > 1 ? "s" : ""} verbatim`
                 ),
               h.div.class("source-card-actions").children(
                 h.button
