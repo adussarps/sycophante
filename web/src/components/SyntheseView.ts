@@ -38,7 +38,7 @@ export const SyntheseView = SyntheseDef.make({
       h.header.class("hero").children(
         h.div.class("wrap").children(
           h.div.class("kicker").children(
-            `Fiche d'enquête · ${inq.periodLabel} · Mise à jour ${inq.updatedAt}`
+            `Fiche d'enquête comparative · ${inq.periodLabel} · Mise à jour ${inq.updatedAt}`
           ),
           h.h1.class("hero-title").children(inq.title),
           h.p.class("hero-sub").children(inq.subtitle),
@@ -47,7 +47,7 @@ export const SyntheseView = SyntheseDef.make({
             h.p.class("question-box-text").children(inq.question),
             h.div.class("question-meta-row").children(
               h.div.class("question-meta").children(
-                h.span.class("meta-k").children("Indicateur mesuré"),
+                h.span.class("meta-k").children("Indicateurs mesurés"),
                 h.span.class("meta-v").children(inq.indicator)
               ),
               h.div.class("question-meta").children(
@@ -62,41 +62,60 @@ export const SyntheseView = SyntheseDef.make({
             h.span.class("badge", "badge-layer-interpretation").children("Interprétation = testable"),
             h.span.class("badge", "badge-layer-memoire").children("Mémoire = objet d'étude"),
             h.span.class("legend-hint").children(
-              "Cliquez sur n'importe quelle puce [BF-xxx] pour ouvrir la pièce brute verbatim."
+              "Chaque puce [BF-xxx] / [POL-xxx] / [P2-xxx] ouvre la source brute verbatim."
             )
           )
         )
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("1. Thèses mises à l'épreuve"),
-          h.h2.children("Deux récits symétriques à confronter aux pièces")
+          h.div.class("kicker").children("1. L'arc de la contrainte · Trois moments comparés sur pièces"),
+          h.h2.children("Le pouvoir de la Banque change de signe selon les époques")
         ),
-        h.div.class("two-col").children(
-          h.article.class("card", "card-memoire").children(
-            h.div.class("card-top").children(
-              h.span.class("badge", "badge-layer-memoire").children("Mémoire institutionnelle")
-            ),
-            h.h3.children("La légende de la « fondation napoléonienne »"),
-            h.p.children(inq.thesisOfficial),
-            SourceChipRow(h, ["BF-015", "BF-016"], openSource)
-          ),
-          h.article.class("card", "card-interpretation").children(
-            h.div.class("card-top").children(
-              h.span.class("badge", "badge-layer-interpretation").children("Contre-récits radicaux")
-            ),
-            h.h3.children("La thèse de la « dictature des banquiers sur l'Empire »"),
-            h.p.children(inq.thesisCounter),
-            SourceChipRow(h, ["BF-022", "BF-023"], openSource)
+        h.div.class("arc-grid").children(
+          ...inq.arc.map((item) =>
+            h.article.class("arc-card", `arc-${item.direction}`).children(
+              h.div.class("arc-top").children(
+                h.span.class("milestone-date").children(item.period),
+                h.span
+                  .class(
+                    "badge",
+                    item.direction === "banque_vers_etat"
+                      ? "badge-verdict-refute"
+                      : "badge-layer-trace"
+                  )
+                  .children(item.directionLabel)
+              ),
+              h.h3.children(item.headline),
+              h.p.children(item.proof),
+              SourceChipRow(h, item.sourceIds, openSource)
+            )
           )
+        ),
+        h.div.class("cta-strip").children(
+          h.button
+            .class("btn-primary")
+            .attrs({ type: "button" })
+            .on("click", SyntheseMessage.ClickedJumpTab({ tab: "chiffres" }))
+            .children("Graphiques Pôle 1 (1800–1815) →"),
+          h.button
+            .class("btn-secondary")
+            .attrs({ type: "button" })
+            .on("click", SyntheseMessage.ClickedJumpTab({ tab: "capital" }))
+            .children("Fortunes, rivalités & Police de Fouché →"),
+          h.button
+            .class("btn-secondary")
+            .attrs({ type: "button" })
+            .on("click", SyntheseMessage.ClickedJumpTab({ tab: "pole2" }))
+            .children("Pôle 2 (1924–1936) & 69 notes Lacroix-Riz →")
         )
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("2. Architecture juridique lue sur pièces (1800–1808)"),
-          h.h2.children("De la société privée à la capture impériale en cinq actes"),
+          h.div.class("kicker").children("2. Architecture juridique lue sur pièces (1796–1936)"),
+          h.h2.children("De la Caisse des comptes courants à la fin des « 200 familles »"),
           h.p.class("section-sub").children(
-            "Chaque carte résume un acte lu article par article. Cliquez sur « Lire le texte brut » pour afficher les articles verbatim."
+            "Sept étapes lues directement sur les textes normatifs et actes constitutifs. Cliquez sur « Lire le texte brut » pour ouvrir les articles verbatim."
           )
         ),
         h.div.class("milestone-grid").children(
@@ -109,11 +128,11 @@ export const SyntheseView = SyntheseDef.make({
               h.h3.class("milestone-title").children(m.title),
               h.div.class("milestone-nature").children(m.legalNature),
               h.dl.class("milestone-dl").children(
-                h.dt.children("Crée-t-il la Banque ?"),
+                h.dt.children("Portée"),
                 h.dd.children(m.createsBank),
-                h.dt.children("Direction"),
+                h.dt.children("Gouvernance"),
                 h.dd.children(m.governance),
-                h.dt.children("Lien financier avec l'État"),
+                h.dt.children("Lien avec l'État"),
                 h.dd.children(m.stateLink)
               ),
               h.div.class("milestone-foot").children(
@@ -121,7 +140,7 @@ export const SyntheseView = SyntheseDef.make({
                   .class("btn-inline-source")
                   .attrs({ type: "button" })
                   .on("click", openSource(m.sourceId))
-                  .children(`Lire le texte brut (${m.sourceId}) →`)
+                  .children(`Lire la pièce brute (${m.sourceId}) →`)
               )
             )
           )
@@ -129,8 +148,8 @@ export const SyntheseView = SyntheseDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("3. Verdict provisoire (Pôle 1 : 1800–1815)"),
-          h.h2.children("Ce que les pièces établissent à ce stade")
+          h.div.class("kicker").children("3. Verdict de l'enquête (état actuel du dossier)"),
+          h.h2.children("Cinq conclusions étayées sur pièces")
         ),
         h.div.class("verdict-list").children(
           ...inq.verdictPoints.map((v) =>
@@ -141,18 +160,6 @@ export const SyntheseView = SyntheseDef.make({
               SourceChipRow(h, v.sourceIds, openSource)
             )
           )
-        ),
-        h.div.class("cta-strip").children(
-          h.button
-            .class("btn-primary")
-            .attrs({ type: "button" })
-            .on("click", SyntheseMessage.ClickedJumpTab({ tab: "dissection" }))
-            .children("Passer à la table de dissection (7 affirmations testées) →"),
-          h.button
-            .class("btn-secondary")
-            .attrs({ type: "button" })
-            .on("click", SyntheseMessage.ClickedJumpTab({ tab: "chiffres" }))
-            .children("Voir la série chiffrée 1800–1815 & les actionnaires →")
         )
       ),
       h.section.class("wrap", "section-block").children(
@@ -160,7 +167,7 @@ export const SyntheseView = SyntheseDef.make({
           h.div.class("kicker").children("4. Doute, lacunes et salle de lecture"),
           h.h2.children("Ce que le dossier ne prouve pas encore"),
           h.p.class("section-sub").children(
-            "Une lacune consignée est un résultat méthodologique ; une lacune cachée contamine l'enquête."
+            "Une lacune consignée est un résultat méthodologique ; une lacune cachée contamine toute l'enquête."
           )
         ),
         h.div.class("doubt-grid").children(

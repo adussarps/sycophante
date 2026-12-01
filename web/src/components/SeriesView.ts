@@ -2,6 +2,11 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
+import {
+  ConstraintSvgChart,
+  DividendSvgChart,
+  SpecieRangeSvgChart
+} from "./Charts.ts"
 import { GradeBadge, SourceChipRow } from "./SourceChips.ts"
 
 export const SeriesMessage = UiSchema.TaggedEnum({
@@ -35,18 +40,18 @@ export const SeriesView = SeriesDef.make({
     const series = BANQUE_DE_FRANCE_INQUIRY.annualSeries
     const selected =
       series.find((p) => p.yearLabel === model.selectedYear) ?? series[5]!
-    const maxFlow = 720
-    const maxDiv = 12
+    const selectYear = (yearLabel: string) =>
+      SeriesMessage.SelectedYear({ yearLabel })
     const openSource = (sourceId: string) =>
       SeriesMessage.ClickedSource({ sourceId })
 
     return h.div.class("view-series").children(
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Série chiffrée · 16 exercices (An VIII – 1815)"),
-          h.h2.children("L'indicateur : escomptes commerciaux vs avances au Trésor"),
+          h.div.class("kicker").children("Pôle 1 · Série chiffrée (16 exercices, An VIII – 1815)"),
+          h.h2.children("L'indicateur de contrainte : escomptes commerciaux vs avances au Trésor"),
           h.p.class("section-sub").children(
-            "Cliquez sur une année pour inspecter l'exercice, son niveau de preuve et ses sources. Avertissement de Courtois (1881, p. 345) : avant 1820, une partie des effets publics reste logée dans les escomptes « commerciaux » — les barres rouges sont donc un plancher."
+            "Cliquez sur n'importe quelle année dans les trois graphiques SVG pour inspecter ses bilans, son niveau de preuve et ses sources brutes. Avertissement de Courtois (1881, p. 345) : avant 1820, les barres rouges constituent un plancher."
           )
         ),
         h.div.class("chart-card").children(
@@ -57,42 +62,15 @@ export const SeriesView = SeriesDef.make({
             ),
             h.span.class("chart-leg-item").children(
               h.span.class("swatch", "swatch-treasury").children(),
-              "Avances directes au Trésor (M F — plancher)"
+              "Avances au Trésor (M F — plancher)"
             ),
-            h.span.class("chart-leg-note").children("Cliquez une colonne pour inspecter")
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-gold").children(),
+              "Ratio Trésor / Escomptes (%)"
+            ),
+            h.span.class("chart-leg-note").children("Points sous années : vert = primaire lu · bleu = mixte · or = secondaire")
           ),
-          h.div.class("bar-chart").children(
-            ...series.map((pt) => {
-              const isSelected = pt.yearLabel === selected.yearLabel
-              const hComm = Math.max(2, Math.round((pt.commercialDiscountsM / maxFlow) * 100))
-              const hTreas = Math.max(2, Math.round((pt.treasuryAdvancesM / maxFlow) * 100))
-              return h.button
-                .class("bar-col", isSelected && "is-selected")
-                .attrs({
-                  type: "button",
-                  title: `${pt.exercise} (${pt.yearLabel}) : Escomptes ${pt.commercialDiscountsM} M F, Avances Trésor ${pt.treasuryAdvancesM} M F (${pt.ratioPct} %)`
-                })
-                .on("click", SeriesMessage.SelectedYear({ yearLabel: pt.yearLabel }))
-                .children(
-                  h.div.class("bar-ratio").children(`${Math.round(pt.ratioPct)}%`),
-                  h.div.class("bar-pair").children(
-                    h.div
-                      .class("bar", "bar-commercial")
-                      .attrs({ style: `height: ${hComm}%` })
-                      .children(),
-                    h.div
-                      .class("bar", "bar-treasury")
-                      .attrs({ style: `height: ${hTreas}%` })
-                      .children()
-                  ),
-                  h.div.class("bar-label").children(pt.yearLabel),
-                  h.div
-                    .class("bar-grade-dot", `dot-${pt.grade}`)
-                    .attrs({ title: pt.grade })
-                    .children()
-                )
-            })
-          )
+          ConstraintSvgChart(h, series, selected.yearLabel, selectYear)
         ),
         h.div.class("inspector-card").children(
           h.div.class("inspector-head").children(
@@ -139,37 +117,21 @@ export const SeriesView = SeriesDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Bilan des actionnaires · Rendement et propriété (1800–1815)"),
-          h.h2.children("Ce que rapporte une action de 1 000 F : 1 235 F en 15,5 ans (~7,97 %/an)"),
+          h.div.class("kicker").children("Bilan des actionnaires · 1 235 F de dividendes en 15,5 ans (~7,97 %/an)"),
+          h.h2.children("Rendement annuel de l'action face au plancher 6 % et à la rente 5 %"),
           h.p.class("section-sub").children(
-            "Le rendement baisse après 1803–1806 (plafond de 1803 puis dilution à 90 M), mais le plancher statutaire à 6 % (décret 1808, art. 21) protège l'actionnaire même lors de l'invasion de 1814. Ligne pointillée : plancher garanti de 6 %."
+            "Le rendement recule après le plafond de 1803 et la dilution à 90 M en 1806, mais bat durablement la rente 5 % consolidés à partir de 1807 et reste protégé par le plancher garanti à 6 % (art. 21, 1808) même en 1814."
           )
         ),
         h.div.class("chart-card").children(
-          h.div.class("div-chart").children(
-            h.div
-              .class("div-floor-line")
-              .attrs({ style: `bottom: ${Math.round((6 / maxDiv) * 100)}%` })
-              .children(h.span.class("div-floor-tag").children("Plancher statutaire 6 % (1808)")),
-            ...series.map((pt) => {
-              const isSelected = pt.yearLabel === selected.yearLabel
-              const hPct = Math.round((pt.dividendAnnualizedPct / maxDiv) * 100)
-              return h.button
-                .class("div-col", isSelected && "is-selected")
-                .attrs({ type: "button" })
-                .on("click", SeriesMessage.SelectedYear({ yearLabel: pt.yearLabel }))
-                .children(
-                  h.div.class("bar-ratio").children(`${pt.dividendAnnualizedPct.toFixed(1)}%`),
-                  h.div.class("div-bar-wrap").children(
-                    h.div
-                      .class("bar", "bar-dividend")
-                      .attrs({ style: `height: ${hPct}%` })
-                      .children()
-                  ),
-                  h.div.class("bar-label").children(pt.yearLabel)
-                )
-            })
-          )
+          DividendSvgChart(h, series, selected.yearLabel, selectYear)
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("Thermomètre de liquidité · Encaisse métallique min / max"),
+          h.h3.children("Les deux effondrements de l'encaisse : 1,2 M F en sept. 1805 et 5 M F en 1814")
+        ),
+        h.div.class("chart-card").children(
+          SpecieRangeSvgChart(h, series, selected.yearLabel, selectYear)
         ),
         h.div.class("shareholders-box").children(
           h.h3.children("Qui détient les actions fin 1808 ? (Registre d'émargements 2e sem. 1808, Bergeron / Plessis)"),
@@ -222,7 +184,7 @@ export const SeriesView = SeriesDef.make({
               ...series.map((pt) =>
                 h.tr
                   .class(pt.yearLabel === selected.yearLabel && "is-row-selected")
-                  .on("click", SeriesMessage.SelectedYear({ yearLabel: pt.yearLabel }))
+                  .on("click", selectYear(pt.yearLabel))
                   .children(
                     h.td.children(h.strong.children(pt.exercise)),
                     h.td.class("mono").children(pt.commercialDiscountsM.toFixed(1)),

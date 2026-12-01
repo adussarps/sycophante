@@ -76,7 +76,7 @@ export interface NormativeMilestone {
 
 export interface ClaimTest {
   readonly id: string
-  readonly targetGroup: "memoire" | "guillemin" | "lacroix_riz"
+  readonly targetGroup: "memoire" | "guillemin" | "lacroix_riz_1800" | "lacroix_riz_1936"
   readonly author: string
   readonly work: string
   readonly workDate: string
@@ -134,6 +134,73 @@ export interface ShareholderRow {
   readonly note: string
 }
 
+export interface CapitalistProfile {
+  readonly id: string
+  readonly name: string
+  readonly dates: string
+  readonly camp: "survivant" | "krach" | "hors_regence"
+  readonly role: string
+  readonly amountM: number
+  readonly amountLabel: string
+  readonly amountKind: "fortune" | "passif" | "dot_compte" | "creance"
+  readonly originAndAssets: string
+  readonly stateHonors: string
+  readonly archiveNote: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface RivalryEpisode {
+  readonly id: string
+  readonly period: string
+  readonly title: string
+  readonly winners: string
+  readonly losers: string
+  readonly mechanism: string
+  readonly keyStat: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface PoliceBulletin {
+  readonly id: string
+  readonly date: string
+  readonly period: "1800" | "1805" | "1806"
+  readonly ref: string
+  readonly title: string
+  readonly quote: string
+  readonly hiddenTruth: string
+  readonly caution: string
+  readonly sourceId: string
+}
+
+export interface PoleArcItem {
+  readonly id: string
+  readonly period: string
+  readonly direction: "etat_vers_banque" | "banque_vers_etat"
+  readonly directionLabel: string
+  readonly headline: string
+  readonly proof: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface Pole2Episode {
+  readonly id: string
+  readonly period: string
+  readonly title: string
+  readonly verdictTag: string
+  readonly summary: string
+  readonly keyFacts: ReadonlyArray<string>
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface LrAuditSlice {
+  readonly id: string
+  readonly label: string
+  readonly count: number
+  readonly pct: number
+  readonly color: string
+  readonly note: string
+}
+
 export interface InquiryMeta {
   readonly slug: string
   readonly title: string
@@ -145,12 +212,24 @@ export interface InquiryMeta {
   readonly decidabilityRule: string
   readonly thesisOfficial: string
   readonly thesisCounter: string
+  readonly arc: ReadonlyArray<PoleArcItem>
   readonly verdictPoints: ReadonlyArray<VerdictPoint>
   readonly doubts: ReadonlyArray<DoubtItem>
   readonly milestones: ReadonlyArray<NormativeMilestone>
   readonly claims: ReadonlyArray<ClaimTest>
   readonly annualSeries: ReadonlyArray<AnnualPoint>
   readonly shareholders1808: ReadonlyArray<ShareholderRow>
+  readonly genesisSteps: ReadonlyArray<{
+    readonly date: string
+    readonly title: string
+    readonly detail: string
+    readonly sourceIds: ReadonlyArray<string>
+  }>
+  readonly capitalists: ReadonlyArray<CapitalistProfile>
+  readonly rivalries: ReadonlyArray<RivalryEpisode>
+  readonly policeBulletins: ReadonlyArray<PoliceBulletin>
+  readonly pole2Episodes: ReadonlyArray<Pole2Episode>
+  readonly lrAuditSlices: ReadonlyArray<LrAuditSlice>
   readonly sources: ReadonlyArray<SourcePiece>
 }
 

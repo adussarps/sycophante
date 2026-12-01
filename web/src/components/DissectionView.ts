@@ -8,7 +8,13 @@ import {
   VerdictBadge
 } from "./SourceChips.ts"
 
-const TargetFilter = Schema.Literals(["all", "memoire", "guillemin", "lacroix_riz"])
+const TargetFilter = Schema.Literals([
+  "all",
+  "memoire",
+  "guillemin",
+  "lacroix_riz_1800",
+  "lacroix_riz_1936"
+])
 type TargetFilter = typeof TargetFilter.Type
 
 const VerdictFilter = Schema.Literals([
@@ -21,8 +27,8 @@ const VerdictFilter = Schema.Literals([
 type VerdictFilter = typeof VerdictFilter.Type
 
 export const DissectionMessage = UiSchema.TaggedEnum({
-  SetTarget: { target: TargetFilter },
-  SetVerdict: { verdict: VerdictFilter },
+  ClickedTarget: { target: TargetFilter },
+  ClickedVerdict: { verdict: VerdictFilter },
   ClickedSource: { sourceId: Schema.String }
 })
 
@@ -41,10 +47,11 @@ const DissectionDef = Html.component({
 })
 
 const TARGET_OPTIONS: ReadonlyArray<{ readonly id: TargetFilter; readonly label: string }> = [
-  { id: "all", label: "Toutes les cibles" },
-  { id: "memoire", label: "Mémoire officielle (Villeroy 2025, Crétet 1806)" },
+  { id: "all", label: "Toutes (10)" },
+  { id: "memoire", label: "Mémoire officielle (2025 / 1806)" },
   { id: "guillemin", label: "Henri Guillemin (1969)" },
-  { id: "lacroix_riz", label: "Annie Lacroix-Riz (sur 1800–1815)" }
+  { id: "lacroix_riz_1800", label: "Annie Lacroix-Riz (sur 1800–1815)" },
+  { id: "lacroix_riz_1936", label: "Annie Lacroix-Riz (sur 1936)" }
 ]
 
 const VERDICT_OPTIONS: ReadonlyArray<{ readonly id: VerdictFilter; readonly label: string }> = [
@@ -61,8 +68,8 @@ export const DissectionView = DissectionDef.make({
     verdict: "all" as VerdictFilter
   }),
   update: {
-    SetTarget: ($, { target }) => $.evolve({ target }),
-    SetVerdict: ($, { verdict }) => $.evolve({ verdict }),
+    ClickedTarget: ($, { target }) => $.evolve({ target }),
+    ClickedVerdict: ($, { verdict }) => $.evolve({ verdict }),
     ClickedSource: ($, { sourceId }) =>
       $.emit(DissectionEvents.RequestedOpenSource({ sourceId }))
   },
@@ -79,10 +86,10 @@ export const DissectionView = DissectionDef.make({
     return h.div.class("view-dissection").children(
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Table de dissection · Confrontation sur pièces"),
-          h.h2.children("Trois récits passés au crible des textes et des PV (1800–1815)"),
+          h.div.class("kicker").children("Table de dissection · Pôle 1 & Pôle 2"),
+          h.h2.children("Dix affirmations exactes passées au crible des pièces brutes"),
           h.p.class("section-sub").children(
-            "On ne réfute jamais un auteur en bloc : on isole une phrase exacte, sa source, puis on la pose en face de la pièce primaire. La réfutation d'Annie Lacroix-Riz porte ici exclusivement sur ses affirmations concernant Napoléon et l'Empire — son dossier 1924–1936 est instruit séparément."
+            "On ne réfute jamais un auteur en bloc : on isole une phrase exacte, sa référence, puis on la confronte à la pièce primaire. Les cas confirmés (Guillemin sur févr. 1800 ; Lacroix-Riz sur -2 738 M et Mallet 1936) côtoient les erreurs factuelles et les contresens."
           )
         ),
         h.div.class("filter-bar").children(
@@ -92,7 +99,7 @@ export const DissectionView = DissectionDef.make({
               h.button
                 .class("filter-pill", model.target === opt.id && "is-active")
                 .attrs({ type: "button" })
-                .on("click", DissectionMessage.SetTarget({ target: opt.id }))
+                .on("click", DissectionMessage.ClickedTarget({ target: opt.id }))
                 .children(opt.label)
             )
           ),
@@ -102,7 +109,7 @@ export const DissectionView = DissectionDef.make({
               h.button
                 .class("filter-pill", model.verdict === opt.id && "is-active")
                 .attrs({ type: "button" })
-                .on("click", DissectionMessage.SetVerdict({ verdict: opt.id }))
+                .on("click", DissectionMessage.ClickedVerdict({ verdict: opt.id }))
                 .children(opt.label)
             )
           )

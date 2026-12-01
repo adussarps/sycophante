@@ -2,7 +2,9 @@ import { Command, Subscription, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Effect, Schema } from "effect"
 import { SOURCES } from "../data/banqueDeFrance.ts"
+import { CapitalPoliceView } from "./CapitalPoliceView.ts"
 import { DissectionView } from "./DissectionView.ts"
+import { Pole2View } from "./Pole2View.ts"
 import { SeriesView } from "./SeriesView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesView } from "./SourcesView.ts"
@@ -10,16 +12,20 @@ import { SyntheseView } from "./SyntheseView.ts"
 
 export const TabId = Schema.Literals([
   "synthese",
-  "dissection",
   "chiffres",
+  "capital",
+  "pole2",
+  "dissection",
   "sources"
 ])
 export type TabId = typeof TabId.Type
 
 export const parseHashToTab = (rawHash: string): TabId => {
   const h = rawHash.replace(/^#/, "").toLowerCase().trim()
-  if (h === "dissection" || h === "confrontation") return "dissection"
   if (h === "chiffres" || h === "series" || h === "actionnaires") return "chiffres"
+  if (h === "capital" || h === "fortunes" || h === "police") return "capital"
+  if (h === "pole2" || h === "1924" || h === "1936" || h === "lacroix-riz") return "pole2"
+  if (h === "dissection" || h === "confrontation") return "dissection"
   if (h === "sources" || h === "bordereau" || h === "archives") return "sources"
   return "synthese"
 }
@@ -74,10 +80,12 @@ const TABS: ReadonlyArray<{
   readonly label: string
   readonly shortLabel: string
 }> = [
-  { id: "synthese", label: "Fiche d'enquête", shortLabel: "Enquête" },
-  { id: "dissection", label: "Table de dissection", shortLabel: "Dissection" },
-  { id: "chiffres", label: "Chiffres & actionnaires", shortLabel: "Chiffres" },
-  { id: "sources", label: `Sources brutes (${SOURCES.length})`, shortLabel: `Sources (${SOURCES.length})` }
+  { id: "synthese", label: "Enquête", shortLabel: "Enquête" },
+  { id: "chiffres", label: "Pôle 1 · Chiffres", shortLabel: "1800–15" },
+  { id: "capital", label: "Capital & Police", shortLabel: "Capital" },
+  { id: "pole2", label: "Pôle 2 · 1924–36", shortLabel: "1924–36" },
+  { id: "dissection", label: "Dissection (10)", shortLabel: "Dissect." },
+  { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: `Sources` }
 ]
 
 export const App = AppDef.make({
@@ -174,15 +182,29 @@ export const App = AppDef.make({
                 AppMessage.ClickedTab({ tab: parseHashToTab(tab) })
             }
           }),
-        model.tab === "dissection" &&
-          DissectionView(h, {
+        model.tab === "chiffres" &&
+          SeriesView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })
             }
           }),
-        model.tab === "chiffres" &&
-          SeriesView(h, {
+        model.tab === "capital" &&
+          CapitalPoliceView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+        model.tab === "pole2" &&
+          Pole2View(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+        model.tab === "dissection" &&
+          DissectionView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })
@@ -199,13 +221,13 @@ export const App = AppDef.make({
       h.footer.class("site-footer").children(
         h.div.class("wrap", "footer-inner").children(
           h.span.children(
-            "sycophante (συκοφάντης : dénonciateur de trafiquants de figues) · Enquête Banque de France · Pôle 1 (1800–1815) · Aucune cote sans source qui l'atteste."
+            "sycophante (συκοφάντης) · Enquête Banque de France (1796–1815 & 1924–1936) · Aucune cote sans source qui l'atteste."
           ),
           h.button
             .class("footer-link-btn")
             .attrs({ type: "button" })
             .on("click", AppMessage.ClickedTab({ tab: "sources" }))
-            .children("Bordereau & sources brutes")
+            .children(`Bordereau & sources brutes (${SOURCES.length})`)
         )
       ),
       model.activeSourceId !== null &&
