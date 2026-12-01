@@ -17,5 +17,9 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `corpus/banque-de-france.md` | Archives historiques de la Banque de France (SPAHI) |
 | `corpus/archives-nationales.md` | Archives nationales (AF/IV, F/7, 72AJ, Minutier central) et CAEF |
 | `corpus/police.md` | Archives de police : périmètre, limites et ce qu'elles ne prouvent pas |
+| `analyses/01-textes-fondateurs-vs-memoire.md` | Lecture intégrale des 5 actes (1800-1808) confrontée à la mémoire officielle |
+| `analyses/02-crise-1805-1806-et-serie-chiffree.md` | 141 séances 1805-1806, 3 PV manuscrits lus + série chiffrée 1800-1815 |
+| `analyses/03-bilan-actionnaires-1800-1815.md` | Dividendes, cours, rente 5 %, dilution de 1806 : ce que gagnent et perdent les actionnaires |
+| `analyses/04-confrontation-guillemin-lacroix-riz.md` | Confrontation sur pièces : Henri Guillemin et Annie Lacroix-Riz (périmètre 1800-1815) |
 
 Méthode générale : [`../../methode.md`](../../methode.md).

@@ -25,11 +25,22 @@ Voir `corpus/`. Chaque document porte sa cote, son dépôt et son statut.
 
 ## Verdict
 
-À écrire. Non établi à ce jour.
+### Période 1 (1800-1815) — Verdict provisoire (établi sur normes, PV 1805-1806 et série annuelle)
+
+1. **Sens de la contrainte : État → Banque (et non l'inverse).** L'arrêté du 18 janv. 1800 ne crée pas la Banque (acte privé du 13 févr. 1800), mais l'État impose dès 1803 le plafonnement du dividende et la conversion des réserves en dette publique (art. 8-9), puis en 1806 confisque la direction exécutive (Gouverneur à droit de veto art. 19, 3 receveurs généraux régents art. 9, Conseil d'État sans recours art. 21). Dans les faits, les avances au Trésor poussent la Banque au bord de la faillite en sept. 1805 (`~1,2 M F` d'encaisse, `PVCG18050924.pdf`, `primaire_lu`), puis bondissent sous la tutelle impériale jusqu'à **343,3 M F** en 1813 et **317 % des escomptes commerciaux** en 1814.
+2. **Bilan pour les actionnaires : un pacte rentier dissymétrique.** Le rendement unitaire baisse après 1803-1806 (de 9–11,4 % vers 6,0–8,2 %) à cause du plafond de 1803 puis du capital doublé à 90 M en 1806 ; mais un fondateur récupère **1 235 F** de dividendes métalliques en 15,5 ans (~8 %/an), bénéficie d'un plancher garanti à 6 % même en 1814 (art. 21 de 1808) et d'un monopole de 40 ans. Fin 1808, Napoléon lui-même est le 3e actionnaire individuel (`1 000` actions).
+3. **Confrontation historiographique :** les trois grands récits échouent chacun sur une pièce différente — la mémoire officielle (Villeroy 2025) efface la fondation privée et la crise de 1805 ; Guillemin (1969) a raison sur le caractère privé de 1800 mais s'arrête avant la capture de 1806 ; Annie Lacroix-Riz (2018) se trompe de date (« 1802 ») et commet un contresens complet en projetant la « dictature par refus d'avances » sur l'Empire.
+
+### Période 2 (1924-1936)
+
+Non encore instruite (`non établi`).
 
 ## Doute
 
-À écrire au fur et à mesure. Ce que le corpus ne permet pas de conclure, et pourquoi : lacunes de versement, classement institutionnel, pièces non localisées.
+- Les chiffres annuels 1800-1815 (hors contrôle primaire sur 2e sem. 1807 et 1808) reposent encore sur Courtois 1881 (`secondaire_a_verifier`) et demandent vérification sur les comptes rendus Gallica (`cb327033321`).
+- Avant 1820, les comptes publiés mélangent en partie escomptes au commerce et escomptes gouvernementaux : la séparation exacte exige les *Situations générales quotidiennes* (`1245200215 AR 4 à 469`) en salle de lecture à la Banque.
+- Les PV du Conseil général de mars-mai 1806 (réaction des régents à la loi de 1806) et les 15 séances du Comité des livres et portefeuilles (oct. 1805 – avr. 1806) sont en ligne mais en images manuscrites sans OCR : restent à lire visuellement.
+- Pour Guillemin, seule la p. 86 et la conférence RTS ont été lues : vérifier si d'autres pages de *Napoléon tel quel* mentionnent 1806, et vérifier la source exacte de la citation de Perregaux.
 
 ## Journal
 
@@ -38,3 +49,5 @@ Voir `corpus/`. Chaque document porte sa cote, son dépôt et son statut.
 | 2026-12-01 | Ouverture du dépôt `autopsia`, ossature du corpus | — |
 | 2026-12-01 | Collecte vérifiée des fonds (BdF, AN, police) et imprimés (Gallica, Légifrance, Yale) | 79 références archivistiques vérifiées + 14 entrées localisées dans `bordereau.csv` ; 3 corrections majeures (`72AJ` vs `AJ/41`, `F/30` scindée avec le CAEF, Préfecture de police détruite avant 1871) |
 | 2026-12-01 | Chantier 1 : lecture intégrale des 5 textes (1800-1808) et confrontation à la mémoire officielle (Villeroy 2025, Cretet 1806, Sénat 1993) | Établi sur pièces normatives : l'arrêté du 28 nivôse an VIII ne crée pas la Banque ; capture exécutive et juridictionnelle en 1806 (art. 9, 10, 16, 19, 21). Voir `analyses/01-textes-fondateurs-vs-memoire.md` |
+| 2026-12-01 | Chantier 2 : recensement des 141 séances 1805-1806, lecture directe de 3 PV manuscrits (`PVCG18050924`, `18060125`, `18060129`) + série chiffrée 1800-1815 (Courtois 1881 contrôlé sur CR 1809) | Encaisse à ~1,2 M le 23 sept. 1805, défense confidentielle des protêts, avances au Trésor jusqu'à 343,3 M (1813) et 317 % des escomptes (1814). Découverte de la cote `1245200215` (*Situations générales* quotidiennes). Voir `analyses/02-crise-1805-1806-et-serie-chiffree.md` |
+| 2026-12-01 | Chantiers 3A et 3B : bilan actionnaires 1800-1815 + confrontation Guillemin et Lacroix-Riz | 1 235 F de dividendes cumulés (~8 %/an), baisse du rendement après 1803-1806 mais plancher 6 % et monopole 40 ans ; Guillemin confirmé sur 1800 mais aveugle à 1806 ; Lacroix-Riz réfutée sur 1800-1815 (date « 1802 » + contresens sur l'Empire). Voir `analyses/03-...` et `04-...` |
