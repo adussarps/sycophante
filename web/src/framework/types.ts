@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 
 /**
- * Framework autopsia — modèle épistémique typé d'une enquête historique.
+ * Framework sycophante — modèle épistémique typé d'une enquête historique.
  *
  * Règle fondatrice : toute affirmation porte un identifiant de pièce (`sourceIds`)
  * et un étage épistémique explicite (`trace` | `interpretation` | `memoire`).

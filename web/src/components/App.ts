@@ -139,8 +139,8 @@ export const App = AppDef.make({
               .attrs({ type: "button" })
               .on("click", AppMessage.ClickedTab({ tab: "synthese" }))
               .children(
-                h.span.class("brand-greek").children("αὐτοψία"),
-                h.span.class("brand-name").children("autopsia")
+                h.span.class("brand-greek").children("συκοφάντης"),
+                h.span.class("brand-name").children("sycophante")
               ),
             h.div
               .class("nav-tabs")
@@ -199,7 +199,7 @@ export const App = AppDef.make({
       h.footer.class("site-footer").children(
         h.div.class("wrap", "footer-inner").children(
           h.span.children(
-            "autopsia (αὐτοψία : voir de ses propres yeux) · Enquête Banque de France · Pôle 1 (1800–1815) · Aucune cote sans source qui l'atteste."
+            "sycophante (συκοφάντης : dénonciateur de trafiquants de figues) · Enquête Banque de France · Pôle 1 (1800–1815) · Aucune cote sans source qui l'atteste."
           ),
           h.button
             .class("footer-link-btn")

@@ -48,7 +48,7 @@ Voir `corpus/`. Chaque document porte sa cote, son dépôt et son statut.
 
 | Date | Étape | Résultat |
 | --- | --- | --- |
-| 2026-12-01 | Ouverture du dépôt `autopsia`, ossature du corpus | — |
+| 2026-12-01 | Ouverture du dépôt `sycophante`, ossature du corpus | — |
 | 2026-12-01 | Collecte vérifiée des fonds (BdF, AN, police) et imprimés (Gallica, Légifrance, Yale) | 79 références archivistiques vérifiées + 14 entrées localisées dans `bordereau.csv` ; 3 corrections majeures (`72AJ` vs `AJ/41`, `F/30` scindée avec le CAEF, Préfecture de police détruite avant 1871) |
 | 2026-12-01 | Chantier 1 : lecture intégrale des 5 textes (1800-1808) et confrontation à la mémoire officielle (Villeroy 2025, Cretet 1806, Sénat 1993) | Établi sur pièces normatives : l'arrêté du 28 nivôse an VIII ne crée pas la Banque ; capture exécutive et juridictionnelle en 1806 (art. 9, 10, 16, 19, 21). Voir `analyses/01-textes-fondateurs-vs-memoire.md` |
 | 2026-12-01 | Chantier 2 : recensement des 141 séances 1805-1806, lecture directe de 3 PV manuscrits (`PVCG18050924`, `18060125`, `18060129`) + série chiffrée 1800-1815 (Courtois 1881 contrôlé sur CR 1809) | Encaisse à ~1,2 M le 23 sept. 1805, défense confidentielle des protêts, avances au Trésor jusqu'à 343,3 M (1813) et 317 % des escomptes (1814). Découverte de la cote `1245200215` (*Situations générales* quotidiennes). Voir `analyses/02-crise-1805-1806-et-serie-chiffree.md` |

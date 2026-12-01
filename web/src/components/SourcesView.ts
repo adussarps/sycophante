@@ -63,7 +63,7 @@ export const SourcesView = SourcesDef.make({
           h.div.class("kicker").children("Sources brutes & Bordereau de dépouillement"),
           h.h2.children("Accès direct aux pièces, cotes et extraits verbatim"),
           h.p.class("section-sub").children(
-            "Règle d'autopsia : aucune cote n'entre dans le bordereau sans la source qui l'atteste. Cliquez sur « Inspecter la pièce » pour lire les extraits bruts verbatim, ou ouvrez directement l'archive originale."
+            "Règle du sycophante : aucune cote n'entre dans le bordereau sans la source qui l'atteste. Cliquez sur « Inspecter la pièce » pour lire les extraits bruts verbatim, ou ouvrez directement l'archive originale."
           )
         ),
         h.div.class("filter-bar").children(

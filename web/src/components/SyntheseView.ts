@@ -57,7 +57,7 @@ export const SyntheseView = SyntheseDef.make({
             )
           ),
           h.div.class("epistemic-legend").children(
-            h.span.class("legend-title").children("Règle d'autopsia :"),
+            h.span.class("legend-title").children("Règle du sycophante :"),
             h.span.class("badge", "badge-layer-trace").children("Trace primaire = preuve"),
             h.span.class("badge", "badge-layer-interpretation").children("Interprétation = testable"),
             h.span.class("badge", "badge-layer-memoire").children("Mémoire = objet d'étude"),

@@ -1,8 +1,8 @@
-# autopsia
+# sycophante
 
-*αὐτοψία* (*autopsía*) — en grec ancien, « voir de ses propres yeux ».
+*συκοφάντης* (*sykophántēs*) — à Athènes, littéralement « celui qui montre les figues » : l'accusateur civique qui dénonçait devant les tribunaux les trafiquants de figues et les fraudeurs fiscaux.
 
-Chez Hérodote et Thucydide, c'est la ligne de partage entre ce qu'on a vérifié soi-même et *akoē*, le ouï-dire. En français, le mot évoque aussi la table de dissection : on ouvre les récits institutionnels et les livres d'historiens pour vérifier ce qu'il y a réellement dedans.
+Ici, le nom est pris par autodérision : on ouvre les notes de bas de page des historiens et les récits officiels des institutions, on commande la cote, on lit la pièce brute, et on note l'écart.
 
 Ce dépôt regroupe nos enquêtes historiques fondées sur archives.
 
@@ -16,4 +16,4 @@ Ce dépôt regroupe nos enquêtes historiques fondées sur archives.
 
 | Dossier | Question | Périodes | État |
 | --- | --- | --- | --- |
-| [`enquetes/banque-de-france/`](enquetes/banque-de-france/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1800-1815 / 1924-1936 | Constitution du corpus |
+| [`enquetes/banque-de-france/`](enquetes/banque-de-france/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1800-1815 / 1924-1936 | Pôle 1 & Pôle 2 instruits + interface web (`web/`) |
