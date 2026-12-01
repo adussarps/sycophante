@@ -24,6 +24,7 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/04-confrontation-guillemin-lacroix-riz.md` | Confrontation sur pièces : Henri Guillemin et Annie Lacroix-Riz (périmètre 1800-1815) |
 | `analyses/05-pole2-1924-1936-et-bordereau-lacroix-riz.md` | Pôle 2 (1924-1936) : PV d'avril 1925 et mai-juillet 1936, loi du 24 juillet 1936 et audit chiffré du bordereau Lacroix-Riz |
 | `analyses/06-pouvoir-du-capital-et-genese-brumaire.md` | Genèse avant Brumaire (1776-1799), financement du 18 Brumaire, prosopographie des régents et pouvoir du capital sous l'Empire |
+| `analyses/07-fortunes-et-rivalites-capitalistes-1796-1815.md` | Fortunes chiffrées, moteurs d'enrichissement et trois guerres fratricides entre capitalistes (1796-1815) + mise au point Rothschild |
 | `analyses/08-bulletins-police-fouche-1800-1806.md` | L'envers du décor dans les bulletins secrets de police (AN `F/7` & `AF/IV`, éd. Aulard 1800 & Fouché/Hauterive 1805-1806) |
 
 Méthode générale : [`../../methode.md`](../../methode.md).
