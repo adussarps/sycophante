@@ -21,5 +21,6 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/02-crise-1805-1806-et-serie-chiffree.md` | 141 séances 1805-1806, 3 PV manuscrits lus + série chiffrée 1800-1815 |
 | `analyses/03-bilan-actionnaires-1800-1815.md` | Dividendes, cours, rente 5 %, dilution de 1806 : ce que gagnent et perdent les actionnaires |
 | `analyses/04-confrontation-guillemin-lacroix-riz.md` | Confrontation sur pièces : Henri Guillemin et Annie Lacroix-Riz (périmètre 1800-1815) |
+| `analyses/06-pouvoir-du-capital-et-genese-brumaire.md` | Genèse avant Brumaire (1776-1799), financement du 18 Brumaire, prosopographie des régents et pouvoir du capital sous l'Empire |
 
 Méthode générale : [`../../methode.md`](../../methode.md).
