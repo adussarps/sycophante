@@ -55,8 +55,12 @@ export const SeriesView = SeriesDef.make({
           h.div.class("kicker").children("Pôle 1 · Série chiffrée (16 exercices, An VIII – 1815)"),
           h.h2.children("L'indicateur de contrainte : escomptes commerciaux vs avances au Trésor"),
           h.p.class("section-sub").children(
-            "Cliquez sur n'importe quelle année dans les trois graphiques SVG pour inspecter ses bilans, son niveau de preuve et ses sources brutes. Avertissement de Courtois (1881, p. 345) : avant 1820, les barres rouges constituent un plancher."
+            "Cliquez sur n'importe quelle année dans les graphiques SVG pour inspecter ses bilans, son niveau de preuve et ses sources brutes. Avertissement de Courtois (1881, p. 345) : avant 1820, les barres rouges constituent un plancher."
           )
+        ),
+        h.div.class("callout-plain").children(
+          h.strong.children("En clair — qu'est-ce qu'une « avance au Trésor » ? "),
+          "Le Trésor public (= la caisse de l'État) n'imprime plus ses propres billets depuis la banqueroute des assignats (1796). Pour payer l'armée avant que les impôts ne rentrent, il remet des reconnaissances de dette à la Banque de France, qui lui avance ses propres billets en papier contre un intérêt (4–6 % sous l'Empire, ramené à 0,2 % en juin 1936)."
         ),
         h.div.class("chart-card").children(
           h.div.class("chart-legend").children(
@@ -143,9 +147,9 @@ export const SeriesView = SeriesDef.make({
         ),
         h.div.class("section-head", "sub-chart-head").children(
           h.div.class("kicker").children("« Argent gratuit » vs contrainte métallique (1800–1815)"),
-          h.h3.children("Levier Billets en circulation / Encaisse métallique min : jusqu'à 66× en sept. 1805"),
+          h.h3.children("Que veut dire « 66× » en sept. 1805 ? 66 F de billets papier pour 1 seul franc d'espèces dans le coffre"),
           h.p.class("section-sub").children(
-            "Émettre des billets contre escompte à 4–6 % rapporte comme de « l'argent gratuit » tant que personne ne court au guichet. Mais sans cours forcé, le métal reste la limite physique : dès que le papier public vide les caves (66× en sept. 1805 ; 12× en 1814), la panique éclate — et les bulletins de Fouché prouvent que fariniers, gens de la Cour et même les commissionnaires de Perregaux courent échanger le papier contre des écus."
+            "En temps normal, une banque prudente reste entre 2× et 4× (2 à 4 F de billets papier pour 1 F d'or ou d'argent en cave). En sept. 1805, il circule 79 M F de billets contre seulement 1,2 M F de pièces dans le coffre (79 ÷ 1,2 ≈ 66×) : il suffit que 2 % des porteurs viennent réclamer des écus le même jour pour vider la banque."
           )
         ),
         h.div.class("chart-card").children(

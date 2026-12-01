@@ -1350,3 +1350,165 @@ export const WealthTrajectorySvg = <M>(
       })
     )
 }
+
+/**
+ * Frise chronologique horizontale SVG : vraie flèche du temps de gauche à droite
+ * Voie haute = Histoire politique & guerres · Axe central = Flèche du temps · Voie basse = Banque & monnaie
+ */
+export interface HorizontalTimelineItem {
+  readonly year: string
+  readonly shortMacro: string
+  readonly shortBank: string
+  readonly impact: "choc" | "tournant" | "construction"
+}
+
+export const HorizontalTimelineSvg = <M>(
+  h: Html.H<M>,
+  items: ReadonlyArray<HorizontalTimelineItem>,
+  selectedYear: string,
+  onSelect: (year: string) => M
+): View.Content<M, never> => {
+  const step = 112
+  const padX = 56
+  const W = Math.max(820, padX * 2 + (items.length - 1) * step + 50)
+  const H = 266
+  const axisY = 134
+
+  const colorOf = (impact: "choc" | "tournant" | "construction"): string =>
+    impact === "choc" ? C.red : impact === "tournant" ? C.gold : C.green
+
+  return h.svg
+    .class("syc-svg-timeline")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      style: `min-width: ${Math.min(W, 1080)}px`,
+      role: "img",
+      "aria-label": "Frise chronologique horizontale comparant histoire politique et histoire de la Banque de France"
+    })
+    .children(
+      // Bandeaux de voie
+      h.svgText.attrs({ x: "14", y: "18", fill: C.blue, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children("▲ HISTOIRE POLITIQUE, GUERRES & RUPTURES"),
+      h.svgText.attrs({ x: "14", y: String(H - 10), fill: C.gold, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children("▼ BANQUE DE FRANCE, MONNAIE & CAPITAL"),
+
+      // Grande flèche du temps (gauche -> droite)
+      h.line.attrs({
+        x1: "20",
+        x2: String(W - 26),
+        y1: String(axisY),
+        y2: String(axisY),
+        stroke: C.axis,
+        "stroke-width": "3.5",
+        "stroke-linecap": "round"
+      }),
+      h.polygon.attrs({
+        points: `${W - 28},${axisY - 8} ${W - 10},${axisY} ${W - 28},${axisY + 8}`,
+        fill: C.gold
+      }),
+
+      // Jalons cliquables
+      ...items.map((it, i) => {
+        const cx = padX + i * step
+        const col = colorOf(it.impact)
+        const isSel = it.year === selectedYear
+        // Décalage vertical alterné pour éviter tout chevauchement de labels
+        const topY = i % 2 === 0 ? 44 : 74
+        const botY = i % 2 === 0 ? 222 : 192
+
+        // Césure visuelle entre 1812-14 et 1925
+        const isGapAfter = it.year === "1812–14" && i < items.length - 1
+
+        return h.g
+          .class("svg-year-group", isSel && "is-selected")
+          .on("click", onSelect(it.year))
+          .children(
+            isGapAfter &&
+              h.g.children(
+                h.line.attrs({ x1: fmt(cx + step / 2 - 5), x2: fmt(cx + step / 2 + 1), y1: String(axisY - 12), y2: String(axisY + 12), stroke: C.gold, "stroke-width": "2" }),
+                h.line.attrs({ x1: fmt(cx + step / 2 + 2), x2: fmt(cx + step / 2 + 8), y1: String(axisY - 12), y2: String(axisY + 12), stroke: C.gold, "stroke-width": "2" })
+              ),
+            // Tige verticale haut (politique)
+            h.line.attrs({
+              x1: fmt(cx),
+              x2: fmt(cx),
+              y1: String(topY + 12),
+              y2: String(axisY - 10),
+              stroke: isSel ? C.blue : C.grid,
+              "stroke-width": isSel ? "2" : "1.3"
+            }),
+            // Tige verticale bas (Banque)
+            h.line.attrs({
+              x1: fmt(cx),
+              x2: fmt(cx),
+              y1: String(axisY + 10),
+              y2: String(botY - 14),
+              stroke: isSel ? col : C.grid,
+              "stroke-width": isSel ? "2" : "1.3"
+            }),
+            // Étiquette haut (politique)
+            h.rect.attrs({
+              x: fmt(cx - 52),
+              y: String(topY - 11),
+              width: "104",
+              height: "22",
+              rx: "4",
+              fill: isSel ? C.blueSoft : C.surface2,
+              stroke: isSel ? C.blue : C.grid
+            }),
+            h.svgText.attrs({
+              x: fmt(cx),
+              y: String(topY + 3.5),
+              "text-anchor": "middle",
+              fill: isSel ? C.ink : C.soft,
+              "font-size": "9.5",
+              "font-weight": isSel ? "700" : "500",
+              "font-family": "var(--sans)"
+            }).children(it.shortMacro),
+            // Nœud central sur la flèche
+            h.circle.attrs({
+              cx: fmt(cx),
+              cy: String(axisY),
+              r: isSel ? "10" : "7.5",
+              fill: isSel ? col : C.surface,
+              stroke: col,
+              "stroke-width": isSel ? "3" : "2.4"
+            }),
+            h.rect.attrs({
+              x: fmt(cx - 28),
+              y: String(axisY - 26),
+              width: "56",
+              height: "15",
+              rx: "3",
+              fill: C.surface
+            }),
+            h.svgText.attrs({
+              x: fmt(cx),
+              y: String(axisY - 15),
+              "text-anchor": "middle",
+              fill: isSel ? C.ink : col,
+              "font-size": "10",
+              "font-weight": "700",
+              "font-family": "var(--mono)"
+            }).children(it.year),
+            // Étiquette bas (Banque)
+            h.rect.attrs({
+              x: fmt(cx - 52),
+              y: String(botY - 11),
+              width: "104",
+              height: "22",
+              rx: "4",
+              fill: isSel ? "rgba(229, 83, 66, 0.16)" : C.surface2,
+              stroke: isSel ? col : C.grid
+            }),
+            h.svgText.attrs({
+              x: fmt(cx),
+              y: String(botY + 3.5),
+              "text-anchor": "middle",
+              fill: isSel ? C.ink : C.soft,
+              "font-size": "9.5",
+              "font-weight": isSel ? "700" : "500",
+              "font-family": "var(--sans)"
+            }).children(it.shortBank)
+          )
+      })
+    )
+}

@@ -3,6 +3,7 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
 import { PARALLEL_TIMELINE } from "../data/principeAndFounders.ts"
+import { HorizontalTimelineSvg } from "./Charts.ts"
 import { SourceChipRow } from "./SourceChips.ts"
 
 const EraFilter = Schema.Literals(["all", "empire", "entre_deux_guerres"])
@@ -11,7 +12,8 @@ type EraFilter = typeof EraFilter.Type
 export const SyntheseMessage = UiSchema.TaggedEnum({
   ClickedSource: { sourceId: Schema.String },
   ClickedJumpTab: { tab: Schema.String },
-  ClickedEra: { era: EraFilter }
+  ClickedEra: { era: EraFilter },
+  SelectedTimelineYear: { year: Schema.String }
 })
 
 export const SyntheseEvents = UiSchema.TaggedEnum({
@@ -22,7 +24,8 @@ export const SyntheseEvents = UiSchema.TaggedEnum({
 const SyntheseDef = Html.component({
   name: "SyntheseView",
   model: Schema.Struct({
-    era: EraFilter
+    era: EraFilter,
+    selectedYear: Schema.String
   }),
   message: SyntheseMessage,
   events: SyntheseEvents
@@ -30,14 +33,16 @@ const SyntheseDef = Html.component({
 
 export const SyntheseView = SyntheseDef.make({
   init: () => ({
-    era: "all" as EraFilter
+    era: "all" as EraFilter,
+    selectedYear: "1805"
   }),
   update: {
     ClickedSource: ($, { sourceId }) =>
       $.emit(SyntheseEvents.RequestedOpenSource({ sourceId })),
     ClickedJumpTab: ($, { tab }) =>
       $.emit(SyntheseEvents.RequestedJumpTab({ tab })),
-    ClickedEra: ($, { era }) => $.evolve({ era })
+    ClickedEra: ($, { era }) => $.evolve({ era }),
+    SelectedTimelineYear: ($, { year }) => $.evolve({ selectedYear: year })
   },
   view: (h, model) => {
     const inq = BANQUE_DE_FRANCE_INQUIRY
@@ -46,6 +51,8 @@ export const SyntheseView = SyntheseDef.make({
     const timeline = PARALLEL_TIMELINE.filter(
       (t) => model.era === "all" || t.era === model.era
     )
+    const activeMilestone =
+      timeline.find((t) => t.year === model.selectedYear) ?? timeline[0]!
 
     return h.div.class("view-synthese").children(
       h.header.class("hero").children(
@@ -189,26 +196,35 @@ export const SyntheseView = SyntheseDef.make({
             )
           )
         ),
-        h.div.class("dual-timeline").children(
-          h.div.class("dt-header").children(
-            h.span.class("dt-col-label").children("Année"),
-            h.span.class("dt-col-label").children("Histoire politique, guerres & ruptures"),
-            h.span.class("dt-col-label").children("Impact direct sur la Banque de France & la monnaie")
-          ),
-          ...timeline.map((row) =>
+        h.div.class("chart-card", "timeline-scroll").children(
+          HorizontalTimelineSvg(
+            h,
+            timeline,
+            activeMilestone.year,
+            (year) => SyntheseMessage.SelectedTimelineYear({ year })
+          )
+        ),
+        h.div.class("inspector-card", "timeline-detail").children(
+          h.div.class("inspector-head").children(
+            h.div.children(
+              h.span.class("inspector-kicker").children("Jalon sélectionné sur la flèche du temps"),
+              h.h3.class("inspector-title").children(activeMilestone.year)
+            ),
             h.button
-              .class("dt-row", `dt-${row.impact}`)
+              .class("source-chip")
               .attrs({ type: "button" })
-              .on("click", openSource(row.sourceId))
-              .children(
-                h.span.class("dt-year").children(row.year),
-                h.span.class("dt-macro").children(row.macroEvent),
-                h.span.class("dt-arrow").children("⇄"),
-                h.span.class("dt-bank").children(
-                  row.bankEvent,
-                  h.span.class("dt-src-tag").children(` [${row.sourceId}]`)
-                )
-              )
+              .on("click", openSource(activeMilestone.sourceId))
+              .children(`Ouvrir la pièce ${activeMilestone.sourceId} →`)
+          ),
+          h.div.class("two-col").children(
+            h.div.class("tl-box", "tl-box-macro").children(
+              h.div.class("col-kicker").children("▲ Histoire politique, guerres & ruptures"),
+              h.p.children(activeMilestone.macroEvent)
+            ),
+            h.div.class("tl-box", "tl-box-bank").children(
+              h.div.class("col-kicker").children("▼ Impact direct sur la Banque & la monnaie"),
+              h.p.children(activeMilestone.bankEvent)
+            )
           )
         )
       ),

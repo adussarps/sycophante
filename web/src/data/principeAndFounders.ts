@@ -80,6 +80,8 @@ export interface RateComparisonRow {
 export interface TimelinePair {
   readonly year: string
   readonly era: "empire" | "entre_deux_guerres"
+  readonly shortMacro: string
+  readonly shortBank: string
   readonly macroEvent: string
   readonly bankEvent: string
   readonly impact: "choc" | "tournant" | "construction"
@@ -129,6 +131,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1720",
     era: "empire",
+    shortMacro: "Krach de Law",
+    shortBank: "Mot « banque » tabou",
     macroEvent: "Krach du Système de John Law (Régence)",
     bankEvent: "Faillite de la Banque royale : le mot « banque » devient tabou pour 80 ans",
     impact: "choc",
@@ -137,6 +141,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1776",
     era: "empire",
+    shortMacro: "Turgot / Louis XVI",
+    shortBank: "Caisse d'Escompte",
     macroEvent: "Réformes de Turgot sous Louis XVI",
     bankEvent: "Création de la Caisse d'Escompte (4 %, 40 M de billets en 1783 ; panique dès 6 M promis au Trésor)",
     impact: "construction",
@@ -145,6 +151,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1796",
     era: "empire",
+    shortMacro: "Fin des assignats",
+    shortBank: "Caisse comptes cour.",
     macroEvent: "Mort des assignats (planche brûlée place Vendôme) & crise de déflation métallique",
     bankEvent: "Projet avorté (févr.) puis Caisse des comptes courants (29 juin, Perregaux, Mallet, Le Couteulx)",
     impact: "construction",
@@ -153,6 +161,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1799",
     era: "empire",
+    shortMacro: "18 Brumaire",
+    shortBank: "3 M sur 12 M prêtés",
     macroEvent: "Coup d'État du 18 Brumaire (9 nov.) · Rente 5 % à 11,38 F · Trésor vide (167 kF)",
     bankEvent: "24 nov. : les 12 banquiers n'avancent que 3 M sur 12 M ; Le Couteulx & Perregaux nommés sénateurs",
     impact: "tournant",
@@ -161,6 +171,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1800",
     era: "empire",
+    shortMacro: "Consulat · Méfiance",
+    shortBank: "Statuts privés (13/02)",
     macroEvent: "Consolidation du Consulat & défiance marchande anti-État (police 19–23 janv.)",
     bankEvent: "Arrêté du 18 janv. (dépôts publics 5 M actions + 5 M compte) · Statuts privés du 13 févr. · 0,5 %/mois",
     impact: "tournant",
@@ -169,6 +181,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1802–03",
     era: "empire",
+    shortMacro: "Guerre Angleterre",
+    shortBank: "Monopole & art. 30",
     macroEvent: "Paix d'Amiens (1802), puis rupture avec l'Angleterre (1803) & Franc germinal (7 avr.)",
     bankEvent: "Fermeture militaire de la Caisse d'escompte du commerce (27 déc. 1802) · Monopole Paris & art. 30 (14 avr. 1803)",
     impact: "tournant",
@@ -177,6 +191,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1805",
     era: "empire",
+    shortMacro: "Trafalgar / Austerlitz",
+    shortBank: "Krach 1,2 M · Récamier",
     macroEvent: "Troisième Coalition · Trafalgar (21 oct.) · Vienne (13 nov.) · Austerlitz (2 déc.)",
     bankEvent: "Encaisse à ~1,2 M (23 sept.), Perregaux dans la queue (28 sept.), purge Delessert (8 nov.), faillite Récamier (12 nov.)",
     impact: "choc",
@@ -185,6 +201,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1806",
     era: "empire",
+    shortMacro: "Blocus continental",
+    shortBank: "Capture (22 avr. 06)",
     macroEvent: "Conseil des Tuileries (27 janv. : renvoi Barbé-Marbois) · Blocus continental (nov.)",
     bankEvent: "Loi du 22 avril : capture exécutive (Gouverneur à veto art. 19) · Action plonge à 1 077,50 F le 8 mai",
     impact: "choc",
@@ -193,6 +211,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1808",
     era: "empire",
+    shortMacro: "Apogée & majorats",
+    shortBank: "Hôtel de Toulouse",
     macroEvent: "Apogée impérial · Guerre d'Espagne · Majorats de la noblesse d'Empire",
     bankEvent: "Statuts définitifs (16 janv., plancher 6 % art. 21) · Achat Hôtel de Toulouse (6 mars) · Napoléon 3e actionnaire",
     impact: "construction",
@@ -201,6 +221,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1812–14",
     era: "empire",
+    shortMacro: "Russie & Invasion",
+    shortBank: "Avances 343 M / 317%",
     macroEvent: "Campagne de Russie (1812), Allemagne (1813), Invasion alliée & abdication (avr. 1814)",
     bankEvent: "Sucre de Passy Delessert (janv. 1812) · Avances au Trésor record : 343 M (1813) & 317 % des escomptes (1814)",
     impact: "choc",
@@ -209,6 +231,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1925",
     era: "entre_deux_guerres",
+    shortMacro: "Cartel des gauches",
+    shortBank: "43 Mds → chute Herriot",
     macroEvent: "Cartel des gauches (Édouard Herriot) · Cours forcé du franc depuis 1914",
     bankEvent: "6–9 avr. : visite Élysée (Robineau, Rothschild, Wendel), publication du bilan réel 43,00 Mds → chute d'Herriot (10 avr.)",
     impact: "choc",
@@ -217,6 +241,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1928",
     era: "entre_deux_guerres",
+    shortMacro: "Poincaré · Fin cours f.",
+    shortBank: "Franc Poincaré (35% or)",
     macroEvent: "Raymond Poincaré · Fin du cours forcé et stabilisation légale",
     bankEvent: "Loi monétaire du 25 juin (franc Poincaré) après menace de démission d'Émile Moreau ; couverture-or 35 %",
     impact: "tournant",
@@ -225,6 +251,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1936",
     era: "entre_deux_guerres",
+    shortMacro: "Front populaire",
+    shortBank: "+24 Mds · Fin 200 fam.",
     macroEvent: "Victoire du Front populaire (Léon Blum, mai) · Grèves & accords Matignon",
     bankEvent: "Zéro veto (+24 Mds à 2 ‰ le 18 juin) · Loi du 24 juillet : fin des 200 familles & exclusion des banquiers",
     impact: "tournant",
@@ -233,6 +261,8 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
   {
     year: "1945",
     era: "entre_deux_guerres",
+    shortMacro: "Libération · CNR",
+    shortBank: "Nationalisation (2/12)",
     macroEvent: "Libération & programme du Conseil national de la Résistance",
     bankEvent: "Loi du 2 décembre 1945 : nationalisation intégrale du capital de la Banque de France",
     impact: "tournant",
@@ -272,6 +302,22 @@ export const GLOSSARY_ITEMS: ReadonlyArray<GlossaryItem> = [
     whyItMatters:
       "En 1800–1815, la convertibilité est la limite physique qui empêche la planche à billets infinie (crises de 1805 et 1814). En 1925 (cours forcé), le frein physique disparaît et est remplacé par le plafond légal voté par le Parlement.",
     sourceIds: ["BF-001", "BF-017", "P2-001"]
+  },
+  {
+    term: "Avance au Trésor (et pourquoi l'État n'imprime pas ses propres billets)",
+    plainDefinition:
+      "Un prêt — généralement versé en billets en papier imprimés par la Banque — fait au Trésor public (la caisse de l'État) en attendant que les impôts rentrent. L'État n'imprime plus ses propres billets depuis le traumatisme des assignats (1796) : plus personne ne les accepterait.",
+    whyItMatters:
+      "Oui, la Banque privée gagne un intérêt sur l'argent qu'elle crée pour l'État (4–6 % sous l'Empire, moins cher que le marché à 12 %, puis abaissé jusqu'à 0,2 % — 2 ‰ — le 18 juin 1936). Ce privilège d'actionnaires privés financés par l'État explique la nationalisation du 2 décembre 1945 : depuis, la Banque appartient à l'État et lui reverse ses bénéfices.",
+    sourceIds: ["BF-017", "P2-002", "P2-003"]
+  },
+  {
+    term: "Levier « 66× » (billets / encaisse métal)",
+    plainDefinition:
+      "En septembre 1805, 79 millions de francs de billets papier circulent pour seulement 1,2 million de francs de pièces métalliques dans les coffres (79 ÷ 1,2 ≈ 66) : 66 francs de promesses en papier pour 1 seul franc d'or ou d'argent réel.",
+    whyItMatters:
+      "En temps normal, une banque prudente reste entre 2× et 4×. À 66×, il suffit que 2 % des porteurs viennent réclamer des écus le même jour pour vider complètement la banque — ce qui provoque la ruée du 24 septembre 1805.",
+    sourceIds: ["BF-017", "POL-002"]
   },
   {
     term: "Obligations des receveurs généraux",
