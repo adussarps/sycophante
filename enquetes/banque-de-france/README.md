@@ -26,5 +26,6 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/06-pouvoir-du-capital-et-genese-brumaire.md` | Genèse avant Brumaire (1776-1799), financement du 18 Brumaire, prosopographie des régents et pouvoir du capital sous l'Empire |
 | `analyses/07-fortunes-et-rivalites-capitalistes-1796-1815.md` | Fortunes chiffrées, moteurs d'enrichissement et trois guerres fratricides entre capitalistes (1796-1815) + mise au point Rothschild |
 | `analyses/08-bulletins-police-fouche-1800-1806.md` | L'envers du décor dans les bulletins secrets de police (AN `F/7` & `AF/IV`, éd. Aulard 1800 & Fouché/Hauterive 1805-1806) |
+| `analyses/09-archives-privees-et-intrigues-fondateurs.md` | Carte des 24 fonds privés & archives étrangères (`AQ`, `AP`, Londres, Amsterdam, Neuchâtel) + portraits et intrigues des 7 fondateurs |
 
 Méthode générale : [`../../methode.md`](../../methode.md).

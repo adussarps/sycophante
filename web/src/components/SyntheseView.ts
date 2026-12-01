@@ -96,13 +96,18 @@ export const SyntheseView = SyntheseDef.make({
           h.button
             .class("btn-primary")
             .attrs({ type: "button" })
+            .on("click", SyntheseMessage.ClickedJumpTab({ tab: "principe" }))
+            .children("Le principe : Law, levier sur l'or & monopole par la force →"),
+          h.button
+            .class("btn-secondary")
+            .attrs({ type: "button" })
             .on("click", SyntheseMessage.ClickedJumpTab({ tab: "chiffres" }))
             .children("Graphiques Pôle 1 (1800–1815) →"),
           h.button
             .class("btn-secondary")
             .attrs({ type: "button" })
             .on("click", SyntheseMessage.ClickedJumpTab({ tab: "capital" }))
-            .children("Fortunes, rivalités & Police de Fouché →"),
+            .children("Fondateurs, intrigues & archives privées →"),
           h.button
             .class("btn-secondary")
             .attrs({ type: "button" })

@@ -7,15 +7,138 @@ import type {
 } from "../framework/types.ts"
 
 /**
- * Graphiques SVG natifs Effect UI (zéro librairie tierce).
- * Chaque nœud ou barre reste directement interactif via `.on("click", ...)`.
+ * Graphiques SVG natifs Effect UI (zéro librairie tierce) — palette « Encre de nuit ».
+ * Chaque barre ou nœud est cliquable et synchronisé avec l'état Effect UI.
  */
 
 const fmt = (n: number): string => n.toFixed(1)
 
+const C = {
+  ink: "#efece4",
+  soft: "#c5cbd6",
+  muted: "#8490a3",
+  grid: "#232d3f",
+  axis: "#39475e",
+  surface: "#131821",
+  surface2: "#1b2230",
+  red: "#e55342",
+  redSoft: "rgba(229, 83, 66, 0.14)",
+  redBright: "#ff7a6b",
+  gold: "#dca84f",
+  goldSoft: "rgba(220, 168, 79, 0.14)",
+  green: "#3dbb82",
+  greenSoft: "rgba(61, 187, 130, 0.14)",
+  blue: "#5ea0ea",
+  blueSoft: "rgba(94, 160, 234, 0.14)"
+} as const
+
+/**
+ * Schéma 0 : Mécanique de l'effet de levier sur le métal (Boucle vertueuse vs Rupture)
+ */
+export const LeveragePrincipleSvg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 920
+  const H = 290
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Schéma du levier monétaire sur le métal : boucle commerciale vertueuse contre rupture par papier public"
+    })
+    .children(
+      // Cadre haut : Boucle commerciale (vert)
+      h.rect.attrs({
+        x: "10",
+        y: "12",
+        width: "900",
+        height: "122",
+        rx: "6",
+        fill: "rgba(61, 187, 130, 0.06)",
+        stroke: "rgba(61, 187, 130, 0.35)"
+      }),
+      h.svgText
+        .attrs({
+          x: "26",
+          y: "34",
+          fill: C.green,
+          "font-size": "11",
+          "font-weight": "700",
+          "font-family": "var(--sans)"
+        })
+        .children("BOUCLE 1 · LE PARI CAPITALISTE VERTUEUX (ESCOMPTE COMMERCIAL ≤ 90 JOURS, 3 SIGNATURES)"),
+
+      // 3 boîtes boucle 1
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-001")).children(
+        h.rect.attrs({ x: "26", y: "48", width: "225", height: "70", rx: "5", fill: C.surface2, stroke: C.green }),
+        h.svgText.attrs({ x: "138", y: "70", "text-anchor": "middle", fill: C.ink, "font-size": "12", "font-weight": "700", "font-family": "var(--sans)" }).children("1. Encaisse métal en cave"),
+        h.svgText.attrs({ x: "138", y: "88", "text-anchor": "middle", fill: C.gold, "font-size": "11", "font-family": "var(--mono)" }).children("1 F d'or / écus d'argent"),
+        h.svgText.attrs({ x: "138", y: "106", "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--sans)" }).children("Convertible à vue (art. 5 § 4)")
+      ),
+      h.svgText.attrs({ x: "273", y: "88", "text-anchor": "middle", fill: C.green, "font-size": "18", "font-weight": "700" }).children("→"),
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-024")).children(
+        h.rect.attrs({ x: "295", y: "48", width: "275", height: "70", rx: "5", fill: C.surface2, stroke: C.blue }),
+        h.svgText.attrs({ x: "432", y: "70", "text-anchor": "middle", fill: C.ink, "font-size": "12", "font-weight": "700", "font-family": "var(--sans)" }).children("2. Levier ×3 à ×5 en billets"),
+        h.svgText.attrs({ x: "432", y: "88", "text-anchor": "middle", fill: C.blue, "font-size": "11", "font-family": "var(--mono)" }).children("Escompte à 4–6 % (vs 24–36 %)"),
+        h.svgText.attrs({ x: "432", y: "106", "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--sans)" }).children("Effets de commerce réels ≤ 90 j")
+      ),
+      h.svgText.attrs({ x: "592", y: "88", "text-anchor": "middle", fill: C.green, "font-size": "18", "font-weight": "700" }).children("→"),
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-020")).children(
+        h.rect.attrs({ x: "614", y: "48", width: "280", height: "70", rx: "5", fill: C.surface2, stroke: C.green }),
+        h.svgText.attrs({ x: "754", y: "70", "text-anchor": "middle", fill: C.ink, "font-size": "12", "font-weight": "700", "font-family": "var(--sans)" }).children("3. Retour du métal à échéance"),
+        h.svgText.attrs({ x: "754", y: "88", "text-anchor": "middle", fill: C.green, "font-size": "11", "font-family": "var(--mono)" }).children("Équilibre + rente 7–10 %/an"),
+        h.svgText.attrs({ x: "754", y: "106", "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--sans)" }).children("Le crédit baisse & le billet tient")
+      ),
+
+      // Cadre bas : Boucle de rupture (rouge)
+      h.rect.attrs({
+        x: "10",
+        y: "152",
+        width: "900",
+        height: "126",
+        rx: "6",
+        fill: "rgba(229, 83, 66, 0.08)",
+        stroke: "rgba(229, 83, 66, 0.42)"
+      }),
+      h.svgText
+        .attrs({
+          x: "26",
+          y: "174",
+          fill: C.redBright,
+          "font-size": "11",
+          "font-weight": "700",
+          "font-family": "var(--sans)"
+        })
+        .children("BOUCLE 2 · LA RUPTURE (LAW 1720 · CAISSE D'ESCOMPTE 1783 · BANQUE DE FRANCE SEPT. 1805 & 1814)"),
+
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-017")).children(
+        h.rect.attrs({ x: "26", y: "188", width: "225", height: "74", rx: "5", fill: C.surface2, stroke: C.red }),
+        h.svgText.attrs({ x: "138", y: "210", "text-anchor": "middle", fill: C.ink, "font-size": "12", "font-weight": "700", "font-family": "var(--sans)" }).children("1. Papier d'État illiquide"),
+        h.svgText.attrs({ x: "138", y: "228", "text-anchor": "middle", fill: C.redBright, "font-size": "11", "font-family": "var(--mono)" }).children("80 M / 97 M en déc. 1805"),
+        h.svgText.attrs({ x: "138", y: "246", "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--sans)" }).children("Pris à 6 % (invendable à 12 %)")
+      ),
+      h.svgText.attrs({ x: "273", y: "228", "text-anchor": "middle", fill: C.redBright, "font-size": "18", "font-weight": "700" }).children("→"),
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-017")).children(
+        h.rect.attrs({ x: "295", y: "188", width: "275", height: "74", rx: "5", fill: C.surface2, stroke: C.red }),
+        h.svgText.attrs({ x: "432", y: "210", "text-anchor": "middle", fill: C.ink, "font-size": "12", "font-weight": "700", "font-family": "var(--sans)" }).children("2. Les caves se vident : levier 66×"),
+        h.svgText.attrs({ x: "432", y: "228", "text-anchor": "middle", fill: C.redBright, "font-size": "11", "font-family": "var(--mono)" }).children("79 M billets / 1,2 M métal"),
+        h.svgText.attrs({ x: "432", y: "246", "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--sans)" }).children("23 sept. 1805 (lettre Perregaux)")
+      ),
+      h.svgText.attrs({ x: "592", y: "228", "text-anchor": "middle", fill: C.redBright, "font-size": "18", "font-weight": "700" }).children("→"),
+      h.g.class("svg-year-group").on("click", onOpenSource("POL-002")).children(
+        h.rect.attrs({ x: "614", y: "188", width: "280", height: "74", rx: "5", fill: C.surface2, stroke: C.red }),
+        h.svgText.attrs({ x: "754", y: "210", "text-anchor": "middle", fill: C.ink, "font-size": "12", "font-weight": "700", "font-family": "var(--sans)" }).children("3. Bank run, rationnement & tutelle"),
+        h.svgText.attrs({ x: "754", y: "228", "text-anchor": "middle", fill: C.redBright, "font-size": "11", "font-family": "var(--mono)" }).children("Billet -8 % · Faillite Récamier"),
+        h.svgText.attrs({ x: "754", y: "246", "text-anchor": "middle", fill: C.muted, "font-size": "10", "font-family": "var(--sans)" }).children("Fouché : tous courent aux écus")
+      )
+    )
+}
+
 /**
  * Graphique 1 : Escomptes commerciaux vs Avances au Trésor (1800-1815)
- * Barres groupées + courbe du ratio Trésor/Escomptes + zones annotées.
  */
 export const ConstraintSvgChart = <M>(
   h: Html.H<M>,
@@ -24,7 +147,7 @@ export const ConstraintSvgChart = <M>(
   onSelect: (yearLabel: string) => M
 ): View.Content<M, never> => {
   const W = 940
-  const H = 330
+  const H = 335
   const padL = 56
   const padR = 54
   const padT = 32
@@ -55,20 +178,19 @@ export const ConstraintSvgChart = <M>(
       "aria-label": "Escomptes commerciaux et avances au Trésor de 1800 à 1815"
     })
     .children(
-      // Zones de crise ombrées
       h.rect.attrs({
         x: fmt(crisis1805X),
         y: String(padT),
         width: fmt(step * 2),
         height: String(plotH),
-        fill: "rgba(140, 58, 43, 0.07)"
+        fill: C.redSoft
       }),
       h.svgText
         .attrs({
           x: fmt(crisis1805X + step),
-          y: String(padT + 13),
+          y: String(padT + 14),
           "text-anchor": "middle",
-          fill: "#8c3a2b",
+          fill: C.redBright,
           "font-size": "10",
           "font-weight": "700",
           "font-family": "var(--sans)"
@@ -79,21 +201,20 @@ export const ConstraintSvgChart = <M>(
         y: String(padT),
         width: fmt(step * 2),
         height: String(plotH),
-        fill: "rgba(140, 58, 43, 0.07)"
+        fill: C.redSoft
       }),
       h.svgText
         .attrs({
           x: fmt(crisis1814X + step),
-          y: String(padT + 13),
+          y: String(padT + 14),
           "text-anchor": "middle",
-          fill: "#8c3a2b",
+          fill: C.redBright,
           "font-size": "10",
           "font-weight": "700",
           "font-family": "var(--sans)"
         })
-        .children("Guerre & Invasion (317 % en 1814)"),
+        .children("Guerre & Invasion (317 %)"),
 
-      // Grille horizontale + graduations gauche (M F)
       ...gridTicks.flatMap((tick) => {
         const y = yOf(tick)
         return [
@@ -102,7 +223,7 @@ export const ConstraintSvgChart = <M>(
             x2: String(W - padR),
             y1: fmt(y),
             y2: fmt(y),
-            stroke: tick === 0 ? "#bdb09a" : "#e3dacb",
+            stroke: tick === 0 ? C.axis : C.grid,
             "stroke-width": tick === 0 ? "1.2" : "1"
           }),
           h.svgText
@@ -110,7 +231,7 @@ export const ConstraintSvgChart = <M>(
               x: String(padL - 8),
               y: fmt(y + 3.5),
               "text-anchor": "end",
-              fill: "#675f53",
+              fill: C.muted,
               "font-size": "10",
               "font-family": "var(--mono)"
             })
@@ -118,21 +239,19 @@ export const ConstraintSvgChart = <M>(
         ]
       }),
 
-      // Axe droit (%)
       ...[0, 25, 50, 75, 100].map((pct) =>
         h.svgText
           .attrs({
             x: String(W - padR + 8),
             y: fmt(yRatio(pct) + 3.5),
             "text-anchor": "start",
-            fill: "#8a6932",
+            fill: C.gold,
             "font-size": "10",
             "font-family": "var(--mono)"
           })
           .children(pct === 100 ? "100%+" : `${pct}%`)
       ),
 
-      // Barres par année (cliquables)
       ...series.map((pt, i) => {
         const x0 = padL + i * step
         const barW = Math.max(8, step * 0.34)
@@ -143,10 +262,10 @@ export const ConstraintSvgChart = <M>(
         const isSel = pt.yearLabel === selectedYear
         const gradeColor =
           pt.grade === "primaire_lu"
-            ? "#2c5e3b"
+            ? C.green
             : pt.grade === "mixte"
-              ? "#3d5260"
-              : "#9a7b4f"
+              ? C.blue
+              : C.gold
 
         return h.g
           .class("svg-year-group", isSel && "is-selected")
@@ -158,8 +277,8 @@ export const ConstraintSvgChart = <M>(
               width: fmt(step - 4),
               height: String(plotH + 34),
               rx: "4",
-              fill: isSel ? "rgba(140, 58, 43, 0.11)" : "transparent",
-              stroke: isSel ? "#8c3a2b" : "transparent",
+              fill: isSel ? "rgba(229, 83, 66, 0.16)" : "transparent",
+              stroke: isSel ? C.red : "transparent",
               "stroke-width": isSel ? "1.2" : "0"
             }),
             h.rect.attrs({
@@ -168,8 +287,8 @@ export const ConstraintSvgChart = <M>(
               width: fmt(barW),
               height: fmt(Math.max(2, padT + plotH - commY)),
               rx: "2",
-              fill: "#3d5260",
-              opacity: isSel ? "1" : "0.86"
+              fill: C.blue,
+              opacity: isSel ? "1" : "0.85"
             }),
             h.rect.attrs({
               x: fmt(treasX),
@@ -177,15 +296,15 @@ export const ConstraintSvgChart = <M>(
               width: fmt(barW),
               height: fmt(Math.max(2, padT + plotH - treasY)),
               rx: "2",
-              fill: "#8c3a2b",
-              opacity: isSel ? "1" : "0.9"
+              fill: C.red,
+              opacity: isSel ? "1" : "0.92"
             }),
             h.svgText
               .attrs({
                 x: fmt(x0 + step / 2),
                 y: String(padT + plotH + 17),
                 "text-anchor": "middle",
-                fill: isSel ? "#6d2a1e" : "#39332b",
+                fill: isSel ? C.ink : C.soft,
                 "font-size": "10.5",
                 "font-weight": isSel ? "700" : "500",
                 "font-family": "var(--mono)"
@@ -200,12 +319,11 @@ export const ConstraintSvgChart = <M>(
           )
       }),
 
-      // Courbe du ratio Trésor / Escomptes
       h.polyline.attrs({
         points: ratioPoints,
         fill: "none",
-        stroke: "#9a7b4f",
-        "stroke-width": "2.2",
+        stroke: C.gold,
+        "stroke-width": "2.3",
         "stroke-linejoin": "round",
         "pointer-events": "none"
       }),
@@ -217,18 +335,18 @@ export const ConstraintSvgChart = <M>(
           h.circle.attrs({
             cx: fmt(cx),
             cy: fmt(cy),
-            r: isSel ? "5" : "3.4",
-            fill: pt.ratioPct > 100 ? "#8c3a2b" : "#fcf9f3",
-            stroke: pt.ratioPct > 100 ? "#8c3a2b" : "#9a7b4f",
+            r: isSel ? "5" : "3.5",
+            fill: pt.ratioPct > 100 ? C.red : C.surface,
+            stroke: pt.ratioPct > 100 ? C.redBright : C.gold,
             "stroke-width": "2"
           }),
           (pt.ratioPct >= 40 || isSel) &&
             h.svgText
               .attrs({
                 x: fmt(cx),
-                y: fmt(cy - 8),
+                y: fmt(cy - 9),
                 "text-anchor": "middle",
-                fill: pt.ratioPct > 100 ? "#8c3a2b" : "#6d4f1d",
+                fill: pt.ratioPct > 100 ? C.redBright : C.gold,
                 "font-size": "9.5",
                 "font-weight": "700",
                 "font-family": "var(--mono)"
@@ -267,7 +385,6 @@ export const DividendSvgChart = <M>(
     series.map((pt, i) => `L ${fmt(xOf(i))} ${fmt(yOf(pt.dividendAnnualizedPct))}`).join(" ") +
     ` L ${fmt(xOf(series.length - 1))} ${fmt(yOf(0))} Z`
 
-  // Bande de référence rente 5 % consolidés (5,35 % pic 1807 à 7,0 % en 1813)
   const renteTop = yOf(7.0)
   const renteBot = yOf(5.35)
   const floor6Y = yOf(6.0)
@@ -282,33 +399,31 @@ export const DividendSvgChart = <M>(
     .children(
       h.defs.children(
         h.linearGradient
-          .attrs({ id: "divGrad", x1: "0", y1: "0", x2: "0", y2: "1" })
+          .attrs({ id: "divGradDark", x1: "0", y1: "0", x2: "0", y2: "1" })
           .children(
-            h.stop.attrs({ offset: "0%", "stop-color": "#9a7b4f", "stop-opacity": "0.32" }),
-            h.stop.attrs({ offset: "100%", "stop-color": "#9a7b4f", "stop-opacity": "0.03" })
+            h.stop.attrs({ offset: "0%", "stop-color": C.gold, "stop-opacity": "0.35" }),
+            h.stop.attrs({ offset: "100%", "stop-color": C.gold, "stop-opacity": "0.02" })
           )
       ),
-      // Bande Rente 5 % (1807-1813)
       h.rect.attrs({
         x: String(padL),
         y: fmt(renteTop),
         width: String(plotW),
         height: fmt(renteBot - renteTop),
-        fill: "rgba(61, 82, 96, 0.11)"
+        fill: C.blueSoft
       }),
       h.svgText
         .attrs({
           x: String(W - padR - 6),
           y: fmt(renteTop + 12),
           "text-anchor": "end",
-          fill: "#3d5260",
+          fill: C.blue,
           "font-size": "9.5",
           "font-weight": "600",
           "font-family": "var(--sans)"
         })
         .children("Rente 5 % consolidés (5,35–7,0 % en 1807–1813)"),
 
-      // Grille
       ...[0, 3, 6, 9, 12].flatMap((t) => {
         const y = yOf(t)
         return [
@@ -317,7 +432,7 @@ export const DividendSvgChart = <M>(
             x2: String(W - padR),
             y1: fmt(y),
             y2: fmt(y),
-            stroke: t === 0 ? "#bdb09a" : "#e5dccd",
+            stroke: t === 0 ? C.axis : C.grid,
             "stroke-width": "1"
           }),
           h.svgText
@@ -325,7 +440,7 @@ export const DividendSvgChart = <M>(
               x: String(padL - 8),
               y: fmt(y + 3.5),
               "text-anchor": "end",
-              fill: "#675f53",
+              fill: C.muted,
               "font-size": "10",
               "font-family": "var(--mono)"
             })
@@ -333,38 +448,35 @@ export const DividendSvgChart = <M>(
         ]
       }),
 
-      // Ligne plancher 6 % garanti (art. 21 décret 1808)
       h.line.attrs({
         x1: String(padL),
         x2: String(W - padR),
         y1: fmt(floor6Y),
         y2: fmt(floor6Y),
-        stroke: "#8c3a2b",
-        "stroke-width": "1.5",
+        stroke: C.red,
+        "stroke-width": "1.6",
         "stroke-dasharray": "5 4"
       }),
       h.svgText
         .attrs({
           x: String(padL + 6),
           y: fmt(floor6Y - 5),
-          fill: "#8c3a2b",
+          fill: C.redBright,
           "font-size": "9.5",
           "font-weight": "700",
           "font-family": "var(--sans)"
         })
         .children("Plancher statutaire garanti 6 % (décret 1808, art. 21)"),
 
-      // Aire + courbe
-      h.path.attrs({ d: areaPath, fill: "url(#divGrad)" }),
+      h.path.attrs({ d: areaPath, fill: "url(#divGradDark)" }),
       h.polyline.attrs({
         points: lineCoords.join(" "),
         fill: "none",
-        stroke: "#8a6932",
+        stroke: C.gold,
         "stroke-width": "2.6",
         "stroke-linejoin": "round"
       }),
 
-      // Points cliquables
       ...series.map((pt, i) => {
         const cx = xOf(i)
         const cy = yOf(pt.dividendAnnualizedPct)
@@ -378,15 +490,15 @@ export const DividendSvgChart = <M>(
               y: String(padT),
               width: fmt(step - 4),
               height: String(plotH + 26),
-              fill: isSel ? "rgba(138, 105, 50, 0.1)" : "transparent",
+              fill: isSel ? C.goldSoft : "transparent",
               rx: "4"
             }),
             h.circle.attrs({
               cx: fmt(cx),
               cy: fmt(cy),
               r: isSel ? "6" : "4",
-              fill: isSel ? "#8c3a2b" : "#fcf9f3",
-              stroke: isSel ? "#8c3a2b" : "#8a6932",
+              fill: isSel ? C.red : C.surface,
+              stroke: isSel ? C.redBright : C.gold,
               "stroke-width": "2.2"
             }),
             h.svgText
@@ -394,9 +506,9 @@ export const DividendSvgChart = <M>(
                 x: fmt(cx),
                 y: fmt(cy - 9),
                 "text-anchor": "middle",
-                fill: isSel ? "#6d2a1e" : "#5a4319",
+                fill: isSel ? C.redBright : C.gold,
                 "font-size": "9.5",
-                "font-weight": isSel ? "700" : "600",
+                "font-weight": "700",
                 "font-family": "var(--mono)"
               })
               .children(`${pt.dividendAnnualizedPct.toFixed(1)}%`),
@@ -405,7 +517,7 @@ export const DividendSvgChart = <M>(
                 x: fmt(cx),
                 y: String(padT + plotH + 18),
                 "text-anchor": "middle",
-                fill: isSel ? "#6d2a1e" : "#39332b",
+                fill: isSel ? C.ink : C.soft,
                 "font-size": "10",
                 "font-weight": isSel ? "700" : "500",
                 "font-family": "var(--mono)"
@@ -454,7 +566,7 @@ export const SpecieRangeSvgChart = <M>(
             x2: String(W - padR),
             y1: fmt(y),
             y2: fmt(y),
-            stroke: t === 0 ? "#bdb09a" : "#e5dccd",
+            stroke: t === 0 ? C.axis : C.grid,
             "stroke-width": "1"
           }),
           h.svgText
@@ -462,7 +574,7 @@ export const SpecieRangeSvgChart = <M>(
               x: String(padL - 8),
               y: fmt(y + 3.5),
               "text-anchor": "end",
-              fill: "#675f53",
+              fill: C.muted,
               "font-size": "10",
               "font-family": "var(--mono)"
             })
@@ -485,29 +597,24 @@ export const SpecieRangeSvgChart = <M>(
               width: fmt(step - 4),
               height: String(plotH + 26),
               rx: "4",
-              fill: isSel ? "rgba(61, 82, 96, 0.1)" : "transparent"
+              fill: isSel ? C.blueSoft : "transparent"
             }),
             h.line.attrs({
               x1: fmt(cx),
               x2: fmt(cx),
               y1: fmt(yMax),
               y2: fmt(yMin),
-              stroke: danger ? "#8c3a2b" : "#3d5260",
+              stroke: danger ? C.red : C.blue,
               "stroke-width": "3.5",
               "stroke-linecap": "round"
             }),
-            h.circle.attrs({
-              cx: fmt(cx),
-              cy: fmt(yMax),
-              r: "4",
-              fill: "#2c5e3b"
-            }),
+            h.circle.attrs({ cx: fmt(cx), cy: fmt(yMax), r: "4.2", fill: C.green }),
             h.circle.attrs({
               cx: fmt(cx),
               cy: fmt(yMin),
-              r: danger ? "5" : "4",
-              fill: danger ? "#8c3a2b" : "#fcf9f3",
-              stroke: danger ? "#8c3a2b" : "#3d5260",
+              r: danger ? "5.2" : "4",
+              fill: danger ? C.red : C.surface,
+              stroke: danger ? C.redBright : C.blue,
               "stroke-width": "2"
             }),
             danger &&
@@ -516,8 +623,8 @@ export const SpecieRangeSvgChart = <M>(
                   x: fmt(cx),
                   y: fmt(yMin - 9),
                   "text-anchor": "middle",
-                  fill: "#8c3a2b",
-                  "font-size": "9",
+                  fill: C.redBright,
+                  "font-size": "9.5",
                   "font-weight": "700",
                   "font-family": "var(--mono)"
                 })
@@ -527,7 +634,7 @@ export const SpecieRangeSvgChart = <M>(
                 x: fmt(cx),
                 y: String(padT + plotH + 18),
                 "text-anchor": "middle",
-                fill: isSel ? "#6d2a1e" : "#39332b",
+                fill: isSel ? C.ink : C.soft,
                 "font-size": "10",
                 "font-weight": isSel ? "700" : "500",
                 "font-family": "var(--mono)"
@@ -539,7 +646,7 @@ export const SpecieRangeSvgChart = <M>(
 }
 
 /**
- * Graphique 4 : Fortunes documentées vs Krachs & débets (barres horizontales SVG)
+ * Graphique 4 : Fortunes documentées vs Krachs & débets
  */
 export const FortunesSvgChart = <M>(
   h: Html.H<M>,
@@ -549,11 +656,10 @@ export const FortunesSvgChart = <M>(
   const W = 900
   const rowH = 34
   const padL = 195
-  const padR = 230
+  const padR = 260
   const padT = 26
   const H = padT + profiles.length * rowH + 16
   const barMaxW = W - padL - padR
-  // Échelle racine carrée (clairement indiquée) pour rendre lisible 0,8 M à côté de 141 M
   const scaleW = (m: number): number =>
     Math.max(8, (Math.sqrt(m) / Math.sqrt(145)) * barMaxW)
 
@@ -569,21 +675,21 @@ export const FortunesSvgChart = <M>(
         .attrs({
           x: String(padL),
           y: "14",
-          fill: "#675f53",
+          fill: C.muted,
           "font-size": "10",
           "font-style": "italic",
           "font-family": "var(--sans)"
         })
-        .children("Échelle proportionnelle en √(M F) pour comparer fortunes (vert/or) et krachs/débets (rouge) sur un même axe"),
+        .children("Échelle √(M F) : fortunes accumulées (émeraude/laiton) face aux krachs & débets (vermillon)"),
       ...profiles.map((p, i) => {
         const y = padT + i * rowH
         const w = scaleW(p.amountM)
         const fill =
           p.amountKind === "passif"
-            ? "#8c3a2b"
+            ? C.red
             : p.amountKind === "fortune"
-              ? "#2c5e3b"
-              : "#9a7b4f"
+              ? C.green
+              : C.gold
         const firstSrc = p.sourceIds[0] ?? "CAP-001"
         return h.g
           .class("svg-year-group")
@@ -594,7 +700,7 @@ export const FortunesSvgChart = <M>(
                 x: String(padL - 10),
                 y: fmt(y + 18),
                 "text-anchor": "end",
-                fill: "#1a1714",
+                fill: C.ink,
                 "font-size": "11.5",
                 "font-weight": "700",
                 "font-family": "var(--sans)"
@@ -612,8 +718,8 @@ export const FortunesSvgChart = <M>(
               .attrs({
                 x: fmt(padL + w + 8),
                 y: fmt(y + 18),
-                fill: fill === "#8c3a2b" ? "#6d2a1e" : "#39332b",
-                "font-size": "10.5",
+                fill: fill === C.red ? C.redBright : C.soft,
+                "font-size": "10.2",
                 "font-weight": "600",
                 "font-family": "var(--mono)"
               })
@@ -637,6 +743,14 @@ export const LrAuditDonutSvg = <M>(
   const circ = 2 * Math.PI * r
   let offset = 0
 
+  const darkPalette: Readonly<Record<string, string>> = {
+    police: C.red,
+    abf_ok: C.green,
+    abf_inc: C.gold,
+    sec: C.blue,
+    other: "#6c788c"
+  }
+
   return h.svg
     .class("syc-donut")
     .attrs({
@@ -652,7 +766,7 @@ export const LrAuditDonutSvg = <M>(
           cy: String(cy),
           r: String(r),
           fill: "none",
-          stroke: sl.color,
+          stroke: darkPalette[sl.id] ?? sl.color,
           "stroke-width": "30",
           "stroke-dasharray": `${fmt(seg)} ${fmt(circ - seg)}`,
           "stroke-dashoffset": fmt(-offset),
@@ -666,7 +780,7 @@ export const LrAuditDonutSvg = <M>(
           x: String(cx),
           y: String(cy - 4),
           "text-anchor": "middle",
-          fill: "#1a1714",
+          fill: C.ink,
           "font-size": "28",
           "font-weight": "700",
           "font-family": "var(--mono)"
@@ -677,7 +791,7 @@ export const LrAuditDonutSvg = <M>(
           x: String(cx),
           y: String(cy + 16),
           "text-anchor": "middle",
-          fill: "#675f53",
+          fill: C.muted,
           "font-size": "11",
           "font-family": "var(--sans)"
         })
@@ -693,10 +807,9 @@ export const CapitalOrigin1800Svg = <M>(
   onOpenSource: (sourceId: string) => M
 ): View.Content<M, never> => {
   const W = 880
-  const H = 168
+  const H = 170
   const barX = 210
-  const barW = 540
-  // 30 M = 100 % de barW ; 7,59 M = 25,3 % ; dont 5,0 M État (16,67 %) et 2,59 M privés (8,63 %)
+  const barW = 560
   const stateW = (5.0 / 30) * barW
   const privW = (2.59 / 30) * barW
   const unsubW = barW - stateW - privW
@@ -709,84 +822,61 @@ export const CapitalOrigin1800Svg = <M>(
       "aria-label": "Répartition réelle du capital de la Banque de France en 1800 (An VIII)"
     })
     .children(
-      // Ligne 1 : Capital affiché vs libéré (sur 30 M)
       h.svgText
         .attrs({
           x: String(barX - 12),
           y: "36",
           "text-anchor": "end",
-          fill: "#1a1714",
+          fill: C.ink,
           "font-size": "11.5",
           "font-weight": "700",
           "font-family": "var(--sans)"
         })
         .children("Capital statutaire (30 M F)"),
       h.g.class("svg-year-group").on("click", onOpenSource("BF-001")).children(
-        h.rect.attrs({
-          x: String(barX),
-          y: "18",
-          width: fmt(stateW),
-          height: "28",
-          rx: "3",
-          fill: "#8c3a2b"
-        }),
-        h.rect.attrs({
-          x: fmt(barX + stateW + 2),
-          y: "18",
-          width: fmt(privW),
-          height: "28",
-          rx: "3",
-          fill: "#2c5e3b"
-        }),
+        h.rect.attrs({ x: String(barX), y: "18", width: fmt(stateW), height: "28", rx: "3", fill: C.red }),
+        h.rect.attrs({ x: fmt(barX + stateW + 2), y: "18", width: fmt(privW), height: "28", rx: "3", fill: C.green }),
         h.rect.attrs({
           x: fmt(barX + stateW + privW + 4),
           y: "18",
           width: fmt(unsubW - 4),
           height: "28",
           rx: "3",
-          fill: "#eae2d2",
-          stroke: "#bdb09a",
+          fill: C.surface2,
+          stroke: C.axis,
           "stroke-dasharray": "4 3"
         }),
         h.svgText
           .attrs({
-            x: fmt(barX + stateW + privW + (unsubW / 2)),
+            x: fmt(barX + stateW + privW + unsubW / 2),
             y: "36",
             "text-anchor": "middle",
-            fill: "#675f53",
+            fill: C.muted,
             "font-size": "10.5",
             "font-family": "var(--sans)"
           })
           .children("22,41 M F non encore placés en An VIII (2 ans et demi pour y parvenir)")
       ),
 
-      // Ligne 2 : Zoom sur les 7 590 actions réellement libérées (100 % = 7,59 M)
       h.svgText
         .attrs({
           x: String(barX - 12),
           y: "102",
           "text-anchor": "end",
-          fill: "#1a1714",
+          fill: C.ink,
           "font-size": "11.5",
           "font-weight": "700",
           "font-family": "var(--sans)"
         })
         .children("Actions libérées An VIII (7,59 M)"),
       h.g.class("svg-year-group").on("click", onOpenSource("BF-001")).children(
-        h.rect.attrs({
-          x: String(barX),
-          y: "82",
-          width: fmt((5.0 / 7.59) * barW),
-          height: "32",
-          rx: "3",
-          fill: "#8c3a2b"
-        }),
+        h.rect.attrs({ x: String(barX), y: "82", width: fmt((5.0 / 7.59) * barW), height: "32", rx: "3", fill: C.red }),
         h.svgText
           .attrs({
             x: fmt(barX + ((5.0 / 7.59) * barW) / 2),
             y: "102",
             "text-anchor": "middle",
-            fill: "#fcf9f3",
+            fill: "#ffffff",
             "font-size": "11",
             "font-weight": "700",
             "font-family": "var(--mono)"
@@ -798,14 +888,14 @@ export const CapitalOrigin1800Svg = <M>(
           width: fmt((2.59 / 7.59) * barW - 3),
           height: "32",
           rx: "3",
-          fill: "#2c5e3b"
+          fill: C.green
         }),
         h.svgText
           .attrs({
             x: fmt(barX + (5.0 / 7.59) * barW + ((2.59 / 7.59) * barW) / 2),
             y: "102",
             "text-anchor": "middle",
-            fill: "#fcf9f3",
+            fill: "#0b1510",
             "font-size": "10.5",
             "font-weight": "700",
             "font-family": "var(--mono)"
@@ -813,35 +903,17 @@ export const CapitalOrigin1800Svg = <M>(
           .children("Privés : 2 590 · 34,1 %")
       ),
 
-      // Note de pied
       h.svgText
-        .attrs({
-          x: String(barX),
-          y: "142",
-          fill: "#39332b",
-          "font-size": "10.5",
-          "font-family": "var(--sans)"
-        })
-        .children(
-          "+ 5 M F supplémentaires de cautionnements en compte courant public (art. 2) + fusion de la Caisse des comptes courants (24,56 M d'actifs)."
-        ),
+        .attrs({ x: String(barX), y: "142", fill: C.soft, "font-size": "10.5", "font-family": "var(--sans)" })
+        .children("+ 5 M F de cautionnements en compte courant public (art. 2) + fusion de la Caisse des comptes courants (24,56 M d'actifs)."),
       h.svgText
-        .attrs({
-          x: String(barX),
-          y: "158",
-          fill: "#675f53",
-          "font-size": "10",
-          "font-style": "italic",
-          "font-family": "var(--sans)"
-        })
-        .children(
-          "Dès 1802, la Caisse d'amortissement revend ses 5 000 actions avec bénéfice à un groupe de banquiers privés (Plessis 2000)."
-        )
+        .attrs({ x: String(barX), y: "158", fill: C.muted, "font-size": "10", "font-style": "italic", "font-family": "var(--sans)" })
+        .children("Dès 1802, la Caisse d'amortissement revend ses 5 000 actions avec bénéfice à un groupe de banquiers privés (Plessis 2000).")
     )
 }
 
 /**
- * Graphique 7 : « Argent gratuit » vs Contrainte métallique — Levier Billets max / Encaisse min (1800-1815)
+ * Graphique 7 : « Argent gratuit » vs Contrainte métallique — Levier Billets max / Encaisse min
  */
 export const MoneyLeverageSvgChart = <M>(
   h: Html.H<M>,
@@ -859,7 +931,6 @@ export const MoneyLeverageSvgChart = <M>(
   const plotH = H - padT - padB
   const step = plotW / series.length
   const maxLev = 85
-  // Échelle racine carrée pour rendre lisible 2× à côté de 66× / 80×
   const yOf = (lev: number): number =>
     padT + plotH - (Math.sqrt(Math.min(lev, maxLev)) / Math.sqrt(maxLev)) * plotH
 
@@ -873,20 +944,19 @@ export const MoneyLeverageSvgChart = <M>(
       "aria-label": "Ratio billets en circulation sur encaisse métallique minimale (1800-1815)"
     })
     .children(
-      // Seuil de tension (> 10× billets par franc de métal)
       h.rect.attrs({
         x: String(padL),
         y: String(padT),
         width: String(plotW),
         height: fmt(yOf(10) - padT),
-        fill: "rgba(140, 58, 43, 0.06)"
+        fill: C.redSoft
       }),
       h.svgText
         .attrs({
           x: String(W - padR - 6),
           y: fmt(padT + 13),
           "text-anchor": "end",
-          fill: "#8c3a2b",
+          fill: C.redBright,
           "font-size": "9.5",
           "font-weight": "700",
           "font-family": "var(--sans)"
@@ -901,7 +971,7 @@ export const MoneyLeverageSvgChart = <M>(
             x2: String(W - padR),
             y1: fmt(y),
             y2: fmt(y),
-            stroke: t === 10 ? "#8c3a2b" : "#e3dacb",
+            stroke: t === 10 ? C.red : C.grid,
             "stroke-dasharray": t === 10 ? "4 3" : "none",
             "stroke-width": "1"
           }),
@@ -910,7 +980,7 @@ export const MoneyLeverageSvgChart = <M>(
               x: String(padL - 8),
               y: fmt(y + 3.5),
               "text-anchor": "end",
-              fill: t === 10 ? "#8c3a2b" : "#675f53",
+              fill: t === 10 ? C.redBright : C.muted,
               "font-size": "10",
               "font-family": "var(--mono)"
             })
@@ -936,7 +1006,7 @@ export const MoneyLeverageSvgChart = <M>(
               width: fmt(step - 4),
               height: String(plotH + 26),
               rx: "4",
-              fill: isSel ? "rgba(140, 58, 43, 0.1)" : "transparent"
+              fill: isSel ? C.redSoft : "transparent"
             }),
             h.rect.attrs({
               x: fmt(bx),
@@ -944,15 +1014,15 @@ export const MoneyLeverageSvgChart = <M>(
               width: fmt(barW),
               height: fmt(Math.max(3, padT + plotH - by)),
               rx: "2.5",
-              fill: rupture ? "#8c3a2b" : "#2c5e3b",
-              opacity: isSel ? "1" : "0.88"
+              fill: rupture ? C.red : C.green,
+              opacity: isSel ? "1" : "0.9"
             }),
             h.svgText
               .attrs({
                 x: fmt(x0 + step / 2),
                 y: fmt(by - 5),
                 "text-anchor": "middle",
-                fill: rupture ? "#6d2a1e" : "#2c5e3b",
+                fill: rupture ? C.redBright : C.green,
                 "font-size": "9.5",
                 "font-weight": "700",
                 "font-family": "var(--mono)"
@@ -963,7 +1033,7 @@ export const MoneyLeverageSvgChart = <M>(
                 x: fmt(x0 + step / 2),
                 y: String(padT + plotH + 18),
                 "text-anchor": "middle",
-                fill: isSel ? "#6d2a1e" : "#39332b",
+                fill: isSel ? C.ink : C.soft,
                 "font-size": "10",
                 "font-weight": isSel ? "700" : "500",
                 "font-family": "var(--mono)"

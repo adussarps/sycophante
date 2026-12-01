@@ -542,9 +542,77 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "localise",
     url: "https://gallica.bnf.fr/ark:/12148/bpt6k39650z",
     summary:
-      "Point de vue du ministère du Trésor sur les Négociants réunis, la crise de 1805–1806, la réforme d'avril 1806 et la Caisse de service.",
+      "Point de vue du ministère du Trésor sur les Négociants réunis, la crise de 1805–1806, le conseil des Tuileries du 27 janvier 1806 et la réforme d'avril 1806.",
     limits: "Source partisane rédigée a posteriori : à croiser avec les PV.",
     excerpts: []
+  },
+  {
+    id: "BF-024",
+    title: "Gabriel Ramon — Law, la Caisse d'Escompte (1776–1793) et les premières banqueroutes",
+    cote: "Histoire de la Banque de France, Grasset, 1929, f36 (chap. I) / Gallica bpt6k10021998",
+    depot: "BnF Gallica",
+    date: "1929 (couvrant 1716–1800)",
+    period: "1800-1815",
+    nature: "Historiographie institutionnelle (généalogie du levier bancaire)",
+    layer: "interpretation",
+    status: "lu",
+    url: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f36.item",
+    summary:
+      "Rattache la naissance de la Banque de France à un siècle d'essais capitalistes sur le levier monétaire : John Law (1716–1720), la Caisse d'Escompte (1776–1793 : 40 M de billets en 1783, panique dès 6 M promis au Trésor, 265 M prêtés à l'État avant liquidation) et les assignats.",
+    limits: "Récit d'époque favorable à la Banque : excellent sur la généalogie technique du crédit, à recouper avec les travaux récents (Bergeron, Rouanet) sur la liquidation des concurrents.",
+    excerpts: [
+      {
+        label: "La leçon de la Caisse d'Escompte (1776–1783)",
+        locator: "Ramon 1929, chap. I (bpt6k10021998/f36)",
+        text: "La circulation de ces billets [Caisse d'Escompte] augmenta rapidement, passant de 1 000 000 de livres en janvier 1778 à plus de 40 000 000 en 1783. […] Cependant, au mois d'août 1783, la simple promesse d'une avance de 6 000 000 de livres au Trésor provoqua une panique qui obligea la Caisse à suspendre le remboursement de ses billets. [Sur toute son existence], la Caisse a prêté au Gouvernement 265 000 000 effectifs."
+      }
+    ]
+  },
+  {
+    id: "ARC-001",
+    title: "Cartographie des 24 fonds privés, politiques et étrangers (hors-PV)",
+    cote: "ANMT 57 AQ (Mallet) · 164 AQ (Ouvrard) · AN 61 AQ (Greffulhe) · 132 AP (Mollien) · BL Add MS 45691 · BPUN MS 1192 · Baring NP/1/A3 · Amsterdam 735",
+    depot: "ANMT / AN / British Library / Baring Archive / Stadsarchief Amsterdam / BPUN Neuchâtel",
+    date: "1714–1936",
+    period: "1800-1815",
+    nature: "Instrument de recherche vérifié (24 fonds sur inventaires officiels)",
+    layer: "trace",
+    status: "localise",
+    url: "https://baring.access.preservica.com/index.php?name=SO_405599f7-2d55-4d38-a760-03c4aa7d9781",
+    secondaryUrl: "https://fbtee.westernsydney.edu.au/stn/interface/browse.php?id=cl1684&t=client",
+    summary:
+      "Permet de contourner le filtre des PV et la destruction des papiers Perregaux : 327 lettres originales de Perregaux à Neuchâtel, correspondances anglaises (BL Add MS 45691 & Auckland), archives Hope & Co. (185 m.l. à Amsterdam) et Baring Archive numérisé sur les piastres mexicaines, fonds Mallet (57 AQ) et Ouvrard (164 AQ).",
+    limits: "Fonds localisés sur inventaires officiels ; hormis Crewe MS/11/f.15 (lu), les cartons restent à dépouiller sur place ou sur visionneuse Baring.",
+    excerpts: [
+      {
+        label: "La règle du miroir épistolaire",
+        locator: "Analyse 09 — Volet A",
+        text: "Quand un banquier parisien détruit ses papiers (Perregaux avant 1808), ses lettres envoyées survivent chez ses correspondants : 327 lettres à la BPUN Neuchâtel (MS 1192), lettres à Carmarthen et Auckland à la British Library (Add MS 28060, 54224, 45691), dossier 460PAAP/48 numérisé aux Archives diplomatiques, et lettres Hope–Baring–Ouvrard à Amsterdam (Toegang 735) et Londres (Baring NP/1/A3/18)."
+      }
+    ]
+  },
+  {
+    id: "ARC-002",
+    title: "Formation du monopole par la force : fermeture du 27 déc. 1802 & rapports de police (AN F/7/3831)",
+    cote: "AN AF/IV/1070 · AN F/7/3831 & F/7/3703 · ABF 1069200401/233 · Loi du 14 avril 1803 art. 30–31",
+    depot: "Archives nationales / SPAHI (synthèse Bergeron 1978, Jacoud 1996, Rouanet 2019)",
+    date: "1797–1803 (et pétition 1814)",
+    period: "1800-1815",
+    nature: "Dossier sur la liquidation des banques concurrentes & les perdants",
+    layer: "interpretation",
+    status: "localise",
+    url: "https://louisrouanet.com/wp-content/uploads/2021/04/Rouanet2019_Article_TheInterestGroupOriginsOfTheBa.pdf",
+    secondaryUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k9600392j",
+    summary:
+      "Documente comment la Caisse d'escompte du commerce (596 actionnaires, 153 M d'escomptes en an IX, papier à 2 signatures pour les marchands moyens) est bloquée en juil. 1802, prise d'assaut par un raid de billets, fermée par la troupe le 27 déc. 1802, puis supprimée par l'art. 30 de la loi de 1803 (faisant chuter le nombre de banques parisiennes de 102 à ~40).",
+    limits: "Art. 30–31 lus directement (primaire_lu) ; les pièces AN AF/IV/1070 et F/7/3831 sont reprises d'études historiques (secondaire_a_verifier) et restent à ouvrir aux AN.",
+    excerpts: [
+      {
+        label: "Colère des négociants parisiens (1802–1803)",
+        locator: "AN F/7/3831 & F/7/3703 (cités in Rouanet 2019 / analyse 07)",
+        text: "La Caisse d'escompte du commerce dénonce dans sa pétition à Bonaparte « une invasion déguisée » et « une calamité publique ». Les rapports de police enregistrent la colère des marchands accusant la Banque de ne « servir qu'à escompter le papier des banquiers » et d'avoir « ouvert la large route des banqueroutes »."
+      }
+    ]
   }
 ]
 

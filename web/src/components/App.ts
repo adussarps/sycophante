@@ -5,6 +5,7 @@ import { SOURCES } from "../data/banqueDeFrance.ts"
 import { CapitalPoliceView } from "./CapitalPoliceView.ts"
 import { DissectionView } from "./DissectionView.ts"
 import { Pole2View } from "./Pole2View.ts"
+import { PrincipeView } from "./PrincipeView.ts"
 import { SeriesView } from "./SeriesView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesView } from "./SourcesView.ts"
@@ -12,6 +13,7 @@ import { SyntheseView } from "./SyntheseView.ts"
 
 export const TabId = Schema.Literals([
   "synthese",
+  "principe",
   "chiffres",
   "capital",
   "pole2",
@@ -22,8 +24,9 @@ export type TabId = typeof TabId.Type
 
 export const parseHashToTab = (rawHash: string): TabId => {
   const h = rawHash.replace(/^#/, "").toLowerCase().trim()
+  if (h === "principe" || h === "law" || h === "monopole" || h === "levier") return "principe"
   if (h === "chiffres" || h === "series" || h === "actionnaires") return "chiffres"
-  if (h === "capital" || h === "fortunes" || h === "police") return "capital"
+  if (h === "capital" || h === "fondateurs" || h === "intrigues" || h === "police") return "capital"
   if (h === "pole2" || h === "1924" || h === "1936" || h === "lacroix-riz") return "pole2"
   if (h === "dissection" || h === "confrontation") return "dissection"
   if (h === "sources" || h === "bordereau" || h === "archives") return "sources"
@@ -81,11 +84,12 @@ const TABS: ReadonlyArray<{
   readonly shortLabel: string
 }> = [
   { id: "synthese", label: "Enquête", shortLabel: "Enquête" },
+  { id: "principe", label: "Principe & Monopole", shortLabel: "Principe" },
   { id: "chiffres", label: "Pôle 1 · Chiffres", shortLabel: "1800–15" },
-  { id: "capital", label: "Capital & Police", shortLabel: "Capital" },
+  { id: "capital", label: "Fondateurs & Police", shortLabel: "Fondateurs" },
   { id: "pole2", label: "Pôle 2 · 1924–36", shortLabel: "1924–36" },
   { id: "dissection", label: "Dissection (10)", shortLabel: "Dissect." },
-  { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: `Sources` }
+  { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: "Sources" }
 ]
 
 export const App = AppDef.make({
@@ -182,6 +186,13 @@ export const App = AppDef.make({
                 AppMessage.ClickedTab({ tab: parseHashToTab(tab) })
             }
           }),
+        model.tab === "principe" &&
+          PrincipeView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
         model.tab === "chiffres" &&
           SeriesView(h, {
             onEmit: {
@@ -221,7 +232,7 @@ export const App = AppDef.make({
       h.footer.class("site-footer").children(
         h.div.class("wrap", "footer-inner").children(
           h.span.children(
-            "sycophante (συκοφάντης) · Enquête Banque de France (1796–1815 & 1924–1936) · Aucune cote sans source qui l'atteste."
+            "sycophante (συκοφάντης) · Enquête Banque de France (1716–1815 & 1924–1936) · Aucune cote sans source qui l'atteste."
           ),
           h.button
             .class("footer-link-btn")

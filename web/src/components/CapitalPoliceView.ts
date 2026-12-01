@@ -2,17 +2,30 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
+import {
+  FOUNDER_PORTRAITS,
+  PRIVATE_ARCHIVE_LEADS
+} from "../data/principeAndFounders.ts"
 import { FortunesSvgChart } from "./Charts.ts"
 import { SourceChipRow } from "./SourceChips.ts"
 
-const CampFilter = Schema.Literals(["all", "survivant", "krach", "hors_regence"])
-type CampFilter = typeof CampFilter.Type
+const PortraitFilter = Schema.Literals(["all", "equilibriste", "tacticien", "speculateur"])
+type PortraitFilter = typeof PortraitFilter.Type
+
+const ArchiveRegionFilter = Schema.Literals([
+  "all",
+  "etranger",
+  "france_banques",
+  "france_politique"
+])
+type ArchiveRegionFilter = typeof ArchiveRegionFilter.Type
 
 const PolicePeriodFilter = Schema.Literals(["all", "1800", "1805", "1806"])
 type PolicePeriodFilter = typeof PolicePeriodFilter.Type
 
 export const CapitalPoliceMessage = UiSchema.TaggedEnum({
-  ClickedCamp: { camp: CampFilter },
+  ClickedPortraitFilter: { cat: PortraitFilter },
+  ClickedArchiveRegion: { region: ArchiveRegionFilter },
   ClickedPolicePeriod: { period: PolicePeriodFilter },
   ClickedSource: { sourceId: Schema.String }
 })
@@ -24,7 +37,8 @@ export const CapitalPoliceEvents = UiSchema.TaggedEnum({
 const CapitalPoliceDef = Html.component({
   name: "CapitalPoliceView",
   model: Schema.Struct({
-    camp: CampFilter,
+    portraitCat: PortraitFilter,
+    archiveRegion: ArchiveRegionFilter,
     policePeriod: PolicePeriodFilter
   }),
   message: CapitalPoliceMessage,
@@ -33,11 +47,13 @@ const CapitalPoliceDef = Html.component({
 
 export const CapitalPoliceView = CapitalPoliceDef.make({
   init: () => ({
-    camp: "all" as CampFilter,
+    portraitCat: "all" as PortraitFilter,
+    archiveRegion: "all" as ArchiveRegionFilter,
     policePeriod: "all" as PolicePeriodFilter
   }),
   update: {
-    ClickedCamp: ($, { camp }) => $.evolve({ camp }),
+    ClickedPortraitFilter: ($, { cat }) => $.evolve({ portraitCat: cat }),
+    ClickedArchiveRegion: ($, { region }) => $.evolve({ archiveRegion: region }),
     ClickedPolicePeriod: ($, { period }) => $.evolve({ policePeriod: period }),
     ClickedSource: ($, { sourceId }) =>
       $.emit(CapitalPoliceEvents.RequestedOpenSource({ sourceId }))
@@ -47,8 +63,11 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
     const openSource = (sourceId: string) =>
       CapitalPoliceMessage.ClickedSource({ sourceId })
 
-    const filteredCap = inq.capitalists.filter(
-      (c) => model.camp === "all" || c.camp === model.camp
+    const filteredPortraits = FOUNDER_PORTRAITS.filter(
+      (p) => model.portraitCat === "all" || p.category === model.portraitCat
+    )
+    const filteredArchives = PRIVATE_ARCHIVE_LEADS.filter(
+      (a) => model.archiveRegion === "all" || a.region === model.archiveRegion
     )
     const filteredPolice = inq.policeBulletins.filter(
       (p) => model.policePeriod === "all" || p.period === model.policePeriod
@@ -57,102 +76,80 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
     return h.div.class("view-capital").children(
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("1. Genèse avant Napoléon (1776–1799) & le 18 Brumaire"),
-          h.h2.children("La Banque naît en 1796 — pas d'un pacte secret avant le coup d'État"),
+          h.div.class("kicker").children("1. Galerie des fondateurs & leurs intrigues (1796–1815)"),
+          h.h2.children("Sept figures incarnées : réseaux, coups d'éclat, krachs et tri entre faits et légendes"),
           h.p.class("section-sub").children(
-            "Ni l'idée, ni les locaux, ni les régents ne naissent en 1800. Quant au 18 Brumaire, les pièces distinguent la transaction réelle (post-Brumaire) de la légende du financement secret."
-          )
-        ),
-        h.div.class("genesis-grid").children(
-          ...inq.genesisSteps.map((g) =>
-            h.article.class("genesis-card").children(
-              h.span.class("milestone-date").children(g.date),
-              h.h3.children(g.title),
-              h.p.children(g.detail),
-              SourceChipRow(h, g.sourceIds, openSource)
-            )
+            "Derrière l'étiquette abstraite des « 200 familles » se cachent des hommes très différents — protestants suisses prudents, dynastes d'Ancien Régime, industriels du Blocus et aventuriers-munitionnaires qui se livrent une guerre sans merci."
           )
         ),
         h.aside.class("callout-rothschild").children(
           h.div.class("callout-head").children(
             h.span.class("badge", "badge-verdict-erreur_factuelle").children("Mise au point chronologique"),
-            h.strong.children("Pas de Rothschild en 1796–1815")
+            h.strong.children("Pas de Rothschild parmi les fondateurs (1796–1815)")
           ),
           h.p.children(
-            "Dans l'inventaire Perregaux de 1808 (MC/ET/X/882), la maison Rothschild de Francfort n'est qu'un débiteur ordinaire pour 58 121 F. James de Rothschild n'arrive à Paris qu'en 1811–1812, fonde de Rothschild Frères en 1817, et Alphonse n'entre au Conseil de régence qu'en janvier 1855. Les fondateurs de 1796–1800 sont la haute banque protestante franco-suisse (Perregaux, Mallet, Delessert, Hottinguer) et de vieilles maisons françaises (Le Couteulx, Périer)."
+            "Dans l'inventaire Perregaux de 1808 (MC/ET/X/882), la maison Rothschild de Francfort n'est qu'un débiteur ordinaire pour 58 121 F. James de Rothschild n'arrive à Paris qu'en 1811–1812, fonde de Rothschild Frères en 1817, et Alphonse n'entre au Conseil de régence qu'en janvier 1855."
           ),
           SourceChipRow(h, ["CAP-001"], openSource)
-        )
-      ),
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("2. Fortunes notariales & krachs (1796–1847)"),
-          h.h2.children("Qui s'enrichit, qui sombre, et d'où vient l'argent"),
-          h.p.class("section-sub").children(
-            "Cinq moteurs d'enrichissement : fournitures de guerre, arbitrage piastres/rente, biens nationaux, industrie continentale protégée par le Blocus, et rente du réescompte à 4–5 %. Cliquez sur une barre du graphique pour ouvrir sa source."
-          )
         ),
-        h.div.class("chart-card").children(
-          FortunesSvgChart(h, inq.capitalists, openSource)
-        ),
-        h.div.class("filter-bar").children(
+        h.div.class("filter-bar", "mt-16").children(
           h.div.class("filter-group").children(
-            h.span.class("filter-label").children("Trajectoire :"),
+            h.span.class("filter-label").children("Profil :"),
             ...([
-              ["all", "Tous (9)"],
-              ["survivant", "Dynasties survivantes (6)"],
-              ["krach", "Régents liquidés 1805–1807 (2)"],
-              ["hors_regence", "Contre-exemple hors Régence (Ouvrard)"]
+              ["all", "Tous les fondateurs (7 fiches)"],
+              ["equilibriste", "Équilibristes politiques (Perregaux, Le Couteulx)"],
+              ["tacticien", "Tacticiens & dynasties longues (Périer, Delessert, Mallet/Hottinguer)"],
+              ["speculateur", "Spéculateurs & liquidés (Récamier, Desprez/Ouvrard)"]
             ] as const).map(([id, label]) =>
               h.button
-                .class("filter-pill", model.camp === id && "is-active")
+                .class("filter-pill", model.portraitCat === id && "is-active")
                 .attrs({ type: "button" })
-                .on("click", CapitalPoliceMessage.ClickedCamp({ camp: id }))
+                .on("click", CapitalPoliceMessage.ClickedPortraitFilter({ cat: id }))
                 .children(label)
             )
           )
         ),
-        h.div.class("capitalist-grid").children(
-          ...filteredCap.map((c) =>
-            h.article.class("capitalist-card", `camp-${c.camp}`).children(
-              h.div.class("cap-head").children(
+        h.div.class("portrait-stack").children(
+          ...filteredPortraits.map((fp) =>
+            h.article.class("portrait-card", `portrait-${fp.category}`).children(
+              h.div.class("portrait-head").children(
                 h.div.children(
-                  h.h3.class("cap-name").children(c.name),
-                  h.span.class("cap-dates").children(`${c.dates} · ${c.role}`)
+                  h.h3.class("portrait-name").children(fp.name),
+                  h.div.class("portrait-seat").children(`${fp.dates} · ${fp.seat}`)
                 ),
-                h.span
-                  .class(
-                    "badge",
-                    c.amountKind === "passif"
-                      ? "badge-verdict-refute"
-                      : "badge-verdict-confirme"
+                h.span.class("portrait-tagline").children(fp.tagline)
+              ),
+              h.div.class("portrait-body").children(
+                ...fp.narrative.map((para) => h.p.class("essay-p").children(para))
+              ),
+              h.div.class("intrigue-box").children(
+                h.div.class("intrigue-label").children(`Intrigue documentée · ${fp.intrigueTitle}`),
+                h.p.children(fp.intrigueText)
+              ),
+              h.div.class("tri-grid").children(
+                h.div.class("tri-col", "tri-ok").children(
+                  h.div.class("tri-head").children("Établi sur pièces"),
+                  h.ul.class("tri-list").children(
+                    ...fp.sourcedFacts.map((f) => h.li.children(f))
                   )
-                  .children(c.amountLabel)
+                ),
+                h.div.class("tri-col", "tri-warn").children(
+                  h.div.class("tri-head").children("Tri légende / point à contrôler"),
+                  h.p.children(fp.legendCheck)
+                )
               ),
-              h.p.class("cap-line").children(
-                h.strong.children("Actifs & enrichissement : "),
-                c.originAndAssets
-              ),
-              h.p.class("cap-line").children(
-                h.strong.children("État & honneurs : "),
-                c.stateHonors
-              ),
-              h.p.class("cap-archive").children(
-                h.strong.children("Note d'archive : "),
-                c.archiveNote
-              ),
-              SourceChipRow(h, c.sourceIds, openSource)
+              SourceChipRow(h, fp.sourceIds, openSource)
             )
           )
         )
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("3. Pas un cartel uni : trois guerres fratricides"),
-          h.h2.children("Comment les capitalistes de 1796–1814 s'entre-dévorent"),
-          h.p.class("section-sub").children(
-            "La coopération (haute banque protestante, mariages croisés, Caisse des comptes courants) coexiste avec des luttes à mort arbitrées par l'État."
-          )
+          h.div.class("kicker").children("2. Fortunes notariales vs Krachs & Trois guerres fratricides"),
+          h.h2.children("Ce qu'ils gagnent, ce qu'ils perdent — et comment ils s'entre-dévorent")
+        ),
+        h.div.class("chart-card").children(
+          FortunesSvgChart(h, inq.capitalists, openSource)
         ),
         h.div.class("rivalry-grid").children(
           ...inq.rivalries.map((r) =>
@@ -177,10 +174,60 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("4. L'envers du décor · Archives de police (AN F/7 & AF/IV)"),
-          h.h2.children("Ce que les procès-verbaux cachent et que Fouché écrit chaque matin à Napoléon"),
+          h.div.class("kicker").children("3. Où trouver leurs lettres privées hors-PV ? (24 fonds vérifiés)"),
+          h.h2.children("La règle du miroir épistolaire : ANMT, Pierrefitte, Londres, Amsterdam, Neuchâtel"),
           h.p.class("section-sub").children(
-            "Un PV du Conseil général est secret, mais officiel et filtré. Les bulletins quotidiens de la Police générale (Aulard 1800 ; Fouché/Hauterive 1805–1806 : 276 occurrences de « banque ») livrent les doubles jeux, les paniques et les sanctions boursières — à lire avec critique policière."
+            "Quand un banquier brûle ses papiers à Paris (Perregaux avant 1808), ses lettres envoyées survivent chez ses correspondants à l'étranger (327 lettres à Neuchâtel, British Library, Baring Archive numérisé, 185 m.l. de Hope & Co. à Amsterdam). Chaque cote ci-dessous a été vérifiée sur inventaire officiel."
+          )
+        ),
+        h.div.class("filter-bar").children(
+          h.div.class("filter-group").children(
+            h.span.class("filter-label").children("Zone :"),
+            ...([
+              ["all", `Tous les gisements (${PRIVATE_ARCHIVE_LEADS.length})`],
+              ["etranger", "Archives étrangères (Londres, Amsterdam, Suisse)"],
+              ["france_banques", "Fonds bancaires & familiaux en France (AQ / Isère)"],
+              ["france_politique", "Papiers politiques d'État (AN AP / AE)"]
+            ] as const).map(([id, label]) =>
+              h.button
+                .class("filter-pill", model.archiveRegion === id && "is-active")
+                .attrs({ type: "button" })
+                .on("click", CapitalPoliceMessage.ClickedArchiveRegion({ region: id }))
+                .children(label)
+            )
+          )
+        ),
+        h.div.class("archive-lead-grid").children(
+          ...filteredArchives.map((a) =>
+            h.article.class("archive-lead-card").children(
+              h.div.class("source-card-top").children(
+                h.span.class("badge", "badge-layer-trace").children(a.depot),
+                h.span.class("mono", "police-ref").children(a.dates)
+              ),
+              h.h3.class("source-card-title").children(a.fonds),
+              h.div.class("lr-cote").children(a.cote),
+              h.p.class("source-card-summary").children(a.whyItMatters),
+              h.div.class("source-card-actions").children(
+                h.span.class("access-tag").children(a.access),
+                h.a
+                  .class("btn-link-sm")
+                  .attrs({
+                    href: a.url,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Inventaire officiel ↗")
+              )
+            )
+          )
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("4. L'envers du décor · Bulletins secrets de Fouché (AN F/7 & AF/IV)"),
+          h.h2.children("Ce que les procès-verbaux taisent et que la police rapporte chaque matin à Napoléon"),
+          h.p.class("section-sub").children(
+            "276 occurrences de « banque » dans le tome 2 des bulletins de Fouché (1805–1806) : les doubles jeux privés des régents, la menace sur le pain de Paris et la sanction boursière de la loi de 1806."
           )
         ),
         h.div.class("filter-bar").children(

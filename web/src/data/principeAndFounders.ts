@@ -1,0 +1,486 @@
+export interface PrecedentStage {
+  readonly id: string
+  readonly period: string
+  readonly name: string
+  readonly actors: string
+  readonly innovation: string
+  readonly failureMechanism: string
+  readonly legacy: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface MonopolyStep {
+  readonly step: string
+  readonly date: string
+  readonly title: string
+  readonly narrative: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface MonopolyLoser {
+  readonly group: string
+  readonly scale: string
+  readonly mechanism: string
+  readonly archiveVoice: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface FounderPortrait {
+  readonly id: string
+  readonly name: string
+  readonly dates: string
+  readonly seat: string
+  readonly tagline: string
+  readonly category: "equilibriste" | "tacticien" | "speculateur"
+  readonly narrative: ReadonlyArray<string>
+  readonly intrigueTitle: string
+  readonly intrigueText: string
+  readonly sourcedFacts: ReadonlyArray<string>
+  readonly legendCheck: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface PrivateArchiveLead {
+  readonly id: string
+  readonly fonds: string
+  readonly cote: string
+  readonly depot: string
+  readonly region: "france_banques" | "france_politique" | "etranger"
+  readonly dates: string
+  readonly whyItMatters: string
+  readonly access: string
+  readonly url: string
+}
+
+export const HISTORICAL_PRECEDENTS: ReadonlyArray<PrecedentStage> = [
+  {
+    id: "law",
+    period: "1716–1720",
+    name: "Le Système de John Law (Banque générale → Banque royale)",
+    actors: "John Law & le Régent Philippe d'Orléans",
+    innovation:
+      "Première grande expérience capitaliste française de levier monétaire : remplacer le métal rare par des billets payables au porteur et à vue, adossés à l'escompte puis à la Compagnie du Mississipi.",
+    failureMechanism:
+      "Dès que la banque devient « royale » (1718) et sert à monétiser la dette publique et la spéculation boursière, l'émission de papier explose sans rapport avec l'encaisse métallique. La ruée de 1720 détruit la confiance et provoque une banqueroute traumatique.",
+    legacy:
+      "Le mot même de « banque » devient tabou en France pendant quatre-vingts ans — au point qu'en 1776, Turgot doit baptiser son institut « Caisse d'Escompte ».",
+    sourceIds: ["BF-024"]
+  },
+  {
+    id: "caisse-escompte",
+    period: "1776–1793",
+    name: "La Caisse d'Escompte (Turgot, Panchaud, Le Couteulx)",
+    actors: "Turgot, Isaac Panchaud, Le Couteulx, Laffon-Ladébat",
+    innovation:
+      "Escompte commercial plafonné à 4 %, billets payables à vue (de 1 M de livres en 1778 à plus de 40 M en 1783) et discipline de caisse : pendant sept ans, le levier sur le métal fonctionne et abaisse le coût du crédit à Paris.",
+    failureMechanism:
+      "En août 1783, la simple promesse d'une avance de 6 M de livres au Trésor royal suffit à déclencher une panique. Par la suite, la monarchie puis la Révolution vident la Caisse par des prêts forcés (265 M effectifs prêtés à l'État) avant sa suppression par la Convention en 1793.",
+    legacy:
+      "La leçon que retient toute la génération de Perregaux et Le Couteulx : un billet convertible ne survit que s'il reste hermétiquement séparé des déficits du Trésor.",
+    sourceIds: ["BF-024", "CAP-001"]
+  },
+  {
+    id: "assignats",
+    period: "1790–1797",
+    name: "Les assignats & la banqueroute des Deux-Tiers",
+    actors: "Constituante, Convention, Directoire",
+    innovation:
+      "Papier-monnaie d'État gagé sur les biens nationaux, converti en cours forcé pour financer la guerre révolutionnaire.",
+    failureMechanism:
+      "Hyperinflation totale, effondrement du papier en 1796, liquidation des deux tiers de la dette publique (sept. 1797) : la rente 5 % tombe à 7 F en 1799 et le loyer de l'argent commercial atteint 24 à 36 % par an.",
+    legacy:
+      "Explique les rapports de police des 19 et 23 janvier 1800 : dès que le commerce soupçonne la main de l'État derrière une banque, il boycotte la souscription.",
+    sourceIds: ["POL-001", "BF-024"]
+  },
+  {
+    id: "pari-1796",
+    period: "1796–1803",
+    name: "Le pari capitaliste : Caisse des comptes courants → Banque de France",
+    actors: "Perregaux, Le Couteulx, Mallet, Périer, Delessert",
+    innovation:
+      "Reconstruire un effet de levier fractionnaire sur l'or et l'argent (ramener l'escompte à 4–6 %) en verrouillant l'actif sur des effets commerciaux courts (≤ 90 jours, 3 signatures solvables) et en affichant une gouvernance privée.",
+    failureMechanism:
+      "Le pari se brise dès que l'État impose le monopole (1803) puis réintroduit le papier public dans le portefeuille : en sept. 1805, le levier grimpe à 66× (79 M de billets pour 1,2 M de métal), reproduisant à petite échelle le piège de 1783.",
+    legacy:
+      "La loi du 22 avril 1806 ne résout pas la contradiction : elle donne la direction à l'Empereur tout en garantissant aux actionnaires une rente monopolistique de 40 ans.",
+    sourceIds: ["BF-001", "BF-002", "BF-003", "BF-017"]
+  }
+]
+
+export const MONOPOLY_FORCE_STEPS: ReadonlyArray<MonopolyStep> = [
+  {
+    step: "Acte I",
+    date: "1797–1801",
+    title: "Une « banque libre » parisienne — et une rivale qui dérange",
+    narrative:
+      "Contrairement au mythe d'un désert financier, Paris connaît entre 1796 et 1802 une vraie concurrence d'instituts d'émission. Face à la Caisse des comptes courants (puis Banque de France), qui réserve son escompte à la haute banque derrière le mur des trois signatures, des marchands et fabricants fondent le 24 novembre 1797 la Caisse d'escompte du commerce (rue Ménars) pour « échapper à la tyrannie coûteuse de la troisième signature » (Bergeron). Elle admet le papier à deux signatures, passe de 12 à 596 actionnaires et escompte 153 millions en an IX — flanquée du Comptoir commercial (Caisse Jabach, ~14 M/an) et de la Factorerie (petites coupures de 25 à 100 F en billon).",
+    sourceIds: ["ARC-002", "CAP-001"]
+  },
+  {
+    step: "Acte II",
+    date: "Févr. 1800 & Juil. 1802",
+    title: "Police et blocage administratif",
+    narrative:
+      "Dès février 1800, la résistance interne à l'absorption de la Caisse des comptes courants est brisée par des arrestations menées par le préfet de police Dubois (qui reçoit 20 actions gratuites de la nouvelle Banque selon Manas 2016 / Rouanet 2019). Puis, lorsque la Caisse d'escompte du commerce décide le 5 juillet 1802 d'augmenter son capital de 2 400 à 3 600 actions pour baisser son taux à 5 %, le gouvernement lui interdit purement et simplement de dépasser 2 400 actions (AN AF/IV/1070).",
+    sourceIds: ["ARC-002", "BF-001"]
+  },
+  {
+    step: "Acte III",
+    date: "27 décembre 1802",
+    title: "Raid bancaire, puis fermeture par la troupe",
+    narrative:
+      "La Banque de France tente d'abord d'asphyxier sa rivale en présentant brutalement une masse de billets de la Caisse d'escompte du commerce au remboursement en espèces. Le raid échoue : la Caisse tient. Quelques semaines plus tard, le 27 décembre 1802, un détachement militaire investit les bureaux de la rue Ménars, ferme la Caisse et saisit ses papiers et effets (Courcelle-Seneuil / Rouanet 2019). La Caisse pétitionne Bonaparte en dénonçant « une invasion déguisée » et « une calamité publique ».",
+    sourceIds: ["ARC-002"]
+  },
+  {
+    step: "Acte IV",
+    date: "14 avril 1803",
+    title: "L'article 30 de la loi du 24 germinal an XI : mise à mort légale",
+    narrative:
+      "L'article 30 nomme explicitement les concurrents pour les supprimer : « La Caisse d'Escompte du Commerce, le Comptoir Commercial, la Factorerie et autres associations qui ont émis des billets à Paris ne pourront, à dater de la publication de la présente, en créer de nouveaux, et seront tenus de retirer ceux qu'ils ont en circulation d'ici au 1er vendémiaire prochain. » L'article 31 interdit en outre toute création de banque en province sans autorisation gouvernementale. Le monopole naît par la baïonnette et le Bulletin des lois.",
+    sourceIds: ["BF-002", "ARC-002"]
+  }
+]
+
+export const MONOPOLY_LOSERS: ReadonlyArray<MonopolyLoser> = [
+  {
+    group: "1. Les banques concurrentes & maisons moyennes de Paris",
+    scale: "102 banques en 1800 → ~40 en 1814",
+    mechanism:
+      "Liquidation légale de la Caisse d'escompte du commerce, du Comptoir commercial et de la Factorerie (art. 30, 1803) ; concentration du crédit d'émission entre les mains d'un seul conseil. Les anciens actionnaires de la Caisse pétitionneront encore Louis XVIII en 1814 pour rétablir un institut concurrent (ABF 1069200401/233).",
+    archiveVoice:
+      "Pétition de la Caisse d'escompte du commerce (1803) : dénonce « une invasion déguisée » et « une calamité publique ».",
+    sourceIds: ["BF-002", "ARC-002"]
+  },
+  {
+    group: "2. Le petit et moyen commerce, artisans et fabricants parisiens",
+    scale: "Coupure min. 500 F (~1 an de salaire ouvrier) + barrière des 3 signatures",
+    mechanism:
+      "Privés de leurs unions de crédit à deux signatures, les commerçants moyens ne peuvent accéder directement au guichet de la Banque de France (3 signatures notoirement solvables + coupures de 500 et 1 000 F, art. 4 de 1803). Ils doivent passer par un banquier intermédiaire (souvent un régent) qui leur prête cher et se refinance, lui, à 4–5 % à la Banque. Même l'article 15 du décret de 1808 reconnaîtra implicitement que les avantages de la Banque ne descendaient pas jusqu'au « petit commerce à Paris ».",
+    archiveVoice:
+      "Rapports de police 1802–1803 (AN F/7/3831 & F/7/3703) : les négociants accusent la Banque de ne « servir qu'à escompter le papier des banquiers » et d'avoir « ouvert la large route des banqueroutes ».",
+    sourceIds: ["BF-002", "BF-004", "ARC-002"]
+  },
+  {
+    group: "3. Les places de province & le négoce maritime",
+    scale: "Trafic de Bordeaux ÷ 5 sous le Blocus ; 2 comptoirs seulement en 1809",
+    mechanism:
+      "L'article 31 de 1803 interdit toute banque départementale sans autorisation de Paris (et interdit même d'imprimer des billets ailleurs qu'à Paris). La Banque de France reste pendant près d'un demi-siècle la « Banque de Paris » : ses comptoirs impériaux (Lyon, Rouen en 1809, Lille en 1811) sont rares, contrôlés depuis la capitale et peu adaptés au crédit local.",
+    archiveVoice:
+      "Art. 31 loi de 1803 : « Aucune Banque ne pourra se former dans les départements que sous l'autorisation du Gouvernement […] Il ne pourra en être fabriqué ailleurs qu'à Paris. »",
+    sourceIds: ["BF-002", "BF-020"]
+  }
+]
+
+export const FOUNDER_PORTRAITS: ReadonlyArray<FounderPortrait> = [
+  {
+    id: "perregaux",
+    name: "Jean-Frédéric Perregaux",
+    dates: "1744–1808",
+    seat: "1er régent (1800) · Président du Comité central (1801–1806) · Sénateur",
+    tagline: "L'équilibriste neuchâtelois de la Terreur, de Lord Auckland et de Bonaparte",
+    category: "equilibriste",
+    narrative: [
+      "Protestant de Neuchâtel (alors sous souveraineté prussienne), formé à Mulhouse, Amsterdam et Londres, installé à Paris dès 1765, Perregaux bâtit une maison sans équivalent sur la place : la banque de la clientèle cosmopolite, britannique et aristocratique, puis des grands maréchaux de l'Empire. 327 lettres originales de ses débuts parisiens (1769–1783) dorment à la BPUN de Neuchâtel.",
+      "Sous la Terreur, arrêté deux fois — notamment le 14 décembre 1793 après qu'un condamné à mort, le duc du Châtelet, a tenté d'acheter ses geôliers avec un chèque de 100 000 livres sur sa banque — il est entièrement blanchi par Cambon à la Convention le 23 décembre 1793 (Archives parlementaires, primaire_lu) et devient indispensable au Comité de salut public : il mobilise 50 millions de lettres de change sur l'étranger en février 1794 tout en gardant ses lignes ouvertes avec Londres (Lord Auckland, British Library Add MS 54224).",
+      "Le 12 avril 1798, il scelle son alliance avec le clan Bonaparte en mariant sa fille Hortense au futur maréchal Marmont (dot d'1 million + 500 000 F donnés par Bonaparte). Sénateur dès décembre 1799, il préside la Banque jusqu'en avril 1806, cède progressivement sa maison à son commis Jacques Laffitte (1806–1807), brûle ses papiers personnels compromettants avant sa mort en 1808 et est inhumé au Panthéon."
+    ],
+    intrigueTitle: "Pris dans la queue aux guichets le 28 sept. 1805 — et l'énigme de la lettre « Whitehall »",
+    intrigueText:
+      "Cinq jours après avoir supplié Napoléon de protéger les caisses vides de la Banque (~1,2 M F, PVCG18050924), deux commissionnaires de sa propre maison sont arrêtés par la police dans la file d'attente en train de convertir des billets en espèces ; Laffitte accourt plaider « l'erreur du caissier » (Fouché n° 309). Par ailleurs, une lettre anonyme « Whitehall, vendredi 13 » (AN AF/II/49) l'accuse d'avoir distribué des fonds anglais sous la Terreur — pièce isolée, non signée, dont l'authenticité reste débattue.",
+    sourcedFacts: [
+      "Blanchi par Cambon à la Convention le 3 nivôse an II (primaire_lu)",
+      "Correspondance avérée avec Carmarthen & Lord Auckland (BL Add MS 28060, 54224)",
+      "Incident des 2 commissionnaires le 28 sept. 1805 (Fouché, primaire_edite_lu)",
+      "327 lettres originales conservées à la BPUN Neuchâtel (MS 1192)"
+    ],
+    legendCheck:
+      "Légendes à écarter : l'embauche de Laffitte « pour avoir ramassé une épingle » (il était recommandé par son patron bayonnais) et le rôle de financeur secret exclusif du 18 Brumaire (aucun versement comptable prouvé avant le 19 brumaire).",
+    sourceIds: ["BF-001", "BF-017", "POL-002", "ARC-001"]
+  },
+  {
+    id: "lecouteulx",
+    name: "Jean-Barthélemy Le Couteulx de Canteleu",
+    dates: "1746–1818",
+    seat: "2e régent (1800–1804) · 1er président de la Régence · Sénateur & Pair de France",
+    tagline: "L'art de traverser cinq régimes — et le piège espagnol du Banco de San Carlos",
+    category: "equilibriste",
+    narrative: [
+      "Héritier de la plus vénérable dynastie bancaire catholique française (Rouen puis Paris dès 1670, endogamie familiale systématique, négoce à Cadix et Caisse d'Escompte dès 1776), Le Couteulx traverse cinq régimes sans jamais disparaître : premier échevin de Rouen sous Louis XVI, député constituant, emprisonné onze mois sous la Terreur, acheteur de ~9,55 % des mines d'Anzin en 1795, sénateur dès le 24 décembre 1799, comte d'Empire en 1808, puis Pair de France nommé par Louis XVIII le 4 juin 1814 après avoir voté la déchéance de Napoléon.",
+      "Le 30 octobre 1799, il s'entretient avec Bonaparte rue de la Victoire ; son cousin Le Couteulx du Molay vient de vendre le château de Malmaison à Joséphine (325 000 F) ; selon ses propres Souvenirs, il propose sa maison d'Auteuil au général le soir du 18 Brumaire et décline le ministère des Finances."
+    ],
+    intrigueTitle: "Le contentieux secret de 17,65 millions du Banco de San Carlos",
+    intrigueText:
+      "Derrière la réussite politique se cache un désastre patrimonial : correspondant parisien de la Banque de Saint-Charles (Madrid), Le Couteulx est rattrapé en 1805 pour plus de 2 millions détournés en 1792 (selon la tradition familiale, pour tenter de corrompre des conventionnels et sauver Louis XVI). Madrid réclame 17,65 M F (6,94 M d'hypothèques sur ses biens). En 1809, Napoléon tranche et l'oblige à payer 2,25 M F — le forçant à emprunter au Neuchâtelois Pourtalès et à vendre ses domaines avant sa mort en 1818.",
+    sourcedFacts: [
+      "Cinq régimes traversés jusqu'à Pair de France en juin 1814 (primaire_lu)",
+      "1er président de la Régence de la Banque (1800–1801) ; co-acheteur d'Anzin (1795)",
+      "Contentieux San Carlos tranché par Napoléon en 1809 (2,25 M F exigés)"
+    ],
+    legendCheck:
+      "À contrôler sur pièces : l'hébergement d'Auteuil repose surtout sur ses propres Souvenirs tardifs ; la destination exacte des 2 M de 1792 (sauver Louis XVI vs pertes maquillées sous la Restauration) reste à vérifier en archives espagnoles et familiales (Versailles).",
+    sourceIds: ["BF-001", "CAP-001", "ARC-001"]
+  },
+  {
+    id: "perier",
+    name: "Claude Périer & ses fils (Scipion, Casimir)",
+    dates: "1742–1801 · dynastie jusqu'en 1894",
+    seat: "5e régent (1800) · puis 3 fils régents · Casimir président du Conseil (1831)",
+    tagline: "Du « Périer-Milord » de Vizille à la conquête du pouvoir d'État",
+    category: "tacticien",
+    narrative: [
+      "Banquier et manufacturier grenoblois surnommé « Périer-Milord », Claude Périer achète en 1780 le château seigneurial de Vizille (1 024 000 livres) et y ouvre la salle du Jeu de paume aux États généraux du Dauphiné le 21 juillet 1788 — répétition générale de 1789. Loin d'être ruiné par la Révolution, il solde Vizille en assignats dépréciés, dirige la manufacture d'armes de Grenoble et rafle des biens nationaux.",
+      "Le 10 juillet 1795, il réalise le coup de maître patrimonial de la décennie : il avance 2,2 millions de livres pour racheter en syndicat (avec Le Couteulx, Sabatier et Pierre Desprez) 46,18 % de la Compagnie des mines d'Anzin confisqués aux émigrés, s'assurant ~9,55 % du premier bassin houiller de France. Architecte discret des Statuts de 1800, il meurt en février 1801 en laissant ~5,8 M F (variante 3,65–4,65 M)."
+    ],
+    intrigueTitle: "La transformation la plus achevée du capital manufacturier en dynastie d'État",
+    intrigueText:
+      "Dès avril 1801, ses fils Scipion et Casimir fondent Périer Frères à Paris, prennent en 1805 la direction d'Anzin (faisant de leur banque le trésorier du géant minier), puis occupent la Régence de la Banque sur trois frères (Scipion, Casimir, Joseph) — avant que Casimir Périer ne devienne président du Conseil de Louis-Philippe en 1831 et son petit-fils président de la République en 1894.",
+    sourcedFacts: [
+      "Assemblée de Vizille (21 juil. 1788) et avance de 2,2 M l. sur Anzin (10 juil. 1795)",
+      "5e régent fondateur (art. 25, primaire_lu) ; plus de 1 000 lettres familiales aux AD Isère / BM Grenoble",
+      "Trois fils régents de la Banque + sommet de l'État au XIXe siècle"
+    ],
+    legendCheck:
+      "À trancher en archives : montant exact de la succession de 1801 (BM Grenoble R 90564 ; AD Isère 3 E 3509–3510) et part réelle de Claude Périer dans la rédaction des statuts face au juriste Berryer.",
+    sourceIds: ["BF-001", "CAP-001", "ARC-001"]
+  },
+  {
+    id: "recamier",
+    name: "Jacques & Juliette Récamier",
+    dates: "1751–1830",
+    seat: "9e régent fondateur (1800–1805) · Faillite le 12 novembre 1805",
+    tagline: "Finance spéculative, salon d'opposition mondaine — et anatomie d'une fausse citation",
+    category: "speculateur",
+    narrative: [
+      "Antithèse de la prudence genevoise, Jacques-Rose Récamier est un spéculateur engagé dans les fournitures, les barrières, les laines et les piastres. En 1798, il achète l'hôtel Necker rue du Mont-Blanc, où sa jeune épouse Juliette (épousée en 1793 à 15 ans, en mariage non consommé) tient le salon le plus couru de Paris — foyer de l'opposition libérale et mondaine avec Germaine de Staël, Montmorency, Bernadotte et le général Moreau.",
+      "À l'été 1805, Fouché propose à Juliette une place de dame du palais au nom de Napoléon ; elle refuse. Le 12 novembre 1805, la banque Récamier suspend ses paiements (~21 M de passif brut selon Stokle/Bergeron ; 9,61 M consolidés selon Herriot), faisant bondir la décote des billets de la Banque de France à 7–8 % (Fouché n° 495)."
+    ],
+    intrigueTitle: "Démystification : « Je ne suis pas l'amant de Mme Récamier » est apocryphe",
+    intrigueText:
+      "La légende prête à Napoléon refusant un secours d'1 million le mot célèbre : « Je ne suis pas l'amant de Mme Récamier, moi ! » Or la phrase est ABSENTE des Souvenirs de sa nièce Amélie Lenormant (1859, lus directement) et impossible chronologiquement : le 12 novembre 1805, Napoléon n'est pas à Paris mais aux portes de Vienne, et Junot n'est pas gouverneur de Paris. La chute s'explique d'abord par le vote du 8 novembre 1805 où Benjamin Delessert coupe tout escompte extraordinaire au Conseil général.",
+    sourcedFacts: [
+      "9e régent fondateur (16 févr. 1800, primaire_lu) ; faillite suivie en direct par Fouché (13–14 nov. 1805)",
+      "Vote de Delessert du 8 nov. 1805 coupant les escomptes extraordinaires quatre jours avant le krach",
+      "Mot célèbre absent de Lenormant (1859, primaire_edite_lu) et contredit par le calendrier militaire"
+    ],
+    legendCheck:
+      "Classé legende_a_verifier : le mot « Je ne suis pas l'amant de Mme Récamier » (popularisé au XXe siècle) et la rumeur que Jacques Récamier aurait été le père biologique de Juliette (sans preuve documentaire).",
+    sourceIds: ["BF-001", "POL-002", "CAP-001", "ARC-001"]
+  },
+  {
+    id: "delessert",
+    name: "Benjamin Delessert",
+    dates: "1773–1847",
+    seat: "12e régent pendant 45 ans (1802–1847) · Baron d'Empire (1812)",
+    tagline: "Le tacticien protestant : du putsch anti-Desprez au triomphe du sucre de Passy",
+    category: "tacticien",
+    narrative: [
+      "Fils d'un banquier vaudois ami de Franklin et de Rousseau, ancien auditeur d'Adam Smith à Édimbourg et visiteur des ateliers de James Watt à Birmingham, Benjamin Delessert incarne la haute banque industrielle et rigoureuse. Régent pendant 45 ans, il laisse plus de 11 millions de francs en 1847.",
+      "Loin de l'image lisse du philanthrope de la Caisse d'épargne (1818), il mène en octobre–novembre 1805 une bataille féroce au sein du Conseil général contre Médard Desprez : le 2 octobre, il fait consigner au procès-verbal son opposition solitaire à un sauvetage « too big to fail » ; le 8 novembre (lendemain de Trafalgar), il renverse la majorité et obtient la suppression de tout escompte extraordinaire — précipitant la purge de Récamier et Desprez."
+    ],
+    intrigueTitle: "Dénoncé à Fouché en nov. 1805, sacré héros du Blocus à Passy en janv. 1812",
+    intrigueText:
+      "Au même moment (nov. 1805), Bourrienne le dénonce dans le bulletin secret de Fouché (n° 466) comme l'un de ceux qui « ont le plus contribué à discréditer nos finances à Hambourg ». Six ans plus tard, retournement spectaculaire : avec le chimiste Quéruel et Chaptal, il réussit l'industrialisation du sucre de betterave dans sa raffinerie de Passy. Le 2 janvier 1812, Napoléon visite l'usine, lui accorde la Légion d'honneur (Moniteur, primaire_lu) puis le fait baron — transformant le Blocus en rente industrielle colossale.",
+    sourcedFacts: [
+      "Protestation écrite au PV du 2 oct. 1805 et coupure des escomptes le 8 nov. 1805 (Bignon et al. 2026)",
+      "Dénonciation par Bourrienne dans Fouché n° 466 (nov. 1805, primaire_edite_lu)",
+      "Visite impériale à Passy et Légion d'honneur attestées au Moniteur du 2/3 janv. 1812 (primaire_lu)"
+    ],
+    legendCheck:
+      "Nuance legende_a_verifier : l'image d'Épinal de Napoléon « détachant sa propre croix pour l'épingler sur la poitrine de Delessert » ne figure pas dans le Moniteur (qui note sobrement l'octroi de la décoration).",
+    sourceIds: ["POL-002", "CAP-001", "ARC-001"]
+  },
+  {
+    id: "mallet-hottinguer",
+    name: "Guillaume Mallet & Jean-Conrad Hottinguer",
+    dates: "1747–1826 · 1764–1841",
+    seat: "3e fauteuil Mallet (1800–1936 : 136 ans !) · Hottinguer (1803–1936)",
+    tagline: "La stratégie de l'ombre, la toile matrimoniale protestante et le record de 136 ans",
+    category: "tacticien",
+    narrative: [
+      "Guillaume Mallet (dynastie genevoise établie à Paris dès 1713) et le Zurichois Jean-Conrad Hottinguer (formé chez Le Couteulx, dot américaine de 100 000 £ Redwood, un temps agent « X » du scandale franco-américain dit affaire XYZ en 1797 avant de rentrer dans le rang) incarnent le secret le mieux gardé du capitalisme français : ne jamais faire de bruit, refuser les paris munitionnaires, et tenir la durée.",
+      "Là où Perregaux marie ses enfants aux maréchaux de l'Empire, Mallet et Hottinguer verrouillent une toile endogame avec l'industrie : Guillaume Mallet épouse la tante de Benjamin Delessert ; ses deux fils épousent les deux filles d'Oberkampf (Toiles de Jouy) ; les générations suivantes s'allient aux Neuflize et aux Delessert (Jean-Henri Hottinguer épouse Caroline Delessert en 1832)."
+    ],
+    intrigueTitle: "Un fauteuil tenu sans interruption de Bonaparte à Léon Blum (1800–1936)",
+    intrigueText:
+      "Hottinguer confie dans ses mémoires que les régents se sentaient « piégés » par les baronnies impériales de 1810. Mais la prudence paie au siècle : au 3e fauteuil de régent, quatre Mallet se succèdent pendant 136 ans (Guillaume → James → Alphonse → Ernest Mallet, encore face à Léon Blum en juillet 1936 !), et quatre Hottinguer de 1803 à 1936. Les empires passent, les maisons restent.",
+    sourcedFacts: [
+      "Chaîne exacte des 4 régents Mallet (1800–1936) et 4 régents Hottinguer (1803–1936)",
+      "Rôle d'agent « X » de Hottinguer dans l'affaire XYZ (1797) et succession 4 M F (AP DQ7/5616)",
+      "Fonds privés Banque Mallet conservés aux ANMT (57 AQ / 2003 056, 1714–1999)"
+    ],
+    legendCheck:
+      "Correspondances privées de Guillaume Mallet durant la crise de 1805–1806 à vérifier dans ANMT 2003 056 267 (1791–1809, sur autorisation du déposant).",
+    sourceIds: ["BF-001", "CAP-001", "P2-002", "ARC-001"]
+  },
+  {
+    id: "desprez-ouvrard",
+    name: "Médard Desprez & Gabriel-Julien Ouvrard",
+    dates: "1764–1842 · 1770–1846",
+    seat: "Desprez : 5e régent (1801–1806), 17,6 % du capital · Ouvrard : hors Régence",
+    tagline: "Le montage mondial des piastres mexicaines et la foudre du 27 janvier 1806",
+    category: "speculateur",
+    narrative: [
+      "Ouvrard, génie spéculatif des fournitures militaires sous le Directoire, est écarté de la Régence dès 1800 et même arrêté par Bonaparte en janvier 1800. Mais dès la reprise de la guerre (1803), le Trésor (Barbé-Marbois) dépend de son syndicat des Négociants réunis — et son allié Médard Desprez est à l'intérieur de la citadelle : banquier du Trésor, régent et premier actionnaire de la Banque de France en 1805 (17,6 % du capital !).",
+      "Fin 1804, Ouvrard monte l'opération la plus audacieuse de l'époque : pour payer à Napoléon le subside espagnol (72 M/an) bloqué au Mexique par la Royal Navy, il obtient de Madrid le monopole des piastres de Vera Cruz… puis passe par Amsterdam (Hope & Co. / Labouchère) et Londres (Francis & Alexander Baring) pour obtenir du gouvernement William Pitt des licences navales protégeant des navires américains chargés d'extraire l'argent du Mexique !"
+    ],
+    intrigueTitle: "L'argent espagnol extrait avec l'accord de Londres — et le conseil des Tuileries du 27 janv. 1806",
+    intrigueText:
+      "En pleine guerre totale, Amsterdam et Londres acceptent le montage (Londres a besoin d'argent métal pour la Banque d'Angleterre), mais le retard des convois en 1805 (1,6 M de piastres reçues sur 7 M promises) laisse Desprez avec 105 M d'engagements qui vident la Banque. Rentré d'Austerlitz, Napoléon foudroie le syndicat le 27 janvier 1806 aux Tuileries (Mollien : « Desprez fondait en larmes… Ouvrard restait immobile comme un roc »), limoge Barbé-Marbois, arrête le débet à 141–142 M F, confisque les biens de Desprez (faillite 13,13 M en 1807) et envoie Ouvrard en prison à Sainte-Pélagie puis Vincennes — tandis que Hope & Baring empochent finalement le jackpot des piastres en 1806–1808.",
+    sourcedFacts: [
+      "Correspondance Hope–Baring–Ouvrard vérifiée à Amsterdam (Toegang 735) et Londres (Baring NP/1/A3/18 numérisé)",
+      "Desprez encore présent au Comité d'escompte le 29 janv. 1806 (PVCG18060129, primaire_lu) avant confiscation",
+      "Fonds personnel Ouvrard librement communicable aux ANMT (164 AQ)"
+    ],
+    legendCheck:
+      "À contrôler sur l'édition originale de Mollien (1845) : le mot exact prêté à Napoléon contre Barbé-Marbois (« la friponnerie a des bornes, la bêtise n'en a point ! »).",
+    sourceIds: ["BF-018", "POL-002", "CAP-001", "ARC-001"]
+  }
+]
+
+export const PRIVATE_ARCHIVE_LEADS: ReadonlyArray<PrivateArchiveLead> = [
+  {
+    id: "pa-1",
+    fonds: "The Baring Archive (Northbrook & House Correspondence)",
+    cote: "NP/1/A3 (dont NP/1/A3/18, 15 oct. 1805) · HC7.1 (Hottinguer) · HC7.12 (Laffitte) · HC8 (Hope)",
+    depot: "The Baring Archive (Londres)",
+    region: "etranger",
+    dates: "1783–1903",
+    whyItMatters:
+      "Cœur numérisé en ligne de l'intrigue Louisiane (1803) et piastres mexicaines (1805–1808) ; substitut direct aux archives privées introuvables de Hottinguer et Laffitte.",
+    access: "Numérisé en ligne (NP/1/A3, HC8) & sur RDV",
+    url: "https://baring.access.preservica.com/index.php?name=SO_405599f7-2d55-4d38-a760-03c4aa7d9781"
+  },
+  {
+    id: "pa-2",
+    fonds: "Archief van de Firma Hope & Co.",
+    cote: "Toegangsnummer 735 (185 mètres linéaires)",
+    depot: "Stadsarchief Amsterdam (Pays-Bas)",
+    region: "etranger",
+    dates: "1679–1981",
+    whyItMatters:
+      "Gisement européen n° 1 sur les coulisses de 1803–1808 : lettres intégrales de Labouchère et Hope avec Baring, Ouvrard, Barbé-Marbois et Parish.",
+    access: "Libre sur place ; inventaire en ligne",
+    url: "https://www.amsterdam.nl/stadsarchief/stukken/geld/louisiana-purchase/"
+  },
+  {
+    id: "pa-3",
+    fonds: "British Library — Lettres Perregaux & Auckland Papers",
+    cote: "Add MS 45691 (Perregaux-Laffitte 1804–07) · Add MS 28060 · Add MS 54224 · Add MS 34412–34471",
+    depot: "British Library (Londres)",
+    region: "etranger",
+    dates: "1785–1807",
+    whyItMatters:
+      "Meilleur contournement de la destruction des papiers Perregaux : lettres originales à Carmarthen, Lord Auckland et aux prisonniers britanniques à Verdun.",
+    access: "Libre sur Reader Pass (BL Londres)",
+    url: "https://searcharchives.bl.uk/catalog/040-001959713"
+  },
+  {
+    id: "pa-4",
+    fonds: "Société typographique de Neuchâtel — 327 lettres de Perregaux",
+    cote: "MS 1192 (ff. 7–675)",
+    depot: "BPUN Neuchâtel (Suisse)",
+    region: "etranger",
+    dates: "1769–1783",
+    whyItMatters:
+      "327 lettres originales de Jean-Frédéric Perregaux : gisement épistolaire massif sur son implantation parisienne et ses réseaux suisses avant 1789.",
+    access: "Libre à Neuchâtel ; base métadonnées en ligne",
+    url: "https://fbtee.westernsydney.edu.au/stn/interface/browse.php?id=cl1684&t=client"
+  },
+  {
+    id: "pa-5",
+    fonds: "Trinity College Cambridge — Lettre Perregaux & Sérurier",
+    cote: "Crewe MS/11/f. 15 (19 janv. 1798, lue) · Add. MS c/66/42 (13 mars 1806)",
+    depot: "Trinity College Library (Cambridge)",
+    region: "etranger",
+    dates: "1798 & 1806",
+    whyItMatters:
+      "Transcription intégrale en ligne d'une lettre de Perregaux au ministre Ramel-Nogaret + lettre du maréchal Sérurier en pleine crise de mars 1806.",
+    access: "Catalogue et transcription en ligne",
+    url: "https://archives.trin.cam.ac.uk/index.php/letter-from-jean-frederic-perregaux-to-dominique-vincent-ramel-nogaret"
+  },
+  {
+    id: "pa-6",
+    fonds: "Banque Mallet Frères & Cie",
+    cote: "57 AQ & 2003 056 (dont 2003 056 267 : correspondances 1791–1809)",
+    depot: "ANMT (Roubaix)",
+    region: "france_banques",
+    dates: "1714–1999",
+    whyItMatters:
+      "Gisement français n° 1 d'une maison fondatrice : 285 ans d'archives de la famille qui a tenu le 3e fauteuil de régent sans interruption de 1800 à 1936.",
+    access: "Privé — sur autorisation du déposant",
+    url: "http://www.archivesnationales.culture.gouv.fr/camt/fr/egf/listeAlpha1.html"
+  },
+  {
+    id: "pa-7",
+    fonds: "Banque Greffulhe (Greffulhe, Montz & Cie)",
+    cote: "61 AQ/1 à 61 AQ/383 (+ T//1710 à Paris)",
+    depot: "Archives nationales (Pierrefitte-sur-Seine)",
+    region: "france_banques",
+    dates: "1736–1867",
+    whyItMatters:
+      "Attention : resté à Pierrefitte (non à Roubaix). Correspondances européennes, arbitrages franco-genevois-hollandais et emprunts 1816 avec Baring/Hope.",
+    access: "Libre (salle de lecture AN)",
+    url: "https://francearchives.gouv.fr/fr/facomponent/5edbe142b06dc72a7dd22a69cbc9b604aa183cdf"
+  },
+  {
+    id: "pa-8",
+    fonds: "Fonds Ouvrard-Rochechouart-La Rochejacquelein",
+    cote: "164 AQ (2 mètres linéaires)",
+    depot: "ANMT (Roubaix)",
+    region: "france_banques",
+    dates: "1613–1907",
+    whyItMatters:
+      "Archives personnelles de Gabriel-Julien Ouvrard : dossiers financiers, créances et contentieux post-1806.",
+    access: "Librement communicable",
+    url: "https://www2.assemblee-nationale.fr/sycomore/fiche/9175"
+  },
+  {
+    id: "pa-9",
+    fonds: "Compagnie des mines d'Anzin",
+    cote: "49 AQ (12–16) · 40 AS 251 · AN F/14/7820–7822",
+    depot: "ANMT (Roubaix) & Centre historique minier de Lewarde",
+    region: "france_banques",
+    dates: "1720–1990",
+    whyItMatters:
+      "Pivot industriel commun où siègent Périer, Le Couteulx, Sabatier et Desprez après le rachat de 46,18 % en 1795.",
+    access: "Libre (selon fonds)",
+    url: "https://archives-nationales-travail.culture.gouv.fr/Mediatheque/Images/Expo-mines2/Synopsis-de-l-exposition"
+  },
+  {
+    id: "pa-10",
+    fonds: "Fonds château de Vizille & famille Périer (+ Chaper)",
+    cote: "AD Isère 11 J (dont 11 J 30) & 3 E 3509–3510 · BM Grenoble R 90564",
+    depot: "AD Isère & BM Grenoble",
+    region: "france_banques",
+    dates: "1741–1931",
+    whyItMatters:
+      "Plus de 1 000 lettres familiales des frères Périer (Scipion, Casimir, Augustin…), biens nationaux et liquidation de la succession de 1801.",
+    access: "Libre (inventaire Blanc & Chomel 1985)",
+    url: "https://web.archive.org/web/20151007064521/http:/www.archives-isere.fr/2887-archives-privees-personnelles-et-familiales.htm"
+  },
+  {
+    id: "pa-11",
+    fonds: "Papiers Mollien, Gaudin, Roederer & Sieyès",
+    cote: "AN 132 AP (Mollien) · 188 AP (Gaudin) · 29 AP (Roederer) · 284 AP (Sieyès, lettre Perregaux juin 1799)",
+    depot: "Archives nationales (Pierrefitte-sur-Seine)",
+    region: "france_politique",
+    dates: "1799–1815",
+    whyItMatters:
+      "Côté État : préparation du 18 Brumaire, lettres de banquiers reçues au ministère, liquidation des Négociants réunis et genèse de la loi du 22 avril 1806.",
+    access: "Libre (AN Pierrefitte)",
+    url: "https://www.siv.archives-nationales.culture.gouv.fr/siv/NP/FRAN_NP_050538"
+  },
+  {
+    id: "pa-12",
+    fonds: "Dossier Perregaux (Affaires étrangères) & Fonds Marmont",
+    cote: "Archives diplomatiques 460PAAP/48 (numérisé) · AM Châtillon-sur-Seine (Marmont)",
+    depot: "Archives diplomatiques (La Courneuve) & Châtillon-sur-Seine",
+    region: "france_politique",
+    dates: "1774–1852",
+    whyItMatters:
+      "Dossier diplomatique Perregaux consultable en ligne + papiers privés de son gendre le maréchal Marmont (dot d'1 M F et affaires industrielles).",
+    access: "460PAAP/48 en ligne ; Marmont libre sur place",
+    url: "https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/nxjphvwc365f/f478886c-52d6-4565-bb8b-71f8470e9b37"
+  }
+]
