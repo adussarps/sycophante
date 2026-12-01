@@ -684,3 +684,292 @@ export const LrAuditDonutSvg = <M>(
         .children("notes auditées")
     )
 }
+
+/**
+ * Graphique 6 : Qui met vraiment l'argent sur la table en 1800 ? (An VIII)
+ */
+export const CapitalOrigin1800Svg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 880
+  const H = 168
+  const barX = 210
+  const barW = 540
+  // 30 M = 100 % de barW ; 7,59 M = 25,3 % ; dont 5,0 M État (16,67 %) et 2,59 M privés (8,63 %)
+  const stateW = (5.0 / 30) * barW
+  const privW = (2.59 / 30) * barW
+  const unsubW = barW - stateW - privW
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Répartition réelle du capital de la Banque de France en 1800 (An VIII)"
+    })
+    .children(
+      // Ligne 1 : Capital affiché vs libéré (sur 30 M)
+      h.svgText
+        .attrs({
+          x: String(barX - 12),
+          y: "36",
+          "text-anchor": "end",
+          fill: "#1a1714",
+          "font-size": "11.5",
+          "font-weight": "700",
+          "font-family": "var(--sans)"
+        })
+        .children("Capital statutaire (30 M F)"),
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-001")).children(
+        h.rect.attrs({
+          x: String(barX),
+          y: "18",
+          width: fmt(stateW),
+          height: "28",
+          rx: "3",
+          fill: "#8c3a2b"
+        }),
+        h.rect.attrs({
+          x: fmt(barX + stateW + 2),
+          y: "18",
+          width: fmt(privW),
+          height: "28",
+          rx: "3",
+          fill: "#2c5e3b"
+        }),
+        h.rect.attrs({
+          x: fmt(barX + stateW + privW + 4),
+          y: "18",
+          width: fmt(unsubW - 4),
+          height: "28",
+          rx: "3",
+          fill: "#eae2d2",
+          stroke: "#bdb09a",
+          "stroke-dasharray": "4 3"
+        }),
+        h.svgText
+          .attrs({
+            x: fmt(barX + stateW + privW + (unsubW / 2)),
+            y: "36",
+            "text-anchor": "middle",
+            fill: "#675f53",
+            "font-size": "10.5",
+            "font-family": "var(--sans)"
+          })
+          .children("22,41 M F non encore placés en An VIII (2 ans et demi pour y parvenir)")
+      ),
+
+      // Ligne 2 : Zoom sur les 7 590 actions réellement libérées (100 % = 7,59 M)
+      h.svgText
+        .attrs({
+          x: String(barX - 12),
+          y: "102",
+          "text-anchor": "end",
+          fill: "#1a1714",
+          "font-size": "11.5",
+          "font-weight": "700",
+          "font-family": "var(--sans)"
+        })
+        .children("Actions libérées An VIII (7,59 M)"),
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-001")).children(
+        h.rect.attrs({
+          x: String(barX),
+          y: "82",
+          width: fmt((5.0 / 7.59) * barW),
+          height: "32",
+          rx: "3",
+          fill: "#8c3a2b"
+        }),
+        h.svgText
+          .attrs({
+            x: fmt(barX + ((5.0 / 7.59) * barW) / 2),
+            y: "102",
+            "text-anchor": "middle",
+            fill: "#fcf9f3",
+            "font-size": "11",
+            "font-weight": "700",
+            "font-family": "var(--mono)"
+          })
+          .children("État (Caisse d'amort.) : 5 000 actions · 65,9 %"),
+        h.rect.attrs({
+          x: fmt(barX + (5.0 / 7.59) * barW + 3),
+          y: "82",
+          width: fmt((2.59 / 7.59) * barW - 3),
+          height: "32",
+          rx: "3",
+          fill: "#2c5e3b"
+        }),
+        h.svgText
+          .attrs({
+            x: fmt(barX + (5.0 / 7.59) * barW + ((2.59 / 7.59) * barW) / 2),
+            y: "102",
+            "text-anchor": "middle",
+            fill: "#fcf9f3",
+            "font-size": "10.5",
+            "font-weight": "700",
+            "font-family": "var(--mono)"
+          })
+          .children("Privés : 2 590 · 34,1 %")
+      ),
+
+      // Note de pied
+      h.svgText
+        .attrs({
+          x: String(barX),
+          y: "142",
+          fill: "#39332b",
+          "font-size": "10.5",
+          "font-family": "var(--sans)"
+        })
+        .children(
+          "+ 5 M F supplémentaires de cautionnements en compte courant public (art. 2) + fusion de la Caisse des comptes courants (24,56 M d'actifs)."
+        ),
+      h.svgText
+        .attrs({
+          x: String(barX),
+          y: "158",
+          fill: "#675f53",
+          "font-size": "10",
+          "font-style": "italic",
+          "font-family": "var(--sans)"
+        })
+        .children(
+          "Dès 1802, la Caisse d'amortissement revend ses 5 000 actions avec bénéfice à un groupe de banquiers privés (Plessis 2000)."
+        )
+    )
+}
+
+/**
+ * Graphique 7 : « Argent gratuit » vs Contrainte métallique — Levier Billets max / Encaisse min (1800-1815)
+ */
+export const MoneyLeverageSvgChart = <M>(
+  h: Html.H<M>,
+  series: ReadonlyArray<AnnualPoint>,
+  selectedYear: string,
+  onSelect: (yearLabel: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 250
+  const padL = 54
+  const padR = 24
+  const padT = 28
+  const padB = 40
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+  const step = plotW / series.length
+  const maxLev = 85
+  // Échelle racine carrée pour rendre lisible 2× à côté de 66× / 80×
+  const yOf = (lev: number): number =>
+    padT + plotH - (Math.sqrt(Math.min(lev, maxLev)) / Math.sqrt(maxLev)) * plotH
+
+  const ticks = [1, 4, 10, 25, 65]
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Ratio billets en circulation sur encaisse métallique minimale (1800-1815)"
+    })
+    .children(
+      // Seuil de tension (> 10× billets par franc de métal)
+      h.rect.attrs({
+        x: String(padL),
+        y: String(padT),
+        width: String(plotW),
+        height: fmt(yOf(10) - padT),
+        fill: "rgba(140, 58, 43, 0.06)"
+      }),
+      h.svgText
+        .attrs({
+          x: String(W - padR - 6),
+          y: fmt(padT + 13),
+          "text-anchor": "end",
+          fill: "#8c3a2b",
+          "font-size": "9.5",
+          "font-weight": "700",
+          "font-family": "var(--sans)"
+        })
+        .children("Zone de rupture métallique (> 10 F de billets par franc d'espèces · échelle √)"),
+
+      ...ticks.flatMap((t) => {
+        const y = yOf(t)
+        return [
+          h.line.attrs({
+            x1: String(padL),
+            x2: String(W - padR),
+            y1: fmt(y),
+            y2: fmt(y),
+            stroke: t === 10 ? "#8c3a2b" : "#e3dacb",
+            "stroke-dasharray": t === 10 ? "4 3" : "none",
+            "stroke-width": "1"
+          }),
+          h.svgText
+            .attrs({
+              x: String(padL - 8),
+              y: fmt(y + 3.5),
+              "text-anchor": "end",
+              fill: t === 10 ? "#8c3a2b" : "#675f53",
+              "font-size": "10",
+              "font-family": "var(--mono)"
+            })
+            .children(`${t}×`)
+        ]
+      }),
+
+      ...series.map((pt, i) => {
+        const lev = pt.notesMaxM / Math.max(0.5, pt.specieMinM)
+        const x0 = padL + i * step
+        const barW = Math.max(14, step * 0.54)
+        const bx = x0 + (step - barW) / 2
+        const by = yOf(lev)
+        const isSel = pt.yearLabel === selectedYear
+        const rupture = lev >= 10
+        return h.g
+          .class("svg-year-group", isSel && "is-selected")
+          .on("click", onSelect(pt.yearLabel))
+          .children(
+            h.rect.attrs({
+              x: fmt(x0 + 2),
+              y: String(padT),
+              width: fmt(step - 4),
+              height: String(plotH + 26),
+              rx: "4",
+              fill: isSel ? "rgba(140, 58, 43, 0.1)" : "transparent"
+            }),
+            h.rect.attrs({
+              x: fmt(bx),
+              y: fmt(by),
+              width: fmt(barW),
+              height: fmt(Math.max(3, padT + plotH - by)),
+              rx: "2.5",
+              fill: rupture ? "#8c3a2b" : "#2c5e3b",
+              opacity: isSel ? "1" : "0.88"
+            }),
+            h.svgText
+              .attrs({
+                x: fmt(x0 + step / 2),
+                y: fmt(by - 5),
+                "text-anchor": "middle",
+                fill: rupture ? "#6d2a1e" : "#2c5e3b",
+                "font-size": "9.5",
+                "font-weight": "700",
+                "font-family": "var(--mono)"
+              })
+              .children(`${lev >= 10 ? Math.round(lev) : lev.toFixed(1)}×`),
+            h.svgText
+              .attrs({
+                x: fmt(x0 + step / 2),
+                y: String(padT + plotH + 18),
+                "text-anchor": "middle",
+                fill: isSel ? "#6d2a1e" : "#39332b",
+                "font-size": "10",
+                "font-weight": isSel ? "700" : "500",
+                "font-family": "var(--mono)"
+              })
+              .children(pt.yearLabel)
+          )
+      })
+    )
+}

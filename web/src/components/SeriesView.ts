@@ -3,8 +3,10 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
 import {
+  CapitalOrigin1800Svg,
   ConstraintSvgChart,
   DividendSvgChart,
+  MoneyLeverageSvgChart,
   SpecieRangeSvgChart
 } from "./Charts.ts"
 import { GradeBadge, SourceChipRow } from "./SourceChips.ts"
@@ -125,6 +127,28 @@ export const SeriesView = SeriesDef.make({
         ),
         h.div.class("chart-card").children(
           DividendSvgChart(h, series, selected.yearLabel, selectYear)
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("Qui met vraiment l'argent sur la table en 1800 ?"),
+          h.h3.children("Au démarrage (An VIII), l'État apporte 65,9 % des actions libérées — pas les banquiers"),
+          h.p.class("section-sub").children(
+            "Sur les 30 M F affichés par les statuts du 13 févr. 1800, seules 7 590 actions (7,59 M F) participent au 1er dividende : 5 000 sont payées par la Caisse d'amortissement (cautionnements publics, arrêté du 28 nivôse). L'État amorce la pompe, puis revend ses parts avec bénéfice en 1802."
+          )
+        ),
+        h.div.class("chart-card").children(
+          CapitalOrigin1800Svg(h, openSource),
+          SourceChipRow(h, ["BF-001", "BF-020", "POL-001"], openSource)
+        ),
+        h.div.class("section-head", "sub-chart-head").children(
+          h.div.class("kicker").children("« Argent gratuit » vs contrainte métallique (1800–1815)"),
+          h.h3.children("Levier Billets en circulation / Encaisse métallique min : jusqu'à 66× en sept. 1805"),
+          h.p.class("section-sub").children(
+            "Émettre des billets contre escompte à 4–6 % rapporte comme de « l'argent gratuit » tant que personne ne court au guichet. Mais sans cours forcé, le métal reste la limite physique : dès que le papier public vide les caves (66× en sept. 1805 ; 12× en 1814), la panique éclate — et les bulletins de Fouché prouvent que fariniers, gens de la Cour et même les commissionnaires de Perregaux courent échanger le papier contre des écus."
+          )
+        ),
+        h.div.class("chart-card").children(
+          MoneyLeverageSvgChart(h, series, selected.yearLabel, selectYear),
+          SourceChipRow(h, ["BF-001", "BF-017", "POL-002", "BF-020"], openSource)
         ),
         h.div.class("section-head", "sub-chart-head").children(
           h.div.class("kicker").children("Thermomètre de liquidité · Encaisse métallique min / max"),
