@@ -35,4 +35,5 @@ Voir `corpus/`. Chaque document porte sa cote, son dépôt et son statut.
 
 | Date | Étape | Résultat |
 | --- | --- | --- |
-| 2026-12-01 | Ouverture du dépôt, ossature du corpus | — |
+| 2026-12-01 | Ouverture du dépôt `autopsia`, ossature du corpus | — |
+| 2026-12-01 | Collecte vérifiée des fonds (BdF, AN, police) et imprimés (Gallica, Légifrance, Yale) | 79 références archivistiques vérifiées + 14 entrées localisées dans `bordereau.csv` ; 3 corrections majeures (`72AJ` vs `AJ/41`, `F/30` scindée avec le CAEF, Préfecture de police détruite avant 1871) |
