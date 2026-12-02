@@ -310,7 +310,7 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
     shortMacro: "Apogée & majorats",
     shortBank: "Hôtel de Toulouse",
     macroEvent: "Apogée impérial · Guerre d'Espagne · Majorats de la noblesse d'Empire",
-    bankEvent: "Statuts définitifs (16 janv., plancher 6 % art. 21) · Achat Hôtel de Toulouse (6 mars) · Napoléon 3e actionnaire",
+    bankEvent: "Statuts définitifs (16 janv., plancher 6 % art. 21) · Achat Hôtel de Toulouse (6 mars) · 1 000 actions attribuées à Napoléon (via Bergeron/Plessis, à vérifier en salle)",
     impact: "construction",
     sourceId: "BF-004"
   },

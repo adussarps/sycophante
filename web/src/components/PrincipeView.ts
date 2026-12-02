@@ -191,7 +191,7 @@ export const PrincipeView = PrincipeDef.make({
           h.div.class("kicker").children("Chapitre IV · Perdants, faillis & que deviennent leurs fortunes ?"),
           h.h2.children("Les trois catégories de perdants — et où va l'argent des banques fermées ou liquidées"),
           h.p.class("section-sub").children(
-            "À mesure que la guerre reprend (1805–1814), la « bonne affaire » devient dangereuse : le pouvoir bascule vers Napoléon (qui entre lui-même au capital avec sa famille : 1 000 actions + 1 170 pour Clary), et certains régents tombent."
+            "À mesure que la guerre reprend (1805–1814), la « bonne affaire » devient dangereuse : le pouvoir bascule vers Napoléon (qui entrerait lui-même au capital avec sa famille : 1 000 actions + 1 170 pour Clary selon Bergeron/Plessis, registre 1808 à vérifier en salle), et certains régents tombent."
           )
         ),
         h.div.class("losers-grid").children(
@@ -252,9 +252,9 @@ export const PrincipeView = PrincipeDef.make({
             h.div.class("milestone-date").children("1800–1815 · Ce qui est vrai dès le début"),
             h.h3.children("Un cens actionnarial inscrit dès l'article 7 des Statuts du 13 févr. 1800"),
             h.p.class("essay-p").children(
-              "Dès l'origine, seuls les 200 plus forts propriétaires d'actions de nationalité française composent l'Assemblée générale (art. 7–8 de 1800 ; art. 10–14 de 1803) et élisent les 15 régents. Mais sous l'Empire, ces 200 ne sont pas une caste fermée de banquiers : y siègent la famille impériale (Napoléon 3e actionnaire avec 1 000 actions, Clary 2e avec 1 170), des sénateurs, des notaires et des rentiers — tandis que le 1er actionnaire (un fonds hollandais, 1 260 actions) est privé de vote car étranger, et que les dirigeants réunis ne détiennent que ~6,7 % du capital en 1808."
+              "Dès l'origine, seuls les 200 plus forts propriétaires d'actions de nationalité française composent l'Assemblée générale (art. 7–8 de 1800 ; art. 10–14 de 1803) et élisent les 15 régents. D'après le registre d'émargements du 2e sem. 1808 cité par Bergeron et Plessis (secondaire_a_verifier), ces 200 ne sont pas une caste fermée de banquiers : y figurent la famille impériale (Napoléon 3e actionnaire avec 1 000 actions, Clary 2e avec 1 170), des sénateurs, des notaires et des rentiers — tandis que le 1er actionnaire (un fonds hollandais, 1 260 actions) est privé de vote car étranger, et que les dirigeants réunis ne détiennent que ~6,7 % du capital."
             ),
-            SourceChipRow(h, ["BF-001", "BF-002", "BF-019"], openSource)
+            SourceChipRow(h, ["BF-001", "BF-002", "BF-029"], openSource)
           ),
           h.article.class("card", "card-memoire").children(
             h.div.class("milestone-date").children("1934–1936 · Ce qui change un siècle plus tard"),

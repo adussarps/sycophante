@@ -494,7 +494,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://www.historiographie.info/partie2finance.pdf",
     secondaryUrl: "https://www.causecommune-larevue.fr/le_grand_capital_de_l_entre_deux_guerres_a_l_occupation",
     summary:
-      "Deux visages très distincts : (1) sur 1800–1815, un prologue non vérifié (date fausse « 1802 » + contresens sur une « dictature » sur l'Empire) ; (2) sur 1936–1937, un vrai travail d'archives (71 % cotes complètes) mais à dominante policière (39,1 % AN F/7 & APP, 0 % CAEF) où 9 confrontations directes aux PV révèlent des erreurs de cotes et un écart de fond majeur le 22 mai 1936.",
+      "Deux volets distincts à borner strictement aux pièces lues : (1) sur 1800–1815, date erronée (« 1802 ») et affirmation d'une « dictature » sur l'Empire démentie par la loi de 1806, le PV de sept. 1805 et les avances 1811–1814 ; (2) sur 1936–1937, 71 % de cotes complètes mais à dominante policière (39,1 % AN F/7 & APP, 0 % CAEF), où nos 9 confrontations directes établissent des erreurs de cotes et l'absence de veto aux avances en mai–juin sans épuiser les 60 autres notes.",
     gap: "Écarts documentés à la fois sur l'Empire (p. 8) et sur les PV de mai–août 1936 (n. 41, 44, 70, 74, 75, 77–80).",
     limits: "46 notes sur 69 (notamment les 27 notes de police AN F/7 et APP) restent au statut « cité » et demandent consultation en salle.",
     excerpts: [
@@ -732,6 +732,23 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     ]
   },
   {
+    id: "BF-029",
+    title: "Registre d'émargements des dividendes (2e semestre 1808) — Actionnaires & part de Napoléon",
+    cote: "Archives de la Banque de France, registre d'émargements 2e sem. 1808 (cité par L. Bergeron 1978 & A. Plessis 2000)",
+    depot: "SPAHI — Banque de France (non encore ouvert en salle)",
+    date: "2e semestre 1808",
+    period: "1800-1815",
+    nature: "Registre d'actionnaires (statut strict : secondaire_a_verifier via Bergeron & Plessis)",
+    layer: "interpretation",
+    status: "localise",
+    url: "https://elischolar.library.yale.edu/cgi/viewcontent.cgi?article=2041&context=ypfs-documents2",
+    summary:
+      "Selon le dépouillement du registre d'émargements du 2e semestre 1808 rapporté par Louis Bergeron (1978) et Alain Plessis (2000), le 1er actionnaire est un fonds hollandais (1 260 actions), le 2e Nicolas Clary (1 170), le 3e Napoléon Ier (1 000 actions, dont 400 achetées par Gaudin en avril 1808), tandis que les dirigeants de la Banque ne détiennent ensemble que ~6,7 % du capital (~5 000 actions).",
+    limits:
+      "IMPORTANT — Donnée de seconde main (secondaire_a_verifier) : nous n'avons pas ouvert nous-mêmes le registre d'émargements original au SPAHI ni les bordereaux de transfert de Gaudin. À contrôler sur la pièce originale en salle de lecture.",
+    excerpts: []
+  },
+  {
     id: "P2-005",
     title: "Séries statistiques officielles 1924–1936 (Webstat Banque de France & FRASER Tables 165 / 173)",
     cote: "Webstat BdF (Taux d'escompte) · Federal Reserve Banking and Monetary Statistics 1914–1941 (pp. 641–643) · DFIH",
@@ -824,7 +841,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       direction: "etat_vers_banque",
       directionLabel: "État → Banque (+ pacte rentier)",
       headline: "Capture exécutive en 1806, quasi-faillite en 1805, avances jusqu'à 317 % en 1814",
-      proof: "L'arrêté de 1800 ne crée pas la Banque, mais la loi de 1806 confisque la direction (veto gouverneur art. 19) ; la Banque manque de sombrer deux fois sous le papier d'État, tout en servant ~8 %/an aux actionnaires (Napoléon 3e actionnaire).",
+      proof: "L'arrêté de 1800 ne crée pas la Banque, mais la loi de 1806 confisque la direction (veto gouverneur art. 19) ; la Banque manque de sombrer deux fois sous le papier d'État, tout en servant ~8 %/an aux actionnaires (Napoléon figurerait au 3e rang en 1808 selon Bergeron/Plessis, registre à contrôler en salle).",
       sourceIds: ["BF-001", "BF-003", "BF-017", "BF-020"]
     },
     {
@@ -869,7 +886,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       id: "v3",
       title: "3. Le vrai bilan des actionnaires : une rente assurée (7,97 %/an) + l'accès au réescompte à 4–5 %",
       statement:
-        "Un actionnaire fondateur récupère 1 235 F en cash en 15,5 ans avec un plancher garanti à 6 % même lors de l'invasion de 1814 ; mais les dirigeants ne possèdent que ~6,7 % du capital en 1808, derrière un fonds hollandais, Clary et Napoléon (3e actionnaire).",
+        "Un actionnaire fondateur récupère 1 235 F en cash en 15,5 ans avec un plancher garanti à 6 % même lors de l'invasion de 1814 ; et d'après le registre d'émargements du 2e sem. 1808 cité par Bergeron et Plessis (secondaire_a_verifier, BF-029), les dirigeants ne possèdent que ~6,7 % du capital, derrière un fonds hollandais, Clary et Napoléon.",
       detail:
         "Le vrai profit de la haute banque protestante franco-suisse (pas les Rothschild, absents jusqu'en 1817/1855) tient au Comité d'escompte, au réescompte à 4–5 % (vs 24–36 % sous le Directoire), aux majorats insaisissables et, pour Delessert ou Périer, à la rente industrielle du Blocus.",
       sourceIds: ["BF-004", "BF-019", "CAP-001"]
@@ -1111,7 +1128,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       layer: "interpretation",
       quote: "« La république française vivait, comme la monarchie ou l'Empire, sous la dictature stricto sensu du “gouvernement de la Banque de France”. Sans les “avances au Trésor” par lui consenties, aucun gouvernement ne pouvait subsister… »",
       verdict: "refute",
-      verdictLabel: "Contresens sur l'Empire",
+      verdictLabel: "Démenti sur l'Empire (1805–1814)",
       analysis:
         "Directement réfuté pour 1800–1815 : (1) la loi du 22 avril 1806 soumet la Banque au Gouverneur impérial (veto art. 19) et au Conseil d'État (art. 21) ; (2) le PV du 24 sept. 1805 montre la Banque vidée à ~1,2 M F d'encaisse par son empressement à escompter le Trésor ; (3) en 1811–1814, les avances au Trésor explosent jusqu'à 343,3 M F et 317 % des escomptes commerciaux. Projection rétroactive de 1925 sur l'Empire.",
       sourceIds: ["BF-003", "BF-017", "BF-020", "BF-023"]
@@ -1305,7 +1322,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       dividendAnnualizedPct: 7.3,
       grade: "primaire_lu",
       regime: "Décret 16 janv. 1808",
-      note: "Contrôle primaire complet (CR 19 janv. 1809) : escomptes 557,49 M, bénéfice net 5,40 M, rentes 5 % = 1,125 M/an. Dilution du dividende ; Napoléon 3e actionnaire.",
+      note: "Contrôle primaire complet (CR 19 janv. 1809, BF-019) : escomptes 557,49 M, bénéfice net 5,40 M, rentes 5 % = 1,125 M/an. Dilution du dividende (part de Napoléon : voir BF-029, secondaire_a_verifier).",
       sourceIds: ["BF-004", "BF-019", "BF-020"]
     },
     {

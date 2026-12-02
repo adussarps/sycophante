@@ -217,10 +217,17 @@ export const SeriesView = SeriesDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Qui possède la Banque fin 1808 ?"),
-          h.h2.children("Napoléon est le 3e actionnaire individuel — les dirigeants réunis pèsent ~6,7 %")
+          h.div.class("kicker").children("Qui possède la Banque fin 1808 ? · Donnée de seconde main à contrôler au SPAHI"),
+          h.h2.children("D'après Bergeron (1978) et Plessis (2000), Napoléon serait le 3e actionnaire (1 000 actions) et les dirigeants pèseraient ~6,7 %"),
+          h.p.class("section-sub").children(
+            "Rigueur de la preuve : ce classement nominatif provient du registre d'émargements du 2e semestre 1808 cité par Louis Bergeron et Alain Plessis — registre que nous n'avons pas encore ouvert directement en salle de lecture au SPAHI (statut : secondaire_a_verifier)."
+          )
         ),
         h.div.class("shareholders-box").children(
+          h.div.class("inspector-head").children(
+            h.span.class("mono").children("Source intermédiaire : Bergeron (1978) & Plessis (2000) d'après registre d'émargements 2e sem. 1808"),
+            GradeBadge(h, "secondaire_a_verifier")
+          ),
           h.div.class("table-scroll").children(
             h.table.class("data-table").children(
               h.thead.children(
@@ -241,7 +248,7 @@ export const SeriesView = SeriesDef.make({
               )
             )
           ),
-          SourceChipRow(h, ["BF-019", "BF-004"], openSource)
+          SourceChipRow(h, ["BF-029", "BF-019", "BF-004"], openSource)
         )
       )
     )

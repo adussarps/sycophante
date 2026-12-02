@@ -1296,13 +1296,13 @@ export const WealthTrajectorySvg = <M>(
       ]
     },
     {
-      name: "Napoléon (actions BdF seules)",
+      name: "Napoléon (actions BdF · via Bergeron)",
       color: C.blue,
-      tag: "1 000 act. (1808)",
-      src: "BF-019",
+      tag: "1 000 act. (1808, sec.)",
+      src: "BF-029",
       pts: [
         { yr: 1800, val: 0.03 },
-        { yr: 1808, val: 1.2, lbl: "1 000 act." }
+        { yr: 1808, val: 1.2, lbl: "1 000 act. (sec.)" }
       ]
     },
     {
