@@ -21,13 +21,9 @@ const ArchiveRegionFilter = Schema.Literals([
 ])
 type ArchiveRegionFilter = typeof ArchiveRegionFilter.Type
 
-const PolicePeriodFilter = Schema.Literals(["all", "1800", "1805", "1806"])
-type PolicePeriodFilter = typeof PolicePeriodFilter.Type
-
 export const CapitalPoliceMessage = UiSchema.TaggedEnum({
   ClickedPortraitFilter: { cat: PortraitFilter },
   ClickedArchiveRegion: { region: ArchiveRegionFilter },
-  ClickedPolicePeriod: { period: PolicePeriodFilter },
   ClickedSource: { sourceId: Schema.String }
 })
 
@@ -39,8 +35,7 @@ const CapitalPoliceDef = Html.component({
   name: "CapitalPoliceView",
   model: Schema.Struct({
     portraitCat: PortraitFilter,
-    archiveRegion: ArchiveRegionFilter,
-    policePeriod: PolicePeriodFilter
+    archiveRegion: ArchiveRegionFilter
   }),
   message: CapitalPoliceMessage,
   events: CapitalPoliceEvents
@@ -49,13 +44,11 @@ const CapitalPoliceDef = Html.component({
 export const CapitalPoliceView = CapitalPoliceDef.make({
   init: () => ({
     portraitCat: "all" as PortraitFilter,
-    archiveRegion: "all" as ArchiveRegionFilter,
-    policePeriod: "all" as PolicePeriodFilter
+    archiveRegion: "all" as ArchiveRegionFilter
   }),
   update: {
     ClickedPortraitFilter: ($, { cat }) => $.evolve({ portraitCat: cat }),
     ClickedArchiveRegion: ($, { region }) => $.evolve({ archiveRegion: region }),
-    ClickedPolicePeriod: ($, { period }) => $.evolve({ policePeriod: period }),
     ClickedSource: ($, { sourceId }) =>
       $.emit(CapitalPoliceEvents.RequestedOpenSource({ sourceId }))
   },
@@ -69,9 +62,6 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
     )
     const filteredArchives = PRIVATE_ARCHIVE_LEADS.filter(
       (a) => model.archiveRegion === "all" || a.region === model.archiveRegion
-    )
-    const filteredPolice = inq.policeBulletins.filter(
-      (p) => model.policePeriod === "all" || p.period === model.policePeriod
     )
 
     return h.div.class("view-capital").children(
@@ -287,50 +277,11 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
         )
       ),
       h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("4. L'envers du décor · Bulletins secrets de Fouché (AN F/7 & AF/IV)"),
-          h.h2.children("Ce que les procès-verbaux taisent et que la police rapporte chaque matin à Napoléon"),
-          h.p.class("section-sub").children(
-            "276 occurrences de « banque » dans le tome 2 des bulletins de Fouché (1805–1806) : les doubles jeux privés des régents, la menace sur le pain de Paris et la sanction boursière de la loi de 1806."
-          )
-        ),
-        h.div.class("filter-bar").children(
-          h.div.class("filter-group").children(
-            h.span.class("filter-label").children("Séquence policière :"),
-            ...([
-              ["all", `Tous (${inq.policeBulletins.length})`],
-              ["1800", "Janvier 1800 (naissance)"],
-              ["1805", "Automne 1805 (panique & Perregaux)"],
-              ["1806", "Mai 1806 (chute en Bourse)"]
-            ] as const).map(([id, label]) =>
-              h.button
-                .class("filter-pill", model.policePeriod === id && "is-active")
-                .attrs({ type: "button" })
-                .on("click", CapitalPoliceMessage.ClickedPolicePeriod({ period: id }))
-                .children(label)
-            )
-          )
-        ),
-        h.div.class("police-stack").children(
-          ...filteredPolice.map((pb) =>
-            h.article.class("police-card").children(
-              h.div.class("police-head").children(
-                h.span.class("milestone-date").children(pb.date),
-                h.span.class("mono", "police-ref").children(pb.ref)
-              ),
-              h.h3.children(pb.title),
-              h.blockquote.class("claim-quote").children(pb.quote),
-              h.p.class("police-truth").children(
-                h.strong.children("Ce que cela révèle hors des PV : "),
-                pb.hiddenTruth
-              ),
-              h.p.class("police-caution").children(
-                h.strong.children("Critique de source policière : "),
-                pb.caution
-              ),
-              SourceChipRow(h, [pb.sourceId], openSource)
-            )
-          )
+        h.figure.class("pull-quote").children(
+          h.blockquote.children(
+            "« Une banque serait une entreprise hasardeuse si tel régent continuait d'obtenir sur sa signature par acceptation une avance de 4 millions, tel autre une avance de 2 millions 700 000 francs. »"
+          ),
+          h.figcaption.children("— Nicolas-François Mollien, Troisième note sur la banque, 14 janvier 1803 (AN AF/IV/1070, p. 19)")
         )
       )
     )

@@ -13,7 +13,8 @@ export const SyntheseMessage = UiSchema.TaggedEnum({
   ClickedSource: { sourceId: Schema.String },
   ClickedJumpTab: { tab: Schema.String },
   ClickedEra: { era: EraFilter },
-  SelectedTimelineYear: { year: Schema.String }
+  SelectedTimelineYear: { year: Schema.String },
+  SteppedTimeline: { delta: Schema.Number }
 })
 
 export const SyntheseEvents = UiSchema.TaggedEnum({
@@ -42,7 +43,15 @@ export const SyntheseView = SyntheseDef.make({
     ClickedJumpTab: ($, { tab }) =>
       $.emit(SyntheseEvents.RequestedJumpTab({ tab })),
     ClickedEra: ($, { era }) => $.evolve({ era }),
-    SelectedTimelineYear: ($, { year }) => $.evolve({ selectedYear: year })
+    SelectedTimelineYear: ($, { year }) => $.evolve({ selectedYear: year }),
+    SteppedTimeline: ($, { delta }) => {
+      const list = PARALLEL_TIMELINE.filter(
+        (t) => $.model.era === "all" || t.era === $.model.era
+      )
+      const idx = Math.max(0, list.findIndex((t) => t.year === $.model.selectedYear))
+      const nextIdx = (idx + delta + list.length) % list.length
+      return $.evolve({ selectedYear: list[nextIdx]?.year ?? $.model.selectedYear })
+    }
   },
   view: (h, model) => {
     const inq = BANQUE_DE_FRANCE_INQUIRY
@@ -51,8 +60,8 @@ export const SyntheseView = SyntheseDef.make({
     const timeline = PARALLEL_TIMELINE.filter(
       (t) => model.era === "all" || t.era === model.era
     )
-    const activeMilestone =
-      timeline.find((t) => t.year === model.selectedYear) ?? timeline[0]!
+    const activeIdx = Math.max(0, timeline.findIndex((t) => t.year === model.selectedYear))
+    const activeMilestone = timeline[activeIdx] ?? timeline[0]!
 
     return h.div.class("view-synthese").children(
       h.header.class("hero").children(
@@ -135,68 +144,66 @@ export const SyntheseView = SyntheseDef.make({
             .children("Pôle 2 : 1911–1936 & finance internationale →")
         )
       ),
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("1 bis. Les lieux du pouvoir · De l'Hôtel Massiac à l'Hôtel de Toulouse"),
-          h.h2.children("Un siège princier acheté sur les réserves par décret impérial (6 mars 1808)"),
-          h.p.class("section-sub").children(
-            "Installée de 1800 à 1808 dans l'ancien hôtel Massiac (place des Victoires, apporté par la Caisse des comptes courants), la Banque rachète par décret impérial du 6 mars 1808 l'Hôtel de Toulouse (construit par François Mansart, rue de La Vrillière) — siège toujours occupé aujourd'hui."
-          )
-        ),
-        h.div.class("arch-gallery").children(
-          h.figure.class("arch-fig").children(
-            h.img
-              .class("arch-img")
-              .attrs({
-                src: "./images/hotel-toulouse-entree.jpg",
-                alt: "Porte d'entrée de la cour d'honneur de la Banque de France, ancien hôtel de La Vrillière / Toulouse, 1 rue La Vrillière",
-                loading: "lazy"
-              }),
-            h.figcaption.class("arch-cap").children(
-              h.strong.children("Hôtel de Toulouse · 1 rue La Vrillière"),
-              " — Porte de la cour d'honneur. Acheté par décret impérial du 6 mars 1808 (art. 17 du décret du 16 janv. : « un palais proportionné à la grandeur de son établissement »). Photo d'archive Musée Carnavalet (CC0)."
-            )
+      h.section.class("feature-bleed", "stat-ribbon-wrap").children(
+        h.div.class("wrap", "stat-ribbon").children(
+          h.button.class("stat-tile").attrs({ type: "button" }).on("click", openSource("BF-001")).children(
+            h.span.class("stat-num").children("65,9 %"),
+            h.span.class("stat-lbl").children("des actions libérées en 1800 payées par l'État (Caisse d'amortissement)")
           ),
-          h.figure.class("arch-fig").children(
-            h.img
-              .class("arch-img")
-              .attrs({
-                src: "./images/plan-turgot-toulouse.png",
-                alt: "Plan de Turgot (~1737) montrant la place des Victoires et l'Hôtel de Toulouse",
-                loading: "lazy"
-              }),
-            h.figcaption.class("arch-cap").children(
-              h.strong.children("Plan de Turgot (~1737)"),
-              " — À gauche la Place des Victoires (Hôtel Massiac, siège de la Caisse des comptes courants puis de la Banque 1800–1808) ; juste à côté, l'Hôtel de Toulouse (siège depuis 1808). Wikimedia Commons (CC BY-SA 3.0)."
-            )
+          h.button.class("stat-tile").attrs({ type: "button" }).on("click", openSource("BF-017")).children(
+            h.span.class("stat-num").children("66×"),
+            h.span.class("stat-lbl").children("billets papier pour 1 F de métal en caisse le 23 sept. 1805 (79 M / 1,2 M)")
+          ),
+          h.button.class("stat-tile").attrs({ type: "button" }).on("click", openSource("CAP-001")).children(
+            h.span.class("stat-num").children("136 ans"),
+            h.span.class("stat-lbl").children("la famille Mallet au 3e fauteuil de régent, de Bonaparte à Léon Blum")
+          ),
+          h.button.class("stat-tile").attrs({ type: "button" }).on("click", openSource("P2-005")).children(
+            h.span.class("stat-num").children("2 / 3"),
+            h.span.class("stat-lbl").children("des fuites d'or de 1935–36 ont lieu avant les élections de mai 1936")
           )
         )
       ),
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("1 ter. Frise chronologique parallèle (1720–1945)"),
-          h.h2.children("Histoire politique & guerres en miroir de l'histoire de la Banque"),
-          h.p.class("section-sub").children(
-            "Chaque crise ou mutation de la Banque répond directement à un choc politique ou militaire extérieur. Cliquez sur un jalon pour ouvrir la pièce brute correspondante."
-          )
-        ),
-        h.div.class("filter-bar").children(
-          h.div.class("filter-group").children(
-            h.span.class("filter-label").children("Séquence :"),
-            ...([
-              ["all", `Frise complète (${PARALLEL_TIMELINE.length} jalons)`],
-              ["empire", "1720–1814 (De Law à Waterloo)"],
-              ["entre_deux_guerres", "1925–1945 (Cartel, Front populaire & Nationalisation)"]
-            ] as const).map(([id, label]) =>
+      h.section.class("feature-bleed", "timeline-bleed").children(
+        h.div.class("wrap").children(
+          h.div.class("section-head").children(
+            h.div.class("kicker").children("Frise interactive · 1720–1945 (double voie)"),
+            h.h2.children("Histoire politique & guerres en miroir de l'histoire de la Banque"),
+            h.p.class("section-sub").children(
+              "Parcourez 225 ans de crises et de rapports de force avec les flèches ou cliquez sur n'importe quel jalon pour ouvrir la pièce primaire associée."
+            )
+          ),
+          h.div.class("filter-bar", "timeline-toolbar").children(
+            h.div.class("filter-group").children(
+              h.span.class("filter-label").children("Séquence :"),
+              ...([
+                ["all", `Frise complète (${PARALLEL_TIMELINE.length} jalons)`],
+                ["empire", "1720–1814 (De Law à Waterloo)"],
+                ["entre_deux_guerres", "1914–1945 (Guerre, Cartel, Front populaire)"]
+              ] as const).map(([id, label]) =>
+                h.button
+                  .class("filter-pill", model.era === id && "is-active")
+                  .attrs({ type: "button" })
+                  .on("click", SyntheseMessage.ClickedEra({ era: id }))
+                  .children(label)
+              )
+            ),
+            h.div.class("tl-stepper").children(
               h.button
-                .class("filter-pill", model.era === id && "is-active")
+                .class("btn-secondary", "btn-step")
                 .attrs({ type: "button" })
-                .on("click", SyntheseMessage.ClickedEra({ era: id }))
-                .children(label)
+                .on("click", SyntheseMessage.SteppedTimeline({ delta: -1 }))
+                .children("← Précédent"),
+              h.span.class("mono", "tl-counter").children(`${activeIdx + 1} / ${timeline.length}`),
+              h.button
+                .class("btn-secondary", "btn-step")
+                .attrs({ type: "button" })
+                .on("click", SyntheseMessage.SteppedTimeline({ delta: 1 }))
+                .children("Suivant →")
             )
           )
         ),
-        h.div.class("chart-card", "timeline-scroll").children(
+        h.div.class("timeline-bleed-track").children(
           HorizontalTimelineSvg(
             h,
             timeline,
@@ -204,33 +211,84 @@ export const SyntheseView = SyntheseDef.make({
             (year) => SyntheseMessage.SelectedTimelineYear({ year })
           )
         ),
-        h.div.class("inspector-card", "timeline-detail").children(
-          h.div.class("inspector-head").children(
-            h.div.children(
-              h.span.class("inspector-kicker").children("Jalon sélectionné sur la flèche du temps"),
-              h.h3.class("inspector-title").children(activeMilestone.year)
+        h.div.class("wrap").children(
+          h.div.class("inspector-card", "timeline-detail").children(
+            h.div.class("inspector-head").children(
+              h.div.children(
+                h.span.class("inspector-kicker").children(`Jalon ${activeIdx + 1} sur ${timeline.length} · Flèche du temps`),
+                h.h3.class("inspector-title").children(activeMilestone.year)
+              ),
+              h.button
+                .class("source-chip")
+                .attrs({ type: "button" })
+                .on("click", openSource(activeMilestone.sourceId))
+                .children(`Ouvrir la pièce ${activeMilestone.sourceId} →`)
             ),
-            h.button
-              .class("source-chip")
-              .attrs({ type: "button" })
-              .on("click", openSource(activeMilestone.sourceId))
-              .children(`Ouvrir la pièce ${activeMilestone.sourceId} →`)
+            h.div.class("two-col").children(
+              h.div.class("tl-box", "tl-box-macro").children(
+                h.div.class("col-kicker").children("▲ Histoire politique, guerres & ruptures"),
+                h.p.children(activeMilestone.macroEvent)
+              ),
+              h.div.class("tl-box", "tl-box-bank").children(
+                h.div.class("col-kicker").children("▼ Impact direct sur la Banque & la monnaie"),
+                h.p.children(activeMilestone.bankEvent)
+              )
+            )
+          )
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.figure.class("pull-quote").children(
+          h.blockquote.children(
+            "« L'admirable, dans le gold (et silver) standard des temps passés, c'est que les logiques technico-économiques de l'émission coïncident avec les intérêts des propriétaires. »"
           ),
-          h.div.class("two-col").children(
-            h.div.class("tl-box", "tl-box-macro").children(
-              h.div.class("col-kicker").children("▲ Histoire politique, guerres & ruptures"),
-              h.p.children(activeMilestone.macroEvent)
+          h.figcaption.children("— Jean Bouvier, Sur la Banque de France au XIXe siècle, Annales ESC, 1988")
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Les lieux du pouvoir · De l'Hôtel Massiac à l'Hôtel de Toulouse"),
+          h.h2.children("Un siège princier acheté par décret impérial (6 mars 1808)"),
+          h.p.class("section-sub").children(
+            "Installée de 1800 à 1811 dans l'hôtel Massiac (place des Victoires, ex-siège du Club Massiac repris en 1796), la Banque rachète par décret impérial l'Hôtel de Toulouse (François Mansart, 1 rue La Vrillière). Cliquer sur chaque image pour l'ouvrir en pleine taille."
+          )
+        ),
+        h.div.class("arch-gallery").children(
+          h.figure.class("arch-fig").children(
+            h.a.attrs({ href: "./images/hotel-toulouse-entree.jpg", target: "_blank", rel: "noopener noreferrer" }).children(
+              h.img
+                .class("arch-img")
+                .attrs({
+                  src: "./images/hotel-toulouse-entree.jpg",
+                  alt: "Porte d'entrée de la cour d'honneur de la Banque de France, 1 rue La Vrillière",
+                  loading: "lazy"
+                })
             ),
-            h.div.class("tl-box", "tl-box-bank").children(
-              h.div.class("col-kicker").children("▼ Impact direct sur la Banque & la monnaie"),
-              h.p.children(activeMilestone.bankEvent)
+            h.figcaption.class("arch-cap").children(
+              h.strong.children("Hôtel de Toulouse · 1 rue La Vrillière ↗"),
+              " — Porte de la cour d'honneur. Acheté par décret impérial du 6 mars 1808. Photo d'archive Musée Carnavalet (CC0)."
+            )
+          ),
+          h.figure.class("arch-fig").children(
+            h.a.attrs({ href: "./images/plan-turgot-toulouse.png", target: "_blank", rel: "noopener noreferrer" }).children(
+              h.img
+                .class("arch-img", "arch-img-contain")
+                .attrs({
+                  src: "./images/plan-turgot-toulouse.png",
+                  alt: "Plan de Turgot (~1737) montrant la place des Victoires et l'Hôtel de Toulouse en entier",
+                  loading: "lazy"
+                })
+            ),
+            h.figcaption.class("arch-cap").children(
+              h.strong.children("Plan de Turgot (~1737, non rogné) ↗"),
+              " — À gauche la Place des Victoires (Hôtel Massiac, 1er siège 1800–1811) ; juste à côté, l'Hôtel de Toulouse (siège depuis 1808). Wikimedia Commons."
             )
           )
         )
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("2. Architecture juridique lue sur pièces (1796–1936)"),
+          h.div.class("kicker").children("Architecture juridique lue sur pièces (1796–1936)"),
           h.h2.children("De la Caisse des comptes courants à la fin des « 200 familles »"),
           h.p.class("section-sub").children(
             "Sept étapes lues directement sur les textes normatifs et actes constitutifs. Cliquez sur « Lire le texte brut » pour ouvrir les articles verbatim."

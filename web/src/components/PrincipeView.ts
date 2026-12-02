@@ -266,15 +266,17 @@ export const PrincipeView = PrincipeDef.make({
           )
         ),
         h.figure.class("arch-fig", "arch-fig-wide", "mt-16").children(
-          h.img
-            .class("arch-img", "arch-img-tall")
-            .attrs({
-              src: "./images/ag-banque-1852.jpg",
-              alt: "Gravure de l'Assemblée générale des 200 actionnaires de la Banque de France dans la Galerie dorée, 29 janvier 1852",
-              loading: "lazy"
-            }),
+          h.a.attrs({ href: "./images/ag-banque-1852.jpg", target: "_blank", rel: "noopener noreferrer" }).children(
+            h.img
+              .class("arch-img", "arch-img-tall")
+              .attrs({
+                src: "./images/ag-banque-1852.jpg",
+                alt: "Gravure de l'Assemblée générale des 200 actionnaires de la Banque de France dans la Galerie dorée, 29 janvier 1852",
+                loading: "lazy"
+              })
+          ),
           h.figcaption.class("arch-cap").children(
-            h.strong.children("Assemblée générale des 200 plus forts actionnaires (29 janvier 1852, Galerie dorée de l'Hôtel de Toulouse)"),
+            h.strong.children("Assemblée générale des 200 plus forts actionnaires (29 janvier 1852, Galerie dorée) ↗"),
             " — Gravure d'époque (Domaine public, Wikimedia Commons). Le dispositif statutaire de l'art. 7 du 13 février 1800 reste identique jusqu'à la loi du 24 juillet 1936."
           )
         )

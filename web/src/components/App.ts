@@ -86,13 +86,13 @@ const TABS: ReadonlyArray<{
   readonly label: string
   readonly shortLabel: string
 }> = [
-  { id: "synthese", label: "Enquête", shortLabel: "Enquête" },
-  { id: "principe", label: "Principe", shortLabel: "Principe" },
-  { id: "chiffres", label: "1800–15", shortLabel: "1800–15" },
-  { id: "capital", label: "Fondateurs", shortLabel: "Fondat." },
-  { id: "police", label: "Police (34)", shortLabel: "Police" },
-  { id: "pole2", label: "1924–36", shortLabel: "1924–36" },
-  { id: "dissection", label: "Thèses", shortLabel: "Thèses" },
+  { id: "synthese", label: "L'affaire", shortLabel: "Affaire" },
+  { id: "principe", label: "Le mécanisme", shortLabel: "Mécanisme" },
+  { id: "chiffres", label: "1800–1815", shortLabel: "1800–15" },
+  { id: "capital", label: "Les hommes", shortLabel: "Hommes" },
+  { id: "police", label: "La police", shortLabel: "Police" },
+  { id: "pole2", label: "1911–1936", shortLabel: "1911–36" },
+  { id: "dissection", label: "Les thèses", shortLabel: "Thèses" },
   { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: "Sources" }
 ]
 
@@ -238,7 +238,34 @@ export const App = AppDef.make({
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })
             }
-          })
+          }),
+        (() => {
+          const idx = TABS.findIndex((t) => t.id === model.tab)
+          const prev = idx > 0 ? TABS[idx - 1] : undefined
+          const next = idx >= 0 && idx < TABS.length - 1 ? TABS[idx + 1] : undefined
+          return h.nav.class("wrap", "chapter-pager").attrs({ "aria-label": "Continuer la lecture" }).children(
+            prev !== undefined
+              ? h.button
+                  .class("pager-btn", "pager-prev")
+                  .attrs({ type: "button" })
+                  .on("click", AppMessage.ClickedTab({ tab: prev.id }))
+                  .children(
+                    h.span.class("pager-dir").children("← Chapitre précédent"),
+                    h.span.class("pager-title").children(prev.label)
+                  )
+              : h.span.children(),
+            next !== undefined
+              ? h.button
+                  .class("pager-btn", "pager-next")
+                  .attrs({ type: "button" })
+                  .on("click", AppMessage.ClickedTab({ tab: next.id }))
+                  .children(
+                    h.span.class("pager-dir").children("Chapitre suivant →"),
+                    h.span.class("pager-title").children(next.label)
+                  )
+              : h.span.children()
+          )
+        })()
       ),
       h.footer.class("site-footer").children(
         h.div.class("wrap", "footer-inner").children(

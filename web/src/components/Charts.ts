@@ -250,8 +250,19 @@ export const ConstraintSvgChart = <M>(
             "font-size": "10",
             "font-family": "var(--mono)"
           })
-          .children(pct === 100 ? "100%+" : `${pct}%`)
+          .children(pct === 100 ? "≥100%" : `${pct}%`)
       ),
+      h.svgText
+        .attrs({
+          x: String(W - 6),
+          y: String(padT - 10),
+          "text-anchor": "end",
+          fill: C.gold,
+          "font-size": "9",
+          "font-style": "italic",
+          "font-family": "var(--sans)"
+        })
+        .children("Ratio Trésor/Esc. (plafonné 100 % · 1814 = 317 % ↑)"),
 
       ...series.map((pt, i) => {
         const x0 = padL + i * step
@@ -502,17 +513,18 @@ export const DividendSvgChart = <M>(
               stroke: isSel ? C.redBright : C.gold,
               "stroke-width": "2.2"
             }),
-            h.svgText
-              .attrs({
-                x: fmt(cx),
-                y: fmt(cy - 9),
-                "text-anchor": "middle",
-                fill: isSel ? C.redBright : C.gold,
-                "font-size": "9.5",
-                "font-weight": "700",
-                "font-family": "var(--mono)"
-              })
-              .children(`${pt.dividendAnnualizedPct.toFixed(1)}%`),
+            (isSel || i === 0 || i === 3 || i === 5 || i === 7 || i === 14 || i === 15) &&
+              h.svgText
+                .attrs({
+                  x: fmt(cx),
+                  y: fmt(cy - 10),
+                  "text-anchor": "middle",
+                  fill: isSel ? C.redBright : C.gold,
+                  "font-size": "9.5",
+                  "font-weight": "700",
+                  "font-family": "var(--mono)"
+                })
+                .children(`${pt.dividendAnnualizedPct.toFixed(1)}%`),
             h.svgText
               .attrs({
                 x: fmt(cx),
@@ -858,6 +870,23 @@ export const CapitalOrigin1800Svg = <M>(
           })
           .children("22,41 M F non encore placés en An VIII (2 ans et demi pour y parvenir)")
       ),
+      // Trapèze de zoom reliant 0 → 7,59 M (ligne 1) à 100 % = 7,59 M (ligne 2)
+      h.polygon.attrs({
+        points: `${barX},46 ${fmt(barX + stateW + privW + 2)},46 ${barX + barW},82 ${barX},82`,
+        fill: "rgba(220, 168, 79, 0.08)",
+        stroke: "rgba(220, 168, 79, 0.35)",
+        "stroke-dasharray": "4 3"
+      }),
+      h.svgText
+        .attrs({
+          x: fmt(barX + 185),
+          y: "69",
+          fill: C.gold,
+          "font-size": "9.5",
+          "font-weight": "700",
+          "font-family": "var(--mono)"
+        })
+        .children("Zoom sur les 7,59 M F réellement libérés (25,3 % du capital affiché) ↓"),
 
       h.svgText
         .attrs({
@@ -1018,17 +1047,18 @@ export const MoneyLeverageSvgChart = <M>(
               fill: rupture ? C.red : C.green,
               opacity: isSel ? "1" : "0.9"
             }),
-            h.svgText
-              .attrs({
-                x: fmt(x0 + step / 2),
-                y: fmt(by - 5),
-                "text-anchor": "middle",
-                fill: rupture ? C.redBright : C.green,
-                "font-size": "9.5",
-                "font-weight": "700",
-                "font-family": "var(--mono)"
-              })
-              .children(`${lev >= 10 ? Math.round(lev) : lev.toFixed(1)}×`),
+            (isSel || rupture || i === 0 || i === 7 || i === 15) &&
+              h.svgText
+                .attrs({
+                  x: fmt(x0 + step / 2),
+                  y: fmt(by - 6),
+                  "text-anchor": "middle",
+                  fill: rupture ? C.redBright : C.green,
+                  "font-size": "9.5",
+                  "font-weight": "700",
+                  "font-family": "var(--mono)"
+                })
+                .children(`${lev >= 10 ? Math.round(lev) : lev.toFixed(1)}×`),
             h.svgText
               .attrs({
                 x: fmt(x0 + step / 2),
@@ -1207,9 +1237,9 @@ export const WealthTrajectorySvg = <M>(
   onOpenSource: (sourceId: string) => M
 ): View.Content<M, never> => {
   const W = 940
-  const H = 310
+  const H = 316
   const padL = 62
-  const padR = 135
+  const padR = 165
   const padT = 30
   const padB = 42
   const plotW = W - padL - padR
@@ -1330,8 +1360,9 @@ export const WealthTrajectorySvg = <M>(
               h.circle.attrs({ cx: fmt(xOf(p.yr)), cy: fmt(yOf(p.val)), r: "4.4", fill: tr.color }),
               p.lbl !== undefined &&
                 h.svgText.attrs({
-                  x: fmt(xOf(p.yr) + 6),
-                  y: fmt(yOf(p.val) - 5),
+                  x: fmt(xOf(p.yr) + (p.yr === 1805.9 ? -6 : 6)),
+                  y: fmt(yOf(p.val) + (p.val < -15 ? 14 : -6)),
+                  "text-anchor": p.yr === 1805.9 ? "end" : "start",
                   fill: tr.color,
                   "font-size": "9",
                   "font-weight": "700",
@@ -1369,143 +1400,175 @@ export const HorizontalTimelineSvg = <M>(
   selectedYear: string,
   onSelect: (year: string) => M
 ): View.Content<M, never> => {
-  const step = 112
-  const padX = 56
-  const W = Math.max(820, padX * 2 + (items.length - 1) * step + 50)
-  const H = 266
-  const axisY = 134
+  const step = 142
+  const padX = 80
+  const W = Math.max(960, padX * 2 + (items.length - 1) * step + 56)
+  const H = 296
+  const axisY = 148
 
   const colorOf = (impact: "choc" | "tournant" | "construction"): string =>
     impact === "choc" ? C.red : impact === "tournant" ? C.gold : C.green
+
+  const gapIdx = items.findIndex((it) => it.year === "1812–14")
+  const hasGap = gapIdx >= 0 && gapIdx < items.length - 1
+  const gapX = hasGap ? padX + gapIdx * step + step / 2 : -1
 
   return h.svg
     .class("syc-svg-timeline")
     .attrs({
       viewBox: `0 0 ${W} ${H}`,
-      style: `min-width: ${Math.min(W, 1080)}px`,
+      style: `min-width: ${Math.min(W, 1340)}px`,
       role: "img",
-      "aria-label": "Frise chronologique horizontale comparant histoire politique et histoire de la Banque de France"
+      "aria-label": "Frise chronologique interactive comparant histoire politique et histoire de la Banque de France"
     })
     .children(
+      h.defs.children(
+        h.linearGradient.attrs({ id: "tlArrowGrad", x1: "0", y1: "0", x2: "1", y2: "0" }).children(
+          h.stop.attrs({ offset: "0%", "stop-color": C.green }),
+          h.stop.attrs({ offset: "48%", "stop-color": C.gold }),
+          h.stop.attrs({ offset: "100%", "stop-color": C.red })
+        )
+      ),
+      // Zones de fond Pôle 1 / Pôle 2
+      hasGap &&
+        h.g.children(
+          h.rect.attrs({ x: "8", y: "26", width: fmt(gapX - 18), height: String(H - 52), rx: "8", fill: "rgba(220, 168, 79, 0.04)", stroke: "rgba(220, 168, 79, 0.14)" }),
+          h.rect.attrs({ x: fmt(gapX + 12), y: "26", width: fmt(W - gapX - 20), height: String(H - 52), rx: "8", fill: "rgba(94, 160, 234, 0.05)", stroke: "rgba(94, 160, 234, 0.16)" }),
+          h.svgText.attrs({ x: fmt(gapX), y: "42", "text-anchor": "middle", fill: C.gold, "font-size": "9", "font-weight": "700", "font-family": "var(--mono)" }).children("111 ANS · FRANC-OR")
+        ),
       // Bandeaux de voie
-      h.svgText.attrs({ x: "14", y: "18", fill: C.blue, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children("▲ HISTOIRE POLITIQUE, GUERRES & RUPTURES"),
-      h.svgText.attrs({ x: "14", y: String(H - 10), fill: C.gold, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children("▼ BANQUE DE FRANCE, MONNAIE & CAPITAL"),
+      h.svgText.attrs({ x: "18", y: "18", fill: C.blue, "font-size": "10.5", "font-weight": "700", "font-family": "var(--mono)" }).children("▲ HISTOIRE POLITIQUE, GUERRES & RUPTURES"),
+      h.svgText.attrs({ x: "18", y: String(H - 8), fill: C.gold, "font-size": "10.5", "font-weight": "700", "font-family": "var(--mono)" }).children("▼ BANQUE DE FRANCE, MONNAIE & CAPITAL"),
 
-      // Grande flèche du temps (gauche -> droite)
+      // Grande flèche du temps dégradée (gauche -> droite)
       h.line.attrs({
-        x1: "20",
-        x2: String(W - 26),
+        x1: "22",
+        x2: String(W - 28),
         y1: String(axisY),
         y2: String(axisY),
-        stroke: C.axis,
-        "stroke-width": "3.5",
+        stroke: "url(#tlArrowGrad)",
+        "stroke-width": "4",
         "stroke-linecap": "round"
       }),
       h.polygon.attrs({
-        points: `${W - 28},${axisY - 8} ${W - 10},${axisY} ${W - 28},${axisY + 8}`,
-        fill: C.gold
+        points: `${W - 30},${axisY - 9} ${W - 10},${axisY} ${W - 30},${axisY + 9}`,
+        fill: C.red
       }),
 
-      // Jalons cliquables
+      // Césure élégante 1814 // 1914
+      hasGap &&
+        h.g.children(
+          h.rect.attrs({ x: fmt(gapX - 10), y: String(axisY - 14), width: "20", height: "28", fill: "#0f141d" }),
+          h.line.attrs({ x1: fmt(gapX - 5), x2: fmt(gapX + 1), y1: String(axisY - 13), y2: String(axisY + 13), stroke: C.gold, "stroke-width": "2.2" }),
+          h.line.attrs({ x1: fmt(gapX + 2), x2: fmt(gapX + 8), y1: String(axisY - 13), y2: String(axisY + 13), stroke: C.gold, "stroke-width": "2.2" })
+        ),
+
+      // Jalons cliquables largement espacés
       ...items.map((it, i) => {
         const cx = padX + i * step
         const col = colorOf(it.impact)
         const isSel = it.year === selectedYear
-        // Décalage vertical alterné pour éviter tout chevauchement de labels
-        const topY = i % 2 === 0 ? 44 : 74
-        const botY = i % 2 === 0 ? 222 : 192
-
-        // Césure visuelle entre 1812-14 et 1925
-        const isGapAfter = it.year === "1812–14" && i < items.length - 1
+        const topY = i % 2 === 0 ? 58 : 92
+        const botY = i % 2 === 0 ? 240 : 206
 
         return h.g
-          .class("svg-year-group", isSel && "is-selected")
+          .class("svg-year-group", "tl-node-group", isSel && "is-selected")
           .on("click", onSelect(it.year))
           .children(
-            isGapAfter &&
-              h.g.children(
-                h.line.attrs({ x1: fmt(cx + step / 2 - 5), x2: fmt(cx + step / 2 + 1), y1: String(axisY - 12), y2: String(axisY + 12), stroke: C.gold, "stroke-width": "2" }),
-                h.line.attrs({ x1: fmt(cx + step / 2 + 2), x2: fmt(cx + step / 2 + 8), y1: String(axisY - 12), y2: String(axisY + 12), stroke: C.gold, "stroke-width": "2" })
-              ),
-            // Tige verticale haut (politique)
+            // Tiges verticales
             h.line.attrs({
               x1: fmt(cx),
               x2: fmt(cx),
-              y1: String(topY + 12),
-              y2: String(axisY - 10),
-              stroke: isSel ? C.blue : C.grid,
-              "stroke-width": isSel ? "2" : "1.3"
+              y1: String(topY + 13),
+              y2: String(axisY - 11),
+              stroke: isSel ? C.blue : C.axis,
+              "stroke-width": isSel ? "2.4" : "1.2",
+              "stroke-dasharray": isSel ? "none" : "3 3"
             }),
-            // Tige verticale bas (Banque)
             h.line.attrs({
               x1: fmt(cx),
               x2: fmt(cx),
-              y1: String(axisY + 10),
-              y2: String(botY - 14),
-              stroke: isSel ? col : C.grid,
-              "stroke-width": isSel ? "2" : "1.3"
+              y1: String(axisY + 11),
+              y2: String(botY - 13),
+              stroke: isSel ? col : C.axis,
+              "stroke-width": isSel ? "2.4" : "1.2",
+              "stroke-dasharray": isSel ? "none" : "3 3"
             }),
-            // Étiquette haut (politique)
+            // Étiquette haute (politique) — 126px de large, confortable
             h.rect.attrs({
-              x: fmt(cx - 52),
-              y: String(topY - 11),
-              width: "104",
-              height: "22",
-              rx: "4",
+              x: fmt(cx - 63),
+              y: String(topY - 13),
+              width: "126",
+              height: "26",
+              rx: "5",
               fill: isSel ? C.blueSoft : C.surface2,
-              stroke: isSel ? C.blue : C.grid
+              stroke: isSel ? C.blue : C.grid,
+              "stroke-width": isSel ? "1.6" : "1"
             }),
             h.svgText.attrs({
               x: fmt(cx),
               y: String(topY + 3.5),
               "text-anchor": "middle",
               fill: isSel ? C.ink : C.soft,
-              "font-size": "9.5",
+              "font-size": "10",
               "font-weight": isSel ? "700" : "500",
               "font-family": "var(--sans)"
             }).children(it.shortMacro),
+            // Halo sur le jalon actif
+            isSel &&
+              h.circle.attrs({
+                cx: fmt(cx),
+                cy: String(axisY),
+                r: "17",
+                fill: col,
+                opacity: "0.22"
+              }),
             // Nœud central sur la flèche
             h.circle.attrs({
               cx: fmt(cx),
               cy: String(axisY),
-              r: isSel ? "10" : "7.5",
+              r: isSel ? "10.5" : "7.5",
               fill: isSel ? col : C.surface,
               stroke: col,
               "stroke-width": isSel ? "3" : "2.4"
             }),
+            // Pilule de date
             h.rect.attrs({
-              x: fmt(cx - 28),
-              y: String(axisY - 26),
-              width: "56",
-              height: "15",
-              rx: "3",
-              fill: C.surface
+              x: fmt(cx - 31),
+              y: String(axisY - 29),
+              width: "62",
+              height: "16",
+              rx: "4",
+              fill: isSel ? col : "#0e131c",
+              stroke: col,
+              "stroke-width": isSel ? "0" : "0.8"
             }),
             h.svgText.attrs({
               x: fmt(cx),
-              y: String(axisY - 15),
+              y: String(axisY - 17.5),
               "text-anchor": "middle",
-              fill: isSel ? C.ink : col,
+              fill: isSel ? "#0b0e14" : col,
               "font-size": "10",
               "font-weight": "700",
               "font-family": "var(--mono)"
             }).children(it.year),
-            // Étiquette bas (Banque)
+            // Étiquette basse (Banque)
             h.rect.attrs({
-              x: fmt(cx - 52),
-              y: String(botY - 11),
-              width: "104",
-              height: "22",
-              rx: "4",
+              x: fmt(cx - 63),
+              y: String(botY - 13),
+              width: "126",
+              height: "26",
+              rx: "5",
               fill: isSel ? "rgba(229, 83, 66, 0.16)" : C.surface2,
-              stroke: isSel ? col : C.grid
+              stroke: isSel ? col : C.grid,
+              "stroke-width": isSel ? "1.6" : "1"
             }),
             h.svgText.attrs({
               x: fmt(cx),
               y: String(botY + 3.5),
               "text-anchor": "middle",
               fill: isSel ? C.ink : C.soft,
-              "font-size": "9.5",
+              "font-size": "10",
               "font-weight": isSel ? "700" : "500",
               "font-family": "var(--sans)"
             }).children(it.shortBank)
@@ -1885,6 +1948,7 @@ export const WwiFrancCrashSvg = <M>(
       ...[100, 250, 400, 520].map((idx) =>
         h.svgText.attrs({ x: String(W - padR + 8), y: fmt(yIdx(idx) + 3.5), "text-anchor": "start", fill: C.gold, "font-size": "10", "font-family": "var(--mono)" }).children(String(idx))
       ),
+      h.svgText.attrs({ x: String(W - 6), y: String(padT - 10), "text-anchor": "end", fill: C.gold, "font-size": "9", "font-style": "italic", "font-family": "var(--sans)" }).children("Indice prix SGF (juil. 1914 = 100)"),
       ...series.map((p, i) => {
         const x0 = padL + i * step
         const barW = Math.max(10, step * 0.34)
