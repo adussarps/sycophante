@@ -709,6 +709,29 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     ]
   },
   {
+    id: "BF-028",
+    title: "Vincent Gobin (HAL 2025) — Les admissions à l'escompte (1800–1803) & note Mollien (AN AF/IV/1070)",
+    cote: "V. Gobin, hal-05148792 & hal-05148835 (juil. 2025) · citant AN AF/IV/1070 (Mollien, 14 janv. 1803, p. 19) & PVCG 1800–1803",
+    depot: "HAL (libre accès) / Archives nationales AF/IV/1070 / SPAHI",
+    date: "1800–1803 (publié 2025)",
+    period: "1800-1815",
+    nature: "Étude académique en libre accès citant archives primaires (secondaire_a_verifier)",
+    layer: "interpretation",
+    status: "lu",
+    url: "https://hal.science/hal-05148792v1/file/V.%20Gobin%20-%20Admissions%20BdF%201.pdf",
+    secondaryUrl: "https://hal.science/hal-05148835v1",
+    summary:
+      "Mesure le fonctionnement réel du Comité d'escompte en 1800–1803 : taux de refus grimpant de 42 % (An VIII) à 61 % (An IX) et 79 % (An X : >1,5 Md rejeté pour 443 M admis), crédit réservé aux actionnaires (5 000 F par action en 1801) avant l'interdiction de l'art. 7 en 1803, et auto-escompte massif des régents dénoncé par Mollien (4 M F pour un seul régent, 2,7 M F pour un autre).",
+    limits: "Chiffres et citations tirés des deux articles HAL de Vincent Gobin (2025) : les pièces originales AN AF/IV/1070 et les registres d'escompte restent à contrôler directement en salle.",
+    excerpts: [
+      {
+        label: "Mollien dénonce l'auto-escompte des régents (14 janvier 1803)",
+        locator: "AN AF/IV/1070, Troisième note sur la banque, p. 19 (via Gobin 2025, 2/2, p. 1)",
+        text: "Une banque serait une entreprise hasardeuse si tel régent continuait d'obtenir sur sa signature par acceptation, une avance de 4M, tel autre, une avance de 2M 700'000fr."
+      }
+    ]
+  },
+  {
     id: "P2-005",
     title: "Séries statistiques officielles 1924–1936 (Webstat Banque de France & FRASER Tables 165 / 173)",
     cote: "Webstat BdF (Taux d'escompte) · Federal Reserve Banking and Monetary Statistics 1914–1941 (pp. 641–643) · DFIH",

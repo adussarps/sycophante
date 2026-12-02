@@ -207,6 +207,16 @@ export const PrincipeView = PrincipeDef.make({
             )
           )
         ),
+        h.aside.class("callout-rothschild", "mt-16").children(
+          h.div.class("callout-head").children(
+            h.span.class("badge", "badge-layer-interpretation").children("Ce que les régents s'accordaient à eux-mêmes (Gobin, HAL 2025 · AN AF/IV/1070)"),
+            h.strong.children("79 % d'effets rejetés en l'an X — et jusqu'à 4 millions d'avance sur la seule signature d'un régent")
+          ),
+          h.p.children(
+            "Le dépouillement du Comité d'escompte par Vincent Gobin (2025) montre trois filtres cumulatifs entre 1800 et 1803 : (1) le taux de refus grimpe de 42 % (An VIII) à 61 % (An IX) puis 79 % en l'An X (plus d'1,5 milliard rejeté pour 443 M admis) ; (2) en 1801, le Conseil présidé par Perregaux réserve le crédit aux actionnaires (plafond de 5 000 F par action détenue), ce qui force Bonaparte à voter l'article 7 de 1803 (« la qualité d'actionnaire ne donnera aucun droit particulier ») ; (3) le 14 janvier 1803 (AN AF/IV/1070, p. 19), Mollien dénonce noir sur blanc l'auto-escompte « de collègue à collègue » : « tel régent continuait d'obtenir sur sa signature par acceptation une avance de 4M, tel autre une avance de 2M 700 000 fr »."
+          ),
+          SourceChipRow(h, ["BF-028", "BF-002"], openSource)
+        ),
         h.div.class("section-head", "sub-chart-head").children(
           h.div.class("kicker").children("Suivi patrimonial des liquidés"),
           h.h3.children("Que deviennent concrètement leurs biens et leurs banques ?")
