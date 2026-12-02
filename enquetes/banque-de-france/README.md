@@ -27,5 +27,7 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/07-fortunes-et-rivalites-capitalistes-1796-1815.md` | Fortunes chiffrées, moteurs d'enrichissement et trois guerres fratricides entre capitalistes (1796-1815) + mise au point Rothschild |
 | `analyses/08-bulletins-police-fouche-1800-1806.md` | L'envers du décor dans les bulletins secrets de police (AN `F/7` & `AF/IV`, éd. Aulard 1800 & Fouché/Hauterive 1805-1806) |
 | `analyses/09-archives-privees-et-intrigues-fondateurs.md` | Carte des 24 fonds privés & archives étrangères (`AQ`, `AP`, Londres, Amsterdam, Neuchâtel) + portraits et intrigues des 7 fondateurs |
+| `analyses/10-discours-1803-1806-et-question-coloniale.md` | Exposés des motifs 1803/1806 (*Moniteur*), pétitions Caisse d'escompte du commerce, Hôtel Massiac & liens coloniaux/esclavagistes (ports vs continent) |
+| `analyses/12-contre-champ-banque-angleterre-1797-1815.md` | Contre-champ chiffré : Banque d'Angleterre (*Bank Restriction Act* 1797–1821, *Bullion Report* 1810) vs Banque de France (franc germinal) |
 
 Méthode générale : [`../../methode.md`](../../methode.md).
