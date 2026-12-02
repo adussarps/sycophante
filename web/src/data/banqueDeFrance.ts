@@ -459,25 +459,25 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
   },
   {
     id: "BF-022",
-    title: "Henri Guillemin, Napoléon tel quel (chap. V) + conférence RTS",
-    cote: "Éditions de Trévise, 1969, p. 86 (rééd. Utovie 2005)",
-    depot: "Extraits vérifiés / Archive RTS",
+    title: "Henri Guillemin, Napoléon tel quel (chap. V, VI & VIII — lu intégralement)",
+    cote: "Éditions de Trévise, 1969, pp. 86–93, 108–109 et 142–144",
+    depot: "Édition imprimée 1969 (lue directement)",
     date: "1969",
     period: "1800-1815",
-    nature: "Essai historiographique à charge",
+    nature: "Essai historiographique critique (lu intégralement)",
     layer: "interpretation",
     status: "confronte",
     url: "https://justitia-veritas.be/france-histoire-napoleon-en-france/",
     secondaryUrl: "https://www.youtube.com/watch?v=0kPuO4e6m-w",
     summary:
-      "Démonte efficacement la fable officielle de 1800 (entreprise privée, enseigne « Banque de France », apport des cautionnements publics), mais décalage chronologique (« 6 février »), « bénéfices sans précédent » non rapportés à la rente 5 %, et silence sur 1803, 1805 et la capture de 1806.",
-    gap: "Juste sur l'Acte I (février 1800), aveugle à l'Acte III (avril 1806) et au rendement comparé du marché.",
-    limits: "Seuls les extraits p. 86 et la conférence RTS ont été lus : vérifier l'intégralité du chap. V (pp. 85–92).",
+      "La lecture intégrale des pp. 86–93, 108–109 et 142–144 corrige un cliché : Guillemin ne s'arrête pas à 1800 — il suit la Banque jusqu'en 1814 en citant Mollien et Le Moniteur. Juste sur le caractère privé de févr. 1800, mais contredit par les pièces sur 5 points : date « 6 février 1800 », inversion de la loi de 1806 (il écrit que la Banque y « place » 3 receveurs généraux alors que Napoléon les lui impose à l'art. 9), prêts à l'État « à 9 % » (4–6 % en réalité), bénéfice 1808 à 6,5 M (5,40 M au CR original) et omission de la confiscation de Desprez.",
+    gap: "Inverse le sens de la loi du 22 avril 1806 (omet l'art. 19 veto du gouverneur), attribue 9 % aux prêts à l'État et gonfle les bénéfices 1808 et 1814.",
+    limits: "Essai polémique nourri des Mémoires de Mollien, qui choisit ses citations à charge et inverse les textes de 1806.",
     excerpts: [
       {
-        label: "La charge sur l'enseigne et les profits",
-        locator: "Napoléon tel quel, p. 86",
-        text: "Or il s'agissait d'une maison privée, pareille aux autres, mais dotée, par sa grâce, d'une enseigne frauduleuse ; il s'agissait d'une association d'affairistes qui, sous la banderole dont l'ornait un gouvernement suscité en secret par eux-mêmes, allaient pouvoir se procurer ainsi des bénéfices sans précédent."
+        label: "La scène de 1800 et le « gouverneur pour rire » de 1806",
+        locator: "Napoléon tel quel, 1969, pp. 87–88 et 142–144",
+        text: "pp. 87–88 : « Le 6 février 1800 a lieu, dans le bureau du Premier Consul, une réunion des \"principaux financiers\" […] il s'agissait d'une maison privée, pareille aux autres, mais dotée, par sa grâce, d'une enseigne frauduleuse. »\npp. 142–143 : « Ce \"gouverneur\" pour rire [Crétet] […] s'il lui arrivait de prêter à l'État, elle ne le faisait qu'à 9 % […] elle avait eu soin de placer, dès 1806, trois [receveurs généraux] dans son Conseil. »"
       }
     ]
   },
@@ -906,7 +906,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       statement:
         "Aucun des trois récits ne sort indemne des pièces brutes — et l'audit des 69 notes d'Annie Lacroix-Riz montre un contraste net entre son prologue non vérifié sur Napoléon et un vrai travail d'archives sur 1936, mais biaisé par 39 % de police, 0 % CAEF et des écarts vérifiés sur PV.",
       detail:
-        "La mémoire officielle (Villeroy 2025) lisse la fondation privée et la crise de 1805 ; Guillemin (1969) a raison sur février 1800 mais s'arrête avant la capture de 1806 ; Lacroix-Riz écrit « 1802 » et projette à tort 1925 sur l'Empire, tout en sur-interprétant la séance du 22 mai 1936.",
+        "La mémoire officielle (Villeroy 2025) lisse la fondation privée et la crise de 1805 ; Guillemin (1969, lu intégralement pp. 86–144) touche juste sur février 1800 mais inverse la loi de 1806 et gonfle taux (9 %) et bénéfices ; Lacroix-Riz écrit « 1802 » et projette à tort un pouvoir dictatorial sur l'Empire.",
       sourceIds: ["BF-015", "BF-016", "BF-022", "BF-023", "P2-002"]
     }
   ],
@@ -940,11 +940,11 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
     },
     {
       id: "d4",
-      title: "14 exercices 1800–1815 encore non contrôlés sur Gallica + chap. V complet de Guillemin",
+      title: "Exercices 1800–1815 encore en cours de contrôle sur les Comptes rendus originaux",
       explanation:
-        "Seuls 2e sem. 1807 et 1808 ont été vérifiés sur compte rendu original (e-rara 1809). Côté Guillemin, vérifier si le reste du chap. V (pp. 85–92) mentionne 1806.",
+        "Guillemin (1969, chap. V, VI & VIII) est désormais entièrement vérifié sur le texte intégral. Côté séries chiffrées 1800–1815, seuls 1807 et 1808 ont été contrôlés sur le Compte rendu imprimé original (e-rara 1809) ; le contrôle des 14 autres exercices est en cours sur e-rara / Le Moniteur et Gallica cb327033321.",
       nextStep:
-        "Ouvrir cb327033321 (Gallica) dans un navigateur et contrôler Napoléon tel quel en bibliothèque.",
+        "Finaliser le Chantier 6 (Goldsmith e-rara + Le Moniteur) puis ouvrir les années manquantes sur Gallica cb327033321.",
       sourceIds: ["BF-005", "BF-019", "BF-022"]
     }
   ],
@@ -1092,16 +1092,16 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       id: "c5",
       targetGroup: "guillemin",
       author: "Henri Guillemin",
-      work: "Napoléon tel quel & conférence RTS",
+      work: "Napoléon tel quel (chap. VI & VIII)",
       workDate: "1969",
-      locator: "p. 86",
+      locator: "pp. 87, 109 & 142–144 (lu intégralement)",
       layer: "interpretation",
-      quote: "« Le 6 février 1800 a lieu […] une réunion des principaux financiers […] allaient pouvoir se procurer ainsi des bénéfices sans précédent. »",
-      verdict: "tronque",
-      verdictLabel: "Date décalée + profits & 1806 omis",
+      quote: "« Ce \"gouverneur\" pour rire [Crétet] […] s'il lui arrivait de prêter à l'État, elle ne le faisait qu'à 9 % […] elle avait eu soin de placer, dès 1806, trois [receveurs généraux] dans son Conseil […] en 1808, 6 500 000 F de bénéfice. »",
+      verdict: "refute",
+      verdictLabel: "Inversion de 1806 & erreurs chiffrées",
       analysis:
-        "La lettre des banquiers à Gaudin date du 6 janvier (non 6 février) et aucun justificatif comptable ne prouve un pacte secret avant le 18 Brumaire (les banquiers n'avancent que 3 M sur 12 M le 24 nov. 1799). Le dividende moyen 1800–1815 (~7,97 %/an, tombant à 6,0–8,2 % après 1803) ne dépasse pas la rente 5 % de 1800–1801 (9–12 %). Surtout, s'arrêter à 1800 efface la capture de 1806.",
-      sourceIds: ["BF-002", "BF-003", "BF-020", "CAP-001", "BF-022"]
+        "La lecture intégrale du livre corrige notre premier jugement : Guillemin suit bien la Banque jusqu'en 1814. Mais il inverse la loi du 22 avril 1806 (c'est Napoléon qui impose les 3 receveurs généraux à l'art. 9 et le veto du gouverneur à l'art. 19 ; l'action plonge à 1 077,50 F le 8 mai 1806), se trompe sur le taux des prêts à l'État (4–6 %, jamais 9 %), gonfle le bénéfice 1808 (5,40 M au CR original, non 6,5 M), décale la date initiale (« 6 février ») et omet la confiscation de Desprez (6 avr. 1806).",
+      sourceIds: ["BF-003", "BF-019", "BF-020", "POL-002", "BF-022"]
     },
     {
       id: "c6",
