@@ -87,10 +87,10 @@ export const DissectionView = DissectionDef.make({
     return h.div.class("view-dissection").children(
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Six écoles historiographiques en concurrence"),
+          h.div.class("kicker").children("Sept écoles historiographiques en concurrence"),
           h.h2.children("Quelles sont les grandes thèses sur la Banque de France — et ce que chacune explique vraiment"),
           h.p.class("section-sub").children(
-            "Le débat ne se réduit pas à deux auteurs : six grandes grilles de lecture s'affrontent depuis deux siècles, de l'histoire officielle à l'école libérale du « free banking », de l'histoire sociale du capitalisme à la thèse du « mur d'argent », du politique discontinu (Jeanneney) à la macro-économie internationale."
+            "Le débat ne se réduit pas à deux auteurs : sept grandes grilles de lecture s'affrontent depuis deux siècles — histoire officielle, école libérale du « free banking », histoire sociale du capitalisme, analyse marxiste structurelle (Marx, Jean Bouvier), thèse du « mur d'argent », politique discontinu (Jeanneney) et macro-économie internationale."
           )
         ),
         h.div.class("portrait-stack").children(

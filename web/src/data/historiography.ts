@@ -54,12 +54,26 @@ export const HISTORIOGRAPHICAL_SCHOOLS: ReadonlyArray<HistoriographicalSchool> =
     sourceIds: ["CAP-001", "POL-002", "BF-019", "ARC-001"]
   },
   {
+    id: "marxiste-structurelle",
+    name: "4. L'analyse marxiste structurelle (la monnaie comme ordre social)",
+    shortTag: "Zone frontière État/capital",
+    authors: "Karl Marx (Le Capital L. III ; 1850, 1881), Friedrich Engels (1891), Jean Bouvier (1961–1988), Suzanne de Brunhoff (1967, 1976)",
+    coreThesis:
+      "Bien plus fine qu'un récit de complot : pour Marx, la banque centrale centralise le crédit pour l'ensemble du capital tout en butant sur le métal en crise. Jean Bouvier la situe à « la zone frontière des affaires des particuliers et de celles de la collectivité publique » : la défense technique de la monnaie-or « coïncide avec les intérêts des propriétaires » sans avoir besoin d'un chef d'orchestre caché.",
+    confirmedBySources:
+      "Remarquablement éclairante sur nos deux pôles : en sept. 1805, le papier fictif se brise sur la base métallique (exactement l'analyse du Capital L. III) ; après 1815, la discipline du franc-or protège la rente propriétaire sur un siècle ; et en 1925–1936, les régents n'ont pas besoin de « comploter » pour freiner l'inflation — leur orthodoxie technique coïncide avec leur classe sociale.",
+    challengedBySources:
+      "L'analyse structurelle ne remplace pas l'événement politique : elle explique le terrain (pourquoi l'étalon-or favorise les créanciers), mais ne dit pas seule pourquoi l'État l'emporte en 1806 et en juillet 1936 alors qu'il plie en avril 1925 et en mai 1935.",
+    verdictTone: "strong",
+    sourceIds: ["BF-017", "BF-020", "P2-001", "P2-003", "P2-005"]
+  },
+  {
     id: "mur-argent",
-    name: "4. La thèse du « mur d'argent » continu (oligarchie financière souveraine)",
-    shortTag: "Pouvoir du capital",
+    name: "5. La thèse du « mur d'argent » & de l'oligarchie conspirative",
+    shortTag: "Pouvoir oligarchique",
     authors: "Édouard Daladier (1934), Francis Delaisi (1936), Henri Guillemin (1969 sur 1800), Annie Lacroix-Riz (sur 1924–1945)",
     coreThesis:
-      "Depuis 1800, une oligarchie privée (« les 200 familles ») détient le privilège d'émission et exerce une tutelle durable sur les gouvernements — en particulier de gauche — par le maniement des avances, des taux et de ses réseaux internationaux (BRI).",
+      "Met l'accent non sur les structures impersonnelles, mais sur l'action délibérée et continue d'une oligarchie privée (« les 200 familles ») qui tiendrait la monnaie nationale depuis 1800 et ferait chuter les gouvernements hostiles par ses réseaux.",
     confirmedBySources:
       "Exacte sur le caractère privé des débuts (févr. 1800), sur la longévité stupéfiante de certaines dynasties (Mallet 1800–1936, Hottinguer 1803–1936), sur l'offensive politique d'avril 1925 contre Herriot, sur le veto par les taux en mai 1935 (Flandin) et sur les compromissions de la BRI jusqu'en 1939.",
     challengedBySources:
@@ -69,7 +83,7 @@ export const HISTORIOGRAPHICAL_SCHOOLS: ReadonlyArray<HistoriographicalSchool> =
   },
   {
     id: "jeanneney",
-    name: "5. La thèse du pouvoir politique discontinu (primauté finale de l'exécutif résolu)",
+    name: "6. La thèse du pouvoir politique discontinu (primauté finale de l'exécutif résolu)",
     shortTag: "Rapport de force variable",
     authors: "Jean-Noël Jeanneney (François de Wendel en République, 1976 ; La Faillite du Cartel, 1977)",
     coreThesis:
@@ -83,7 +97,7 @@ export const HISTORIOGRAPHICAL_SCHOOLS: ReadonlyArray<HistoriographicalSchool> =
   },
   {
     id: "macro-internationale",
-    name: "6. L'école macro-monétaire & internationale (étalon-or, Trésor et marchés)",
+    name: "7. L'école macro-monétaire & internationale (étalon-or, Trésor et marchés)",
     shortTag: "Contrainte extérieure",
     authors: "Barry Eichengreen (1992), Kenneth Mouré (1991, 2002), Bertrand Blancheton (2001, 2014), Douglas Irwin (2012), Vincent Duchaussoy & Éric Monnet (2019)",
     coreThesis:
