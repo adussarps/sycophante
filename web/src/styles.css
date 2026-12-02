@@ -641,6 +641,15 @@ button {
   border-left-color: var(--accent);
 }
 
+.scene-card {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
 .portrait-head {
   display: flex;
   justify-content: space-between;

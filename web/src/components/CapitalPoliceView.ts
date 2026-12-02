@@ -4,7 +4,8 @@ import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
 import {
   FOUNDER_PORTRAITS,
-  PRIVATE_ARCHIVE_LEADS
+  PRIVATE_ARCHIVE_LEADS,
+  WITNESS_SCENES
 } from "../data/principeAndFounders.ts"
 import { FortunesSvgChart, WealthTrajectorySvg } from "./Charts.ts"
 import { SourceChipRow } from "./SourceChips.ts"
@@ -74,6 +75,41 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
     )
 
     return h.div.class("view-capital").children(
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("0. Scènes & Témoins · Cinq moments vécus face aux archives froides"),
+          h.h2.children("Les passes d'armes et faillites racontées par ceux qui y étaient — puis vérifiées sur pièces"),
+          h.p.class("section-sub").children(
+            "Un procès-verbal ne rend ni les larmes, ni la panique, ni les menaces de démission. Voici cinq scènes réelles tirées de mémoires et rapports contemporains, systématiquement confrontées au registre froid et au biais du témoin."
+          )
+        ),
+        h.div.class("portrait-stack").children(
+          ...WITNESS_SCENES.map((sc) =>
+            h.article.class("scene-card").children(
+              h.div.class("portrait-head").children(
+                h.div.children(
+                  h.span.class("milestone-date").children(sc.date),
+                  h.h3.class("portrait-name").children(sc.title)
+                ),
+                h.span.class("portrait-tagline").children(`${sc.witnessName} · ${sc.witnessSource}`)
+              ),
+              h.blockquote.class("claim-quote").children(sc.witnessQuote),
+              h.p.class("essay-p", "mt-16").children(sc.witnessNarrative),
+              h.div.class("tri-grid").children(
+                h.div.class("tri-col", "tri-ok").children(
+                  h.div.class("tri-head").children("Ce que dit l'archive froide en face"),
+                  h.p.children(sc.coldArchive)
+                ),
+                h.div.class("tri-col", "tri-warn").children(
+                  h.div.class("tri-head").children("Critique du témoin"),
+                  h.p.children(sc.witnessBias)
+                )
+              ),
+              SourceChipRow(h, sc.sourceIds, openSource)
+            )
+          )
+        )
+      ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
           h.div.class("kicker").children("1. Galerie des fondateurs & leurs intrigues (1796–1815)"),

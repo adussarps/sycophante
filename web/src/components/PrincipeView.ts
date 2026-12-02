@@ -64,9 +64,12 @@ export const PrincipeView = PrincipeDef.make({
           )
         ),
         h.div.class("callout-plain", "mt-16").children(
-          h.strong.children("Pour qui sont imprimés ces billets ? Une monnaie de gros capital, pas la monnaie du peuple (1800–1848). "),
-          "En 1800–1815, les lettres de change endossées sont déjà l'outil standard de tout le commerce de gros. La Banque émet ses billets en contrepartie de ces traites (≤ 90 j, 3 signatures), des obligations du Trésor ou de dépôts de lingots. Mais l'article 4 de la loi du 14 avril 1803 fixe la plus petite coupure légale à 500 francs (à côté du 1 000 F) — soit 6 à 10 mois de salaire d'un ouvrier parisien (2 à 3 F/jour) ! Un artisan, un paysan ou un salarié ne touche jamais un billet de la Banque de France : sa vie entière se règle en sols de cuivre et en écus d'argent. Le billet est d'abord un instrument interbancaire, notarial, de grand négoce et de Trésor public à Paris (billet de 100 F seulement en 1848, 50 F en 1864, petites coupures en 1914).",
-          SourceChipRow(h, ["BF-002", "BF-004"], openSource)
+          h.strong.children("Comment marche une lettre de change — et pourquoi échanger des écus d'argent contre des billets ? "),
+          "Exemple concret : un drapier de Lyon vend 10 000 F de tissu à un marchand de Paris payable dans 90 jours. Le marchand lui signe une lettre de change (« à 90 jours, je paierai 10 000 F »). Ce papier circule par endossement, mais il a un montant bizarre, une échéance lointaine et un risque d'impayé. Le billet de la Banque de France (500 F ou 1 000 F) est au contraire rond, anonyme et payable à vue. Pourquoi un négociant échange-t-il des pièces d'argent contre du papier ? Par le poids physique : avec le franc germinal (5 g d'argent = 1 F), payer 10 000 F en écus pèse 50 kg ; payer 100 000 F pèse 500 kg (une demi-tonne de sacs à compter et escorter), contre 100 feuilles de 1 000 F dans une poche ! En temps calme, le papier gagne haut la main — jusqu'au jour de panique où tout le monde préfère soudain le poids rassurant du métal. ",
+          h.br,
+          h.strong.children("Une monnaie de gros capital, pas la monnaie du peuple (1800–1848) : "),
+          "l'art. 4 de la loi du 14 avril 1803 fixe la plus petite coupure légale à 500 F — soit 6 à 10 mois de salaire d'un ouvrier parisien (2 à 3 F/jour). Artisans, paysans et salariés vivent à 100 % en sols de cuivre et en écus d'argent : le billet est d'abord un outil de règlement pour les banquiers, grands négociants, notaires et le Trésor à Paris (100 F en 1848, 50 F en 1864, petites coupures en 1914).",
+          SourceChipRow(h, ["BF-002", "BF-004", "POL-002"], openSource)
         ),
         h.div.class("section-head", "sub-chart-head").children(
           h.div.class("kicker").children("Vérification sur les taux (1796–1800) · Déflation, pas inflation !"),

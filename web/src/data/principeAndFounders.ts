@@ -88,6 +88,102 @@ export interface TimelinePair {
   readonly sourceId: string
 }
 
+export interface WitnessScene {
+  readonly id: string
+  readonly date: string
+  readonly title: string
+  readonly witnessName: string
+  readonly witnessSource: string
+  readonly witnessQuote: string
+  readonly witnessNarrative: string
+  readonly coldArchive: string
+  readonly witnessBias: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export const WITNESS_SCENES: ReadonlyArray<WitnessScene> = [
+  {
+    id: "sc-1",
+    date: "24–28 septembre 1805",
+    title: "La queue devant la Banque : Perregaux et Laffitte pris sur le fait",
+    witnessName: "Joseph Fouché (Bulletin secret n° 309, p. 103)",
+    witnessSource: "Hauterive, t. 2, p. 103 (fac-similé lu)",
+    witnessQuote:
+      "« Quelques-uns ont été arrêtés, et parmi eux se sont trouvés deux commissionnaires du caissier de M. Perrégaux, ayant chacun un billet de 1 000 francs à changer. Le sieur Laffitte, associé de M. Perrégaux, s'est présenté pour se disculper et a déclaré que c'était une erreur personnelle du caissier. »",
+    witnessNarrative:
+      "Dès 8 h du matin, 200 personnes attendent devant les caisses de remboursement, 400 à 9 h. La police contrôle les passeports pour chasser les prête-noms et tombe sur deux employés de la banque privée du propre président de la Banque de France.",
+    coldArchive:
+      "Cinq jours plus tôt (PVCG18050924.pdf, primaire_lu), le même Perregaux signait la lettre à Napoléon avouant ~1,2 M F d'encaisse et réclamait dès le 24 une « défense confidentielle » d'enregistrer les protêts — sans jamais mentionner l'incident au registre.",
+    witnessBias:
+      "Sur le fac-similé original (p. 103), Fouché corrige lui-même à la plume en marge l'exagération de son préfet de police : « Il y a exagération de plus des 11/12 : il ne s'en est pas retiré 25. »",
+    sourceIds: ["POL-002", "BF-017"]
+  },
+  {
+    id: "sc-2",
+    date: "2 octobre & 8 novembre 1805",
+    title: "Benjamin Delessert seul contre le « too big to fail »",
+    witnessName: "Benjamin Delessert (protestation au Conseil général)",
+    witnessSource: "PV-BdF 10 vend. & 17 brum. an XIV (Bignon et al. 2026)",
+    witnessQuote:
+      "« Que la Banque étoit même dans l'impossibilité physique de lui fournir des Secours Suffisans pour l'empêcher de se liquider […] qu'il ne dépendoit pas des Régens de disposer ainsi de la fortune des actionnaires, mais qu'ils devoient avant tout penser au Salut de la Banque. »",
+    witnessNarrative:
+      "Alors que la majorité du Conseil général cède à l'argument « too big to fail » pour sauver Médard Desprez (105 M d'engagements), Delessert fait consigner son refus écrit. Le 8 novembre (lendemain de Trafalgar), il renverse la majorité et obtient la suppression définitive de tout escompte extraordinaire.",
+    coldArchive:
+      "Quatre jours plus tard (12 novembre 1805), le régent Récamier fait faillite ; le 16 novembre, Desprez reconnaît en séance que la chute de Récamier paralyse toute négociation.",
+    witnessBias:
+      "Récit interne d'un régent défendant la ligne orthodoxe des maisons « sages » (Delessert, Mallet, Hottinguer) contre les munitionnaires. Reste à passer de secondaire_a_verifier à primaire_lu sur PVCG18051002.pdf.",
+    sourceIds: ["BF-017", "CAP-001"]
+  },
+  {
+    id: "sc-3",
+    date: "10–12 novembre 1805",
+    title: "Le dernier dîner de Juliette Récamier avant la faillite",
+    witnessName: "Amélie Lenormant (nièce de Mme Récamier) & Chateaubriand",
+    witnessSource: "Souvenirs de Mme Récamier (1859, t. I, pp. 127–131)",
+    witnessQuote:
+      "« Le prêt d'un million qui semblait une chose si naturelle fut durement refusé, et le lundi matin les bureaux de la maison de banque ne s'ouvrirent point aux paiements. »",
+    witnessNarrative:
+      "Un samedi soir, Jacques Récamier annonce à Juliette qu'il suspendra ses paiements le lundi si la Banque ne lui avance pas un million. Il part à la campagne et la charge de tenir seule, le dimanche, un grand dîner qu'on ne peut décommander sans semer la panique. Le lundi matin, les guichets restent fermés ; Juliette vend ses bijoux et l'hôtel de la rue du Mont-Blanc sera vendu en 1808 au banquier Mosselmann.",
+    coldArchive:
+      "Bulletin de Fouché (13–14 nov. 1805) : onde de choc immédiate, billets de banque à 7–8 % de perte. Bilan déposé au tribunal (AP D11U3 33, 1er févr. 1806) : déséquilibre profond lié aux piastres espagnoles et à Grandin. Le vote de Delessert du 8 novembre avait déjà coupé l'oxygène.",
+    witnessBias:
+      "Témoignage familial tardif (1859) qui se trompe même d'année (« automne 1806 ») et impute tout à Napoléon. Preuve décisive : le mot apocryphe « Je ne suis pas l'amant de Mme Récamier » n'y figure même pas.",
+    sourceIds: ["POL-002", "CAP-001"]
+  },
+  {
+    id: "sc-4",
+    date: "27 janvier 1806",
+    title: "La foudre aux Tuileries : Napoléon face à Desprez, Ouvrard et Barbé-Marbois",
+    witnessName: "Nicolas-François Mollien (futur ministre du Trésor)",
+    witnessSource: "Mémoires d'un ministre du Trésor public (1837 / 1898)",
+    witnessQuote:
+      "« Pendant une heure, il me sembla que la foudre tombait sur trois individus sans abri. L'un, Desprez, fondait en larmes ; l'autre, Roger, balbutiait des mots incohérents ; le troisième, Ouvrard, restait immobile comme un roc, ne proférant pas une parole, semblant dire par son attitude que, rien n'étant plus passager qu'une tempête, il suffit d'en attendre la fin… »",
+    witnessNarrative:
+      "Rentré vainqueur d'Austerlitz la veille au soir, Napoléon convoque ministres et financiers aux Tuileries. Le soir même, il renvoie Barbé-Marbois et nomme Mollien ministre du Trésor ; le débet des Négociants réunis sera arrêté à 141–142 millions.",
+    coldArchive:
+      "Contrepoint froid de PVCG18060129.pdf (primaire_lu) : deux jours après cette scène de foudre, le 29 janvier 1806, Médard Desprez figure encore sur la liste des régents désignés au Comité d'escompte ! Sa confiscation intervient seulement le 6 avril, et la loi de tutelle le 22 avril.",
+    witnessBias:
+      "Mollien rédige ses Mémoires des décennies plus tard (et les remanie entre 1837 et 1845) pour opposer sa propre orthodoxie à la faiblesse de son prédécesseur Barbé-Marbois.",
+    sourceIds: ["BF-008", "BF-018", "BF-003"]
+  },
+  {
+    id: "sc-5",
+    date: "Juin 1928 (et mai 1935)",
+    title: "Le bras de fer Émile Moreau vs Raymond Poincaré",
+    witnessName: "Émile Moreau (gouverneur de la Banque de France, 1926–1930)",
+    witnessSource: "Souvenirs d'un gouverneur (1954, Gallica bpt6k922465)",
+    witnessQuote:
+      "« Mais moi, j'avais le rôle ingrat de représenter les techniciens, ceux qui savaient qu'après la saignée financière des dernières années, il était impossible de retrouver la parité du franc de germinal. […] [J'ai convaincu] Poincaré au début de juin 1928, en mettant dans la balance de son jugement la menace de ma démission. »",
+    witnessNarrative:
+      "Après avoir stabilisé le franc de fait à 125 F la livre, Moreau impose au président du Conseil la dévaluation légale (franc Poincaré du 25 juin 1928) contre le rêve d'un retour au franc-or d'avant 1914. Sept ans plus tard, en mai 1935 (crise Flandin, 1069199612 AR 7), le gouverneur Tannery utilise à nouveau le taux d'escompte et le réescompte des bons du Trésor pour exiger les pleins pouvoirs budgétaires.",
+    coldArchive:
+      "Loi monétaire du 25 juin 1928 : fin du cours forcé, franc ramené à 65,5 mg d'or (environ 1/5 du franc germinal) et couverture-or minimale de 35 %. Un an après mai 1935, le rapport de force s'inverse à nouveau en juin–juillet 1936.",
+    witnessBias:
+      "Journal publié en 1954 (préfacé par Jacques Rueff) qui met en scène le « technicien clairvoyant » face à l'homme politique — à croiser avec les PV de juin 1928 et les papiers Poincaré.",
+    sourceIds: ["BF-011", "P2-001", "P2-002"]
+  }
+]
+
 export const RATE_TABLE_1796_1800: ReadonlyArray<RateComparisonRow> = [
   {
     market: "Banque de France (jour 1, 21 févr. 1800) & Caisse des comptes courants (1796)",
