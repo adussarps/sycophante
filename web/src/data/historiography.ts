@@ -21,9 +21,9 @@ export const HISTORIOGRAPHICAL_SCHOOLS: ReadonlyArray<HistoriographicalSchool> =
     confirmedBySources:
       "L'État a bien amorcé la pompe en 1800 (65,9 % des actions libérées en An VIII via la Caisse d'amortissement), le franc germinal a offert 111 ans de stabilité métallique (1803–1914) et le coût de l'escompte a chuté de 18–36 % à 4–6 %.",
     challengedBySources:
-      "Lisse les ruptures violentes : l'arrêté du 18 janv. 1800 ne crée pas la Banque (société strictement privée le 13 févr.), le monopole de 1803 passe par la fermeture militaire d'un concurrent (27 déc. 1802), et la loi du 22 avril 1806 confisque la direction au profit de l'Empereur.",
+      "Lisse les ruptures violentes et les intérêts privés : l'arrêté du 18 janv. 1800 ne crée pas la Banque (société strictement privée le 13 févr.), le monopole de 1803 passe par la fermeture militaire d'un concurrent (27 déc. 1802), et la loi du 22 avril 1806 confisque la direction. Surtout, elle oublie le poids des actionnaires privés et le fait que ce monopole a produit, passé 1815, des rentes privées gigantesques en franc-or sans inflation (action triplant de 1 228 F à 3 890 F en 1845, puis ~6 800 F, avec 64 à 133 F/an de dividendes).",
     verdictTone: "challenged",
-    sourceIds: ["BF-001", "BF-002", "BF-003", "BF-015", "BF-024"]
+    sourceIds: ["BF-001", "BF-002", "BF-003", "BF-015", "BF-020", "BF-024"]
   },
   {
     id: "liberale",
