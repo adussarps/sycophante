@@ -776,6 +776,28 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
         text: "Mars 1924 : crédit J.P. Morgan de 100 M $ (double décime +20 % exigé) ramenant la livre de 117,10 F à 65,05 F.\n1927–1932 : la part de la France dans l'or mondial bondit de 7 % à 27 % (« French Gold Sink », Irwin 2012).\n21 sept. 1931 : sortie britannique de l'or → perte de 2,35 Mds F sur les £62 M de la Banque de France.\n25 sept. 1936 : accord tripartite Londres–Washington–Paris encadrant la dévaluation du Front populaire (primauté des Trésors sur les banques centrales)."
       }
     ]
+  },
+  {
+    id: "P2-007",
+    title: "Matrice 1911–1924 : Conventions secrètes (11 nov. 1911), loi du 5 août 1914 & Convention François-Marsal (1920)",
+    cote: "JO Sénat 4 août 1914, 22 avr. & 30–31 déc. 1920 · FRASER BMS Tables 165 & 173 · JSFS 1921 (p. 173) · SGF prix de gros",
+    depot: "Sénat / FRASER / Numdam (analyse 14)",
+    date: "1911–1924",
+    period: "1924-1936",
+    nature: "Lois, conventions, débats parlementaires & séries primaires (primaire_lu)",
+    layer: "trace",
+    status: "lu",
+    url: "https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38",
+    summary:
+      "Explique comment la Grande Guerre détruit les 111 ans du franc germinal : conventions secrètes du 11 nov. 1911 (2,9 Mds à 1 %), loi du 5 août 1914 (cours forcé, plafond 6,8 → 12 Mds), explosion des petites coupures 5/10/20 F (de 2 M à 4,62 Mds : le billet entre dans la poche de tous), collecte de ~2,5 Mds d'or engagés à Londres, 4,87 Mds de « bons russes », et piège François-Marsal (29 déc. 1920 : -2 Mds/an, plafond gelé à 41 Mds) déclenchant les faux bilans dès le 13 mars 1924 sous Poincaré.",
+    limits: "Combine actes parlementaires et séries FRASER/SGF lus directement (primaire_lu) avec les analyses de Blancheton (2005, 2014) et Duchaussoy & Monnet (2019).",
+    excerpts: [
+      {
+        label: "La bombe programmée de 1911–1920",
+        locator: "Analyse 14 — Tableau 4A & 4B",
+        text: "1913 → 1924 : billets de 5,71 à 40,60 Mds (×7), prix de gros SGF de 102,1 à 520,2 en 1920 puis 498,8 en 1924 (×5), livre de 25,25 F à 84,35 F (pic 117,10 F). Les faux bilans commencent dès le 13 mars 1924 (sous Poincaré), avant même la victoire du Cartel des gauches."
+      }
+    ]
   }
 ]
 

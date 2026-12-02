@@ -101,6 +101,31 @@ export const INTERNATIONAL_PILLARS: ReadonlyArray<InternationalPillar> = [
   }
 ]
 
+export interface WwiMatrixPoint {
+  readonly year: string
+  readonly notesBn: number
+  readonly capBn: number
+  readonly advancesBn: number
+  readonly russianBondsBn: number
+  readonly wholesaleIdx: number
+  readonly fxGbp: number
+}
+
+export const WWI_MATRIX_SERIES: ReadonlyArray<WwiMatrixPoint> = [
+  { year: "1913", notesBn: 5.71, capBn: 6.8, advancesBn: 0.0, russianBondsBn: 0.0, wholesaleIdx: 102.1, fxGbp: 25.25 },
+  { year: "1914", notesBn: 10.04, capBn: 12.0, advancesBn: 3.6, russianBondsBn: 0.0, wholesaleIdx: 103.8, fxGbp: 25.12 },
+  { year: "1915", notesBn: 13.31, capBn: 15.0, advancesBn: 5.0, russianBondsBn: 0.63, wholesaleIdx: 142.8, fxGbp: 26.49 },
+  { year: "1916", notesBn: 16.68, capBn: 18.0, advancesBn: 7.4, russianBondsBn: 1.8, wholesaleIdx: 192.2, fxGbp: 28.06 },
+  { year: "1917", notesBn: 22.34, capBn: 24.0, advancesBn: 12.5, russianBondsBn: 3.22, wholesaleIdx: 267.2, fxGbp: 27.46 },
+  { year: "1918", notesBn: 30.25, capBn: 33.0, advancesBn: 17.15, russianBondsBn: 3.53, wholesaleIdx: 346.2, fxGbp: 26.76 },
+  { year: "1919", notesBn: 37.28, capBn: 40.0, advancesBn: 25.5, russianBondsBn: 3.76, wholesaleIdx: 363.9, fxGbp: 32.35 },
+  { year: "1920", notesBn: 37.9, capBn: 41.0, advancesBn: 26.6, russianBondsBn: 3.98, wholesaleIdx: 520.2, fxGbp: 52.05 },
+  { year: "1921", notesBn: 36.49, capBn: 41.0, advancesBn: 24.6, russianBondsBn: 4.14, wholesaleIdx: 352.2, fxGbp: 51.63 },
+  { year: "1922", notesBn: 36.36, capBn: 41.0, advancesBn: 23.6, russianBondsBn: 4.36, wholesaleIdx: 333.5, fxGbp: 54.01 },
+  { year: "1923", notesBn: 37.91, capBn: 41.0, advancesBn: 23.3, russianBondsBn: 4.58, wholesaleIdx: 427.6, fxGbp: 75.23 },
+  { year: "1924", notesBn: 40.6, capBn: 41.0, advancesBn: 22.6, russianBondsBn: 4.87, wholesaleIdx: 498.8, fxGbp: 84.35 }
+]
+
 export const POLE2_SERIES: ReadonlyArray<Pole2AnnualPoint> = [
   {
     year: "1924",

@@ -5,7 +5,7 @@ import type {
   CapitalistProfile,
   LrAuditSlice
 } from "../framework/types.ts"
-import type { Pole2AnnualPoint } from "../data/pole2Data.ts"
+import type { Pole2AnnualPoint, WwiMatrixPoint } from "../data/pole2Data.ts"
 
 /**
  * Graphiques SVG natifs Effect UI (zéro librairie tierce) — palette « Encre de nuit ».
@@ -1835,5 +1835,78 @@ export const Pole2GoldAndStateSvg = <M>(
           h.svgText.attrs({ x: fmt(xOf(i)), y: String(padT + plotH + 18), "text-anchor": "middle", fill: isSel ? C.ink : C.soft, "font-size": "10", "font-weight": isSel ? "700" : "500", "font-family": "var(--mono)" }).children(p.year)
         )
       })
+    )
+}
+
+/**
+ * Graphique 15 (Matrice 1913-1924) : La destruction du franc germinal
+ * Barres bleues = Billets (Mds) · Barres rouges = Avances État · Pointillés blancs = Plafond légal (41 Mds) · Courbe or = Prix de gros SGF (×5)
+ */
+export const WwiFrancCrashSvg = <M>(
+  h: Html.H<M>,
+  series: ReadonlyArray<WwiMatrixPoint>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 265
+  const padL = 56
+  const padR = 54
+  const padT = 30
+  const padB = 40
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+  const step = plotW / series.length
+  const xOf = (i: number): number => padL + i * step + step / 2
+  const yBn = (v: number): number => padT + plotH - (v / 45) * plotH
+  const yIdx = (idx: number): number => padT + plotH - (idx / 560) * plotH
+
+  const capLine = series.map((p, i) => `${fmt(xOf(i))},${fmt(yBn(p.capBn))}`).join(" ")
+  const priceLine = series.map((p, i) => `${fmt(xOf(i))},${fmt(yIdx(p.wholesaleIdx))}`).join(" ")
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Destruction du franc germinal entre 1913 et 1924 : billets, avances, plafond à 41 Mds et prix multipliés par 5"
+    })
+    .children(
+      // Bandeau 1920-1924 : piège François-Marsal
+      h.rect.attrs({ x: fmt(padL + 7 * step), y: String(padT), width: fmt(step * 5), height: String(plotH), fill: C.redSoft }),
+      h.svgText.attrs({ x: fmt(padL + 9.5 * step), y: String(padT + 13), "text-anchor": "middle", fill: C.redBright, "font-size": "9.5", "font-weight": "700", "font-family": "var(--sans)" }).children("Piège François-Marsal : plafond bloqué à 41 Mds → faux bilans dès mars 1924"),
+
+      ...[0, 10, 20, 30, 41].flatMap((v) => {
+        const y = yBn(v)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: v === 41 ? C.red : v === 0 ? C.axis : C.grid, "stroke-dasharray": v === 41 ? "4 3" : "none", "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: v === 41 ? C.redBright : C.muted, "font-size": "10", "font-family": "var(--mono)" }).children(`${v} Md`)
+        ]
+      }),
+      ...[100, 250, 400, 520].map((idx) =>
+        h.svgText.attrs({ x: String(W - padR + 8), y: fmt(yIdx(idx) + 3.5), "text-anchor": "start", fill: C.gold, "font-size": "10", "font-family": "var(--mono)" }).children(String(idx))
+      ),
+      ...series.map((p, i) => {
+        const x0 = padL + i * step
+        const barW = Math.max(10, step * 0.34)
+        const bx = x0 + step * 0.14
+        const ax = bx + barW + 2
+        const yN = yBn(p.notesBn)
+        const yA = yBn(p.advancesBn)
+        return h.g.class("svg-year-group").on("click", onOpenSource("P2-007")).children(
+          h.rect.attrs({ x: fmt(bx), y: fmt(yN), width: fmt(barW), height: fmt(Math.max(2, padT + plotH - yN)), rx: "2", fill: C.blue, opacity: "0.85" }),
+          p.advancesBn > 0 &&
+            h.rect.attrs({ x: fmt(ax), y: fmt(yA), width: fmt(barW), height: fmt(Math.max(2, padT + plotH - yA)), rx: "2", fill: C.red, opacity: "0.9" }),
+          h.svgText.attrs({ x: fmt(xOf(i)), y: String(padT + plotH + 18), "text-anchor": "middle", fill: C.soft, "font-size": "10", "font-family": "var(--mono)" }).children(p.year)
+        )
+      }),
+      h.polyline.attrs({ points: capLine, fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-dasharray": "4 3", "pointer-events": "none" }),
+      h.polyline.attrs({ points: priceLine, fill: "none", stroke: C.gold, "stroke-width": "2.6", "pointer-events": "none" }),
+      ...series.map((p, i) =>
+        (p.year === "1913" || p.year === "1918" || p.year === "1920" || p.year === "1924") &&
+        h.g.attrs({ "pointer-events": "none" }).children(
+          h.circle.attrs({ cx: fmt(xOf(i)), cy: fmt(yIdx(p.wholesaleIdx)), r: "4.2", fill: C.gold }),
+          h.svgText.attrs({ x: fmt(xOf(i)), y: fmt(yIdx(p.wholesaleIdx) - 8), "text-anchor": "middle", fill: C.gold, "font-size": "9.5", "font-weight": "700", "font-family": "var(--mono)" }).children(`×${(p.wholesaleIdx / 100).toFixed(1)}`)
+        )
+      )
     )
 }

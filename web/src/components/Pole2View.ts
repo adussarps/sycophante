@@ -11,12 +11,14 @@ import {
   INTERNATIONAL_PILLARS,
   POLE2_ACTORS,
   POLE2_CLASHES,
-  POLE2_SERIES
+  POLE2_SERIES,
+  WWI_MATRIX_SERIES
 } from "../data/pole2Data.ts"
 import {
   LrAuditDonutSvg,
   Pole2FxAndRateSvg,
-  Pole2GoldAndStateSvg
+  Pole2GoldAndStateSvg,
+  WwiFrancCrashSvg
 } from "./Charts.ts"
 import { SourceChipRow } from "./SourceChips.ts"
 
@@ -94,6 +96,33 @@ export const Pole2View = Pole2Def.make({
     })
 
     return h.div.class("view-pole2").children(
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Prologue indispensable · La matrice 1911–1924 (primaire lu)"),
+          h.h2.children("Avant l'incendie de 1925 : comment la guerre de 1914 a tué les 111 ans du franc germinal"),
+          h.p.class("section-sub").children(
+            "Le Pôle 2 ne commence pas en 1924 par hasard : dès le 11 novembre 1911, des conventions secrètes (Pallain–Klotz) préparent 2,9 Mds d'avances à 1 %. Le 5 août 1914, le cours forcé enterre le franc germinal ; les petites coupures (5/10/20 F) passent de 2 M à 4,62 Mds (le billet entre dans la poche de tous) ; les Français donnent ~2,5 Mds d'or aussitôt engagés à Londres ; 4,87 Mds de « bons russes » s'enkystent au bilan ; et la Convention François-Marsal (29 déc. 1920) bloque le plafond à 41 Mds — déclenchant les faux bilans dès le 13 mars 1924 sous Poincaré."
+          )
+        ),
+        h.div.class("chart-card").children(
+          h.div.class("chart-legend").children(
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-commercial").children(),
+              "Billets en circulation (5,7 → 40,6 Mds F)"
+            ),
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-treasury").children(),
+              "Avances temporaires État (0 → 26,6 Mds F)"
+            ),
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-gold").children(),
+              "Prix de gros SGF (base 100 = juil. 1914 → ×5,2 en 1920)"
+            )
+          ),
+          WwiFrancCrashSvg(h, WWI_MATRIX_SERIES, openSource),
+          SourceChipRow(h, ["P2-007", "P2-001", "P2-006"], openSource)
+        )
+      ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
           h.div.class("kicker").children("Pôle 2 · Série chiffrée primaire (1924–1936 · Webstat BdF & FRASER)"),
