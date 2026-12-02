@@ -753,6 +753,29 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
         text: "31 juil. 1926 : 7,5 % (pic absolu) · 8 févr. 1934 (48 h après l'émeute du 6 févr.) : 3,0 % · 23–28 mai 1935 (crise Flandin) : 2,5 % → 3 % → 4 % → 6,0 % en 5 jours · 25 nov. 1935 : 6,0 % · 6 mai 1936 (3 jours après la victoire du Front populaire) : 6,0 % · 15 oct. 1936 (post-dévaluation) : 2,0 %."
       }
     ]
+  },
+  {
+    id: "P2-006",
+    title: "Finance internationale (1924–1936) : Emprunt Morgan, Pompe à or (7 % → 27 %), BRI Bâle (1930) & Accord tripartite (1936)",
+    cote: "FRASER (Federal Reserve Bulletin 1924, 1932, 1936) · FRUS 1936 · Statuts BRI 1930 · Hansard 11 juil. 1939 · analyse 15",
+    depot: "FRASER / Avalon Project / BIS Archives / Bank of England War History",
+    date: "1924–1939",
+    period: "1924-1936",
+    nature: "Sources primaires internationales (FRB, FRUS, statuts BRI) & synthèse historiographique",
+    layer: "trace",
+    status: "lu",
+    url: "https://fraser.stlouisfed.org/title/federal-reserve-bulletin-62",
+    secondaryUrl: "https://www.bis.org/about/history.htm",
+    summary:
+      "Sort le Pôle 2 du cadre franco-français : conditions budgétaires de J.P. Morgan en mars 1924 (100 M $, double décime +20 %), circuit USA → Allemagne (Dawes/Young) → France → USA (Mellon–Bérenger 4,23 Mds $), duel Moreau/Montagu Norman, part française de l'or mondial passant de 7 % à 27 % (1927–1932, Irwin 2012), perte de 2,35 Mds F le 21 sept. 1931, BRI de Bâle (23,1 t d'or tchécoslovaque transférées en mars 1939) et accord tripartite du 25 sept. 1936.",
+    limits: "Combine textes primaires lus (FRB, FRUS, statuts BRI, Hansard) et travaux de référence (Irwin 2012, Accominotti 2009, Toniolo 2005, Schuker).",
+    excerpts: [
+      {
+        label: "Les cinq ressorts internationaux du franc (1924–1936)",
+        locator: "Analyse 15 — synthèse sourcée",
+        text: "Mars 1924 : crédit J.P. Morgan de 100 M $ (double décime +20 % exigé) ramenant la livre de 117,10 F à 65,05 F.\n1927–1932 : la part de la France dans l'or mondial bondit de 7 % à 27 % (« French Gold Sink », Irwin 2012).\n21 sept. 1931 : sortie britannique de l'or → perte de 2,35 Mds F sur les £62 M de la Banque de France.\n25 sept. 1936 : accord tripartite Londres–Washington–Paris encadrant la dévaluation du Front populaire (primauté des Trésors sur les banques centrales)."
+      }
+    ]
   }
 ]
 

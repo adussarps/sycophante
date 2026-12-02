@@ -33,6 +33,74 @@ export interface Pole2Actor {
   readonly sourceIds: ReadonlyArray<string>
 }
 
+export interface InternationalPillar {
+  readonly id: string
+  readonly date: string
+  readonly title: string
+  readonly stat: string
+  readonly body: string
+  readonly nuance: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export const INTERNATIONAL_PILLARS: ReadonlyArray<InternationalPillar> = [
+  {
+    id: "int-morgan",
+    date: "Mars & nov. 1924",
+    title: "L'emprunt J.P. Morgan (100 M $) : Wall Street dicte le budget français",
+    stat: "117,1 F → 65,1 F/£",
+    body:
+      "En mars 1924, la livre touche 117,10 F : J.P. Morgan & Co. (New York) accorde un crédit de 100 M $ gagé sur l'or de la Banque de France (+ 4 M £ à Londres, exécuté via Lazard), qui écrase les spéculateurs. En contrepartie, Wall Street exige publiquement le vote du « double décime » (+20 % d'impôts, loi du 22 mars), le gel des emprunts non couverts et l'orthodoxie monétaire — puis impose un renouvellement tendu à 7 % sur 25 ans sous Herriot en novembre.",
+    nuance:
+      "Preuve que la contrainte sur le Cartel des gauches ne vient pas seulement de la rue de La Vrillière, mais aussi des banquiers américains.",
+    sourceIds: ["P2-006", "P2-001"]
+  },
+  {
+    id: "int-circuit",
+    date: "1924–1932",
+    title: "Le circuit triangulaire USA → Allemagne → France → USA",
+    stat: "4,23 Mds $ de dette FR aux USA",
+    body:
+      "Avant 1914, les USA devaient de l'argent à l'Europe ; après 1918, ils sont le créancier du monde. Wall Street prête à l'Allemagne (Plan Dawes 1924, Plan Young 1929), qui paie les réparations à la France, qui doit rembourser 4,23 Mds $ de dettes de guerre à Washington (accord Mellon–Bérenger d'avril 1926, ratifié par 300 voix contre 292 en juillet 1929). Lorsque Wall Street ferme le robinet après 1929 et que Hoover décrète un moratoire (juin 1931), tout s'écroule — jusqu'au défaut français du 15 déc. 1932 (chute d'Herriot III par 403 contre 187).",
+    nuance:
+      "Confirme directement l'intuition : les États-Unis sortent grand gagnants financiers de 1914–1918 et tiennent le levier de l'Europe entière.",
+    sourceIds: ["P2-006"]
+  },
+  {
+    id: "int-gold",
+    date: "1926–1932",
+    title: "Guerre Moreau vs Montagu Norman & « Pompe à or française »",
+    stat: "7 % → 27 % de l'or mondial",
+    body:
+      "Une rivalité féroce oppose Émile Moreau (Banque de France) à Montagu Norman (Banque d'Angleterre), arbitrée par Benjamin Strong (NY Fed) et Hjalmar Schacht (Reichsbank). Entre 1927 et 1932, Paris accumule des devises puis convertit massivement en métal : la part française des réserves d'or mondiales bondit de 7 % à 27 % (« The French Gold Sink », Irwin 2012), contribuant à étrangler Londres. Quand la livre abandonne l'or le 21 sept. 1931, la Banque de France perd 2,35 Mds F sur ses £62 M (couverts par 2,1 Mds de bons CAA).",
+    nuance:
+      "La Banque de France n'est pas qu'un acteur intérieur : son accumulation stérilisée d'or a accéléré la déflation mondiale de 1929–1932.",
+    sourceIds: ["P2-006", "BF-011", "P2-005"]
+  },
+  {
+    id: "int-bri",
+    date: "Mai 1930 – Mars 1939",
+    title: "La BRI de Bâle : club des gouverneurs & test face à Lacroix-Riz",
+    stat: "23,1 t d'or tchèque (mars 1939)",
+    body:
+      "Créée en mai 1930 à Bâle (500 M CHF-or, dirigée par Pierre Quesnay venu de la Banque de France, élu contre les voix allemandes), la BRI gère les réparations du Plan Young et sert de club mensuel discret aux gouverneurs. Deux réalités coexistent : elle coopère avec Schacht jusqu'en 1939 et exécute sous contrainte le transfert de 23,1 tonnes d'or tchécoslovaque (5,6–6 M £) le 18 mars 1939 (puis restitue ~3,7 t d'or pillé en 1948) — mais elle est impuissante dès la fin des réparations en 1931.",
+    nuance:
+      "Tri critique : des compromissions bancaires réelles et documentées (Hansard 11 juil. 1939), mais rien qui prouve un « gouvernement mondial synarchique » piloté par fiches policières tardives.",
+    sourceIds: ["P2-006", "BF-023"]
+  },
+  {
+    id: "int-tripartite",
+    date: "25 septembre 1936",
+    title: "L'accord tripartite Londres–Washington–Paris : les Trésors prennent la main",
+    stat: "35 $/oz · Dévaluation encadrée",
+    body:
+      "La dévaluation du franc par Léon Blum (loi du 1er oct. 1936) n'est pas un acte isolé : elle est négociée secrètement entre Henry Morgenthau (Trésor US), Neville Chamberlain (Londres) et Vincent Auriol (avec Mönick, Baumgartner, Rueff). L'accord du 25 septembre affirme la primauté de la « prospérité intérieure » et refuse les dévaluations compétitives.",
+    nuance:
+      "Tournant historique majeur : le centre de gravité monétaire mondial bascule des gouverneurs de banques centrales privées vers les Trésors nationaux.",
+    sourceIds: ["P2-006", "P2-003"]
+  }
+]
+
 export const POLE2_SERIES: ReadonlyArray<Pole2AnnualPoint> = [
   {
     year: "1924",

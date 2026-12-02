@@ -31,5 +31,6 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/11-scenes-temoins-et-pole2-intermediaire.md` | Cinq scènes de témoins sourcées (1805–1928) confrontées aux archives froides + chaînon Flandin de mai 1935 (`1069199612 AR 7`) |
 | `analyses/12-contre-champ-banque-angleterre-1797-1815.md` | Contre-champ chiffré : Banque d'Angleterre (*Bank Restriction Act* 1797–1821, *Bullion Report* 1810) vs Banque de France (franc germinal) |
 | `analyses/13-pole2-approfondi-1924-1936-serie-acteurs-crises.md` | Pôle 2 approfondi (`1924–1936`) : série chiffrée annuelle (Webstat/FRASER), 4 passes d'armes (dont mai 1935 Flandin), 7 portraits et police (`F/7`, synarchie) |
+| `analyses/15-finance-internationale-1924-1936-morgan-norman-bri.md` | Finance internationale (`1924–1936`) : emprunt Morgan (`100 M $`), circuit USA–Allemagne–France, duel Moreau/Norman/Schacht, pompe à or (`7 % → 27 %`), BRI Bâle (`1930`) & accord tripartite (`1936`) |
 
 Méthode générale : [`../../methode.md`](../../methode.md).

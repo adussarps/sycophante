@@ -8,6 +8,7 @@ import {
   type LrStatus
 } from "../data/lacroixRizNotes.ts"
 import {
+  INTERNATIONAL_PILLARS,
   POLE2_ACTORS,
   POLE2_CLASHES,
   POLE2_SERIES
@@ -238,6 +239,32 @@ export const Pole2View = Pole2Def.make({
             "Les fonds de police de l'entre-deux-guerres (Stavisky F/7/14668 ; émeutes du 6 février 1934 F/7/13308, suivies 48 h plus tard d'une hausse du taux d'escompte à 3 %) montrent la surveillance constante des milieux financiers. Le thème d'une société secrète « synarchique » naît en juin–juillet 1941 (polémistes collaborationnistes puis rapport du chef de la police Chavin sous Vichy) et alimente les dossiers de la Libération (F/7/15343) : pour Olivier Dard et Jean-Noël Jeanneney, c'est un mythe policier instrumentalisé ; pour Annie Lacroix-Riz, une preuve directe de complot du capital financier."
           ),
           SourceChipRow(h, ["BF-023", "P2-005"], openSource)
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Dimension internationale (1924–1936) · Wall Street, City, Reichsbank & BRI"),
+          h.h2.children("Sortir du franco-français : Morgan (1924), pompe à or mondiale (7 % → 27 %), BRI (1930) et accord tripartite (1936)"),
+          h.p.class("section-sub").children(
+            "Le destin du franc ne se joue pas seulement entre Matignon et la rue de La Vrillière : après 1918, Wall Street devient le créancier du monde, Paris aspire 27 % de l'or mondial et étrangle Londres, puis les Trésors prennent la main en septembre 1936."
+          )
+        ),
+        h.div.class("rivalry-grid").children(
+          ...INTERNATIONAL_PILLARS.map((ip) =>
+            h.article.class("rivalry-card").children(
+              h.div.class("rivalry-top").children(
+                h.span.class("milestone-date").children(ip.date),
+                h.span.class("rivalry-stat").children(ip.stat)
+              ),
+              h.h3.children(ip.title),
+              h.p.class("essay-p").children(ip.body),
+              h.p.class("doubt-next").children(
+                h.strong.children("Portée pour l'enquête : "),
+                ip.nuance
+              ),
+              SourceChipRow(h, ip.sourceIds, openSource)
+            )
+          )
         )
       ),
       h.section.class("wrap", "section-block").children(
