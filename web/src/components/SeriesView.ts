@@ -134,6 +134,16 @@ export const SeriesView = SeriesDef.make({
         h.div.class("chart-card").children(
           DividendSvgChart(h, series, selected.yearLabel, selectYear)
         ),
+        h.div.class("callout-rothschild").children(
+          h.div.class("callout-head").children(
+            h.span.class("badge", "badge-verdict-confirme").children("Et après 1815 ? Un siècle sans inflation (1815–1914)"),
+            h.strong.children("Peu importe les régimes, passé 1815 la rente en franc-or s'envole à vitesse grand V")
+          ),
+          h.p.children(
+            "De 1803 à août 1914, la définition métallique du franc germinal (5 g d'argent / 0,3225 g d'or) ne change pas pendant 111 ans et les prix sont globalement stables (voire en baisse de 1815 à 1848). Pendant que défilent Restauration, Monarchie de Juillet, IIe République, Second Empire et IIIe République, l'action de la Banque passe de 1 228 F (1815) à 2 225 F (1825), 3 890 F (1845) puis jusqu'à ~6 800 F au pic du XIXe siècle, tout en versant 64 à 133 F/an en or/argent stable (Fournier de Flaix, JSSP 1880). C'est l'âge d'or de la rente bourgeoise — jusqu'au choc de 1914 qui détruit 99,95 % de la valeur-or du franc au XXe siècle."
+          ),
+          SourceChipRow(h, ["BF-020", "BF-004"], openSource)
+        ),
         h.div.class("section-head", "sub-chart-head").children(
           h.div.class("kicker").children("Qui met vraiment l'argent sur la table en 1800 ?"),
           h.h3.children("Au démarrage (An VIII), l'État apporte 65,9 % des actions libérées — pas les banquiers"),

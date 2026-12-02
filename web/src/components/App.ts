@@ -5,6 +5,7 @@ import { SOURCES } from "../data/banqueDeFrance.ts"
 import { CapitalPoliceView } from "./CapitalPoliceView.ts"
 import { DissectionView } from "./DissectionView.ts"
 import { Pole2View } from "./Pole2View.ts"
+import { PoliceView } from "./PoliceView.ts"
 import { PrincipeView } from "./PrincipeView.ts"
 import { SeriesView } from "./SeriesView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
@@ -16,6 +17,7 @@ export const TabId = Schema.Literals([
   "principe",
   "chiffres",
   "capital",
+  "police",
   "pole2",
   "dissection",
   "sources"
@@ -26,7 +28,8 @@ export const parseHashToTab = (rawHash: string): TabId => {
   const h = rawHash.replace(/^#/, "").toLowerCase().trim()
   if (h === "principe" || h === "law" || h === "monopole" || h === "levier") return "principe"
   if (h === "chiffres" || h === "series" || h === "actionnaires") return "chiffres"
-  if (h === "capital" || h === "fondateurs" || h === "intrigues" || h === "police") return "capital"
+  if (h === "capital" || h === "fondateurs" || h === "intrigues") return "capital"
+  if (h === "police" || h === "fouche" || h === "coulisses") return "police"
   if (h === "pole2" || h === "1924" || h === "1936" || h === "lacroix-riz") return "pole2"
   if (h === "dissection" || h === "confrontation") return "dissection"
   if (h === "sources" || h === "bordereau" || h === "archives") return "sources"
@@ -84,11 +87,12 @@ const TABS: ReadonlyArray<{
   readonly shortLabel: string
 }> = [
   { id: "synthese", label: "Enquête", shortLabel: "Enquête" },
-  { id: "principe", label: "Principe & Monopole", shortLabel: "Principe" },
-  { id: "chiffres", label: "Pôle 1 · Chiffres", shortLabel: "1800–15" },
-  { id: "capital", label: "Fondateurs & Police", shortLabel: "Fondateurs" },
-  { id: "pole2", label: "Pôle 2 · 1924–36", shortLabel: "1924–36" },
-  { id: "dissection", label: "Dissection (10)", shortLabel: "Dissect." },
+  { id: "principe", label: "Principe", shortLabel: "Principe" },
+  { id: "chiffres", label: "1800–15", shortLabel: "1800–15" },
+  { id: "capital", label: "Fondateurs", shortLabel: "Fondat." },
+  { id: "police", label: "Police (34)", shortLabel: "Police" },
+  { id: "pole2", label: "1924–36", shortLabel: "1924–36" },
+  { id: "dissection", label: "Dissection", shortLabel: "Dissect." },
   { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: "Sources" }
 ]
 
@@ -202,6 +206,13 @@ export const App = AppDef.make({
           }),
         model.tab === "capital" &&
           CapitalPoliceView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+        model.tab === "police" &&
+          PoliceView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })
