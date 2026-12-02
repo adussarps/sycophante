@@ -3,6 +3,7 @@ import { Html } from "@effect/ui/html"
 import { Effect, Schema } from "effect"
 import { SOURCES } from "../data/banqueDeFrance.ts"
 import { CapitalPoliceView } from "./CapitalPoliceView.ts"
+import { Century19View } from "./Century19View.ts"
 import { DissectionView } from "./DissectionView.ts"
 import { Pole2View } from "./Pole2View.ts"
 import { PoliceView } from "./PoliceView.ts"
@@ -18,6 +19,7 @@ export const TabId = Schema.Literals([
   "chiffres",
   "capital",
   "police",
+  "siecle19",
   "pole2",
   "dissection",
   "sources"
@@ -30,6 +32,7 @@ export const parseHashToTab = (rawHash: string): TabId => {
   if (h === "chiffres" || h === "series" || h === "actionnaires") return "chiffres"
   if (h === "capital" || h === "fondateurs" || h === "intrigues") return "capital"
   if (h === "police" || h === "fouche" || h === "coulisses") return "police"
+  if (h === "siecle19" || h === "1815" || h === "1848" || h === "commune" || h === "1871") return "siecle19"
   if (h === "pole2" || h === "1924" || h === "1936" || h === "lacroix-riz") return "pole2"
   if (h === "dissection" || h === "confrontation") return "dissection"
   if (h === "sources" || h === "bordereau" || h === "archives") return "sources"
@@ -91,6 +94,7 @@ const TABS: ReadonlyArray<{
   { id: "chiffres", label: "1800–1815", shortLabel: "1800–15" },
   { id: "capital", label: "Les hommes", shortLabel: "Hommes" },
   { id: "police", label: "La police", shortLabel: "Police" },
+  { id: "siecle19", label: "1815–1914", shortLabel: "1815–14" },
   { id: "pole2", label: "1911–1936", shortLabel: "1911–36" },
   { id: "dissection", label: "Les thèses", shortLabel: "Thèses" },
   { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: "Sources" }
@@ -213,6 +217,13 @@ export const App = AppDef.make({
           }),
         model.tab === "police" &&
           PoliceView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+        model.tab === "siecle19" &&
+          Century19View(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })

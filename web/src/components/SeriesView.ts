@@ -2,6 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
+import { CRASH_1805_STEPS } from "../data/century19Data.ts"
 import {
   BilletsVsPortefeuilleSvg,
   CapitalOrigin1800Svg,
@@ -113,6 +114,26 @@ export const SeriesView = SeriesDef.make({
             h.div.class("chart-card").children(
               MoneyLeverageSvgChart(h, series, selected.yearLabel, selectYear),
               SourceChipRow(h, ["BF-001", "BF-017", "POL-002", "BF-020"], openSource)
+            ),
+            h.div.class("section-head", "sub-chart-head").children(
+              h.div.class("kicker").children("Décryptage pas à pas · Les banqueroutes de 1805–1806"),
+              h.h3.children("Pourquoi Récamier, Desprez et Ouvrard ont sauté : un krach de liquidité en 4 temps"),
+              h.p.class("section-sub").children(
+                "Des promesses lointaines (impôts futurs + piastres coincées au Mexique) financées par du crédit très court, puis broyées en tenaille entre la coupure votée par Delessert (8 nov. 1805) et la saisie impériale (27 janv. – 6 avr. 1806)."
+              )
+            ),
+            h.div.class("force-timeline").children(
+              ...CRASH_1805_STEPS.map((st) =>
+                h.article.class("force-step-card").children(
+                  h.div.class("force-step-head").children(
+                    h.span.class("force-step-num").children(st.step),
+                    h.span.class("milestone-date").children(st.date)
+                  ),
+                  h.h3.children(st.title),
+                  h.p.class("essay-p").children(st.body),
+                  SourceChipRow(h, st.sourceIds, openSource)
+                )
+              )
             )
           ),
 

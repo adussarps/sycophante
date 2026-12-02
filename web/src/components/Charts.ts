@@ -6,6 +6,7 @@ import type {
   LrAuditSlice
 } from "../framework/types.ts"
 import type { Pole2AnnualPoint, WwiMatrixPoint } from "../data/pole2Data.ts"
+import type { Century19Point } from "../data/century19Data.ts"
 
 /**
  * Graphiques SVG natifs Effect UI (zéro librairie tierce) — palette « Encre de nuit ».
@@ -1409,7 +1410,7 @@ export const HorizontalTimelineSvg = <M>(
   const colorOf = (impact: "choc" | "tournant" | "construction"): string =>
     impact === "choc" ? C.red : impact === "tournant" ? C.gold : C.green
 
-  const gapIdx = items.findIndex((it) => it.year === "1812–14")
+  const gapIdx = items.findIndex((it) => it.year === "1897")
   const hasGap = gapIdx >= 0 && gapIdx < items.length - 1
   const gapX = hasGap ? padX + gapIdx * step + step / 2 : -1
 
@@ -1434,7 +1435,7 @@ export const HorizontalTimelineSvg = <M>(
         h.g.children(
           h.rect.attrs({ x: "8", y: "26", width: fmt(gapX - 18), height: String(H - 52), rx: "8", fill: "rgba(220, 168, 79, 0.04)", stroke: "rgba(220, 168, 79, 0.14)" }),
           h.rect.attrs({ x: fmt(gapX + 12), y: "26", width: fmt(W - gapX - 20), height: String(H - 52), rx: "8", fill: "rgba(94, 160, 234, 0.05)", stroke: "rgba(94, 160, 234, 0.16)" }),
-          h.svgText.attrs({ x: fmt(gapX), y: "42", "text-anchor": "middle", fill: C.gold, "font-size": "9", "font-weight": "700", "font-family": "var(--mono)" }).children("111 ANS · FRANC-OR")
+          h.svgText.attrs({ x: fmt(gapX), y: "42", "text-anchor": "middle", fill: C.gold, "font-size": "9", "font-weight": "700", "font-family": "var(--mono)" }).children("RUPTURE 1914")
         ),
       // Bandeaux de voie
       h.svgText.attrs({ x: "18", y: "18", fill: C.blue, "font-size": "10.5", "font-weight": "700", "font-family": "var(--mono)" }).children("▲ HISTOIRE POLITIQUE, GUERRES & RUPTURES"),
@@ -1972,5 +1973,84 @@ export const WwiFrancCrashSvg = <M>(
           h.svgText.attrs({ x: fmt(xOf(i)), y: fmt(yIdx(p.wholesaleIdx) - 8), "text-anchor": "middle", fill: C.gold, "font-size": "9.5", "font-weight": "700", "font-family": "var(--mono)" }).children(`×${(p.wholesaleIdx / 100).toFixed(1)}`)
         )
       )
+    )
+}
+
+/**
+ * Graphique 16 (Pôle central 1815-1913) : Le siècle d'or en franc-or sans inflation
+ * Courbe or = Cours de l'action BdF (1 228 F → 6 880 F en 1881 → 4 655 F)
+ * Barres émeraude = Dividende net annuel par action (64 F → 350 F net en 1873 → 200 F)
+ */
+export const Century19RentSvg = <M>(
+  h: Html.H<M>,
+  series: ReadonlyArray<Century19Point>,
+  selectedYear: string,
+  onSelect: (year: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 290
+  const padL = 62
+  const padR = 58
+  const padT = 32
+  const padB = 40
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+  const step = plotW / series.length
+  const xOf = (i: number): number => padL + i * step + step / 2
+  const yPrice = (f: number): number => padT + plotH - (f / 7400) * plotH
+  const yDiv = (d: number): number => padT + plotH - (d / 390) * plotH
+
+  const priceLine = series.map((p, i) => `${fmt(xOf(i))},${fmt(yPrice(p.sharePriceF))}`).join(" ")
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Cours de l'action et dividende net annuel de la Banque de France en franc-or de 1815 à 1913"
+    })
+    .children(
+      // Repères 1848, 1873, 1897
+      h.rect.attrs({ x: fmt(padL + 7 * step), y: String(padT), width: fmt(step * 2), height: String(plotH), fill: C.redSoft }),
+      h.svgText.attrs({ x: fmt(padL + 8 * step), y: String(padT + 13), "text-anchor": "middle", fill: C.redBright, "font-size": "9.5", "font-weight": "700", "font-family": "var(--sans)" }).children("Jackpot 1871–74 (5 Mds)"),
+      h.line.attrs({ x1: fmt(xOf(11)), x2: fmt(xOf(11)), y1: String(padT), y2: String(padT + plotH), stroke: C.blue, "stroke-dasharray": "4 3" }),
+      h.svgText.attrs({ x: fmt(xOf(11) - 4), y: String(padT + 13), "text-anchor": "end", fill: C.blue, "font-size": "9", "font-weight": "700", "font-family": "var(--sans)" }).children("Redevance État 1897"),
+
+      ...[0, 2000, 4000, 6000].flatMap((v) => {
+        const y = yPrice(v)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: v === 0 ? C.axis : C.grid, "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: C.gold, "font-size": "10", "font-family": "var(--mono)" }).children(`${v} F`)
+        ]
+      }),
+      ...[0, 100, 200, 350].map((d) =>
+        h.svgText.attrs({ x: String(W - padR + 8), y: fmt(yDiv(d) + 3.5), "text-anchor": "start", fill: C.green, "font-size": "10", "font-family": "var(--mono)" }).children(`${d} F`)
+      ),
+      h.svgText.attrs({ x: String(W - 6), y: String(padT - 10), "text-anchor": "end", fill: C.green, "font-size": "9", "font-style": "italic", "font-family": "var(--sans)" }).children("Dividende net / action (F-or)"),
+
+      ...series.map((p, i) => {
+        const cx = xOf(i)
+        const barW = Math.max(16, step * 0.44)
+        const by = yDiv(p.dividendNetF)
+        const isSel = p.year === selectedYear
+        return h.g.class("svg-year-group", isSel && "is-selected").on("click", onSelect(p.year)).children(
+          h.rect.attrs({ x: fmt(padL + i * step + 2), y: String(padT), width: fmt(step - 4), height: String(plotH + 26), rx: "4", fill: isSel ? C.goldSoft : "transparent" }),
+          h.rect.attrs({ x: fmt(cx - barW / 2), y: fmt(by), width: fmt(barW), height: fmt(Math.max(3, padT + plotH - by)), rx: "2.5", fill: C.green, opacity: isSel ? "0.9" : "0.52" }),
+          (isSel || p.year === "1815" || p.year === "1856" || p.year === "1873" || p.year === "1913") &&
+            h.svgText.attrs({ x: fmt(cx), y: fmt(by - 5), "text-anchor": "middle", fill: C.green, "font-size": "9", "font-weight": "700", "font-family": "var(--mono)" }).children(`${p.dividendNetF}F`),
+          h.svgText.attrs({ x: fmt(cx), y: String(padT + plotH + 18), "text-anchor": "middle", fill: isSel ? C.ink : C.soft, "font-size": "10", "font-weight": isSel ? "700" : "500", "font-family": "var(--mono)" }).children(p.year)
+        )
+      }),
+      h.polyline.attrs({ points: priceLine, fill: "none", stroke: C.gold, "stroke-width": "2.8", "stroke-linejoin": "round", "pointer-events": "none" }),
+      ...series.map((p, i) => {
+        const cx = xOf(i)
+        const cy = yPrice(p.sharePriceF)
+        const isSel = p.year === selectedYear
+        return h.g.attrs({ "pointer-events": "none" }).children(
+          h.circle.attrs({ cx: fmt(cx), cy: fmt(cy), r: isSel ? "5.6" : "4", fill: p.year === "1881" ? C.red : C.gold }),
+          (isSel || p.year === "1845" || p.year === "1881" || p.year === "1913") &&
+            h.svgText.attrs({ x: fmt(cx), y: fmt(cy - 9), "text-anchor": "middle", fill: p.year === "1881" ? C.redBright : C.gold, "font-size": "9.5", "font-weight": "700", "font-family": "var(--mono)" }).children(`${p.sharePriceF} F`)
+        )
+      })
     )
 }

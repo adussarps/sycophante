@@ -773,6 +773,29 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     ]
   },
   {
+    id: "BF-031",
+    title: "Le siècle central (1815–1914) : 1848, 1857, Commune de 1871, 1897 & richesse des participants",
+    cote: "DFIH (1815–1913) · Fournier de Flaix (JSFS 1880) · Neymarck (JSFS 1893–1920) · Bouvier (Annales 1988) · Plessis (1982, 1985) — analyse 17",
+    depot: "Numdam / Persée / DFIH / Législation BdF",
+    date: "1815–1914",
+    period: "transversal",
+    nature: "Séries boursières & bilans primaires + synthèse Bouvier/Plessis",
+    layer: "trace",
+    status: "lu",
+    url: "https://www.persee.fr/doc/ahess_0395-2649_1988_num_43_4_283531",
+    secondaryUrl: "https://www.numdam.org/item/JSFS_1880__21__213_0.pdf",
+    summary:
+      "Documente l'inversion de 1806 sur un siècle de franc-or sans inflation : monopole national par absorption des 9 banques départementales (1848), doublement du capital à 182,5 M (1857), Commune de 1871 (16,69 M à la Commune vs 257–315 M à Versailles) et jackpot de 1871–1874 (dividendes jusqu'à 350 F net = 227,1 M en 4 ans ; pic du cours à 6 880 F en oct. 1881), puis reprise fiscale républicaine dès 1897 (18,13 M prélevés par l'État en 1913 ≈ 50 % des dividendes nets).",
+    limits: "Les séries de cours, dividendes, actionnaires et redevances proviennent de sources primaires statistiques (DFIH, JSFS, comptes rendus) ; les fortunes successorales XIXe (James de Rothschild ~193 M, Greffulhe 71 M) reposent sur travaux historiques (Ferguson, Plessis — secondaire_a_verifier ; Alphonse de Rothschild 1905 et Eugène Schneider 1875 restent à relever sur DQ7).",
+    excerpts: [
+      {
+        label: "Le partage du surplus au bout d'un siècle (1897–1913)",
+        locator: "Analyse 17 — JSFS 1906 & Neymarck 1914",
+        text: "Cours de l'action en franc-or : 1 228 F (1815) → 3 890 F (1845) → 6 880 F (oct. 1881) → 4 655 F (1913). Dividendes records 1871–1874 : 270 F, 320 F, 350 F net, 285 F net. Mais dès 1897 la République prélève une redevance croissante : 50,13 M sur 1897–1907, puis 18,13 M en 1913 face à 36,50 M de dividendes nets."
+      }
+    ]
+  },
+  {
     id: "P2-005",
     title: "Séries statistiques officielles 1924–1936 (Webstat Banque de France & FRASER Tables 165 / 173)",
     cote: "Webstat BdF (Taux d'escompte) · Federal Reserve Banking and Monetary Statistics 1914–1941 (pp. 641–643) · DFIH",

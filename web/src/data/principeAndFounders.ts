@@ -325,6 +325,36 @@ export const PARALLEL_TIMELINE: ReadonlyArray<TimelinePair> = [
     sourceId: "BF-020"
   },
   {
+    year: "1848",
+    era: "empire",
+    shortMacro: "IIe République",
+    shortBank: "Monopole national",
+    macroEvent: "Révolution de février 1848 · Crise financière et chute de la Monarchie de Juillet",
+    bankEvent: "Cours forcé (1848–50), billet de 100 F et absorption des 9 banques départementales : la Banque de Paris devient la Banque de France",
+    impact: "tournant",
+    sourceId: "BF-031"
+  },
+  {
+    year: "1871",
+    era: "empire",
+    shortMacro: "Commune & 5 Mds",
+    shortBank: "350 F/act. (1873)",
+    macroEvent: "Défaite face à la Prusse, Commune de Paris (mars–mai 1871) & indemnité de 5 milliards",
+    bankEvent: "16,69 M versés à la Commune vs 257–315 M à Versailles ; avances Thiers à 1 % → jackpot actionnarial (270, 320, 350 F net en 1871–73)",
+    impact: "choc",
+    sourceId: "BF-031"
+  },
+  {
+    year: "1897",
+    era: "empire",
+    shortMacro: "IIIe République",
+    shortBank: "Redevance à l'État",
+    macroEvent: "Consolidation républicaine · Renouvellement négocié du privilège jusqu'en 1920",
+    bankEvent: "Redevance annuelle sur la circulation productive + 180 M gratuits : en 1913 l'État capte 18,13 M (≈ 50 % des dividendes nets)",
+    impact: "construction",
+    sourceId: "BF-031"
+  },
+  {
     year: "1914",
     era: "entre_deux_guerres",
     shortMacro: "Grande Guerre",

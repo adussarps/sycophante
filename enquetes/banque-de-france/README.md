@@ -34,5 +34,6 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/14-matrice-1911-1924-guerre-et-mort-franc-germinal.md` | Matrice `1911–1924` : conventions secrètes de nov. 1911, mort du franc germinal (5 août 1914), petites coupures, collecte de l'or, bons russes, piège François-Marsal (1920) & série `1913–1924` |
 | `analyses/15-finance-internationale-1924-1936-morgan-norman-bri.md` | Finance internationale (`1924–1936`) : emprunt Morgan (`100 M $`), circuit USA–Allemagne–France, duel Moreau/Norman/Schacht, pompe à or (`7 % → 27 %`), BRI Bâle (`1930`) & accord tripartite (`1936`) |
 | `analyses/16-controle-primaire-comptes-rendus-1800-1815.md` | Contrôle primaire de 10/16 exercices `1800–1815` sur *Le Moniteur* & *Goldsmith* (An VIII–XII, 1807–08, 1811–13) : confirmation de Courtois, aveu 1813 (`75 M` effets publics) & 6 exercices restants |
+| `analyses/17-pole-central-1815-1914-autonomie-relative-et-richesse.md` | Pôle central (`1815–1914`) : autonomie relative (Jean Bouvier), 1848 (monopole national), 1857, 1870–71 (Commune & 5 Mds), 1897 (redevance État), série cours/dividendes et fortunes des participants |
 
 Méthode générale : [`../../methode.md`](../../methode.md).
