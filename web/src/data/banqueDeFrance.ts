@@ -1132,21 +1132,6 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       sourceIds: ["P2-002", "BF-023"]
     },
     {
-      id: "c9",
-      targetGroup: "lacroix_riz_1936",
-      author: "Annie Lacroix-Riz",
-      work: "Léon Blum haïssait-il la finance ? (1936–1937)",
-      workDate: "Sept. 2016",
-      locator: "p. 9 (n. 70) & p. 10 (n. 74–75)",
-      layer: "interpretation",
-      quote: "Le 22 mai 1936, Tannery « rencontrerait Auriol l'après-midi » et Rothschild/Wendel exigent de lui communiquer « les conditions mises à l'octroi » des concours ; guérilla sur tout en juin.",
-      verdict: "refute",
-      verdictLabel: "Écart majeur avec le PV original",
-      analysis:
-        "Lu sur PVCG19360522.pdf (pp. 4–6) : Tannery voit le ministre sortant Régnier et déclare explicitement n'avoir pas encore vu Auriol, retenu loin de Paris ; Rothschild et Wendel demandent d'informer Blum/Auriol des concours fournis sans mention de « conditions » (mots ajoutés hors guillemets) et votent +1,5 Md à l'unanimité — suivis de +750 M le 15 juin (votés par Duchemin et Rothschild) et de 24 Mds à 2 ‰ le 18 juin.",
-      sourceIds: ["P2-002", "BF-023"]
-    },
-    {
       id: "c10",
       targetGroup: "lacroix_riz_1936",
       author: "Annie Lacroix-Riz",
