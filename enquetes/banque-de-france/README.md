@@ -30,5 +30,6 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/10-discours-1803-1806-et-question-coloniale.md` | Exposés des motifs 1803/1806 (*Moniteur*), pétitions Caisse d'escompte du commerce, Hôtel Massiac & liens coloniaux/esclavagistes (ports vs continent) |
 | `analyses/11-scenes-temoins-et-pole2-intermediaire.md` | Cinq scènes de témoins sourcées (1805–1928) confrontées aux archives froides + chaînon Flandin de mai 1935 (`1069199612 AR 7`) |
 | `analyses/12-contre-champ-banque-angleterre-1797-1815.md` | Contre-champ chiffré : Banque d'Angleterre (*Bank Restriction Act* 1797–1821, *Bullion Report* 1810) vs Banque de France (franc germinal) |
+| `analyses/13-pole2-approfondi-1924-1936-serie-acteurs-crises.md` | Pôle 2 approfondi (`1924–1936`) : série chiffrée annuelle (Webstat/FRASER), 4 passes d'armes (dont mai 1935 Flandin), 7 portraits et police (`F/7`, synarchie) |
 
 Méthode générale : [`../../methode.md`](../../methode.md).

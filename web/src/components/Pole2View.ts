@@ -7,7 +7,16 @@ import {
   type LrCategory,
   type LrStatus
 } from "../data/lacroixRizNotes.ts"
-import { LrAuditDonutSvg } from "./Charts.ts"
+import {
+  POLE2_ACTORS,
+  POLE2_CLASHES,
+  POLE2_SERIES
+} from "../data/pole2Data.ts"
+import {
+  LrAuditDonutSvg,
+  Pole2FxAndRateSvg,
+  Pole2GoldAndStateSvg
+} from "./Charts.ts"
 import { SourceChipRow } from "./SourceChips.ts"
 
 const LrCatFilter = Schema.Literals(["all", "police", "abf", "seconde_main", "autre"])
@@ -17,6 +26,7 @@ const LrStatusFilter = Schema.Literals(["all", "confronte", "localise", "cite"])
 type LrStatusFilter = typeof LrStatusFilter.Type
 
 export const Pole2Message = UiSchema.TaggedEnum({
+  SelectedYear: { year: Schema.String },
   ClickedCat: { cat: LrCatFilter },
   ClickedStatus: { status: LrStatusFilter },
   UpdatedQuery: { query: Schema.String },
@@ -30,6 +40,7 @@ export const Pole2Events = UiSchema.TaggedEnum({
 const Pole2Def = Html.component({
   name: "Pole2View",
   model: Schema.Struct({
+    selectedYear: Schema.String,
     cat: LrCatFilter,
     status: LrStatusFilter,
     query: Schema.String
@@ -49,11 +60,13 @@ const lrStatusLabel = (s: LrStatus): string =>
 
 export const Pole2View = Pole2Def.make({
   init: () => ({
+    selectedYear: "1935",
     cat: "all" as LrCatFilter,
     status: "all" as LrStatusFilter,
     query: ""
   }),
   update: {
+    SelectedYear: ($, { year }) => $.evolve({ selectedYear: year }),
     ClickedCat: ($, { cat }) => $.evolve({ cat }),
     ClickedStatus: ($, { status }) => $.evolve({ status }),
     UpdatedQuery: ($, { query }) => $.evolve({ query }),
@@ -64,6 +77,10 @@ export const Pole2View = Pole2Def.make({
     const inq = BANQUE_DE_FRANCE_INQUIRY
     const openSource = (sourceId: string) =>
       Pole2Message.ClickedSource({ sourceId })
+    const selectYear = (year: string) => Pole2Message.SelectedYear({ year })
+    const selected =
+      POLE2_SERIES.find((p) => p.year === model.selectedYear) ?? POLE2_SERIES[11]!
+
     const q = model.query.trim().toLowerCase()
     const filteredNotes = LACROIX_RIZ_NOTES.filter((n) => {
       if (!catMatches(n.category, model.cat)) return false
@@ -78,32 +95,149 @@ export const Pole2View = Pole2Def.make({
     return h.div.class("view-pole2").children(
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Pôle 2 · Entre-deux-guerres (1924–1936)"),
-          h.h2.children("Deux crises face à face sur procès-verbaux originaux (`primaire_lu`)"),
+          h.div.class("kicker").children("Pôle 2 · Série chiffrée primaire (1924–1936 · Webstat BdF & FRASER)"),
+          h.h2.children("Change F/£, chocs de taux d'escompte, encaisse-or et avances à l'État"),
           h.p.class("section-sub").children(
-            "Le Pôle 2 est le symétrique contrôlé du Pôle 1 : il démontre que le sens de la contrainte entre l'État et la Banque n'est ni figé, ni linéaire."
+            "Cliquez sur une année dans les deux graphiques SVG pour inspecter ses bilans. Deux ruptures de parité-or à garder en tête : 25 juin 1928 (franc Poincaré = 1/5e du franc germinal) et 1er octobre 1936 (franc Auriol)."
+          )
+        ),
+        h.div.class("chart-card").children(
+          h.div.class("chart-legend").children(
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-commercial").children(),
+              "Cours moyen F / £ (axe gauche · pic 243 F juil. 1926)"
+            ),
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-treasury").children(),
+              "Taux d'escompte BdF max (axe droit · 7,5 % 1926 ; 6 % mai 1935 & mai 1936)"
+            )
+          ),
+          Pole2FxAndRateSvg(h, POLE2_SERIES, selected.year, selectYear)
+        ),
+        h.div.class("chart-card").children(
+          h.div.class("chart-legend").children(
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-gold").children(),
+              "Encaisse-or fin déc. (Mds F · pic 83 Mds 1932, creux 50,1 Mds sept. 1936)"
+            ),
+            h.span.class("chart-leg-item").children(
+              h.span.class("swatch", "swatch-treasury").children(),
+              "Avances directes à l'État (Mds F · hors 12,2 Mds de bons cachés en juin 1936)"
+            )
+          ),
+          Pole2GoldAndStateSvg(h, POLE2_SERIES, selected.year, selectYear)
+        ),
+        h.div.class("inspector-card").children(
+          h.div.class("inspector-head").children(
+            h.div.children(
+              h.span.class("inspector-kicker").children(`Année inspectée · ${selected.regime}`),
+              h.h3.class("inspector-title").children(`Exercice ${selected.year}`)
+            ),
+            h.span.class("badge", "badge-grade-primaire_lu").children("Primaire lu (Webstat / FRASER)")
+          ),
+          h.div.class("kpi-grid").children(
+            h.div.class("kpi").children(
+              h.span.class("kpi-label").children("Livre sterling (moy.)"),
+              h.span.class("kpi-val").children(
+                `${selected.fxGbpAvg.toFixed(1)} F${selected.fxGbpPeak !== undefined ? ` (pic ${selected.fxGbpPeak} F)` : ""}`
+              )
+            ),
+            h.div.class("kpi").children(
+              h.span.class("kpi-label").children("Taux d'escompte max / fin"),
+              h.span.class("kpi-val", "kpi-accent").children(
+                `${selected.discountRateMax.toFixed(1)} % / ${selected.discountRateEnd.toFixed(1)} %`
+              )
+            ),
+            h.div.class("kpi").children(
+              h.span.class("kpi-label").children("Encaisse-or (fin déc.)"),
+              h.span.class("kpi-val").children(`${selected.goldBn.toFixed(2)} Mds F`)
+            ),
+            h.div.class("kpi").children(
+              h.span.class("kpi-label").children("Billets en circulation"),
+              h.span.class("kpi-val").children(`${selected.notesBn.toFixed(2)} Mds F`)
+            ),
+            h.div.class("kpi").children(
+              h.span.class("kpi-label").children("Avances directes État"),
+              h.span.class("kpi-val", "kpi-accent").children(`${selected.stateAdvancesBn.toFixed(2)} Mds F`)
+            )
+          ),
+          h.p.class("inspector-note").children(selected.highlight),
+          SourceChipRow(h, selected.sourceIds, openSource)
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Quatre passes d'armes (1925 · 1926–28 · Mai 1935 · Mai–oct. 1936)"),
+          h.h2.children("Du dévoilement comptable (1925) au veto par les taux (mai 1935) puis à la capitulation (1936)"),
+          h.p.class("section-sub").children(
+            "Le rapport de force ne va jamais dans un seul sens : la Banque renverse Herriot (1925) et étrangle Flandin par le taux à 6 % (mai 1935), mais trois gouverneurs sont révoqués en dix ans et la Régence capitule sans veto en juin 1936."
           )
         ),
         h.div.class("two-col").children(
-          ...inq.pole2Episodes.map((ep) =>
+          ...POLE2_CLASHES.map((cl) =>
             h.article
               .class(
                 "card",
-                ep.id === "p2-1925" ? "card-banque-power" : "card-state-power"
+                cl.direction === "banque_vers_etat"
+                  ? "card-banque-power"
+                  : cl.direction === "etat_vers_banque"
+                    ? "card-state-power"
+                    : "card-memoire"
               )
               .children(
                 h.div.class("milestone-head").children(
-                  h.span.class("milestone-date").children(ep.period),
-                  h.span.class("badge", "badge-status-confronte").children(ep.verdictTag)
+                  h.span.class("milestone-date").children(cl.period),
+                  h.span.class("badge", "badge-status-confronte").children(cl.directionTag)
                 ),
-                h.h3.children(ep.title),
-                h.p.children(ep.summary),
+                h.h3.children(cl.title),
+                h.p.children(cl.summary),
                 h.ul.class("fact-list").children(
-                  ...ep.keyFacts.map((f) => h.li.children(f))
+                  ...cl.facts.map((f) => h.li.children(f))
                 ),
-                SourceChipRow(h, ep.sourceIds, openSource)
+                SourceChipRow(h, cl.sourceIds, openSource)
               )
           )
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Acteurs de 1924–1936 · Régents & Gouverneurs"),
+          h.h2.children("Wendel, Rothschild, Ernest Mallet (4e génération), Duchemin et le bal des gouverneurs"),
+          h.p.class("section-sub").children(
+            "Ernest Mallet tient encore en 1936 le 3e fauteuil attribué à son arrière-grand-père en 1800 — mais les carnets de Wendel et les PV de juin 1936 nuancent nettement le mythe d'une citadelle invincible."
+          )
+        ),
+        h.div.class("two-col").children(
+          ...POLE2_ACTORS.map((ac) =>
+            h.article
+              .class(
+                "card",
+                ac.camp === "regent" ? "card-memoire" : "card-interpretation"
+              )
+              .children(
+                h.div.class("milestone-head").children(
+                  h.span.class("milestone-date").children(ac.camp === "regent" ? "Régent" : "Gouverneur"),
+                  h.span.class("milestone-tag").children(ac.role)
+                ),
+                h.h3.children(ac.name),
+                h.p.class("essay-p").children(ac.portrait),
+                h.p.class("doubt-next").children(
+                  h.strong.children("Tri archive / mythe : "),
+                  ac.mythVsFact
+                ),
+                SourceChipRow(h, ac.sourceIds, openSource)
+              )
+          )
+        ),
+        h.aside.class("callout-rothschild", "mt-16").children(
+          h.div.class("callout-head").children(
+            h.span.class("badge", "badge-verdict-tronque").children("Police & fabrique de la « Synarchie » (AN F/7/14668, 13308, 15343)"),
+            h.strong.children("De Stavisky et du 6 février 1934 au rapport Chavin de juillet 1941")
+          ),
+          h.p.children(
+            "Les fonds de police de l'entre-deux-guerres (Stavisky F/7/14668 ; émeutes du 6 février 1934 F/7/13308, suivies 48 h plus tard d'une hausse du taux d'escompte à 3 %) montrent la surveillance constante des milieux financiers. Le thème d'une société secrète « synarchique » naît en juin–juillet 1941 (polémistes collaborationnistes puis rapport du chef de la police Chavin sous Vichy) et alimente les dossiers de la Libération (F/7/15343) : pour Olivier Dard et Jean-Noël Jeanneney, c'est un mythe policier instrumentalisé ; pour Annie Lacroix-Riz, une preuve directe de complot du capital financier."
+          ),
+          SourceChipRow(h, ["BF-023", "P2-005"], openSource)
         )
       ),
       h.section.class("wrap", "section-block").children(
@@ -111,7 +245,7 @@ export const Pole2View = Pole2Def.make({
           h.div.class("kicker").children("Audit quantitatif · Appareil critique d'Annie Lacroix-Riz"),
           h.h2.children("Radiographie des 69 notes Banque de France de « Léon Blum haïssait-il la finance ? »"),
           h.p.class("section-sub").children(
-            "Mesure objective, sans polémique, sur l'intégralité des 235 notes de partie2finance.pdf (39 p.) : 69 notes concernent la Banque de France. Elle cite bien des archives primaires (71 % cotes complètes) — mais avec une prépondérance policière et zéro carton CAEF / Finances."
+            "Mesure objective sur les 235 notes de partie2finance.pdf (39 p.) : 69 notes portent sur la Banque de France. 71 % renvoient à une archive à cote complète — mais avec 39,1 % de police, 0 % de CAEF (Finances) et des écarts vérifiés sur 9 PV de 1936."
           )
         ),
         h.div.class("audit-layout").children(
@@ -163,10 +297,7 @@ export const Pole2View = Pole2Def.make({
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
           h.div.class("kicker").children("Bordereau complet · 69 notes extraites (LR-001 à LR-069)"),
-          h.h2.children("Explorer et filtrer chaque note de bas de page"),
-          h.p.class("section-sub").children(
-            "Cliquez sur « Confronté PV (9) » pour isoler immédiatement les neuf pièces vérifiées directement sur les PDF originaux du Conseil général de 1936."
-          )
+          h.h2.children("Explorer et filtrer chaque note de bas de page")
         ),
         h.div.class("filter-bar").children(
           h.div.class("filter-group").children(

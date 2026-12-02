@@ -5,6 +5,7 @@ import type {
   CapitalistProfile,
   LrAuditSlice
 } from "../framework/types.ts"
+import type { Pole2AnnualPoint } from "../data/pole2Data.ts"
 
 /**
  * Graphiques SVG natifs Effect UI (zéro librairie tierce) — palette « Encre de nuit ».
@@ -1694,6 +1695,144 @@ export const BoeVsBdfSvg = <M>(
           h.svgText.attrs({ x: fmt(padL + wBoe + 8), y: String(y0 + 17), fill: C.blue, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children(r.boeTxt),
           h.rect.attrs({ x: String(padL), y: String(y0 + 27), width: fmt(wBdf), height: "18", rx: "3", fill: C.gold }),
           h.svgText.attrs({ x: fmt(padL + wBdf + 8), y: String(y0 + 40), fill: C.gold, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children(r.bdfTxt)
+        )
+      })
+    )
+}
+
+/**
+ * Graphique 13 (Pôle 2) : Cours de la livre sterling (F/£) & Taux d'escompte BdF (1924-1936)
+ */
+export const Pole2FxAndRateSvg = <M>(
+  h: Html.H<M>,
+  series: ReadonlyArray<Pole2AnnualPoint>,
+  selectedYear: string,
+  onSelect: (year: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 280
+  const padL = 56
+  const padR = 52
+  const padT = 30
+  const padB = 40
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+  const step = plotW / series.length
+  const xOf = (i: number): number => padL + i * step + step / 2
+  const yFx = (v: number): number => padT + plotH - (v / 260) * plotH
+  const yRate = (r: number): number => padT + plotH - (r / 8.5) * plotH
+
+  const fxLine = series.map((p, i) => `${fmt(xOf(i))},${fmt(yFx(p.fxGbpAvg))}`).join(" ")
+  const rateLine = series.map((p, i) => `${fmt(xOf(i))},${fmt(yRate(p.discountRateMax))}`).join(" ")
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Cours de la livre sterling et taux d'escompte de la Banque de France de 1924 à 1936"
+    })
+    .children(
+      // Rupture juin 1928
+      h.line.attrs({ x1: fmt(xOf(4)), x2: fmt(xOf(4)), y1: String(padT), y2: String(padT + plotH), stroke: C.gold, "stroke-dasharray": "4 3", "stroke-width": "1.2" }),
+      h.svgText.attrs({ x: fmt(xOf(4) + 5), y: String(padT + 12), fill: C.gold, "font-size": "9.5", "font-weight": "700", "font-family": "var(--sans)" }).children("Franc Poincaré (juin 1928)"),
+      // Choc sept. 1931 (£ quitte l'or)
+      h.line.attrs({ x1: fmt(xOf(7)), x2: fmt(xOf(7)), y1: String(padT), y2: String(padT + plotH), stroke: C.blue, "stroke-dasharray": "4 3", "stroke-width": "1.2" }),
+      h.svgText.attrs({ x: fmt(xOf(7) + 5), y: String(padT + 12), fill: C.blue, "font-size": "9.5", "font-weight": "700", "font-family": "var(--sans)" }).children("£ quitte l'or (1931)"),
+
+      ...[0, 60, 120, 180, 240].flatMap((v) => {
+        const y = yFx(v)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: v === 0 ? C.axis : C.grid, "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: C.blue, "font-size": "10", "font-family": "var(--mono)" }).children(`${v} F`)
+        ]
+      }),
+      ...[0, 2, 4, 6, 8].map((r) =>
+        h.svgText.attrs({ x: String(W - padR + 8), y: fmt(yRate(r) + 3.5), "text-anchor": "start", fill: C.redBright, "font-size": "10", "font-family": "var(--mono)" }).children(`${r}%`)
+      ),
+      h.polyline.attrs({ points: fxLine, fill: "none", stroke: C.blue, "stroke-width": "2.6" }),
+      h.polyline.attrs({ points: rateLine, fill: "none", stroke: C.red, "stroke-width": "2.2", "stroke-dasharray": "5 3" }),
+      ...series.map((p, i) => {
+        const cx = xOf(i)
+        const isSel = p.year === selectedYear
+        return h.g.class("svg-year-group", isSel && "is-selected").on("click", onSelect(p.year)).children(
+          h.rect.attrs({ x: fmt(padL + i * step + 2), y: String(padT), width: fmt(step - 4), height: String(plotH + 26), rx: "4", fill: isSel ? C.blueSoft : "transparent" }),
+          // Pic intraday juil. 1926 (243 F)
+          p.fxGbpPeak !== undefined && p.year === "1926" &&
+            h.g.children(
+              h.line.attrs({ x1: fmt(cx), x2: fmt(cx), y1: fmt(yFx(p.fxGbpAvg)), y2: fmt(yFx(p.fxGbpPeak)), stroke: C.blue, "stroke-dasharray": "2 2" }),
+              h.circle.attrs({ cx: fmt(cx), cy: fmt(yFx(p.fxGbpPeak)), r: "4", fill: C.gold }),
+              h.svgText.attrs({ x: fmt(cx), y: fmt(yFx(p.fxGbpPeak) - 7), "text-anchor": "middle", fill: C.gold, "font-size": "9.5", "font-weight": "700", "font-family": "var(--mono)" }).children("Pic 243 F")
+            ),
+          h.circle.attrs({ cx: fmt(cx), cy: fmt(yFx(p.fxGbpAvg)), r: isSel ? "5" : "3.6", fill: C.blue }),
+          h.circle.attrs({ cx: fmt(cx), cy: fmt(yRate(p.discountRateMax)), r: isSel ? "5" : "3.6", fill: C.red }),
+          (p.year === "1926" || p.year === "1935" || p.year === "1936") &&
+            h.svgText.attrs({ x: fmt(cx), y: fmt(yRate(p.discountRateMax) - 8), "text-anchor": "middle", fill: C.redBright, "font-size": "9.5", "font-weight": "700", "font-family": "var(--mono)" }).children(`${p.discountRateMax}%`),
+          h.svgText.attrs({ x: fmt(cx), y: String(padT + plotH + 18), "text-anchor": "middle", fill: isSel ? C.ink : C.soft, "font-size": "10", "font-weight": isSel ? "700" : "500", "font-family": "var(--mono)" }).children(p.year)
+        )
+      })
+    )
+}
+
+/**
+ * Graphique 14 (Pôle 2) : Encaisse-or & Avances directes à l'État (1924-1936, milliards F)
+ */
+export const Pole2GoldAndStateSvg = <M>(
+  h: Html.H<M>,
+  series: ReadonlyArray<Pole2AnnualPoint>,
+  selectedYear: string,
+  onSelect: (year: string) => M
+): View.Content<M, never> => {
+  const W = 940
+  const H = 280
+  const padL = 56
+  const padR = 24
+  const padT = 30
+  const padB = 40
+  const plotW = W - padL - padR
+  const plotH = H - padT - padB
+  const step = plotW / series.length
+  const maxY = 92
+  const yOf = (bn: number): number => padT + plotH - (bn / maxY) * plotH
+  const xOf = (i: number): number => padL + i * step + step / 2
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Encaisse-or et avances à l'État de la Banque de France de 1924 à 1936"
+    })
+    .children(
+      // Rupture juin 1928
+      h.rect.attrs({ x: String(padL), y: String(padT), width: fmt(step * 4), height: String(plotH), fill: "rgba(132, 144, 163, 0.06)" }),
+      h.svgText.attrs({ x: fmt(padL + step * 2), y: String(padT + 13), "text-anchor": "middle", fill: C.muted, "font-size": "9.5", "font-family": "var(--sans)" }).children("Avant juin 1928 : or compté à parité 1803 (3,68 Mds)"),
+      h.svgText.attrs({ x: fmt(xOf(11)), y: String(padT + 13), "text-anchor": "middle", fill: C.redBright, "font-size": "9.5", "font-weight": "700", "font-family": "var(--sans)" }).children("2/3 des fuites d'or AVANT mai 1936"),
+
+      ...[0, 20, 40, 60, 80].flatMap((v) => {
+        const y = yOf(v)
+        return [
+          h.line.attrs({ x1: String(padL), x2: String(W - padR), y1: fmt(y), y2: fmt(y), stroke: v === 0 ? C.axis : C.grid, "stroke-width": "1" }),
+          h.svgText.attrs({ x: String(padL - 8), y: fmt(y + 3.5), "text-anchor": "end", fill: C.muted, "font-size": "10", "font-family": "var(--mono)" }).children(`${v} Md`)
+        ]
+      }),
+      ...series.map((p, i) => {
+        const x0 = padL + i * step
+        const barW = Math.max(10, step * 0.34)
+        const goldX = x0 + step * 0.14
+        const advX = goldX + barW + 2
+        const yG = yOf(p.goldBn)
+        const yA = yOf(p.stateAdvancesBn)
+        const isSel = p.year === selectedYear
+        return h.g.class("svg-year-group", isSel && "is-selected").on("click", onSelect(p.year)).children(
+          h.rect.attrs({ x: fmt(x0 + 2), y: String(padT), width: fmt(step - 4), height: String(plotH + 26), rx: "4", fill: isSel ? C.goldSoft : "transparent" }),
+          h.rect.attrs({ x: fmt(goldX), y: fmt(yG), width: fmt(barW), height: fmt(Math.max(2, padT + plotH - yG)), rx: "2", fill: C.gold }),
+          h.rect.attrs({ x: fmt(advX), y: fmt(yA), width: fmt(barW), height: fmt(Math.max(2, padT + plotH - yA)), rx: "2", fill: C.red }),
+          (p.year === "1926" || p.year === "1932" || p.year === "1935" || p.year === "1936") &&
+            h.svgText.attrs({ x: fmt(goldX + barW / 2), y: fmt(yG - 5), "text-anchor": "middle", fill: C.gold, "font-size": "9", "font-weight": "700", "font-family": "var(--mono)" }).children(`${p.goldBn.toFixed(0)}`),
+          (p.year === "1925" || p.year === "1926" || p.year === "1936") &&
+            h.svgText.attrs({ x: fmt(advX + barW / 2), y: fmt(yA - 5), "text-anchor": "middle", fill: C.redBright, "font-size": "9", "font-weight": "700", "font-family": "var(--mono)" }).children(`${p.stateAdvancesBn.toFixed(0)}`),
+          h.svgText.attrs({ x: fmt(xOf(i)), y: String(padT + plotH + 18), "text-anchor": "middle", fill: isSel ? C.ink : C.soft, "font-size": "10", "font-weight": isSel ? "700" : "500", "font-family": "var(--mono)" }).children(p.year)
         )
       })
     )
