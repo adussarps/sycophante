@@ -9,7 +9,11 @@ import {
   MONOPOLY_LOSERS,
   RATE_TABLE_1796_1800
 } from "../data/principeAndFounders.ts"
-import { AssignatsCrashSvg, LeveragePrincipleSvg } from "./Charts.ts"
+import {
+  AssignatsCrashSvg,
+  BoeVsBdfSvg,
+  LeveragePrincipleSvg
+} from "./Charts.ts"
 import { GradeBadge, SourceChipRow } from "./SourceChips.ts"
 
 export const PrincipeMessage = UiSchema.TaggedEnum({
@@ -58,6 +62,11 @@ export const PrincipeView = PrincipeDef.make({
               SourceChipRow(h, g.sourceIds, openSource)
             )
           )
+        ),
+        h.div.class("callout-plain", "mt-16").children(
+          h.strong.children("Pour qui sont imprimés ces billets ? Une monnaie de gros capital, pas la monnaie du peuple (1800–1848). "),
+          "En 1800–1815, les lettres de change endossées sont déjà l'outil standard de tout le commerce de gros. La Banque émet ses billets en contrepartie de ces traites (≤ 90 j, 3 signatures), des obligations du Trésor ou de dépôts de lingots. Mais l'article 4 de la loi du 14 avril 1803 fixe la plus petite coupure légale à 500 francs (à côté du 1 000 F) — soit 6 à 10 mois de salaire d'un ouvrier parisien (2 à 3 F/jour) ! Un artisan, un paysan ou un salarié ne touche jamais un billet de la Banque de France : sa vie entière se règle en sols de cuivre et en écus d'argent. Le billet est d'abord un instrument interbancaire, notarial, de grand négoce et de Trésor public à Paris (billet de 100 F seulement en 1848, 50 F en 1864, petites coupures en 1914).",
+          SourceChipRow(h, ["BF-002", "BF-004"], openSource)
         ),
         h.div.class("section-head", "sub-chart-head").children(
           h.div.class("kicker").children("Vérification sur les taux (1796–1800) · Déflation, pas inflation !"),
@@ -254,6 +263,37 @@ export const PrincipeView = PrincipeDef.make({
           h.figcaption.class("arch-cap").children(
             h.strong.children("Assemblée générale des 200 plus forts actionnaires (29 janvier 1852, Galerie dorée de l'Hôtel de Toulouse)"),
             " — Gravure d'époque (Domaine public, Wikimedia Commons). Le dispositif statutaire de l'art. 7 du 13 février 1800 reste identique jusqu'à la loi du 24 juillet 1936."
+          )
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Chapitre VI · Contre-champ international (1797–1821)"),
+          h.h2.children("Londres suspend l'or pendant 24 ans — et finance la victoire sans hyperinflation"),
+          h.p.class("section-sub").children(
+            "Comparer la Banque de France à son ennemie jurée, la Banque d'Angleterre (fondée en 1694, 100 % élue sans gouverneur nommé par le Roi), renverse le cliché sur l'or : l'orthodoxie métallique de Napoléon ne prouve pas sa force financière, mais la faiblesse de crédibilité souveraine d'un pouvoir personnel face au triangle Parlement + Income Tax (1799) + Consols 3 %."
+          )
+        ),
+        h.div.class("chart-card").children(
+          BoeVsBdfSvg(h, openSource),
+          SourceChipRow(h, ["BF-027", "BF-025", "BF-020"], openSource)
+        ),
+        h.div.class("two-col").children(
+          h.article.class("card", "card-interpretation").children(
+            h.div.class("milestone-date").children("Londres · Bank Restriction Act (26 févr. 1797 – 1er mai 1821)"),
+            h.h3.children("24 ans de cours forcé, +1,61 %/an d'inflation et 22,4 milliards F de dette"),
+            h.p.class("essay-p").children(
+              "Après la panique de février 1797 (encaisse tombée à £1,11 M, débarquement français de Fishguard), Londres suspend la convertibilité or jusqu'en 1821. Pourtant les prix n'augmentent que de +33,3 % sur 1797–1815 (+1,61 %/an) et la décote maximale du billet face à l'or reste contenue à -29,2 % (août 1813). Grâce à l'Income Tax (1799, 18,5 % des recettes) et aux Consols 3 % (rendement 4,2–5,25 %), l'Angleterre finance toutes les coalitions (~£66 M de subsides) et invente le central banking moderne (Thornton 1802, Ricardo & Bullion Report 1810)."
+            ),
+            SourceChipRow(h, ["BF-027"], openSource)
+          ),
+          h.article.class("card", "card-memoire").children(
+            h.div.class("milestone-date").children("Paris · Franc germinal & dogme métallique (1800–1815)"),
+            h.h3.children("Un État privé de crédit long, contraint aux tributs de guerre puis aux avances forcées"),
+            h.p.class("essay-p").children(
+              "Traumatisé par les assignats (Note du Havre du 29 mai 1810), Napoléon refuse le papier inconvertible. Mais sans Parlement crédible pour garantir la dette longue (dette perpétuelle minuscule de ~1,26 Md F en 1814, 18× inférieure à Londres), il dépend des contributions prélevées sur l'Europe conquise (>26 % des recettes) — et dès que les conquêtes refluent en 1812–1814, il se retrouve plus étranglé financièrement que Londres et saigne la Banque de France (343,3 M F d'avances en 1813)."
+            ),
+            SourceChipRow(h, ["BF-027", "BF-020", "BF-026"], openSource)
           )
         )
       )

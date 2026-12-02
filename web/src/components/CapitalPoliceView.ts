@@ -92,6 +92,16 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
           ),
           SourceChipRow(h, ["CAP-001"], openSource)
         ),
+        h.aside.class("callout-rothschild", "mt-16").children(
+          h.div.class("callout-head").children(
+            h.span.class("badge", "badge-layer-trace").children("Enquête coloniale · Hôtel Massiac & Ports vs Continent"),
+            h.strong.children("Le lien colonial et négrier passe par les hommes — puis la Royal Navy impose le basculement continental")
+          ),
+          h.p.children(
+            "De 1800 à 1811, la Banque occupe l'Hôtel Massiac (9, place des Victoires), ancien siège du Club Massiac esclavagiste (1789–1791) repris en 1796 par la Caisse des comptes courants : simple reprise immobilière côté pierres, mais filiation humaine réelle côté fondateurs — Journu-Auber (censeur fondateur, armateur négrier bordelais et membre du Club Massiac), Le Couteulx (1er président, 6,8 % de la traite havraise 1785–1791, ~2 500 captifs), Barrillon (planteur à Saint-Domingue), Hottinguer (dot d'Antigua), Delessert (sucre de canne). En 1801–1802, Napoléon ne sacrifie pas les colonies : il rétablit l'esclavage et la traite (loi du 20 mai 1802). Ce sont l'échec de Saint-Domingue (1803) et Trafalgar (1805) qui imposent le Blocus continental (théorisé le 2 mai 1806 par le régent-armateur Perrée dans Le Moniteur), ruinant Bordeaux et Nantes et enrichissant par substitution les industriels continentaux."
+          ),
+          SourceChipRow(h, ["BF-026", "CAP-001"], openSource)
+        ),
         h.div.class("filter-bar", "mt-16").children(
           h.div.class("filter-group").children(
             h.span.class("filter-label").children("Profil :"),

@@ -663,6 +663,50 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
         text: "De 400 millions, le maximum est porté à 1 200 millions (déc. 1790), puis 2 400 millions (oct. 1792), 3 067 millions (janv. 1793), 4 116 millions (août 1793), 8 milliards (début 1794), 30 milliards (1795) et au 19 février 1796 exactement 45 581 412 018 fr., d'après Ramel."
       }
     ]
+  },
+  {
+    id: "BF-026",
+    title: "Débats du Moniteur (avril 1803 & avril 1806) · Hôtel Massiac & liens coloniaux des fondateurs",
+    cote: "Gazette nationale ou Le Moniteur universel (1803 IA gazettenationale18031panc ; 1806 BSB bsb10487383) + analyse 10",
+    depot: "Internet Archive / BSB Munich / Travaux Flamein, Bergeron, Szramkiewicz",
+    date: "Avril 1803 & Avril 1806 (et 1785–1811)",
+    period: "1800-1815",
+    nature: "Débats parlementaires imprimés (primaire_lu) & dossier colonial",
+    layer: "trace",
+    status: "confronte",
+    url: "https://archive.org/details/gazettenationale18031panc",
+    summary:
+      "Votes très contestés : 42 vs 21 au Tribunat et 159 vs 63 au Corps législatif en 1803 (promesse d'« indépendance absolue »), puis 186 vs 70 (27,3 % d'opposition) en avril 1806 (Regnaud dénonce les « frippiers de Banque » ; Gillet-Lajaqueminière fustige une « république financière dans un État »). Documente aussi les liens coloniaux/négriers de plusieurs fondateurs (Journu-Auber membre du Club Massiac, Le Couteulx 6,8 % de la traite havraise, Barrillon, Hottinguer).",
+    limits: "Acte notarié exact de cession de l'Hôtel Massiac entre le marquis de Massiac et Jean Godard (1791–1796) encore non vérifié.",
+    excerpts: [
+      {
+        label: "La volte-face rhétorique entre 1803 et 1806 (Le Moniteur)",
+        locator: "14 avr. 1803 vs 12 & 22 avr. 1806",
+        text: "Avril 1803 : « l'autorité publique n'est pour rien dans la banque » (promesse d'indépendance absolue pour justifier le monopole).\n12 avril 1806 (Regnaud de Saint-Jean d'Angély) : dénonce les « frippiers de Banque » et une « oligarchie commerciale » ; « la propriété est à l'État […] autant qu'aux actionnaires ».\n22 avril 1806 (Gillet-Lajaqueminière, orateur du Tribunat) : dénonce une « véritable république financière dans un État »."
+      }
+    ]
+  },
+  {
+    id: "BF-027",
+    title: "Contre-champ : La Banque d'Angleterre en guerre (Bank Restriction Act 1797–1821 & Bullion Report 1810)",
+    cote: "37 Geo. 3 c. 45 (3 mai 1797) · Bullion Report (8 juin 1810) · Grands livres BoE 1696–2019",
+    depot: "Bank of England Archives / Parliamentary Papers (analyse 12)",
+    date: "1797–1821",
+    period: "1800-1815",
+    nature: "Statuts, séries statistiques officielles BoE & rapport parlementaire",
+    layer: "trace",
+    status: "lu",
+    url: "https://www.bankofengland.co.uk/statistics/research-datasets",
+    summary:
+      "Londres suspend la convertibilité or pendant 24 ans (1797–1821) avec une inflation contenue (+33,3 % sur 1797–1815, soit +1,61 %/an) et une décote maximale du billet de -29,2 % (août 1813), tout en portant la dette publique à £888,7 M (~22,4 Mds F = 18× la dette perpétuelle française) grâce au Parlement, à l'Income Tax (1799) et aux Consols 3 %.",
+    limits: "Modèle de crédibilité institutionnelle parlementaire impossible à transposer tel quel dans la France post-assignats.",
+    excerpts: [
+      {
+        label: "Le paradoxe du contre-champ Londres vs Paris (1797–1815)",
+        locator: "Analyse 12 — synthèse chiffrée BoE / BdF",
+        text: "Banque d'Angleterre (1694, gouvernance 100 % élue) : inconvertible 24 ans, circulation 407–658 M F, couverture or 7,9 % en 1815, dette souveraine ~22,4 Mds F à 4,2–5,25 %.\nBanque de France (1800, capturée en 1806) : convertible métallique, circulation 11–134 M F, dette perpétuelle ~1,26 Md F, financée par >26 % de contributions extérieures puis 343,3 M d'avances en 1813."
+      }
+    ]
   }
 ]
 

@@ -1614,3 +1614,87 @@ export const AssignatsCrashSvg = <M>(
       })
     )
 }
+
+/**
+ * Graphique 12 : Contre-champ Banque d'Angleterre (1797-1815) vs Banque de France (1800-1815)
+ */
+export const BoeVsBdfSvg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 920
+  const H = 250
+  const padL = 220
+  const padR = 130
+  const barMax = W - padL - padR
+
+  const rows: ReadonlyArray<{
+    readonly label: string
+    readonly boeVal: number
+    readonly bdfVal: number
+    readonly maxRef: number
+    readonly boeTxt: string
+    readonly bdfTxt: string
+  }> = [
+    {
+      label: "Dette publique perpétuelle (1814–15)",
+      boeVal: 22.4,
+      bdfVal: 1.26,
+      maxRef: 23,
+      boeTxt: "~22,4 Mds F (£888,7 M)",
+      bdfTxt: "~1,26 Md F (18× moins)"
+    },
+    {
+      label: "Pic de billets en circulation",
+      boeVal: 658,
+      bdfVal: 134,
+      maxRef: 680,
+      boeTxt: "~658 M F (£26,1 M)",
+      bdfTxt: "134 M F (1812)"
+    },
+    {
+      label: "Décote max du billet vs or",
+      boeVal: 29.2,
+      bdfVal: 8.0,
+      maxRef: 100,
+      boeTxt: "-29,2 % (août 1813, 24 ans cours forcé)",
+      bdfTxt: "-8 % BdF (1805) · vs -99,5 % assignats"
+    }
+  ]
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Comparaison chiffrée Banque d'Angleterre et Banque de France pendant les guerres napoléoniennes"
+    })
+    .children(
+      h.g.class("svg-year-group").on("click", onOpenSource("BF-027")).children(
+        h.rect.attrs({ x: String(padL), y: "8", width: "12", height: "12", rx: "2", fill: C.blue }),
+        h.svgText.attrs({ x: String(padL + 18), y: "18", fill: C.blue, "font-size": "10.5", "font-weight": "700", "font-family": "var(--sans)" }).children("Banque d'Angleterre / Londres (inconvertible 1797–1821)"),
+        h.rect.attrs({ x: String(padL + 335), y: "8", width: "12", height: "12", rx: "2", fill: C.gold }),
+        h.svgText.attrs({ x: String(padL + 353), y: "18", fill: C.gold, "font-size": "10.5", "font-weight": "700", "font-family": "var(--sans)" }).children("Banque de France / Paris (convertible métal 1800–1815)")
+      ),
+      ...rows.map((r, idx) => {
+        const y0 = 42 + idx * 68
+        const wBoe = Math.max(8, (r.boeVal / r.maxRef) * barMax)
+        const wBdf = Math.max(8, (r.bdfVal / r.maxRef) * barMax)
+        return h.g.class("svg-year-group").on("click", onOpenSource("BF-027")).children(
+          h.svgText.attrs({
+            x: String(padL - 12),
+            y: String(y0 + 24),
+            "text-anchor": "end",
+            fill: C.ink,
+            "font-size": "11",
+            "font-weight": "700",
+            "font-family": "var(--sans)"
+          }).children(r.label),
+          h.rect.attrs({ x: String(padL), y: String(y0 + 4), width: fmt(wBoe), height: "18", rx: "3", fill: C.blue }),
+          h.svgText.attrs({ x: fmt(padL + wBoe + 8), y: String(y0 + 17), fill: C.blue, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children(r.boeTxt),
+          h.rect.attrs({ x: String(padL), y: String(y0 + 27), width: fmt(wBdf), height: "18", rx: "3", fill: C.gold }),
+          h.svgText.attrs({ x: fmt(padL + wBdf + 8), y: String(y0 + 40), fill: C.gold, "font-size": "10", "font-weight": "700", "font-family": "var(--mono)" }).children(r.bdfTxt)
+        )
+      })
+    )
+}
