@@ -749,6 +749,30 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     excerpts: []
   },
   {
+    id: "BF-030",
+    title: "Comptes rendus annuels 1800–1813 (Le Moniteur universel & Recueil Goldsmith — Chantier 6)",
+    cote: "Gazette nationale ou Le Moniteur universel (1800–1814, Internet Archive) & L. Goldsmith (e-rara) — 10/16 exercices contrôlés",
+    depot: "Internet Archive / ETH-Bibliothek Zürich (e-rara.ch)",
+    date: "1800–1814 (AG oct. 1800 à janv. 1814)",
+    period: "1800-1815",
+    nature: "Comptes rendus imprimés d'époque (primaire_lu sur 10/16 exercices)",
+    layer: "trace",
+    status: "lu",
+    url: "https://archive.org/details/gazettenationale18031panc",
+    secondaryUrl: "https://www.e-rara.ch/zut/content/titleinfo/9131684",
+    summary:
+      "Contrôle primaire direct de 8 exercices supplémentaires (An VIII, An IX, An X, An XI, An XII, 1811, 1812 partiel, 1813 + complément 1er sem. 1807), portant à 10/16 les exercices vérifiés sur pièce. Confirme Courtois (1881) à 100 % sur les dividendes (10/10) et au 1/10e de M sur les escomptes Paris, tout en révélant le capital effectif inférieur au nominal (34 734 actions en An XII, 45 000 en 1807), les rachats d'actions propres dès 1811/1813 et l'aveu de Jaubert/Martin (27 janv. 1814) sur les 75 M d'effets publics fournissant « la majeure partie du dividende ».",
+    limits:
+      "6 exercices restent absents en texte intégral hors Gallica (An XIII, An XIV–1806, 1809, 1810, 1814, 1815 — à ouvrir sur Gallica cb327033321/date).",
+    excerpts: [
+      {
+        label: "Aveu primaire du 27 janvier 1814 (exercice 1813)",
+        locator: "AG du 27 janv. 1814 (Jaubert & censeur Martin, Le Moniteur)",
+        text: "Le portefeuille commercial est tombé entre 10 et 19 millions tandis que les effets du gouvernement montent jusqu'à 75 millions (54 M fin 1813), produisant « la majeure partie du dividende ». Au 18 janvier 1814, la circulation est ramenée à 38,33 M face à 14,35 M d'espèces, sous rationnement à 500 000 F/jour."
+      }
+    ]
+  },
+  {
     id: "P2-005",
     title: "Séries statistiques officielles 1924–1936 (Webstat Banque de France & FRASER Tables 165 / 173)",
     cote: "Webstat BdF (Taux d'escompte) · Federal Reserve Banking and Monetary Statistics 1914–1941 (pp. 641–643) · DFIH",
@@ -940,12 +964,12 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
     },
     {
       id: "d4",
-      title: "Exercices 1800–1815 encore en cours de contrôle sur les Comptes rendus originaux",
+      title: "6 exercices 1800–1815 restant à contrôler sur Gallica (10/16 désormais en primaire_lu)",
       explanation:
-        "Guillemin (1969, chap. V, VI & VIII) est désormais entièrement vérifié sur le texte intégral. Côté séries chiffrées 1800–1815, seuls 1807 et 1808 ont été contrôlés sur le Compte rendu imprimé original (e-rara 1809) ; le contrôle des 14 autres exercices est en cours sur e-rara / Le Moniteur et Gallica cb327033321.",
+        "Le Chantier 6 (Le Moniteur & Goldsmith sur Internet Archive / e-rara) a fait passer 10 des 16 exercices en primaire_lu (An VIII à An XII, 1807, 1808, 1811, 1812 partiel, 1813), confirmant Courtois à 100 % sur les dividendes. Guillemin (1969) a été lu intégralement. Restent 6 exercices absents hors Gallica : An XIII, An XIV–1806, 1809, 1810, 1814 et 1815.",
       nextStep:
-        "Finaliser le Chantier 6 (Goldsmith e-rara + Le Moniteur) puis ouvrir les années manquantes sur Gallica cb327033321.",
-      sourceIds: ["BF-005", "BF-019", "BF-022"]
+        "Ouvrir dans un navigateur la collection Gallica cb327033321/date pour ces 6 derniers Comptes rendus (notamment les rapports Laffitte de janv. 1815 et janv. 1816).",
+      sourceIds: ["BF-005", "BF-019", "BF-020"]
     }
   ],
   milestones: [
@@ -1179,10 +1203,10 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       dividendF: 50,
       dividendAnnualizedPct: 10.0,
       shareHighF: 1450,
-      grade: "secondaire_a_verifier",
+      grade: "primaire_lu",
       regime: "Statuts privés (libre)",
-      note: "Ouverture le 20 février 1800 après fusion de la Caisse des comptes courants ; 1 seul dividende semestriel de 50 F.",
-      sourceIds: ["BF-001", "BF-020", "POL-001"]
+      note: "Contrôle primaire (Le Moniteur, BF-030) : escomptes 111,82 M, encaisse 7,0–11,9 M, dividende 50 F + 45 F réserve. Ouverture le 20 févr. 1800 après fusion de la Caisse des comptes courants.",
+      sourceIds: ["BF-001", "BF-030", "BF-020", "POL-001"]
     },
     {
       exercise: "An IX",
@@ -1196,10 +1220,10 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       notesMaxM: 25,
       dividendF: 100,
       dividendAnnualizedPct: 10.0,
-      grade: "secondaire_a_verifier",
+      grade: "primaire_lu",
       regime: "Statuts privés (libre)",
-      note: "Placement lent des actions jusqu'à la paix continentale (avril 1801) ; concurrence vive de la Caisse d'escompte du commerce (153 M d'escomptes).",
-      sourceIds: ["BF-020", "CAP-001"]
+      note: "Contrôle primaire (BF-030) : escomptes 205,61 M aux tableaux (243 M annoncés au discours), dividende 100 F. Concurrence vive de la Caisse d'escompte du commerce (153 M).",
+      sourceIds: ["BF-030", "BF-020", "CAP-001"]
     },
     {
       exercise: "An X",
@@ -1213,10 +1237,10 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       notesMaxM: 46,
       dividendF: 90,
       dividendAnnualizedPct: 9.0,
-      grade: "secondaire_a_verifier",
+      grade: "primaire_lu",
       regime: "Statuts privés (libre)",
-      note: "Plafond initial de 30 000 actions atteint ; la Caisse d'amortissement revend ses actions avec profit ; fermeture militaire de la Caisse d'escompte du commerce le 27 déc. 1802.",
-      sourceIds: ["BF-020", "CAP-001"]
+      note: "Contrôle primaire (BF-030) : dividende 90 F et réserves confirmés ; fermeture militaire de la Caisse d'escompte du commerce le 27 déc. 1802.",
+      sourceIds: ["BF-030", "BF-020", "CAP-001"]
     },
     {
       exercise: "An XI",
@@ -1230,15 +1254,16 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       notesMaxM: 58,
       dividendF: 113.71,
       dividendAnnualizedPct: 11.37,
-      grade: "secondaire_a_verifier",
+      grade: "primaire_lu",
       regime: "Loi 14 avr. 1803 (monopole)",
-      note: "Pic de dividende de tout l'Empire (11,37 %) juste avant l'entrée en vigueur du plafond de 1803 ; liquidation légale des banques concurrentes (art. 30).",
-      sourceIds: ["BF-002", "BF-020"]
+      note: "Contrôle primaire (BF-030) : escomptes 510,89 M et pic de dividende de tout l'Empire (113,71 F = 11,37 %) confirmés ; liquidation légale des concurrents (art. 30).",
+      sourceIds: ["BF-002", "BF-030", "BF-020"]
     },
     {
       exercise: "An XII",
       yearLabel: "1804",
       capitalNominalM: 45.0,
+      capitalNote: "Capital effectif vérifié : 34 734 / 34 944 actions (non 45 000, primaire_lu)",
       commercialDiscountsM: 503.3,
       treasuryAdvancesM: 175.7,
       ratioPct: 34.9,
@@ -1248,10 +1273,10 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       dividendF: 80,
       dividendAnnualizedPct: 8.0,
       shareHighF: 1187.5,
-      grade: "secondaire_a_verifier",
+      grade: "primaire_lu",
       regime: "Plafond 8 % (art. 8 loi 1803)",
-      note: "Forte hausse des avances au Trésor (34,9 % des escomptes) dès l'obtention du monopole.",
-      sourceIds: ["BF-002", "BF-020"]
+      note: "Contrôle primaire (BF-030) : escomptes 503,26 M, dividende 80 F, réserve cumulée 108,77 F/action ; forte hausse des avances au Trésor (34,9 %).",
+      sourceIds: ["BF-002", "BF-030", "BF-020"]
     },
     {
       exercise: "An XIII",
@@ -1302,10 +1327,10 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       dividendF: 82,
       dividendAnnualizedPct: 8.2,
       shareHighF: 1430,
-      grade: "mixte",
+      grade: "primaire_lu",
       regime: "Tutelle 1806 + Caisse de service",
-      note: "Accalmie Mollien ; 2e sem. contrôlé sur CR 1809 (div. 43 F, portefeuille 70,62 M). Rente 5 % au pic impérial (93,40 F = 5,35 %).",
-      sourceIds: ["BF-019", "BF-020"]
+      note: "Contrôle primaire complet (AG 17 oct. 1807 + CR 19 janv. 1809, BF-019 & BF-030) : 1er sem. 39 F + 2e sem. 43 F = 82 F sur 45 000 actions. Rente 5 % au pic impérial (93,40 F = 5,35 %).",
+      sourceIds: ["BF-019", "BF-030", "BF-020"]
     },
     {
       exercise: "1808",
@@ -1373,10 +1398,10 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       notesMaxM: 120,
       dividendF: 66,
       dividendAnnualizedPct: 6.6,
-      grade: "secondaire_a_verifier",
+      grade: "primaire_lu",
       regime: "Tutelle — rechute fiscale",
-      note: "Crise économique et reprise brutale des avances au Trésor (41,3 % des escomptes).",
-      sourceIds: ["BF-020"]
+      note: "Contrôle primaire (BF-030) : escomptes 391,2–391,4 M, dividende 66 F, aveu primaire de détention d'actions propres ; reprise brutale des avances au Trésor (41,3 %).",
+      sourceIds: ["BF-030", "BF-020"]
     },
     {
       exercise: "1812",
@@ -1391,15 +1416,16 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       notesMaxM: 134,
       dividendF: 69.75,
       dividendAnnualizedPct: 6.98,
-      grade: "secondaire_a_verifier",
+      grade: "mixte",
       regime: "Tutelle — guerre de Russie",
-      note: "Avance permanente de 40 M + obligations des Droits-réunis ; avances à 64 % des escomptes.",
-      sourceIds: ["BF-020"]
+      note: "Contrôle primaire partiel (BF-030 : dividendes 69,75 F, réserves, comptoirs et emménagement Hôtel de Toulouse lus ; escomptes Paris à vérifier sur image) ; avances à 64 %.",
+      sourceIds: ["BF-030", "BF-020"]
     },
     {
       exercise: "1813",
       yearLabel: "1813",
       capitalNominalM: 90.0,
+      capitalNote: "Aveu primaire de 10 960 + 2 000 actions propres détenues par la Banque (AG 27 janv. 1814)",
       commercialDiscountsM: 640.4,
       treasuryAdvancesM: 343.3,
       ratioPct: 53.6,
@@ -1408,10 +1434,10 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       notesMaxM: 95,
       dividendF: 75.5,
       dividendAnnualizedPct: 7.55,
-      grade: "secondaire_a_verifier",
+      grade: "primaire_lu",
       regime: "Tutelle — campagne d'Allemagne",
-      note: "Record absolu d'avances au Trésor (343,3 M F) ; encaisse divisée par 3 ; dividende pourtant en hausse à 75,50 F.",
-      sourceIds: ["BF-020"]
+      note: "Contrôle primaire (AG 27 janv. 1814, BF-030) : escomptes 640,45 M, dividende 75,50 F, mais Jaubert et le censeur Martin avouent que le portefeuille commercial est tombé à 10–19 M pendant que les effets du gouvernement (jusqu'à 75 M) produisent « la majeure partie du dividende » !",
+      sourceIds: ["BF-030", "BF-020"]
     },
     {
       exercise: "1814",
