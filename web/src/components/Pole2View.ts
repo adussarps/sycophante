@@ -1,12 +1,6 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
-import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
-import {
-  LACROIX_RIZ_NOTES,
-  type LrCategory,
-  type LrStatus
-} from "../data/lacroixRizNotes.ts"
 import {
   INTERNATIONAL_PILLARS,
   POLE2_ACTORS,
@@ -15,24 +9,14 @@ import {
   WWI_MATRIX_SERIES
 } from "../data/pole2Data.ts"
 import {
-  LrAuditDonutSvg,
   Pole2FxAndRateSvg,
   Pole2GoldAndStateSvg,
   WwiFrancCrashSvg
 } from "./Charts.ts"
 import { SourceChipRow } from "./SourceChips.ts"
 
-const LrCatFilter = Schema.Literals(["all", "police", "abf", "seconde_main", "autre"])
-type LrCatFilter = typeof LrCatFilter.Type
-
-const LrStatusFilter = Schema.Literals(["all", "confronte", "localise", "cite"])
-type LrStatusFilter = typeof LrStatusFilter.Type
-
 export const Pole2Message = UiSchema.TaggedEnum({
   SelectedYear: { year: Schema.String },
-  ClickedCat: { cat: LrCatFilter },
-  ClickedStatus: { status: LrStatusFilter },
-  UpdatedQuery: { query: Schema.String },
   ClickedSource: { sourceId: Schema.String }
 })
 
@@ -43,57 +27,27 @@ export const Pole2Events = UiSchema.TaggedEnum({
 const Pole2Def = Html.component({
   name: "Pole2View",
   model: Schema.Struct({
-    selectedYear: Schema.String,
-    cat: LrCatFilter,
-    status: LrStatusFilter,
-    query: Schema.String
+    selectedYear: Schema.String
   }),
   message: Pole2Message,
   events: Pole2Events
 })
 
-const catMatches = (noteCat: LrCategory, filter: LrCatFilter): boolean => {
-  if (filter === "all") return true
-  if (filter === "autre") return noteCat === "autre" || noteCat === "autre_an"
-  return noteCat === filter
-}
-
-const lrStatusLabel = (s: LrStatus): string =>
-  s === "confronte" ? "Confronté PV" : s === "localise" ? "Localisé" : "Cité"
-
 export const Pole2View = Pole2Def.make({
   init: () => ({
-    selectedYear: "1935",
-    cat: "all" as LrCatFilter,
-    status: "all" as LrStatusFilter,
-    query: ""
+    selectedYear: "1935"
   }),
   update: {
     SelectedYear: ($, { year }) => $.evolve({ selectedYear: year }),
-    ClickedCat: ($, { cat }) => $.evolve({ cat }),
-    ClickedStatus: ($, { status }) => $.evolve({ status }),
-    UpdatedQuery: ($, { query }) => $.evolve({ query }),
     ClickedSource: ($, { sourceId }) =>
       $.emit(Pole2Events.RequestedOpenSource({ sourceId }))
   },
   view: (h, model) => {
-    const inq = BANQUE_DE_FRANCE_INQUIRY
     const openSource = (sourceId: string) =>
       Pole2Message.ClickedSource({ sourceId })
     const selectYear = (year: string) => Pole2Message.SelectedYear({ year })
     const selected =
       POLE2_SERIES.find((p) => p.year === model.selectedYear) ?? POLE2_SERIES[11]!
-
-    const q = model.query.trim().toLowerCase()
-    const filteredNotes = LACROIX_RIZ_NOTES.filter((n) => {
-      if (!catMatches(n.category, model.cat)) return false
-      if (model.status !== "all" && n.status !== model.status) return false
-      if (q.length > 0) {
-        const hay = `${n.id} ${n.cote} ${n.depot} ${n.claim} ${n.verif} n.${n.noteNum}`.toLowerCase()
-        if (!hay.includes(q)) return false
-      }
-      return true
-    })
 
     return h.div.class("view-pole2").children(
       h.section.class("wrap", "section-block").children(
@@ -234,7 +188,7 @@ export const Pole2View = Pole2Def.make({
           h.div.class("kicker").children("Acteurs de 1924–1936 · Régents & Gouverneurs"),
           h.h2.children("Wendel, Rothschild, Ernest Mallet (4e génération), Duchemin et le bal des gouverneurs"),
           h.p.class("section-sub").children(
-            "Ernest Mallet tient encore en 1936 le 3e fauteuil attribué à son arrière-grand-père en 1800 — mais les carnets de Wendel et les PV de juin 1936 nuancent nettement le mythe d'une citadelle invincible."
+            "Ernest Mallet tient encore en 1936 le 3e fauteuil attribué à son arrière-grand-père en 1800 — mais les carnets de Wendel et les PV de juin 1936 montrent une institution beaucoup plus vulnérable qu'on ne le dit."
           )
         ),
         h.div.class("two-col").children(
@@ -252,22 +206,12 @@ export const Pole2View = Pole2Def.make({
                 h.h3.children(ac.name),
                 h.p.class("essay-p").children(ac.portrait),
                 h.p.class("doubt-next").children(
-                  h.strong.children("Tri archive / mythe : "),
+                  h.strong.children("Ce que montrent les archives : "),
                   ac.mythVsFact
                 ),
                 SourceChipRow(h, ac.sourceIds, openSource)
               )
           )
-        ),
-        h.aside.class("callout-rothschild", "mt-16").children(
-          h.div.class("callout-head").children(
-            h.span.class("badge", "badge-verdict-tronque").children("Police & fabrique de la « Synarchie » (AN F/7/14668, 13308, 15343)"),
-            h.strong.children("De Stavisky et du 6 février 1934 au rapport Chavin de juillet 1941")
-          ),
-          h.p.children(
-            "Les fonds de police de l'entre-deux-guerres (Stavisky F/7/14668 ; émeutes du 6 février 1934 F/7/13308, suivies 48 h plus tard d'une hausse du taux d'escompte à 3 %) montrent la surveillance constante des milieux financiers. Le thème d'une société secrète « synarchique » naît en juin–juillet 1941 (polémistes collaborationnistes puis rapport du chef de la police Chavin sous Vichy) et alimente les dossiers de la Libération (F/7/15343) : pour Olivier Dard et Jean-Noël Jeanneney, c'est un mythe policier instrumentalisé ; pour Annie Lacroix-Riz, une preuve directe de complot du capital financier."
-          ),
-          SourceChipRow(h, ["BF-023", "P2-005"], openSource)
         )
       ),
       h.section.class("wrap", "section-block").children(
@@ -298,153 +242,44 @@ export const Pole2View = Pole2Def.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("Audit quantitatif · Appareil critique d'Annie Lacroix-Riz"),
-          h.h2.children("Radiographie des 69 notes Banque de France de « Léon Blum haïssait-il la finance ? »"),
+          h.div.class("kicker").children("Bilan historiographique · Quatre grilles de lecture sur 1924–1936"),
+          h.h2.children("Ce que valent les grandes thèses face aux pièces"),
           h.p.class("section-sub").children(
-            "Mesure objective sur les 235 notes de partie2finance.pdf (39 p.) : 69 notes portent sur la Banque de France. 71 % renvoient à une archive à cote complète — mais avec 39,1 % de police, 0 % de CAEF (Finances) et des écarts vérifiés sur 9 PV de 1936."
+            "Les quatre grands courants d'interprétation éclairent chacun un versant réel de 1924–1936 — mais aucun ne suffit seul à expliquer l'ensemble de la séquence."
           )
         ),
-        h.div.class("audit-layout").children(
-          h.div.class("chart-card", "audit-donut-card").children(
-            LrAuditDonutSvg(h, inq.lrAuditSlices),
-            h.div.class("audit-zeros").children(
-              h.div.class("zero-box").children(
-                h.span.class("zero-num").children("0"),
-                h.span.class("zero-label").children("cote CAEF (Finances)")
-              ),
-              h.div.class("zero-box").children(
-                h.span.class("zero-num").children("0"),
-                h.span.class("zero-label").children("carton 1069198802 / 9612")
-              ),
-              h.div.class("zero-box").children(
-                h.span.class("zero-num", "zero-num-green").children("9"),
-                h.span.class("zero-label").children("PV 1936 confrontés")
-              )
-            )
-          ),
-          h.div.class("chart-card", "audit-bars-card").children(
-            h.div.class("audit-slice-list").children(
-              ...inq.lrAuditSlices.map((sl) =>
-                h.div.class("audit-slice-row").children(
-                  h.div.class("audit-slice-top").children(
-                    h.span.class("audit-slice-name").children(
-                      h.span
-                        .class("swatch")
-                        .attrs({ style: `background: ${sl.color}` })
-                        .children(),
-                      sl.label
-                    ),
-                    h.span.class("mono").children(`${sl.count} (${sl.pct.toFixed(1)} %)`)
-                  ),
-                  h.div.class("audit-bar-track").children(
-                    h.div
-                      .class("audit-bar-fill")
-                      .attrs({ style: `width: ${sl.pct}%; background: ${sl.color}` })
-                      .children()
-                  ),
-                  h.div.class("audit-slice-note").children(sl.note)
-                )
-              )
+        h.div.class("two-col").children(
+          h.article.class("card", "card-state-power").children(
+            h.div.class("milestone-date").children("Jean-Noël Jeanneney (1976–1977)"),
+            h.h3.children("Un pouvoir politique réel mais discontinu"),
+            h.p.class("essay-p").children(
+              "Démontre sur les carnets de Wendel et les PV que le Conseil de régence pèse lourdement quand le gouvernement est fragile (avril 1925, mai 1935), mais se révèle impuissant dès qu'un gouvernement résolu dispose d'une majorité (juin–juillet 1936). Très largement confirmé par nos PV."
             ),
-            SourceChipRow(h, ["BF-023", "P2-002", "P2-003"], openSource)
-          )
-        )
-      ),
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("Bordereau complet · 69 notes extraites (LR-001 à LR-069)"),
-          h.h2.children("Explorer et filtrer chaque note de bas de page")
-        ),
-        h.div.class("filter-bar").children(
-          h.div.class("filter-group").children(
-            h.span.class("filter-label").children("Fonds :"),
-            ...([
-              ["all", "Tous (69)"],
-              ["police", "Police AN F/7 & APP (27)"],
-              ["abf", "Archives BdF (30)"],
-              ["seconde_main", "Seconde main / presse (10)"],
-              ["autre", "Autres (2)"]
-            ] as const).map(([id, label]) =>
-              h.button
-                .class("filter-pill", model.cat === id && "is-active")
-                .attrs({ type: "button" })
-                .on("click", Pole2Message.ClickedCat({ cat: id }))
-                .children(label)
-            )
+            SourceChipRow(h, ["P2-001", "P2-002"], openSource)
           ),
-          h.div.class("filter-group").children(
-            h.span.class("filter-label").children("Palier :"),
-            ...([
-              ["all", "Tous statuts"],
-              ["confronte", "Confronté PV (9)"],
-              ["localise", "Localisé (14)"],
-              ["cite", "Cité seulement (46)"]
-            ] as const).map(([id, label]) =>
-              h.button
-                .class("filter-pill", model.status === id && "is-active")
-                .attrs({ type: "button" })
-                .on("click", Pole2Message.ClickedStatus({ status: id }))
-                .children(label)
-            )
-          ),
-          h.div.class("filter-search").children(
-            h.input
-              .class("search-input")
-              .attrs({
-                type: "search",
-                placeholder: "Filtrer les 69 notes (ex. 22 mai, Rothschild, PV 127, F7, 1926…)",
-                value: model.query,
-                "aria-label": "Filtrer le bordereau Lacroix-Riz"
-              })
-              .on("input", ({ value }) =>
-                Pole2Message.UpdatedQuery({ query: value })
-              )
-          )
-        ),
-        h.div.class("result-count").children(
-          `${filteredNotes.length} note${filteredNotes.length > 1 ? "s" : ""} affichée${filteredNotes.length > 1 ? "s" : ""} sur 69`
-        ),
-        h.div.class("table-scroll").children(
-          h.table.class("data-table", "lr-table").children(
-            h.thead.children(
-              h.tr.children(
-                h.th.children("ID / Note"),
-                h.th.children("Dépôt & Cote citée"),
-                h.th.children("Ce qu'elle en tire"),
-                h.th.children("Statut"),
-                h.th.children("Vérification / écart constaté")
-              )
+          h.article.class("card", "card-interpretation").children(
+            h.div.class("milestone-date").children("Bertrand Blancheton (2001) & Kenneth Mouré (1991, 2002)"),
+            h.h3.children("Contrainte de l'étalon-or, du Trésor et des marchés internationaux"),
+            h.p.class("essay-p").children(
+              "Montre que la chute du Cartel (1925–1926), l'hémorragie d'or de 1935–1936 (dont 2/3 avant les élections de mai 1936) et la dévaluation d'octobre 1936 obéissent d'abord aux déséquilibres de change, à la dette flottante (BDN) et aux contraintes de Wall Street et de Londres — pas seulement aux régents."
             ),
-            h.tbody.children(
-              ...filteredNotes.map((n) =>
-                h.tr.class(n.status === "confronte" && "is-row-confronte").children(
-                  h.td.class("mono").children(
-                    h.strong.children(n.id),
-                    h.div.class("lr-note-loc").children(`n. ${n.noteNum} · p. ${n.pagePdf}`)
-                  ),
-                  h.td.children(
-                    h.span
-                      .class(
-                        "badge",
-                        n.category === "police"
-                          ? "badge-verdict-refute"
-                          : n.category === "abf"
-                            ? "badge-layer-trace"
-                            : "badge-layer-interpretation"
-                      )
-                      .children(n.depot),
-                    h.div.class("lr-cote").children(n.cote)
-                  ),
-                  h.td.children(n.inference),
-                  h.td.children(
-                    h.span
-                      .class("badge", `badge-status-${n.status === "cite" ? "localise" : n.status}`)
-                      .children(lrStatusLabel(n.status))
-                  ),
-                  h.td.class(n.status === "confronte" && "lr-verif-strong").children(n.verif)
-                )
-              )
-            )
+            SourceChipRow(h, ["P2-005", "P2-006", "P2-007"], openSource)
+          ),
+          h.article.class("card", "card-memoire").children(
+            h.div.class("milestone-date").children("Michel Margairaz (1991) & Vincent Duchaussoy (2011–2019)"),
+            h.h3.children("La mutation vers l'institution publique (1936 → 1945)"),
+            h.p.class("essay-p").children(
+              "Analyse la loi du 24 juillet 1936 comme le basculement décisif : la banque d'émission privée conçue en 1800 devient un instrument public au service du Trésor (réescompte illimité des bons ≤ 3 mois, art. 13), neuf ans avant la nationalisation du capital en décembre 1945."
+            ),
+            SourceChipRow(h, ["P2-003", "P2-005"], openSource)
+          ),
+          h.article.class("card", "card-banque-power").children(
+            h.div.class("milestone-date").children("Thèse du « mur d'argent » continu (ex. Annie Lacroix-Riz)"),
+            h.h3.children("Oligarchie bancaire permanente & réseaux policiers/internationaux"),
+            h.p.class("essay-p").children(
+              "Met justement en relief la continuité dynastique (Mallet 1800–1936, Hottinguer, Wendel, Rothschild) et les compromissions de la BRI jusqu'en 1939 — mais surestime l'omnipotence de la Banque en 1800–1815 comme en mai–juin 1936, où les PV prouvent l'absence de veto aux avances."
+            ),
+            SourceChipRow(h, ["P2-002", "BF-023"], openSource)
           )
         )
       )

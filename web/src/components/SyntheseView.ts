@@ -132,7 +132,7 @@ export const SyntheseView = SyntheseDef.make({
             .class("btn-secondary")
             .attrs({ type: "button" })
             .on("click", SyntheseMessage.ClickedJumpTab({ tab: "pole2" }))
-            .children("Pôle 2 (1924–1936) & 69 notes Lacroix-Riz →")
+            .children("Pôle 2 : 1911–1936 & finance internationale →")
         )
       ),
       h.section.class("wrap", "section-block").children(

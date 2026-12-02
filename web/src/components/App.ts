@@ -92,7 +92,7 @@ const TABS: ReadonlyArray<{
   { id: "capital", label: "Fondateurs", shortLabel: "Fondat." },
   { id: "police", label: "Police (34)", shortLabel: "Police" },
   { id: "pole2", label: "1924–36", shortLabel: "1924–36" },
-  { id: "dissection", label: "Dissection", shortLabel: "Dissect." },
+  { id: "dissection", label: "Thèses", shortLabel: "Thèses" },
   { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: "Sources" }
 ]
 

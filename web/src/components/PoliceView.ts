@@ -83,7 +83,7 @@ export const PoliceView = PoliceViewDef.make({
             h.ul.class("fact-list").children(
               h.li.children("La Préfecture de police ne documente PAS 1800–1815 : ses archives antérieures à 1871 ont brûlé pendant la Commune. Pour l'Empire, tout est aux AN (série F/7 et AF/IV)."),
               h.li.children("Sur la planche originale de Fouché p. 103, Fouché lui-même corrige son préfet en marge : « Il y a exagération de plus des 11/12 »."),
-              h.li.children("Dans le Pôle 2, 27 des 69 notes d'Annie Lacroix-Riz (39,1 %) sont policières — incluant des notes RG « sans référence » rapportant des bruits de couloir et des dossiers de la Libération (1941–1952).")
+              h.li.children("Entre les deux guerres, les fonds AN F/7 et Préfecture de police mêlent surveillance réelle des milieux financiers (Stavisky, 6 février 1934), rumeurs de place en mai 1936 et dossiers tardifs de la Libération (1941–1952).")
             ),
             SourceChipRow(h, ["POL-002", "BF-023"], openSource)
           )
@@ -161,10 +161,10 @@ export const PoliceView = PoliceViewDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("2. Pôle 2 (1925–1952) · Les 27 cotes de police (AN F/7 & Préfecture de police)"),
-          h.h2.children("Surveillance des banques, rumeurs de mai 1936 et dossiers « Synarchie »"),
+          h.div.class("kicker").children("2. Entre-deux-guerres & Libération (1925–1952) · Fonds AN F/7 & Préfecture de police"),
+          h.h2.children("Surveillance des banques, Stavisky, 6 février 1934, rumeurs de mai 1936 et dossiers « Synarchie »"),
           h.p.class("section-sub").children(
-            "Extraction intégrale des 27 références policières invoquées par Annie Lacroix-Riz sur la Banque de France (39,1 % de ses notes) : montre l'intérêt des fonds F/7 et APP mais aussi le danger de confondre une rumeur RG ou une fiche de 1952 avec une preuve comptable de 1925 ou 1936."
+            "Inventaire de 27 cotes de police repérées sur la période (AN F/7 et Préfecture de police) : précieux pour saisir le climat politique et les bruits de couloir (Stavisky F/7/14668, 6 février F/7/13308, rapport Chavin 1941 et dossiers de la Libération F/7/15343), mais insuffisants seuls pour établir une décision monétaire."
           )
         ),
         h.div.class("filter-bar").children(
