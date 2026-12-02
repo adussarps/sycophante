@@ -854,6 +854,8 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
     "Part des avances au Trésor face aux escomptes commerciaux + refus ou pressions datés sur PV originaux + rendement des actionnaires, fortunes notariales et bulletins secrets de police.",
   decidabilityRule:
     "Un pouvoir ne se lit pas dans un organigramme : il se prouve par un refus ou une offensive politique datée ayant produit un effet mesurable, ou par des concours consentis hors conditions de marché.",
+  commensurabilityNote:
+    "Les deux pôles ne sont pas directement commensurables sur trois dimensions : (1) régime monétaire (bimétallisme germinal convertible à vue contre cours forcé puis étalon de change-or) ; (2) marché de refinancement (comptoir parisien en coupures de 500 F contre dette flottante BDN, banques de dépôts et marchés Londres/New York) ; (3) doctrine de banque centrale (comptoir d'escompte privé contre gardienne nationale de la parité insérée dans le jeu Fed/BoE/BRI). Le même indicateur ne mesure donc pas la même chose aux deux dates : on compare un déplacement de régime, pas deux objets identiques.",
   thesisOfficial:
     "Mémoire institutionnelle (Villeroy de Galhau 2025, Crétet 1806, Sénat 1993) : Napoléon a conçu et créé la Banque le 18 janvier 1800 comme une « masse de granit », puis renforcé l'influence de l'État en 1806 dans une continuité de gouvernance sur 225 ans.",
   thesisCounter:

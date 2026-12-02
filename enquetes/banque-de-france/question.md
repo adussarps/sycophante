@@ -10,7 +10,14 @@ Ce qui rend la question décidable : un refus daté, ou une avance consentie à 
 
 **1924-1936** — La Banque a-t-elle exercé un veto sur la politique budgétaire, et par quel mécanisme ?
 
-Même indicateur, période inverse. C'est la comparaison qui fait le résultat, pas chacune des deux monographies.
+### Clause de commensurabilité (pourquoi le même indicateur ne mesure pas la même chose aux deux dates)
+
+Les deux pôles (`1800–1815` et `1911–1936`) ne sont **pas directement commensurables** sur trois dimensions structurelles :
+1. **Régime monétaire :** bimétallisme métallique convertible à vue (franc germinal, contrainte physique d'encaisse) en 1800–1815 contre cours forcé (1914–1928) puis étalon de change-or (*gold exchange standard*, plafond légal puis contrainte de change internationale) en 1924–1936.
+2. **Existence d'un marché de refinancement :** en 1800–1815, pas de grandes banques de dépôts ni de marché monétaire profond, billets de gros (`500 F` min. à Paris) et obligations fiscales directes ; en 1924–1936, dette flottante de masse (BDN), banques de dépôts nationales, réescompte de bons du Trésor et marchés de change Londres/New York.
+3. **Doctrine de la banque centrale :** comptoir d'escompte privé à privilège parisien en 1800–1815 contre banque centrale nationale gardienne de la parité, maniant le taux directeur et insérée dans le jeu des banques centrales (Fed, BoE, BRI) en 1924–1936.
+
+Comparer les deux pôles ne consiste donc pas à appliquer un ratio identique à deux objets identiques, mais à observer **comment le même arbitrage politique (financer l'État vs défendre la monnaie) se déplace d'un régime monétaire et institutionnel à un autre**.
 
 ## Dossier
 

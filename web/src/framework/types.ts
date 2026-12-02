@@ -216,6 +216,7 @@ export interface InquiryMeta {
   readonly question: string
   readonly indicator: string
   readonly decidabilityRule: string
+  readonly commensurabilityNote: string
   readonly thesisOfficial: string
   readonly thesisCounter: string
   readonly arc: ReadonlyArray<PoleArcItem>

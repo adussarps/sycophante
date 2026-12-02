@@ -83,6 +83,10 @@ export const SyntheseView = SyntheseDef.make({
                 h.span.class("meta-k").children("Critère de décidabilité"),
                 h.span.class("meta-v").children(inq.decidabilityRule)
               )
+            ),
+            h.div.class("question-meta-full").children(
+              h.span.class("meta-k").children("Clause de commensurabilité (1800–1815 ≠ 1911–1936)"),
+              h.span.class("meta-v").children(inq.commensurabilityNote)
             )
           ),
           h.div.class("epistemic-legend").children(

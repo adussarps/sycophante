@@ -241,6 +241,15 @@ button {
   gap: 4px;
 }
 
+.question-meta-full {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .meta-k {
   font-family: var(--mono);
   font-size: 0.7rem;
