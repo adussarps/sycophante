@@ -61,9 +61,9 @@ export const PoliceView = PoliceViewDef.make({
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
           h.div.class("kicker").children("Archives de police · AN F/7, AF/IV & Préfecture de police"),
-          h.h2.children("L'envers du décor : ce que les mouchards écrivent — et ce qu'une archive de police ne prouve pas"),
+          h.h2.children("L'envers du décor : la rue, la Bourse et les rapports quotidiens des mouchards"),
           h.p.class("section-sub").children(
-            "Un procès-verbal du Conseil général enregistre la décision officielle. Une archive de police documente la rue, les queues, les doubles jeux, les rumeurs de place et la surveillance politique. Règle stricte : elle prouve un fait matériel constaté ou une représentation policière, jamais une décision financière sans corroboration."
+            "Le procès-verbal du Conseil général consigne la décision votée. Les bulletins de police consignent les files d'attente, les bruits de couloir, les cours de Bourse et les doubles jeux — à croiser avec les comptes et les lois."
           )
         ),
         h.div.class("two-col").children(
