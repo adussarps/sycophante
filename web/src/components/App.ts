@@ -5,6 +5,7 @@ import { SOURCES } from "../data/banqueDeFrance.ts"
 import { CapitalPoliceView } from "./CapitalPoliceView.ts"
 import { Century19View } from "./Century19View.ts"
 import { DissectionView } from "./DissectionView.ts"
+import { DossiersView } from "./DossiersView.ts"
 import { Pole2View } from "./Pole2View.ts"
 import { PoliceView } from "./PoliceView.ts"
 import { PrincipeView } from "./PrincipeView.ts"
@@ -14,6 +15,7 @@ import { SourcesView } from "./SourcesView.ts"
 import { SyntheseView } from "./SyntheseView.ts"
 
 export const TabId = Schema.Literals([
+  "dossiers",
   "synthese",
   "principe",
   "chiffres",
@@ -27,7 +29,8 @@ export const TabId = Schema.Literals([
 export type TabId = typeof TabId.Type
 
 export const parseHashToTab = (rawHash: string): TabId => {
-  const h = rawHash.replace(/^#/, "").toLowerCase().trim()
+  const h = rawHash.replace(/^#/, "").replace(/^banque-de-france-1796-1945\/?/, "").toLowerCase().trim()
+  if (h === "dossiers" || h === "index" || h === "bibliotheque") return "dossiers"
   if (h === "principe" || h === "law" || h === "monopole" || h === "levier") return "principe"
   if (h === "chiffres" || h === "series" || h === "actionnaires") return "chiffres"
   if (h === "capital" || h === "fondateurs" || h === "intrigues") return "capital"
@@ -45,7 +48,10 @@ const SyncHash = Command.make(
   ({ tab, scrollTop }) =>
     Effect.sync(() => {
       if (typeof window === "undefined") return
-      const target = `#${tab}`
+      const target =
+        tab === "dossiers"
+          ? "#dossiers"
+          : `#banque-de-france-1796-1945/${tab}`
       if (window.location.hash !== target) {
         window.history.replaceState(null, "", target)
       }
@@ -154,37 +160,53 @@ export const App = AppDef.make({
         .attrs({ "aria-label": "Navigation principale" })
         .children(
           h.div.class("topbar-inner").children(
-            h.button
-              .class("brand")
-              .attrs({ type: "button" })
-              .on("click", AppMessage.ClickedTab({ tab: "synthese" }))
-              .children(
-                h.span.class("brand-greek").children("συκοφάντης"),
-                h.span.class("brand-name").children("sycophante")
-              ),
-            h.div
-              .class("nav-tabs")
-              .attrs({ role: "tablist" })
-              .children(
-                ...TABS.map((t) => {
-                  const active = model.tab === t.id
-                  return h.button
-                    .class("nav-tab", active && "is-active")
-                    .attrs({
-                      type: "button",
-                      role: "tab",
-                      "aria-selected": active ? "true" : "false"
-                    })
-                    .on("click", AppMessage.ClickedTab({ tab: t.id }))
-                    .children(
-                      h.span.class("nav-tab-full").children(t.label),
-                      h.span.class("nav-tab-short").children(t.shortLabel)
-                    )
-                })
-              )
+            h.div.class("brand-group").children(
+              h.button
+                .class("brand")
+                .attrs({ type: "button", title: "Tous les dossiers de sycophante" })
+                .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
+                .children(
+                  h.span.class("brand-greek").children("συκοφάντης"),
+                  h.span.class("brand-name").children("sycophante")
+                ),
+              h.span.class("brand-sep").children("/"),
+              h.button
+                .class("dossier-crumb", model.tab !== "dossiers" && "is-active")
+                .attrs({ type: "button" })
+                .on("click", AppMessage.ClickedTab({ tab: "synthese" }))
+                .children("Banque de France 1796–1945")
+            ),
+            model.tab !== "dossiers" &&
+              h.div
+                .class("nav-tabs")
+                .attrs({ role: "tablist" })
+                .children(
+                  ...TABS.map((t) => {
+                    const active = model.tab === t.id
+                    return h.button
+                      .class("nav-tab", active && "is-active")
+                      .attrs({
+                        type: "button",
+                        role: "tab",
+                        "aria-selected": active ? "true" : "false"
+                      })
+                      .on("click", AppMessage.ClickedTab({ tab: t.id }))
+                      .children(
+                        h.span.class("nav-tab-full").children(t.label),
+                        h.span.class("nav-tab-short").children(t.shortLabel)
+                      )
+                  })
+                )
           )
         ),
       h.main.attrs({ id: "contenu" }).children(
+        model.tab === "dossiers" &&
+          DossiersView(h, {
+            onEmit: {
+              RequestedOpenDossier: () =>
+                AppMessage.ClickedTab({ tab: "synthese" })
+            }
+          }),
         model.tab === "synthese" &&
           SyntheseView(h, {
             onEmit: {
@@ -250,44 +272,59 @@ export const App = AppDef.make({
                 AppMessage.OpenedSource({ sourceId })
             }
           }),
-        (() => {
-          const idx = TABS.findIndex((t) => t.id === model.tab)
-          const prev = idx > 0 ? TABS[idx - 1] : undefined
-          const next = idx >= 0 && idx < TABS.length - 1 ? TABS[idx + 1] : undefined
-          return h.nav.class("wrap", "chapter-pager").attrs({ "aria-label": "Continuer la lecture" }).children(
-            prev !== undefined
-              ? h.button
-                  .class("pager-btn", "pager-prev")
-                  .attrs({ type: "button" })
-                  .on("click", AppMessage.ClickedTab({ tab: prev.id }))
-                  .children(
-                    h.span.class("pager-dir").children("← Chapitre précédent"),
-                    h.span.class("pager-title").children(prev.label)
-                  )
-              : h.span.children(),
-            next !== undefined
-              ? h.button
-                  .class("pager-btn", "pager-next")
-                  .attrs({ type: "button" })
-                  .on("click", AppMessage.ClickedTab({ tab: next.id }))
-                  .children(
-                    h.span.class("pager-dir").children("Chapitre suivant →"),
-                    h.span.class("pager-title").children(next.label)
-                  )
-              : h.span.children()
-          )
-        })()
+        model.tab !== "dossiers" &&
+          (() => {
+            const idx = TABS.findIndex((t) => t.id === model.tab)
+            const prev = idx > 0 ? TABS[idx - 1] : undefined
+            const next = idx >= 0 && idx < TABS.length - 1 ? TABS[idx + 1] : undefined
+            return h.nav.class("wrap", "chapter-pager").attrs({ "aria-label": "Continuer la lecture" }).children(
+              prev !== undefined
+                ? h.button
+                    .class("pager-btn", "pager-prev")
+                    .attrs({ type: "button" })
+                    .on("click", AppMessage.ClickedTab({ tab: prev.id }))
+                    .children(
+                      h.span.class("pager-dir").children("← Chapitre précédent"),
+                      h.span.class("pager-title").children(prev.label)
+                    )
+                : h.button
+                    .class("pager-btn", "pager-prev")
+                    .attrs({ type: "button" })
+                    .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
+                    .children(
+                      h.span.class("pager-dir").children("← Bibliothèque"),
+                      h.span.class("pager-title").children("Tous les dossiers")
+                    ),
+              next !== undefined
+                ? h.button
+                    .class("pager-btn", "pager-next")
+                    .attrs({ type: "button" })
+                    .on("click", AppMessage.ClickedTab({ tab: next.id }))
+                    .children(
+                      h.span.class("pager-dir").children("Chapitre suivant →"),
+                      h.span.class("pager-title").children(next.label)
+                    )
+                : h.button
+                    .class("pager-btn", "pager-next")
+                    .attrs({ type: "button" })
+                    .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
+                    .children(
+                      h.span.class("pager-dir").children("Fin du dossier 01 →"),
+                      h.span.class("pager-title").children("Retour aux dossiers")
+                    )
+            )
+          })()
       ),
       h.footer.class("site-footer").children(
         h.div.class("wrap", "footer-inner").children(
           h.span.children(
-            "sycophante (συκοφάντης) · Enquête Banque de France (1716–1815 & 1924–1936) · Aucune cote sans source qui l'atteste."
+            "sycophante (συκοφάντης) · Dossier 01 : Banque de France (1796–1945) · Aucune cote sans source qui l'atteste."
           ),
           h.button
             .class("footer-link-btn")
             .attrs({ type: "button" })
-            .on("click", AppMessage.ClickedTab({ tab: "sources" }))
-            .children(`Bordereau & sources brutes (${SOURCES.length})`)
+            .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
+            .children("Bibliothèque des dossiers")
         )
       ),
       model.activeSourceId !== null &&

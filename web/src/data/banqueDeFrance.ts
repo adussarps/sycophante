@@ -866,11 +866,11 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
 ]
 
 export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
-  slug: "banque-de-france",
-  title: "Le pouvoir de la Banque de France",
-  subtitle: "Enquête comparative sur archives : Consulat & Empire (1796–1815) face à l'Entre-deux-guerres (1924–1936)",
-  periodLabel: "1796–1815 vs 1924–1936",
-  updatedAt: "1er décembre 2026",
+  slug: "banque-de-france-1796-1945",
+  title: "Banque de France · 1796–1945",
+  subtitle: "Dossier 01 — Autonomie relative, rentes privées et bras de fer avec l'État : de la Caisse des comptes courants (1796) à la nationalisation (1945)",
+  periodLabel: "1796–1945 · Dossier 01 clôturé",
+  updatedAt: "2 décembre 2026",
   question:
     "La Banque de France a-t-elle dicté sa loi à l'État, ou l'État l'a-t-il mise sous tutelle — et quel est le pouvoir réel du capital financier derrière les procès-verbaux ?",
   indicator:
