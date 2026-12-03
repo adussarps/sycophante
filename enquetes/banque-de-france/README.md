@@ -35,5 +35,7 @@ Elles sont choisies comme **pôles inverses**. En 1800-1815, l'État prend (nomi
 | `analyses/15-finance-internationale-1924-1936-morgan-norman-bri.md` | Finance internationale (`1924–1936`) : emprunt Morgan (`100 M $`), circuit USA–Allemagne–France, duel Moreau/Norman/Schacht, pompe à or (`7 % → 27 %`), BRI Bâle (`1930`) & accord tripartite (`1936`) |
 | `analyses/16-controle-primaire-comptes-rendus-1800-1815.md` | Contrôle primaire de 10/16 exercices `1800–1815` sur *Le Moniteur* & *Goldsmith* (An VIII–XII, 1807–08, 1811–13) : confirmation de Courtois, aveu 1813 (`75 M` effets publics) & 6 exercices restants |
 | `analyses/17-pole-central-1815-1914-autonomie-relative-et-richesse.md` | Pôle central (`1815–1914`) : autonomie relative (Jean Bouvier), 1848 (monopole national), 1857, 1870–71 (Commune & 5 Mds), 1897 (redevance État), série cours/dividendes et fortunes des participants |
+| `analyses/18-archives-etrangeres-londres-amsterdam-1796-1815.md` | Archives étrangères (`1796–1815`) — Axe Londres & Amsterdam : *administratiekantoor* hollandais du 22 oct. 1804 (1er actionnaire), *Baring Archive* (`NP/1/B8`, `B19–20`), Alexander Baring Directeur de la BoE & *Hansard* 1811 |
+| `analyses/19-archives-etrangeres-suisse-espagne-1785-1818.md` | Archives étrangères (`1785–1818`) — Axe Espagne & Suisse : 6 mémoires *Banco de San Carlos* tranchant l'affaire Le Couteulx, traités Godoy/Ouvrard, `BPUN MS 1192` (327 lettres Perregaux) et `StAZH Z 1256` (Hottinguer) |
 
 Méthode générale : [`../../methode.md`](../../methode.md).

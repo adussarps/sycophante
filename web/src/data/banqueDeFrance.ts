@@ -796,6 +796,52 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     ]
   },
   {
+    id: "ARC-003",
+    title: "Archives étrangères — Axe Londres & Amsterdam (1796–1815) : Administratiekantoor 1804, Baring NP/1/B8 & Bank of England",
+    cote: "Stadsarchief Amsterdam Toegang 735 (Hope & Co.) · Baring Archive NP/1/B8, B19–20, A19/05 · BoE G4/31–32 · Hansard mai 1811 — analyse 18",
+    depot: "Stadsarchief Amsterdam / The Baring Archive / Bank of England / BL / TNA",
+    date: "1803–1817",
+    period: "1800-1815",
+    nature: "Archives financières étrangères (inventaires officiels, Preservica & Hansard)",
+    layer: "trace",
+    status: "lu",
+    url: "https://baring.access.preservica.com/",
+    secondaryUrl: "https://www.amsterdam.nl/stadsarchief/stukken/geld/louisiana-purchase/",
+    summary:
+      "Résout le mystère du 1er actionnaire hollandais de 1808 (1 260 actions) : c'est un administratiekantoor fondé le 22 oct. 1804 par Buys en Kerkhoven, Tideman et Blancke émettant des certificats au porteur cotés à la Bourse d'Amsterdam (Clary et Napoléon restent donc les deux plus gros actionnaires individuels). Établit aussi qu'Alexander Baring siégeait comme Directeur de la Bank of England (1805–1817) tout en pilotant le Plan « SD » (NP/1/B8) qui alimentait à la fois les subsides français via Amsterdam et la refrappe de Bank Dollars à Londres (pic d'encaisse BoE à £7,86 M en 1808).",
+    limits: "Les cartons physiques d'Amsterdam (Toegang 735 « Account X »), Baring NP/1/B8 et TNA FO 27 / HCA 32 restent à dépouiller sur place.",
+    excerpts: [
+      {
+        label: "Double jeu londonien et fonds hollandais d'Amsterdam",
+        locator: "Analyse 18 — Baring NP/1/B8 & Mémorial / Bourse d'Amsterdam",
+        text: "22 octobre 1804 : fondation du Comptoir van Administratie van Fransche Bank-Aktiën (Buys en Kerkhoven, Tideman, Blancke), certificats cotés f 620–630 en déc. 1811 et encore payant dividende en 1860.\n1805–1808 : Alexander Baring, Directeur de la Bank of England, pilote avec Hope & Co. et Lord Grenville (NP/1/B8 & B19–20) le transport des piastres de Veracruz par frégates royales (HMS Resistance…)."
+      }
+    ]
+  },
+  {
+    id: "ARC-004",
+    title: "Archives étrangères — Axe Espagne & Suisse (1785–1818) : 6 mémoires Banco de San Carlos, BPUN MS 1192 & StAZH Z 1256",
+    cote: "Banco de España repositorio.bde.es (17624, 20251–20255) · AHN Estado leg. 3446/1 · BPUN MS 1192 (327 lettres) · StAZH Z 1256 (Hottinger) — analyse 19",
+    depot: "Archivo Histórico del Banco de España / AHN Madrid / BPUN Neuchâtel / StAZH Zurich",
+    date: "1769–1818",
+    period: "1800-1815",
+    nature: "Mémoires imprimés de procès numérisés & inventaires suisses/espagnols",
+    layer: "trace",
+    status: "lu",
+    url: "https://repositorio.bde.es/",
+    secondaryUrl: "https://fbtee.westernsydney.edu.au/stn/interface/browse.php?id=cl1684&t=client",
+    summary:
+      "Les 6 mémoires imprimés du procès San Carlos / Le Couteulx numérisés par le Banco de España tranchent l'énigme : le litige de 1805–1809 naît d'une spéculation financière ratée de 1788–1791 (31 M réaux d'effets publics français, perte >10 M, tranchée par Cabarrús en 1809) — l'avance royaliste de 1792–1793 via Ocáriz (AHN 3446/1) existe en parallèle mais sert d'habillage politique à Le Couteulx en nov. 1814. Côté suisse, cotes vérifiées sur les bases arrière de Perregaux (327 lettres BPUN MS 1192), Mallet (Genève), Delessert (Vaud) et Hottinguer (StAZH Z 1256).",
+    limits: "Les legajos manuscrits AHBE/AHN et les correspondances manuscrites BPUN MS 1192 et StAZH Z 1256 restent à consulter sur place.",
+    excerpts: [
+      {
+        label: "Verdict espagnol sur l'affaire Le Couteulx & bases arrière suisses",
+        locator: "Analyse 19 — repositorio.bde.es & FBTEE cl1684 / StAZH Z 1256",
+        text: "Le procès Banco de San Carlos / Le Couteulx (1805–1809) porte sur une spéculation de 31 M réaux d'effets publics français (1788–1791), distincte de l'avance politique Ocáriz de 1792–1793 (AHN Estado 3446/1) invoquée par Le Couteulx en nov. 1814. En Suisse, le réseau protestant (Neuchâtel, Genève, Zurich StAZH Z 1256) fournit capital, culture anti-Law et bases de repli."
+      }
+    ]
+  },
+  {
     id: "P2-005",
     title: "Séries statistiques officielles 1924–1936 (Webstat Banque de France & FRASER Tables 165 / 173)",
     cote: "Webstat BdF (Taux d'escompte) · Federal Reserve Banking and Monetary Statistics 1914–1941 (pp. 641–643) · DFIH",

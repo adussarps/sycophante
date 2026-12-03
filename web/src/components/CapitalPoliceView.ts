@@ -228,13 +228,48 @@ export const CapitalPoliceView = CapitalPoliceDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("3. Où trouver leurs lettres privées hors-PV ? (24 fonds vérifiés)"),
-          h.h2.children("La règle du miroir épistolaire : ANMT, Pierrefitte, Londres, Amsterdam, Neuchâtel"),
+          h.div.class("kicker").children("3. Archives étrangères du Temps 1 (Amsterdam, Londres, Madrid, Suisse)"),
+          h.h2.children("Ce que les fonds hors de France viennent de révéler — et où lire les lettres privées hors-PV"),
           h.p.class("section-sub").children(
-            "Quand un banquier brûle ses papiers à Paris (Perregaux avant 1808), ses lettres envoyées survivent chez ses correspondants à l'étranger (327 lettres à Neuchâtel, British Library, Baring Archive numérisé, 185 m.l. de Hope & Co. à Amsterdam). Chaque cote ci-dessous a été vérifiée sur inventaire officiel."
+            "Quand un banquier brûle ses papiers à Paris (Perregaux avant 1808), ses lettres et montages survivent à Amsterdam, Londres, Madrid, Neuchâtel et Zurich."
           )
         ),
-        h.div.class("filter-bar").children(
+        h.div.class("rivalry-grid", "mt-16").children(
+          h.article.class("rivalry-card").children(
+            h.div.class("rivalry-top").children(
+              h.span.class("milestone-date").children("Amsterdam · 22 oct. 1804"),
+              h.span.class("rivalry-stat").children("1er actionnaire élucidé")
+            ),
+            h.h3.children("Le 1er actionnaire de 1808 était un fonds fiduciaire coté à Amsterdam"),
+            h.p.class("essay-p").children(
+              "Buys en Kerkhoven, Tideman & Blancke (1 260 actions) n'était pas un magnat individuel mais un administratiekantoor émettant des certificats au porteur sur la Banque de France à la Bourse d'Amsterdam (cotés f 620–630 en 1811, encore payant dividende en 1860). Clary (1 170) et Napoléon (1 000) restent les deux plus gros actionnaires individuels fin 1808."
+            ),
+            SourceChipRow(h, ["ARC-003", "BF-029"], openSource)
+          ),
+          h.article.class("rivalry-card").children(
+            h.div.class("rivalry-top").children(
+              h.span.class("milestone-date").children("Londres · Baring NP/1/B8 & BoE"),
+              h.span.class("rivalry-stat").children("Baring Directeur BoE 1805–17")
+            ),
+            h.h3.children("Les frégates anglaises transportent les piastres de Napoléon"),
+            h.p.class("essay-p").children(
+              "En pleine guerre totale, Alexander Baring siège comme Directeur de la Bank of England tout en pilotant avec Hope & Co. et Lord Grenville (NP/1/B8 & B19–20) le Plan « SD » : les frégates royales (HMS Resistance…) acheminent l'argent de Veracruz qui alimente à la fois les subsides français via Amsterdam et la refrappe de Bank Dollars à Londres (pic d'encaisse BoE £7,86 M en 1808)."
+            ),
+            SourceChipRow(h, ["ARC-003", "BF-027"], openSource)
+          ),
+          h.article.class("rivalry-card").children(
+            h.div.class("rivalry-top").children(
+              h.span.class("milestone-date").children("Madrid & Suisse · San Carlos & StAZH"),
+              h.span.class("rivalry-stat").children("Affaire Le Couteulx tranchée")
+            ),
+            h.h3.children("6 mémoires du Banco de España & bases arrière suisses"),
+            h.p.class("essay-p").children(
+              "Les 6 mémoires numérisés du Banco de España prouvent que le procès Le Couteulx (1805–1809) naît d'une spéculation ratée de 1788–1791 (31 M réaux, perte >10 M, tranchée par Cabarrús en 1809) — l'avance royaliste de 1792–1793 via Ocáriz (AHN 3446/1) servant surtout d'habillage politique en nov. 1814. Côté suisse, 327 lettres de Perregaux dorment à Neuchâtel (BPUN MS 1192) et le fonds Hottinguer à Zurich (StAZH Z 1256)."
+            ),
+            SourceChipRow(h, ["ARC-004", "ARC-001"], openSource)
+          )
+        ),
+        h.div.class("filter-bar", "mt-16").children(
           h.div.class("filter-group").children(
             h.span.class("filter-label").children("Zone :"),
             ...([

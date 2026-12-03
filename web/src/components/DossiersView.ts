@@ -50,7 +50,7 @@ export const DossiersView = DossiersDef.make({
             h.div.class("kpi-grid").children(
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Dossiers d'analyse"),
-                h.span.class("kpi-val").children("17")
+                h.span.class("kpi-val").children("19")
               ),
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Pièces & fac-similés"),
