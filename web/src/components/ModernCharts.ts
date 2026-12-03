@@ -629,3 +629,170 @@ export const DebtHoldersBarSvg = <M>(
       })
     )
 }
+
+/**
+ * Graphique SVG : Apurement des 36,03 Md F de concours BdF au Trésor en 1993 (Rapport Sénat n° 404)
+ */
+export const TreasuryClearance1993Svg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 920
+  const H = 230
+  const bars = [
+    { label: "S1 1983", sub: "Solde Trésor", val: 0.0, color: C.muted, src: "MOD-021" },
+    { label: "S2 1983", sub: "Après mars 83", val: 5.76, color: C.blue, src: "MOD-021" },
+    { label: "Plafond 1973", sub: "Conv. 17 sept.", val: 20.5, color: C.gold, src: "MOD-005" },
+    { label: "Fin 1992", sub: "+ Pertes FSC", val: 36.03, color: C.red, src: "MOD-021" }
+  ]
+  const maxV = 40
+  const padL = 56
+  const chartW = 430
+  const chartH = 140
+  const baseY = 178
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Évolution et apurement des 36,03 milliards de francs de concours BdF au Trésor en 1993"
+    })
+    .children(
+      // Partie gauche : barres d'évolution
+      h.svgText.attrs({ x: "20", y: "22", fill: C.gold, "font-size": "11", "font-weight": "700", "font-family": "var(--mono)" }).children("1. REBOND DES CONCOURS AVANT MAASTRICHT (EN Md F · RAPPORT SÉNAT N° 404)"),
+      ...[0, 10, 20, 30, 40].map((v) => {
+        const y = baseY - (v / maxV) * chartH
+        return h.g.children(
+          h.line.attrs({ x1: String(padL), y1: y.toFixed(1), x2: String(padL + chartW), y2: y.toFixed(1), stroke: C.grid }),
+          h.svgText.attrs({ x: String(padL - 8), y: (y + 4).toFixed(1), "text-anchor": "end", fill: C.muted, "font-size": "9.5", "font-family": "var(--mono)" }).children(`${v}`)
+        )
+      }),
+      ...bars.map((b, i) => {
+        const slot = chartW / bars.length
+        const cx = padL + i * slot + slot / 2
+        const bh = Math.max(3, (b.val / maxV) * chartH)
+        const y = baseY - bh
+        return h.g.class("svg-year-group").on("click", onOpenSource(b.src)).children(
+          h.rect.attrs({ x: (cx - 26).toFixed(1), y: y.toFixed(1), width: "52", height: bh.toFixed(1), rx: "3", fill: b.color }),
+          h.svgText.attrs({ x: cx.toFixed(1), y: (y - 6).toFixed(1), "text-anchor": "middle", fill: C.ink, "font-size": "10.5", "font-weight": "700", "font-family": "var(--mono)" }).children(`${b.val.toFixed(2)} Md`),
+          h.svgText.attrs({ x: cx.toFixed(1), y: String(baseY + 16), "text-anchor": "middle", fill: C.soft, "font-size": "10", "font-weight": "600", "font-family": "var(--mono)" }).children(b.label),
+          h.svgText.attrs({ x: cx.toFixed(1), y: String(baseY + 30), "text-anchor": "middle", fill: C.muted, "font-size": "9", "font-family": "var(--sans)" }).children(b.sub)
+        )
+      }),
+
+      // Partie droite : décomposition de l'apurement 1993 + écho 2025
+      h.rect.attrs({ x: "520", y: "34", width: "384", height: "180", rx: "6", fill: C.surface2, stroke: "rgba(220, 168, 79, 0.4)" }),
+      h.svgText.attrs({ x: "538", y: "58", fill: C.gold, "font-size": "11", "font-weight": "700", "font-family": "var(--mono)" }).children("2. APUREMENT DES 36,03 Md F (LOI 23 JUIL. 1993)"),
+
+      h.g.class("svg-year-group").on("click", onOpenSource("MOD-021")).children(
+        h.rect.attrs({ x: "538", y: "74", width: "118", height: "42", rx: "4", fill: C.gold }),
+        h.svgText.attrs({ x: "597", y: "93", "text-anchor": "middle", fill: "#0c0f14", "font-size": "11", "font-weight": "700", "font-family": "var(--mono)" }).children("12,03 Md F"),
+        h.svgText.attrs({ x: "597", y: "108", "text-anchor": "middle", fill: "#0c0f14", "font-size": "9" }).children("Pris sur l'or"),
+
+        h.rect.attrs({ x: "660", y: "74", width: "226", height: "42", rx: "4", fill: C.blue }),
+        h.svgText.attrs({ x: "773", y: "93", "text-anchor": "middle", fill: "#0c0f14", "font-size": "11", "font-weight": "700", "font-family": "var(--mono)" }).children("24,00 Md F"),
+        h.svgText.attrs({ x: "773", y: "108", "text-anchor": "middle", fill: "#0c0f14", "font-size": "9" }).children("Remboursés sur 10 ans (1994–2003)")
+      ),
+
+      h.line.attrs({ x1: "538", y1: "132", x2: "886", y2: "132", stroke: C.grid }),
+      h.g.class("svg-year-group").on("click", onOpenSource("MOD-017")).children(
+        h.svgText.attrs({ x: "538", y: "152", fill: C.green, "font-size": "10.5", "font-weight": "700", "font-family": "var(--mono)" }).children("ÉCHO 2025 · LE MÊME AMORTISSEUR EN OR :"),
+        h.svgText.attrs({ x: "538", y: "172", fill: C.soft, "font-size": "10.5" }).children("1993 : -24 Md F sur la réserve or (12,03 apurement + 12 devises)"),
+        h.svgText.attrs({ x: "538", y: "190", fill: C.soft, "font-size": "10.5" }).children("2025 : +9,7 Md€ repris sur la RRRODE (or/devises) → +8,1 Md€ net"),
+        h.svgText.attrs({ x: "538", y: "206", fill: C.gold, "font-size": "9.5", "font-family": "var(--mono)" }).children("Plus-values latentes sur l'or fin 2025 = 257 Md€")
+      )
+    )
+}
+
+/**
+ * Schéma SVG comparatif 3 colonnes : Eurosystème/BdF vs Bank of England vs Federal Reserve (2020–2025)
+ */
+export const CentralBankComparisonSvg = <M>(
+  h: Html.H<M>,
+  onOpenSource: (sourceId: string) => M
+): View.Content<M, never> => {
+  const W = 920
+  const H = 250
+  const cards = [
+    {
+      x: 14,
+      title: "FRANCE / EUROSYSTÈME",
+      sub: "Monnaie supranationale · Art. 123",
+      color: C.red,
+      soft: C.redSoft,
+      line1: "Découvert direct : INTERDIT",
+      line2: "Pertes QE 2023–24 : -12,4 / -17,9 Md€",
+      line3: "Amortisseur : FRG + 9,7 Md€ or (2025)",
+      line4: "Crise : veto ELA possible (Grèce 2015)",
+      src: "MOD-017"
+    },
+    {
+      x: 318,
+      title: "ROYAUME-UNI / BoE",
+      sub: "Souveraineté nationale · Sterling",
+      color: C.gold,
+      soft: C.goldSoft,
+      line1: "Ways & Means : ÉTENDU (9 avr. 2020)",
+      line2: "Pertes APF : indemnité directe HMT",
+      line3: "Cash Trésor → BoE : ~£100,1 bn (22–25)",
+      line4: "Crise : action coordonnée BoE / Trésor",
+      src: "MOD-025"
+    },
+    {
+      x: 622,
+      title: "ÉTATS-UNIS / FED",
+      sub: "Souveraineté fédérale · Dollar",
+      color: C.blue,
+      soft: C.blueSoft,
+      line1: "Un seul souverain fédéral derrière $",
+      line2: "Perte 2023 : -$114,3 bn",
+      line3: "Deferred asset : $243,5 bn (fin 2025)",
+      line4: "0 $ payé par le Trésor · 0 veto externe",
+      src: "MOD-026"
+    }
+  ]
+
+  return h.svg
+    .class("syc-svg")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Comparaison des modèles Eurosystème, Bank of England et Federal Reserve face au choc Covid et aux pertes 2022-2025"
+    })
+    .children(
+      ...cards.map((c) =>
+        h.g.class("svg-year-group").on("click", onOpenSource(c.src)).children(
+          h.rect.attrs({
+            x: String(c.x),
+            y: "14",
+            width: "286",
+            height: "222",
+            rx: "7",
+            fill: C.surface2,
+            stroke: c.color,
+            "stroke-opacity": "0.65"
+          }),
+          h.rect.attrs({
+            x: String(c.x),
+            y: "14",
+            width: "286",
+            height: "52",
+            rx: "7",
+            fill: c.soft
+          }),
+          h.svgText.attrs({ x: String(c.x + 143), y: "36", "text-anchor": "middle", fill: c.color, "font-size": "12", "font-weight": "700", "font-family": "var(--mono)" }).children(c.title),
+          h.svgText.attrs({ x: String(c.x + 143), y: "54", "text-anchor": "middle", fill: C.soft, "font-size": "10" }).children(c.sub),
+
+          h.svgText.attrs({ x: String(c.x + 16), y: "94", fill: C.ink, "font-size": "10.5", "font-weight": "700" }).children(c.line1),
+          h.line.attrs({ x1: String(c.x + 16), y1: "106", x2: String(c.x + 270), y2: "106", stroke: C.grid }),
+          h.svgText.attrs({ x: String(c.x + 16), y: "130", fill: C.soft, "font-size": "10.5" }).children(c.line2),
+          h.line.attrs({ x1: String(c.x + 16), y1: "142", x2: String(c.x + 270), y2: "142", stroke: C.grid }),
+          h.svgText.attrs({ x: String(c.x + 16), y: "166", fill: c.color, "font-size": "10.5", "font-weight": "600" }).children(c.line3),
+          h.line.attrs({ x1: String(c.x + 16), y1: "178", x2: String(c.x + 270), y2: "178", stroke: C.grid }),
+          h.svgText.attrs({ x: String(c.x + 16), y: "204", fill: C.muted, "font-size": "10" }).children(c.line4),
+          h.svgText.attrs({ x: String(c.x + 143), y: "225", "text-anchor": "middle", fill: C.muted, "font-size": "9", "font-family": "var(--mono)" }).children(`Cliquer → ouvrir ${c.src}`)
+        )
+      )
+    )
+}

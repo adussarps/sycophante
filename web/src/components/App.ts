@@ -8,6 +8,7 @@ import { Century19View } from "./Century19View.ts"
 import { DissectionView } from "./DissectionView.ts"
 import { DossiersView } from "./DossiersView.ts"
 import { Modern1973View } from "./Modern1973View.ts"
+import { ModernActorsCrisesView } from "./ModernActorsCrisesView.ts"
 import { ModernCircuitView } from "./ModernCircuitView.ts"
 import { ModernEuroView } from "./ModernEuroView.ts"
 import { ModernSourcesView } from "./ModernSourcesView.ts"
@@ -38,6 +39,7 @@ export const TabId = Schema.Literals([
   "m_circuit",
   "m_1973",
   "m_euro",
+  "m_acteurs",
   "m_theses",
   "m_sources"
 ])
@@ -56,6 +58,9 @@ export const parseHashToTab = (rawHash: string): TabId => {
     if (sub === "1973" || sub === "beregovoy" || sub === "dette") return "m_1973"
     if (sub === "euro" || sub === "maastricht" || sub === "qe" || sub === "pertes" || sub === "1993") {
       return "m_euro"
+    }
+    if (sub === "acteurs" || sub === "hommes" || sub === "crises" || sub === "grece" || sub === "boe" || sub === "fed") {
+      return "m_acteurs"
     }
     if (sub === "theses" || sub === "ecoles" || sub === "dissection") return "m_theses"
     if (sub === "sources" || sub === "bordereau") return "m_sources"
@@ -147,6 +152,7 @@ const TABS_BDF2: ReadonlyArray<TabItem> = [
   { id: "m_circuit", label: "Circuit 1945–73", shortLabel: "Circuit" },
   { id: "m_1973", label: "1973 & Bérégovoy", shortLabel: "1973–90" },
   { id: "m_euro", label: "Euro, QE & Pertes", shortLabel: "Euro/QE" },
+  { id: "m_acteurs", label: "Hommes & Crises", shortLabel: "Crises" },
   { id: "m_theses", label: "Les thèses", shortLabel: "Thèses" },
   { id: "m_sources", label: `Sources (${MODERN_SOURCES.length})`, shortLabel: "Sources" }
 ]
@@ -360,6 +366,13 @@ export const App = AppDef.make({
           }),
         model.tab === "m_euro" &&
           ModernEuroView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+        model.tab === "m_acteurs" &&
+          ModernActorsCrisesView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })

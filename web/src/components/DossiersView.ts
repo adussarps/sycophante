@@ -85,15 +85,15 @@ export const DossiersView = DossiersDef.make({
             h.div.class("kpi-grid").children(
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Analyses sourcées"),
-                h.span.class("kpi-val").children("3")
+                h.span.class("kpi-val").children("5")
               ),
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Pièces primaires"),
-                h.span.class("kpi-val").children(`${MODERN_SOURCES.length} (lois, DC, BCE)`)
+                h.span.class("kpi-val").children(`${MODERN_SOURCES.length} (lois, DC, BCE, BoE, Fed)`)
               ),
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Graphiques SVG"),
-                h.span.class("kpi-val").children("5")
+                h.span.class("kpi-val").children("7")
               ),
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Écoles confrontées"),

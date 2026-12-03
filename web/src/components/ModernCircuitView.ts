@@ -135,6 +135,39 @@ export const ModernCircuitView = ModernCircuitDef.make({
             )
           )
         )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Coulisses américaines déclassifiées (1947–1971) · 23 FRUS, 3 CIA CREST & 4 FOMC"),
+          h.h2.children("Du Plan Marshall à la guerre de l'or (1965–1968) puis à Camp David (15 août 1971)"),
+          h.p.class("section-sub").children(
+            "Sans les bulletins de Fouché, ce sont les câbles américains déclassifiés (FRUS, CIA, verbatim FOMC) qui livrent l'envers du décor — et réfutent au passage la légende du « cuirassé français vidant Fort Knox »."
+          )
+        ),
+        h.div.class("two-col").children(
+          h.article.class("card", "card-memoire").children(
+            h.div.class("rivalry-top").children(
+              h.span.class("milestone-date").children("1965–1966 · Opération « Vide-Gousset »"),
+              h.span.class("rivalry-stat").children("$1 485,1 M (~1 320 t d'or)")
+            ),
+            h.h3.children("La vraie guerre de l'or — et la fin du mythe du « cuirassé à Fort Knox »"),
+            h.p.class("essay-p").children(
+              "Entre 1965 et 1966, la Banque de France convertit $884,2 M puis $600,9 M en or auprès des États-Unis ($1 485,1 M au total), poussant Washington à étudier dès mars–juillet 1966 la rupture dollar-or (FRUS 1964–68 Vol. VIII, d99). Mais aucun cuirassé n'est allé à Fort Knox : l'or étranger était déposé à la Fed de New York et rapatrié discrètement par l'opération « Vide-Gousset » (ABF 1280200801 AR 411) via des cargos de la Compagnie générale transatlantique et des avions Air France (De Gaulle avait évoqué le croiseur Colbert, dissuadé par Giscard)."
+            ),
+            SourceChipRow(h, ["MOD-027"], openSource)
+          ),
+          h.article.class("card", "card-banque-power").children(
+            h.div.class("rivalry-top").children(
+              h.span.class("milestone-date").children("Mai 1968 & 15 août 1971"),
+              h.span.class("rivalry-stat").children("-$925 M d'or revendus aux USA")
+            ),
+            h.h3.children("L'humiliant retournement de Mai 1968 — puis la fin de Bretton Woods"),
+            h.p.class("essay-p").children(
+              "La crise de Mai 1968 renverse le rapport de force en quelques semaines : près de $3 Mds de réserves évaporés dès septembre (FRUS d203), tirage FMI de $885 M, paquets de secours à Bâle ($1,3 Md) et Bonn ($2 Mds), et revente nette de $600 M d'or au Trésor américain en 1968 puis $325 M en 1969 — soit 62,3 % des achats 1965–1966 restitués à Washington ! Trois ans plus tard, à Camp David (13–15 août 1971, FRUS 1969–76 Vol. III), Nixon ferme unilatéralement le guichet-or et ouvre l'ère des changes flottants."
+            ),
+            SourceChipRow(h, ["MOD-027", "MOD-003"], openSource)
+          )
+        )
       )
     )
   }

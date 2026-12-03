@@ -79,6 +79,37 @@ export interface ModernSchoolTest {
   readonly sourceIds: ReadonlyArray<string>
 }
 
+export interface ModernActorProfile {
+  readonly id: string
+  readonly name: string
+  readonly years: string
+  readonly era: "circuit" | "marche" | "eurosysteme"
+  readonly eraLabel: string
+  readonly trajectory: string
+  readonly decisiveAct: string
+  readonly tension: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface ModernCrisisEpisode {
+  readonly id: string
+  readonly date: string
+  readonly title: string
+  readonly arena: string
+  readonly verdictTag: string
+  readonly mechanism: string
+  readonly outcome: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+export interface CentralBankCompareRow {
+  readonly dimension: string
+  readonly eurosystem: string
+  readonly boe: string
+  readonly fed: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
 export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
   {
     id: "MOD-001",
@@ -528,6 +559,225 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
         label: "Bertrand Blancheton — Cahiers du GREThA n° 2015-03",
         locator: "p. 11–12",
         text: "Une convention de Trésorerie du 17 septembre 1973 fixe ainsi le montant des concours de la Banque à 20,5 milliards de francs dont la moitié à titre gratuit […] La loi de 1973 préserve très clairement la possibilité pour l'État de se financer auprès de la Banque de France."
+      }
+    ]
+  },
+  {
+    id: "MOD-019",
+    title: "Lettre-ultimatum de Wilfrid Baumgartner à Edgar Faure (29 février 1952)",
+    cote: "Feiertag (IGPDE 2006, ch. VIII) ; Blancheton (GREThA 2013-21) ; Paris Match n° 156 (8 mars 1952)",
+    depot: "IGPDE / Archives presse & Banque de France",
+    date: "29 février 1952",
+    period: "1945-1973",
+    nature: "Lettre publique du Gouverneur au président du Conseil",
+    layer: "trace",
+    status: "confronte",
+    url: "https://cahiersdugretha.u-bordeaux.fr/2013/2013-21.pdf",
+    secondaryUrl: "https://doi.org/10.4000/books.igpde.1036",
+    summary:
+      "Face à l'inflation post-Corée (+17 % en 1951) et à la demande d'avance de 25 milliards d'anciens francs par Edgar Faure (28 févr. 1952), le gouverneur Wilfrid Baumgartner — pourtant à la tête d'une Banque 100 % nationalisée — adresse le 29 février une lettre publique de remontrance réclamant un ajustement budgétaire strict. François Bloch-Lainé y voit « le dernier éclat d'un astre éclipsé ».",
+    gap: "Infirme l'image d'une Banque nationalisée totalement soumise au gouvernement : même sans actionnaires privés, le gouverneur exerce un pouvoir de tribune et de friction.",
+    limits: "Texte cité via Feiertag (2006), Blancheton (2013) et Paris Match n° 156 ; l'original manuscrit/dactylographié repose aux archives de la Banque de France.",
+    excerpts: [
+      {
+        label: "Paris Match n° 156 (8 mars 1952) — Citation contemporaine de la remontrance",
+        locator: "n° 156, « La Banque de France, bastion du franc »",
+        text: "La lettre adressée par le gouverneur de la Banque de France au président du Conseil démissionnaire, et qui a le ton d'une « remontrance » des parlements d'autrefois, a été l'événement le plus marquant de la crise. […] « Les Français se croient riches alors qu'ils sont pauvres. L'ouvrier comme l'agriculteur, comme l'industriel et l'État lui-même se partagent les responsabilités de la crise. »"
+      }
+    ]
+  },
+  {
+    id: "MOD-020",
+    title: "Limogeage d'Olivier Wormser après sa tribune dans Le Figaro (mai–juin 1974)",
+    cote: "Archives diplomatiques La Courneuve, Papiers Olivier Wormser, 314PAAP 1 à 34",
+    depot: "Centre des archives diplomatiques (La Courneuve)",
+    date: "25 mai – juin 1974",
+    period: "1973-1998",
+    nature: "Répertoire archivistique officiel & tribune de presse",
+    layer: "trace",
+    status: "lu",
+    url: "https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/n8k7dgwpb9xf",
+    secondaryUrl: "https://archivesdiplomatiques.diplomatie.gouv.fr/media/114abb1b-281c-4a4f-93c9-960de5f0414c.pdf",
+    summary:
+      "Le 25 mai 1974, le gouverneur Olivier Wormser — co-auteur du rapport Marjolin-Sadrin-Wormser et signataire de la convention du 17 sept. 1973 — publie dans Le Figaro un plaidoyer pour une politique sévère contre l'inflation en contradiction avec Valéry Giscard d'Estaing et Jean-Pierre Fourcade. Il est aussitôt remplacé par Bernard Clappier en juin 1974.",
+    gap: "Preuve factuelle irréfutable que la loi du 3 janvier 1973 n'avait nullement institué l'indépendance de la Banque de France : le gouverneur restait révocable sur-le-champ par l'exécutif.",
+    limits: "Notice biographique officielle du fonds 314PAAP ; le détail des échanges privés Wormser/Giscard nécessite la consultation des cartons à La Courneuve.",
+    excerpts: [
+      {
+        label: "Répertoire numérique officiel 314PAAP (Archives diplomatiques, août 2018)",
+        locator: "Introduction, 314PAAP",
+        text: "Le 25 mai 1974, peu avant l'élection présidentielle qui doit désigner le remplaçant de Georges Pompidou, Olivier Wormser présente publiquement ses conceptions dans le Figaro. Il préconise des mesures sévères contre l'inflation et les dépenses publiques et s'oppose au contrôle des prix, en contradiction avec les propositions du candidat Valéry Giscard d'Estaing. Cette politique de « déflation » est refusée par le ministre des Finances, Jean-Pierre Fourcade. Olivier Wormser est alors remplacé par Bernard Clappier."
+      }
+    ]
+  },
+  {
+    id: "MOD-021",
+    title: "Loi n° 93-944 du 23 juillet 1993 & Rapport Sénat n° 404 (Jean Arthuis) — Apurement des 36,03 Md F",
+    cote: "JORFTEXT000000531315 + Sénat 1992–1993, Rapport n° 404 (6 juillet 1993)",
+    depot: "Légifrance / Sénat",
+    date: "10 juin – 23 juillet 1993",
+    period: "1973-1998",
+    nature: "Loi, convention Trésor/BdF & rapport parlementaire",
+    layer: "trace",
+    status: "confronte",
+    url: "https://www.senat.fr/rap/1992-1993/i1992_1993_0404.pdf",
+    secondaryUrl: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000531315",
+    summary:
+      "Le rapport du sénateur Jean Arthuis sur la convention du 10 juin 1993 établit, chiffres de la Direction du Trésor à l'appui, que les concours directs BdF au Trésor étaient passés de 0,00 Md F (1er sem. 1983) à 36,03 Md F au 31 décembre 1992 (enveloppe 20,5 Md F de 1973 + pertes du Fonds de stabilisation des changes liées au « franc fort »). Leur apurement mobilise 12,03 Md F pris sur la réserve de réévaluation de l'or + 24 Md F remboursés sur 10 ans (1994–2003).",
+    gap: "Double révélation : les concours directs existaient bel et bien jusqu'en 1993 (36,03 Md F) — et, en 1993 comme en 2025, c'est la réserve de réévaluation de l'or qui sert d'amortisseur comptable ultime entre l'État et la Banque de France.",
+    limits: "Ne détaille pas l'ensemble des fluctuations annuelles intermédiaires entre 1984 et 1991.",
+    excerpts: [
+      {
+        label: "Rapport Sénat n° 404 (Jean Arthuis, 6 juillet 1993) — Concours à 36,03 Md F & prélèvement sur l'or",
+        locator: "pp. 18–19",
+        text: "L'article 2 de la convention du 10 juin 1993 organise le remboursement des concours au Trésor public, s'élevant à 36,03 milliards au 31 décembre 1992. Le montant de ces concours résulte de l'enveloppe maximale de 20,5 milliards de francs, augmentée des pertes du Fonds de stabilisation des changes, liées notamment à la politique du « franc fort ». […] Le remboursement s'effectue sous deux formes : un prélèvement immédiat de 12,03 milliards de francs sur le compte de « Réserve de réévaluation des réserves en or de l'État » (s'ajoutant au prélèvement de 12 milliards destiné à doter la réserve en devises) [et le solde de 24 Md F sur 10 ans]."
+      }
+    ]
+  },
+  {
+    id: "MOD-022",
+    title: "Lettres confidentielles BCE du 5 août 2011 (Zapatero & Berlusconi) et réactivation du SMP",
+    cote: "BCE déclassifiée le 19 déc. 2014 (Zapatero) & Public Access 2021 (Berlusconi) + Monthly Bulletin sept. 2011",
+    depot: "Banque centrale européenne (archives publiques)",
+    date: "5 & 7 août 2011",
+    period: "1999-2025",
+    nature: "Lettres confidentielles déclassifiées du Président de la BCE",
+    layer: "trace",
+    status: "confronte",
+    url: "https://www.ecb.europa.eu/pub/pdf/other/2011-08-05-letter-from-trichet-and-fernandez-ordonez-to-zapateroen.pdf",
+    secondaryUrl: "https://www.ecb.europa.eu/ecb/access_to_documents/document/pa_document/financial_markets_and_financial_market_stability/html/index.en.html",
+    summary:
+      "Le 5 août 2011, Jean-Claude Trichet (avec le gouverneur espagnol Fernández Ordóñez pour Madrid, et Mario Draghi pour Rome) adresse deux lettres « STRICTLY CONFIDENTIAL » aux chefs de gouvernement espagnol et italien exigeant des réformes précises du marché du travail, de la négociation salariale et des clauses d'indexation. Quarante-huit heures plus tard, le 7 août 2011, la BCE réactive les rachats obligataires du programme SMP.",
+    gap: "Contredit le discours institutionnel d'une banque centrale strictement neutre et apolitique : en crise souveraine, la liquidité centrale sert de levier direct sur la législation sociale et budgétaire nationale.",
+    limits: "La lettre n'énonce pas formellement de menace explicite de refus d'achat, mais le calendrier (lettre 5 août → réponses 6–7 août → activation SMP 7 août) est attesté par le Monthly Bulletin BCE.",
+    excerpts: [
+      {
+        label: "Lettre Trichet & Fernández Ordóñez à J. L. R. Zapatero (5 août 2011, déclassifiée 19 déc. 2014)",
+        locator: "ECB STRICTLY CONFIDENTIAL, p. 1",
+        text: "The Governing Council considers that Spain needs to urgently underpin the standing of its sovereign signature and its commitment to fiscal sustainability and structural reforms with credible evidence. At the current juncture, we consider the following measures to be essential: 1. We see a need for further significant measures to improve the functioning of the labour market […] a) strengthen the role of firm-level agreements […] b) we remain very concerned that the government has not taken any measures to abolish inflation-adjustment clauses."
+      }
+    ]
+  },
+  {
+    id: "MOD-023",
+    title: "Communiqué BCE du 28 juin 2015 gelant l'ELA grecque & lettres de Mario Draghi (17 sept. 2015)",
+    cote: "ECB Press Release pr150628 + Lettres L/MD/15/543 & L/MD/15/545",
+    depot: "Banque centrale européenne",
+    date: "28 juin & 17 septembre 2015",
+    period: "1999-2025",
+    nature: "Communiqué officiel du Conseil des gouverneurs & réponses au Parlement européen",
+    layer: "trace",
+    status: "confronte",
+    url: "https://www.ecb.europa.eu/press/pr/date/2015/html/pr150628.en.html",
+    secondaryUrl: "https://www.ecb.europa.eu/pub/pdf/other/150918letter_fernandez.en.pdf",
+    summary:
+      "Au lendemain de l'annonce du référendum grec et de la non-prolongation du programme d'ajustement, la BCE gèle le plafond d'Emergency Liquidity Assistance (ELA) des banques grecques au niveau du 26 juin, provoquant dès le 29 juin la fermeture des banques et le contrôle des capitaux. Dans ses lettres aux eurodéputés (17 sept. 2015), Mario Draghi justifie cette décision par les règles de collatéral souverain et rappelle la réouverture du plafond dès le 16 juillet après accord politique.",
+    gap: "Preuve primaire absolue du pouvoir de veto monétaire supranational dans la zone euro : aucun gouvernement membre ne peut forcer le maintien de la liquidité bancaire nationale contre le Conseil des gouverneurs.",
+    limits: "La BCE invoque les règles prudentielles de solvabilité et de collatéral (art. 14.4 statuts SEBC), et non une sanction politique avouée ; le débat porte sur le caractère discrétionnaire de l'appréciation de solvabilité.",
+    excerpts: [
+      {
+        label: "ECB Press Release — 28 June 2015 (verbatim)",
+        locator: "pr150628.en.html",
+        text: "Following the decision by the Greek authorities to hold a referendum and the non-prolongation of the EU adjustment programme for Greece, the Governing Council declared it will work closely with the Bank of Greece to maintain financial stability. Given the current circumstances, the Governing Council decided to maintain the ceiling to the provision of emergency liquidity assistance (ELA) to Greek banks at the level decided on Friday (26 June 2015)."
+      },
+      {
+        label: "Lettre de Mario Draghi à l'eurodéputé Jonás Fernández (17 sept. 2015)",
+        locator: "L/MD/15/543, p. 1",
+        text: "According to the rules, ELA can only be provided against sufficient collateral and to solvent banks. The financial situation of the Hellenic Republic and its prospects affect the country's banks, as the collateral they are using for ELA purposes relies to a significant extent on assets issued or guaranteed by the Greek government."
+      }
+    ]
+  },
+  {
+    id: "MOD-024",
+    title: "Communiqué conjoint HM Treasury / Bank of England (9 avril 2020) — Ways and Means Facility",
+    cote: "Bank of England News Release, 9 April 2020",
+    depot: "Bank of England",
+    date: "9 avril 2020",
+    period: "1999-2025",
+    nature: "Communiqué officiel Trésor britannique / Banque centrale",
+    layer: "trace",
+    status: "confronte",
+    url: "https://www.bankofengland.co.uk/news/2020/april/hmt-and-boe-announce-temporary-extension-to-ways-and-means-facility",
+    summary:
+      "En pleine crise Covid-19, le Trésor britannique (HM Treasury) et la Bank of England annoncent l'extension temporaire du Ways and Means Facility — le compte de découvert direct du gouvernement britannique auprès de sa banque centrale (déjà monté à £19,9 bn en 2008) — pour lisser la trésorerie publique sans tension sur les gilts.",
+    gap: "Contre-champ décisif : l'interdiction absolue du découvert direct (art. 123 TFUE) est une règle propre à la zone euro, et non une loi universelle des banques centrales indépendantes.",
+    limits: "Extension annoncée comme temporaire et remboursable avant la fin d'année, le marché obligataire restant la source principale de financement britannique.",
+    excerpts: [
+      {
+        label: "HM Treasury & Bank of England — 9 April 2020 (verbatim)",
+        locator: "News Release & Notes to editors §1–3",
+        text: "HM Treasury and the Bank of England have agreed to extend temporarily the use of the government's long-established Ways and Means (W&M) facility. […] The Ways and Means (W&M) facility functions as the government's overdraft account with the Bank of England, i.e. the facility which enables sterling cash advances from the Bank to the government. The previous high for use of the W&M account was £19.9bn in 2008."
+      }
+    ]
+  },
+  {
+    id: "MOD-025",
+    title: "Bank of England Asset Purchase Facility (APF) — Rapport annuel 2024/25 & T4 2025",
+    cote: "BoE APF Annual Report 2025 (26 juin 2025) & Quarterly Report 2025 Q4 (10 févr. 2026)",
+    depot: "Bank of England / House of Commons",
+    date: "2022–2025 (publié févr. 2026)",
+    period: "1999-2025",
+    nature: "États financiers audités présentés au Parlement britannique",
+    layer: "trace",
+    status: "lu",
+    url: "https://www.bankofengland.co.uk/asset-purchase-facility/2025/2025-q4",
+    secondaryUrl: "https://www.bankofengland.co.uk/-/media/boe/files/asset-purchase-facility/2025/apf-annual-report-2025.pdf",
+    summary:
+      "Documente le mécanisme d'indemnisation budgétaire directe du QE britannique : de 2009 à septembre 2022, l'APF a reversé £123,9 bn nets au Trésor britannique ; mais depuis octobre 2022, les flux se sont inversés (dont £44,5 bn payés par HM Treasury sur le seul exercice 2023/24), ramenant le solde net cumulé à +£23,8 bn fin 2025 — soit ~£100,1 bn de transferts cash du budget britannique vers la BoE en trois ans.",
+    gap: "Montre qu'à la différence de la France (où la BdF absorbe ses pertes via ses réserves FRG et or/RRRODE sans chèque direct du budget) ou de la Fed (actif différé), le modèle britannique fait apparaître immédiatement le coût du retournement QE dans les comptes du Trésor.",
+    limits: "La BoE rappelle que les flux cash de l'indemnité ne capturent pas les effets macroéconomiques indirects du QE sur les recettes fiscales et le coût d'émission initial des gilts.",
+    excerpts: [
+      {
+        label: "APF Quarterly Report — 2025 Q4 (10 février 2026)",
+        locator: "Cash-flow arrangements between the APF and HM Treasury",
+        text: "Between 2009 and 2022, the APF's activities generated positive net cash transfers from the APF to HMT, peaking at a cumulative £123.9 billion at end-September 2022. […] The first such quarterly transfer from HMT to the APF occurred in October 2022 and payments have been made on a quarterly basis thereafter. By the end of 2025 Q4, the APF had transferred £23.8 billion to HMT, in net terms."
+      }
+    ]
+  },
+  {
+    id: "MOD-026",
+    title: "Federal Reserve Banks — Combined Financial Statements 2023, 2024 & 2025 (Deferred Asset)",
+    cote: "Board of Governors of the Federal Reserve System, Note 12 (2023–2025)",
+    depot: "Federal Reserve Board",
+    date: "2023–2025",
+    period: "1999-2025",
+    nature: "États financiers consolidés audités",
+    layer: "trace",
+    status: "lu",
+    url: "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2025.pdf",
+    secondaryUrl: "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2024.pdf",
+    summary:
+      "Après une perte nette comptable de -$114,3 bn en 2023 due à la rémunération des réserves bancaires, la Federal Reserve suspend ses versements au Trésor américain et enregistre un actif différé (« Deferred asset — remittances to the Treasury ») qui passe de $16,6 bn (fin 2022) à $133,3 bn (fin 2023), $216,0 bn (fin 2024) et $243,5 bn (fin 2025), sans recapitalisation budgétaire.",
+    gap: "Complète le triptyque comparatif : le choc comptable post-QE est universel (Fed, BoE, BdF), mais son traitement reflète l'architecture politique de chaque zone (actif différé fédéral US, chèque budgétaire UK, ponction FRG + réserve d'or en France).",
+    limits: "Le deferred asset ne menace pas la conduite de la politique monétaire de la Fed, mais prive durablement le budget fédéral américain des reversements annuels (qui atteignaient $76,0 bn en 2022).",
+    excerpts: [
+      {
+        label: "Federal Reserve Combined Financial Statements 2025 (Note 12)",
+        locator: "Combined Statements of Condition, Dec. 31, 2025 & 2024",
+        text: "Deferred asset — remittances to the Treasury (in millions): $16,585 (2022) → $133,318 (2023) → $215,955 (2024) → $243,481 (2025). Total assets: $6,883,891 million at December 31, 2025 ($7,068,713 million at December 31, 2024)."
+      }
+    ]
+  },
+  {
+    id: "MOD-027",
+    title: "Archives américaines déclassifiées (1947–1971) : 23 FRUS, 3 CIA CREST & 4 FOMC verbatim",
+    cote: "FRUS 1948 Vol. III, 1949 Vol. IV, 1964–68 Vol. VIII (d25–d221), 1969–76 Vol. III (d164–d223) · CIA CREST · FOMC FRASER · ABF 1280200801 AR 411",
+    depot: "Office of the Historian (history.state.gov) / CIA CREST / FRASER / SPAHI",
+    date: "1947–1971",
+    period: "1945-1973",
+    nature: "30 pièces déclassifiées lues en texte intégral (primaire_lu)",
+    layer: "trace",
+    status: "lu",
+    url: "https://history.state.gov/historicaldocuments/frus1964-68v08",
+    secondaryUrl: "https://history.state.gov/historicaldocuments/frus1969-76v03",
+    summary:
+      "Remplace les bulletins de Fouché pour 1947–1971 : (1) contreparties budgétaires du Plan Marshall ; (2) guerre de l'or 1965–1966 ($884,2 M + $600,9 M = $1 485,1 M / ~1 320 t d'or achetés aux USA ; réfutation du mythe du « cuirassé à Fort Knox » : l'or était à la Fed de New York et rapatrié par l'opération secrète « Vide-Gousset » en cargos Transat et avions Air France) ; (3) retournement brutal de Mai 1968 (-$3 Mds de réserves, $925 M d'or revendus au Trésor US en 1968–1969 = 62,3 % des achats 1965–66, secours Bâle/Bonn) ; (4) Camp David le 15 août 1971.",
+    limits: "Révèle le regard et les chiffres de Washington/FOMC ; le dossier ABF 1280200801 AR 411 (« Vide-Gousset ») est localisé mais non ouvert physiquement en salle.",
+    excerpts: [
+      {
+        label: "La guerre de l'or (1965–1966) et son retournement en Mai 1968",
+        locator: "FRUS 1964–68 Vol. VIII (d99, d203) & U.S. Treasury Bulletin janv. 1971",
+        text: "Achats nets d'or de la France aux USA : $884,2 M (1965) + $600,9 M (1966) = $1 485,1 M (~1 320 t), puis $0 en 1967. Dès mars–juillet 1966 (FRUS d99), Washington étudie l'« inconvertibilité sélective ». En Mai 1968, la France perd près de $3 Mds de réserves (FRUS d203) et revend $600,0 M d'or au Trésor US en 1968 puis $325,0 M en 1969 ($925 M = 62,3 % des achats 1965–66)."
       }
     ]
   }
@@ -1213,3 +1463,176 @@ export const MODERN_INQUIRY = {
   commensurabilityNote:
     "1945–1973 (Circuit du Trésor, contrôle des changes, planchers de bons, inflation et 6 dévaluations), 1973–1998 (changes flottants, SME, Big Bang Bérégovoy 1984–87, Maastricht/1993) et 1999–2025 (euro sans État fédéral, interdiction du marché primaire mais QE massif sur le marché secondaire) ne mesurent pas la même souveraineté."
 } as const
+
+export const MODERN_ACTORS: ReadonlyArray<ModernActorProfile> = [
+  {
+    id: "act_bloch_laine",
+    name: "François Bloch-Lainé",
+    years: "1912–2002 · Directeur du Trésor (1947–1952), DG Caisse des dépôts (1952–1967)",
+    era: "circuit",
+    eraLabel: "Circuit du Trésor",
+    trajectory: "Inspecteur des Finances, Résistance (financement), architecte du Circuit du Trésor rue de Rivoli puis à la CDC.",
+    decisiveAct: "Codifie le financement captif de l'État (planchers de bons, correspondants du Trésor, CDC, CCP) pour assurer l'autonomie de la reconstruction vis-à-vis des banques privées.",
+    tension: "Qualifie avec ironie la remontrance publique de Baumgartner du 29 février 1952 de « dernier éclat d'un astre éclipsé » : sous le Circuit, le vrai centre de gravité monétaire est au Trésor, pas rue de La Vrillière.",
+    sourceIds: ["MOD-003", "MOD-019"]
+  },
+  {
+    id: "act_baumgartner",
+    name: "Wilfrid Baumgartner",
+    years: "1902–1978 · Gouverneur BdF (1949–1960), Ministre des Finances (1960–1962)",
+    era: "circuit",
+    eraLabel: "Circuit du Trésor",
+    trajectory: "Inspecteur des Finances, directeur du Mouvement général des fonds (1935–1936), déporté à Buchenwald, gouverneur nommé après le départ d'Emmanuel Monick.",
+    decisiveAct: "Adresse le 29 février 1952 une lettre-remontrance publique à Edgar Faure face à sa demande d'avance de 25 Md d'anciens francs, imposant la stabilité monétaire dans le débat public.",
+    tension: "Incarne l'« autonomie de friction » d'une Banque pourtant 100 % nationalisée — puis accepte d'abaisser le taux d'escompte (4 % → 3 %) sous Edgar Faure ministre en 1953–1954.",
+    sourceIds: ["MOD-019", "MOD-018"]
+  },
+  {
+    id: "act_wormser",
+    name: "Olivier Wormser",
+    years: "1913–1985 · Gouverneur BdF (1969–1974), Ambassadeur à Moscou puis Bonn",
+    era: "marche",
+    eraLabel: "Transition 1969–1974",
+    trajectory: "Diplomate économique (Quai d'Orsay), co-auteur du rapport Marjolin-Sadrin-Wormser (1969) sur la modernisation du marché monétaire.",
+    decisiveAct: "Signe la convention du 17 septembre 1973 maintenant 20,5 Md F de concours au Trésor (dont 10,5 Md F gratuits), puis publie le 25 mai 1974 dans Le Figaro une critique ouverte de l'inflation et de la ligne budgétaire.",
+    tension: "Limogé dès juin 1974 par Valéry Giscard d'Estaing et Jean-Pierre Fourcade : preuve archivistique (314PAAP) que la loi de 1973 n'a pas protégé le gouverneur contre la révocation exécutive.",
+    sourceIds: ["MOD-005", "MOD-020"]
+  },
+  {
+    id: "act_beregovoy_naouri",
+    name: "Pierre Bérégovoy & Jean-Charles Naouri",
+    years: "1984–1986 · Ministre de l'Économie et des Finances & Directeur de cabinet",
+    era: "marche",
+    eraLabel: "Big Bang Bercy",
+    trajectory: "Gouvernement socialiste (Fabius) après le tournant de la rigueur de mars 1983 ; Naouri (ENS, ENA, Inspection des Finances) rejoint ensuite Rothschild & Cie (1987) puis contrôle Rallye/Casino.",
+    decisiveAct: "Orchestrent le démontage du financement administré et la création des outils de la dette de marché : OAT (1985), titres de créances négociables, ouverture du MATIF (fév. 1986), préparant les SVT (1987).",
+    tension: "Symbole du paradoxe français documenté par Benjamin Lemoine : la mise en marché de la dette publique a été construite par Bercy sous un gouvernement de gauche pour attirer l'épargne mondiale.",
+    sourceIds: ["MOD-006", "MOD-018"]
+  },
+  {
+    id: "act_trichet",
+    name: "Jean-Claude Trichet",
+    years: "Né en 1942 · Directeur du Trésor (1987–1993), Gouverneur BdF (1993–2003), Président BCE (2003–2011)",
+    era: "eurosysteme",
+    eraLabel: "Trésor → BCE",
+    trajectory: "Trait d'union vivant entre l'État-Trésor français et Francfort : président du Club de Paris, directeur du Trésor de la désinflation compétitive, premier gouverneur indépendant (1994), puis président de la BCE.",
+    decisiveAct: "Met en place les SVT (1987), incarne le « franc fort » (dont les pertes FSC laissent 36,03 Md F à apurer en 1993), puis cosigne les lettres confidentielles du 5 août 2011 exigeant des réformes sociales en Espagne et en Italie.",
+    tension: "Passe de la défense sourcilleuse de la crédibilité budgétaire à l'activation du programme SMP (rachats souverains secondaires) le 7 août 2011, ouvrant la brèche qui mènera au QE.",
+    sourceIds: ["MOD-006", "MOD-009", "MOD-021", "MOD-022"]
+  },
+  {
+    id: "act_draghi",
+    name: "Mario Draghi",
+    years: "Né en 1947 · Directeur du Trésor italien (1991–2001), Goldman Sachs (2002–2005), Président BCE (2011–2019)",
+    era: "eurosysteme",
+    eraLabel: "Eurosystème & QE",
+    trajectory: "Haut fonctionnaire du Trésor italien, vice-président Europe de Goldman Sachs, gouverneur de la Banque d'Italie, président de la BCE puis président du Conseil italien.",
+    decisiveAct: "Prononce « Whatever it takes » (26 juil. 2012), lance OMT puis le QE (PSPP, mars 2015) qui ramène la charge d'intérêts française à 1,3 % du PIB — mais gèle le plafond ELA des banques grecques le 28 juin 2015.",
+    tension: "Démontre les deux faces de la monnaie supranationale : bouclier anti-éclatement indispensable pour les États solvables, mais pouvoir coercitif imparable contre un gouvernement récalcitrant.",
+    sourceIds: ["MOD-011", "MOD-015", "MOD-023"]
+  },
+  {
+    id: "act_villeroy",
+    name: "François Villeroy de Galhau",
+    years: "Né en 1959 · Dir. cabinet DSK (1997–1999), DG délégué BNP Paribas (2011–2015), Gouverneur BdF (depuis nov. 2015)",
+    era: "eurosysteme",
+    eraLabel: "Eurosystème & QT",
+    trajectory: "Inspecteur des Finances, directeur général des impôts, cadre dirigeant de BNP Paribas, puis gouverneur de la Banque de France et membre du Conseil des gouverneurs de la BCE.",
+    decisiveAct: "Pilote l'expansion du bilan BdF jusqu'à 2 042,8 Md€ (2021), puis la bascule QT et l'absorption comptable des pertes ordinaires records de 2023 (-12,4 Md€) et 2024 (-17,9 Md€) jusqu'à l'apurement 2025 via la RRRODE.",
+    tension: "Défend une mémoire institutionnelle continue (de la « masse de granit » napoléonienne aux comptes 2024–2025) qui lisse les ruptures politiques de 1806, 1993 et 2023–2024.",
+    sourceIds: ["MOD-016", "MOD-017"]
+  }
+]
+
+export const MODERN_CRISES: ReadonlyArray<ModernCrisisEpisode> = [
+  {
+    id: "cr_1952",
+    date: "28–29 février 1952",
+    title: "La remontrance publique de Baumgartner à Edgar Faure",
+    arena: "Banque nationalisée vs IVe République",
+    verdictTag: "Autonomie de friction",
+    mechanism:
+      "Caisse vide et inflation à 17 % : Edgar Faure demande 25 Md d'anciens francs d'avances le 28 février et tombe à l'Assemblée. Le 29, Baumgartner publie une lettre-remontrance solennelle appelant au redressement budgétaire.",
+    outcome:
+      "Même nationalisée à 100 %, la Banque conserve un magistère moral ; mais le pouvoir d'orientation du crédit reste au Trésor (Bloch-Lainé).",
+    sourceIds: ["MOD-019"]
+  },
+  {
+    id: "cr_1974",
+    date: "25 mai – juin 1974",
+    title: "Le limogeage d'Olivier Wormser par Giscard",
+    arena: "Exécutif vs Gouverneur (après la loi de 1973)",
+    verdictTag: "Tutelle exécutive intacte",
+    mechanism:
+      "Dix-sept mois après la loi du 3 janvier 1973, le gouverneur Wormser critique publiquement dans Le Figaro la ligne anti-inflation trop douce du nouveau pouvoir.",
+    outcome:
+      "Remplacé immédiatement par Bernard Clappier (juin 1974) : démontre sur pièce que la loi de 1973 n'avait pas rendu la Banque indépendante.",
+    sourceIds: ["MOD-020", "MOD-004"]
+  },
+  {
+    id: "cr_2011",
+    date: "5–7 août 2011",
+    title: "Les lettres secrètes de la BCE à Madrid et Rome",
+    arena: "Francfort vs gouvernements espagnol et italien",
+    verdictTag: "Conditionnalité politique",
+    mechanism:
+      "Trichet (avec Fernández Ordóñez et Draghi) écrit en « STRICTLY CONFIDENTIAL » à Zapatero et Berlusconi pour exiger des réformes précises du marché du travail et des salaires.",
+    outcome:
+      "Quarante-huit heures après (7 août), la BCE réactive ses achats d'obligations souveraines (SMP) : la liquidité devient monnaie d'échange politique.",
+    sourceIds: ["MOD-022"]
+  },
+  {
+    id: "cr_2015",
+    date: "28 juin – 16 juillet 2015",
+    title: "Le gel de l'ELA grecque par la BCE",
+    arena: "Conseil des gouverneurs BCE vs gouvernement Tsipras",
+    verdictTag: "Veto monétaire supranational",
+    mechanism:
+      "Au lendemain de l'annonce du référendum grec, la BCE gèle le plafond d'Emergency Liquidity Assistance au niveau du 26 juin en invoquant les règles de collatéral souverain.",
+    outcome:
+      "Fermeture des banques et contrôle des capitaux dès le 29 juin ; plafond relevé le 16 juillet seulement après l'accord politique imposé à Athènes.",
+    sourceIds: ["MOD-023"]
+  }
+]
+
+export const TREASURY_CLEARANCE_1993 = {
+  s1_1983_bnF: 0.0,
+  s2_1983_bnF: 5.76,
+  cap_1973_bnF: 20.5,
+  total_end_1992_bnF: 36.03,
+  gold_reval_offset_bnF: 12.03,
+  ten_year_repayment_bnF: 24.0,
+  fx_reserve_from_gold_bnF: 12.0,
+  gold_reval_stock_1992_bnF: 161.3
+} as const
+
+export const CENTRAL_BANK_COMPARISON: ReadonlyArray<CentralBankCompareRow> = [
+  {
+    dimension: "Découvert direct de l'État à la banque centrale",
+    eurosystem: "Interdit absolument (art. 123 TFUE · art. 3 loi 1993)",
+    boe: "Autorisé : Ways and Means Facility (£19,9 bn en 2008 ; étendu le 9 avril 2020 par accord HMT/BoE)",
+    fed: "Pas de découvert primaire direct, mais un seul souverain fédéral derrière le dollar",
+    sourceIds: ["MOD-010", "MOD-024"]
+  },
+  {
+    dimension: "Rachats massifs de dette publique (QE)",
+    eurosystem: "~830 Md€ sur la France (pic 2022) sous contrôle judiciaire tendu (CJUE vs Karlsruhe mai 2020)",
+    boe: "Asset Purchase Facility (APF, £704,2 bn avril 2024) sous mandat explicite du Chancelier",
+    fed: "Portefeuille massif de Treasuries & MBS (bilan Fed $6 884 bn fin 2025)",
+    sourceIds: ["MOD-011", "MOD-015", "MOD-025", "MOD-026"]
+  },
+  {
+    dimension: "Traitement des pertes post-QE (2022–2025)",
+    eurosystem: "BdF : -12,4 Md€ (2023) & -17,9 Md€ (2024, -7,7 net) → apuré en 2025 (+8,1 net) via reprise +9,7 Md€ RRRODE (or)",
+    boe: "Indemnité budgétaire cash : HM Treasury verse ~£100,1 bn à l'APF (oct. 2022–fin 2025 ; solde net +£123,9 → +£23,8 bn)",
+    fed: "Actif différé (Deferred asset) sans chèque du Trésor : $133,3 bn (2023) → $216,0 bn (2024) → $243,5 bn (fin 2025)",
+    sourceIds: ["MOD-017", "MOD-025", "MOD-026"]
+  },
+  {
+    dimension: "Souveraineté de dernier ressort en crise",
+    eurosystem: "Partagée à Francfort : lettres d'août 2011 et gel ELA grecque du 28 juin 2015 prouvent un veto externe possible",
+    boe: "Souveraineté nationale : la BoE intervient en sept.–oct. 2022 sur les gilts en coordination directe avec le Trésor",
+    fed: "Souveraineté fédérale complète : aucun juge ni État étranger ne peut bloquer la liquidité du Trésor américain",
+    sourceIds: ["MOD-022", "MOD-023", "MOD-024", "MOD-026"]
+  }
+]
