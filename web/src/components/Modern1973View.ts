@@ -172,6 +172,52 @@ export const Modern1973View = Modern1973Def.make({
             SourceChipRow(h, ["MOD-006", "MOD-014", "MOD-018"], openSource)
           )
         )
+      ),
+
+      // Section 4 : Coulisses étrangères déclassifiées (1979–1992)
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Coulisses étrangères déclassifiées (1979–1992) · FOMC, CIA CREST, FRUS & Bundesbank"),
+          h.h2.children("Choc Volcker (20 %), réserves épuisées en mars 1983 et troc constitutionnel de Maastricht"),
+          h.p.class("section-sub").children(
+            "17 pièces primaires déclassifiées (verbatim FOMC sur FRASER, rapports CIA CREST, NSArchive, déclaration officielle de la Bundesbank du 19 sept. 1990) montrent comment les contraintes externes ont dicté le calendrier français."
+          )
+        ),
+        h.div.class("rivalry-grid").children(
+          h.article.class("card", "card-banque-power").children(
+            h.div.class("milestone-head").children(
+              h.span.class("milestone-date").children("1979–1981 · Verbatim FOMC"),
+              h.span.class("rivalry-stat").children("Fed Funds 19,93 %")
+            ),
+            h.h3.children("Le choc Volcker aspire les capitaux hors de France"),
+            h.p.class("essay-p").children(
+              "Huit jours après l'élection de Mitterrand (18 mai 1981), le FOMC porte sa bande de taux à 16–22 % (taux effectif 19,75–20 % en juillet, pic hebdo 19,93 %). Selon la CIA (EUR M 82-10038), ce mur de taux aspire -$11,4 Mds de capitaux hors de France dès 1981."
+            ),
+            SourceChipRow(h, ["MOD-028"], openSource)
+          ),
+          h.article.class("card", "card-memoire").children(
+            h.div.class("milestone-head").children(
+              h.span.class("milestone-date").children("Mars 1983 · CIA & Comité gouverneurs"),
+              h.span.class("rivalry-stat").children("~$14 Mds sortis")
+            ),
+            h.h3.children("Réserves nettes propres à zéro : le prix du maintien dans le SME"),
+            h.p.class("essay-p").children(
+              "Entre août 1982 et mars 1983, ~$14 Mds sortent (réserves début 1983 « constituées en totalité par des ressources empruntées », AN AG/5(4)/EG/241). Bonn accorde DM +5,5 % / FRF -2,5 % et 4 Mds d'Écus contre le plafond de 3 % de déficit et la désindexation."
+            ),
+            SourceChipRow(h, ["MOD-028", "MOD-006"], openSource)
+          ),
+          h.article.class("card", "card-state-power").children(
+            h.div.class("milestone-head").children(
+              h.span.class("milestone-date").children("1989–1992 · NSArchive & Bundesbank"),
+              h.span.class("rivalry-stat").children("Modèle Bundesbank")
+            ),
+            h.h3.children("Maastricht : accélération après le Mur, mais au prix de l'art. 104"),
+            h.p.class("essay-p").children(
+              "L'UEM était relancée avant la chute du Mur (Hanovre 1988, Delors avr. 1989), mais la réunification allemande précipite le calendrier (Strasbourg déc. 1989). En échange de l'abandon du DM, la Bundesbank (19 sept. 1990) impose son modèle : indépendance absolue, stabilité des prix et interdiction du financement monétaire (art. 104 → loi 1993)."
+            ),
+            SourceChipRow(h, ["MOD-028", "MOD-007", "MOD-008"], openSource)
+          )
+        )
       )
     )
   }

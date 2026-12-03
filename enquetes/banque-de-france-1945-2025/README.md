@@ -17,6 +17,7 @@ Sur 1945–2025, le terrain est saturé de récits militants (« loi Pompidou-Gi
 | `analyses/02-mythe-1973-et-bascule-beregovoy-1973-1993.md` | Confrontation verbatim de la loi n° 73-7 (art. 19 & 25) et convention du 17 sept. 1973 + Big Bang Bérégovoy (1984–1987) |
 | `analyses/03-maastricht-censure-1993-et-eurosysteme-1992-2025.md` | Maastricht, censure constitutionnelle DC 93-324 (3 août 1993), paradoxe QE/PEPP (~830 Mds€ au pic) et choc comptable BdF 2023–2025 |
 | `analyses/04-coulisses-americaines-1947-1971-marshall-or-de-gaulle-nixon.md` | 30 pièces déclassifiées (`23 FRUS`, `3 CIA CREST`, `4 FOMC`) : Plan Marshall, guerre de l'or (`$1 485 M`, opération *Vide-Gousset*), retournement Mai 1968 (`-$925 M` d'or revendus aux USA) et Camp David (15 août 1971) |
+| `analyses/05-coulisses-etrangeres-1979-1992-volcker-1983-maastricht.md` | 17 pièces étrangères déclassifiées (`5 FOMC`, `3 CIA CREST`, `4 FRUS`, NSArchive, Bundesbank 19 sept. 1990) : choc Volcker (`19,93 %`), réserves épuisées en mars 1983 (`-$14 Mds`) et troc de Maastricht (`1989–1992`) |
 | `analyses/04-hommes-et-coulisses-1945-2025.md` | Prosopographie & coulisses : lettre Baumgartner (29 févr. 1952), limogeage Wormser (juin 1974), Bloch-Lainé, Bérégovoy/Naouri, Trichet, Draghi et apurement des 36,03 Md F en 1993 |
 | `analyses/05-veto-supranational-et-contre-champ-boe-fed.md` | Lettres BCE d'août 2011, gel ELA Grèce (28 juin 2015) et contre-champ chiffré Bank of England (*Ways and Means*, `~£100,1 bn` APF) et Federal Reserve (`$243,5 bn` *deferred asset*) |
 
