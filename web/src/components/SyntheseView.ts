@@ -241,6 +241,32 @@ export const SyntheseView = SyntheseDef.make({
           )
         )
       ),
+      h.section.class("feature-bleed", "thesis-banner").children(
+        h.div.class("wrap", "thesis-banner-inner").children(
+          h.div.class("kicker").children("Conclusion de fond · Ce que les bilans prouvent sur 145 ans (1800–1945)"),
+          h.h2.class("thesis-banner-title").children(
+            "Parti d'une nécessité — sortir des assignats et financer un État en guerre —, le monopole d'émission livre un siècle et demi de seigneuriage à un capital privé minuscule et figé."
+          ),
+          h.p.class("thesis-banner-lead").children(
+            "Les actionnaires ne remettent plus un franc au capital après 1857 (182,5 M F figés pendant 88 ans jusqu'en 1945). Ce capital ne garantit pas les billets — c'est l'encaisse-or et la créance sur l'État qui les couvrent — mais il capte les bénéfices d'une masse monétaire qui passe à 5,7 Mds en 1913 (×31 en franc-or pur) puis 89,3 Mds en 1936 (×490 en nominal ; ~×100 corrigé de la dévaluation de 1928). En 1871–1874, quatre années d'avances à l'État sous cours forcé suffisent à reverser 227,1 M F de dividendes — soit 124 % de tout le capital social en cash."
+          ),
+          h.div.class("thesis-banner-stats").children(
+            h.div.class("tb-stat").children(
+              h.span.class("tb-num").children("88 ans"),
+              h.span.class("tb-txt").children("capital privé figé à 182,5 M F (1857 → 1945), zéro apport neuf")
+            ),
+            h.div.class("tb-stat").children(
+              h.span.class("tb-num").children("×31 → ×490"),
+              h.span.class("tb-txt").children("billets / capital social (×31 en franc-or 1913 ; ×490 nominal / ~×100 réel en 1936)")
+            ),
+            h.div.class("tb-stat").children(
+              h.span.class("tb-num").children("124 %"),
+              h.span.class("tb-txt").children("du capital remboursé en 4 ans de dividendes (1871–1874 : 227,1 M F en or)")
+            )
+          ),
+          SourceChipRow(h, ["BF-030", "BF-031", "P2-005", "P2-003"], openSource)
+        )
+      ),
       h.section.class("wrap", "section-block").children(
         h.figure.class("pull-quote").children(
           h.blockquote.children(

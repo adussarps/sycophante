@@ -141,6 +141,10 @@ export const Century19View = Century19Def.make({
             "Le « gavage » se décompose en trois temps nets : rente tranquille (1815–1847), grand troc monopole/crédit culminant dans le jackpot de 1871–1874 (227,1 M de dividendes en 4 ans), puis reprise fiscale républicaine dès 1897 (18,13 M captés par l'État en 1913 ≈ 50 % des 36,50 M de dividendes nets)."
           )
         ),
+        h.div.class("callout-plain", "mt-16").children(
+          h.strong.children("Comment un levier de ×31 (1913) puis ×490 en nominal (1936) tient-il debout ? "),
+          "Parce que le capital social des actionnaires (figé à 182,5 M F de 1857 à 1945) n'est pas ce qui couvre les billets : ce sont l'encaisse-or (3,52 Mds en 1913 ; 50–60 Mds en 1936) et les créances sur l'État qui les garantissent. Mais les profits du seigneuriage, eux, tombent dans la poche de ce capital fixe — jusqu'à rembourser 124 % du capital social en quatre ans de dividendes (1871–1874 : 227,1 M F en franc-or) avant que la IIIe République ne commence à reprendre sa part en 1897 puis ne nationalise en 1945."
+        ),
         h.div.class("table-scroll").children(
           h.table.class("data-table").children(
             h.thead.children(

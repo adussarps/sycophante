@@ -2,6 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { getSourceById } from "../data/banqueDeFrance.ts"
+import { getModernSourceById } from "../data/banqueDeFranceModern.ts"
 import { LayerBadge, StatusBadge } from "./SourceChips.ts"
 
 export const SourceDrawerMessage = UiSchema.TaggedEnum({
@@ -32,7 +33,7 @@ export const SourceDrawer = SourceDrawerDef.make({
       $.emit(SourceDrawerEvents.RequestedSelect({ sourceId }))
   },
   view: (h) => {
-    const piece = getSourceById(h.props.sourceId)
+    const piece = getSourceById(h.props.sourceId) ?? getModernSourceById(h.props.sourceId)
     if (piece === undefined) {
       return h.div.class("drawer-backdrop").on("click", SourceDrawerMessage.ClickedClose()).children()
     }

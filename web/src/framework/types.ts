@@ -55,7 +55,13 @@ export interface SourcePiece {
   readonly cote: string
   readonly depot: string
   readonly date: string
-  readonly period: "1800-1815" | "1924-1936" | "transversal"
+  readonly period:
+    | "1800-1815"
+    | "1924-1936"
+    | "1945-1973"
+    | "1973-1998"
+    | "1999-2025"
+    | "transversal"
   readonly nature: string
   readonly layer: LayerKind
   readonly status: VerificationStatus

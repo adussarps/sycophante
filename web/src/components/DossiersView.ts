@@ -2,6 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { SOURCES } from "../data/banqueDeFrance.ts"
+import { MODERN_SOURCES } from "../data/banqueDeFranceModern.ts"
 
 export const DossiersMessage = UiSchema.TaggedEnum({
   SelectedDossier: { dossierId: Schema.String }
@@ -72,14 +73,39 @@ export const DossiersView = DossiersDef.make({
                 .children("Ouvrir le dossier « Banque de France 1796–1945 » →")
             )
           ),
-          h.article.class("dossier-card", "dossier-card-upcoming").children(
+          h.article.class("dossier-card", "dossier-card-active").children(
             h.div.class("milestone-head").children(
-              h.span.class("milestone-date").children("Dossier 02 · À ouvrir"),
-              h.span.class("badge", "badge-status-localise").children("Prochaine enquête")
+              h.span.class("milestone-date").children("Dossier 02 · Instruit"),
+              h.span.class("badge", "badge-verdict-confirme").children("1945–2025")
             ),
-            h.h2.class("dossier-title").children("Emplacement prêt pour la prochaine enquête"),
+            h.h2.class("dossier-title").children("Banque de France (1945–2025)"),
             h.p.class("essay-p").children(
-              "Le framework d'enquête (question falsifiable, clause de commensurabilité, tiroir de sources brutes, graphiques SVG natifs, confrontation d'écoles historiographiques) est réutilisable tel quel pour le prochain sujet."
+              "Du Circuit du Trésor (planchers 1948, crédit dirigé) au procès verbatim de la « loi de 1973 », au Big Bang Bérégovoy (1984–87), à la censure constitutionnelle du 3 août 1993 et au paradoxe de l'Eurosystème (QE ~830 Md€ et pertes 2023–2025)."
+            ),
+            h.div.class("kpi-grid").children(
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Analyses sourcées"),
+                h.span.class("kpi-val").children("3")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Pièces primaires"),
+                h.span.class("kpi-val").children(`${MODERN_SOURCES.length} (lois, DC, BCE)`)
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Graphiques SVG"),
+                h.span.class("kpi-val").children("5")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Écoles confrontées"),
+                h.span.class("kpi-val").children("5")
+              )
+            ),
+            h.div.class("cta-strip").children(
+              h.button
+                .class("btn-primary")
+                .attrs({ type: "button" })
+                .on("click", DossiersMessage.SelectedDossier({ dossierId: "banque-de-france-1945-2025" }))
+                .children("Ouvrir le dossier « Banque de France 1945–2025 » →")
             )
           )
         )
