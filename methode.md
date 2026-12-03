@@ -28,3 +28,19 @@ Une archive de police ne documente pas le pouvoir : elle documente **ce que la p
 ## Règle de corpus
 
 Pour chaque bloc, écrire d'avance : pourquoi ces sources et pas d'autres, ce qu'elles ne peuvent pas contenir, et ce qui manque. Une lacune consignée est un résultat ; une lacune passée sous silence est une erreur qui reviendra.
+
+## Histoire totale assistée par l'IA et la data science — ambitions et garde-fous
+
+`sycophante` explore une manière contemporaine de pratiquer l'**histoire totale** : utiliser des agents IA et la donnée structurée pour relier des silos qui ne se parlent presque jamais dans la recherche cloisonnée — droit positif, procès-verbaux manuscrits, bulletins de police, séries comptables longues, prosopographie notariale, archives étrangères déclassifiées et confrontation des écoles historiographiques — tout en exposant chaque preuve et chaque fac-similé au clic du lecteur.
+
+Cette accélération n'a de valeur que sous **deux garde-fous permanents** :
+1. **Contre l'hallucination polie et le sur-verdict :** sans contrôle humain serré, un modèle tend à lisser les lacunes, extrapoler à partir d'un extrait ou durcir un verdict au-delà des pièces lues. L'IA accélère le dépouillement et la mise en série ; l'humain reste le garant de la question falsifiable, de la clause de commensurabilité et du rasoir critique.
+2. **Contre le biais du réverbère numérique :** un agent ne lit directement que ce qui est numérisé (`e-rara`, `FRASER`, `FRUS`, `CIA CREST`, `Persée`, `HAL`, `Internet Archive`). Tout ce qui dort en cartons papier (SPAHI, ANMT, Minutier central, CAEF, archives étrangères non scannées) reste hors de portée directe — d'où l'obligation absolue des paliers `localisé` et `secondaire_a_verifier`.
+
+## Quand clore une enquête ? Saturation de la preuve et révisabilité ouverte
+
+En histoire, on n'épuise jamais matériellement toutes les sources (un seul fonds privé comme *Hope & Co.* à Amsterdam pèse 185 mètres linéaires ; la série `F/7` des kilomètres). Une enquête ne s'arrête donc pas à l'épuisement absolu des cartons, mais à la **saturation de la preuve sur la question posée** : le point où de nouvelles pièces n'inversent plus le mécanisme établi mais l'affinent.
+
+Clore un dossier signifie donc deux choses indissociables :
+- **Acter un état stabilisé** qui répond à la question falsifiable sur pièces ;
+- **Laisser le dossier ouvert et révisable**, assorti d'un **plan de tir chirurgical** (les quelques cotes françaises ou étrangères exactes dont l'ouverture en salle de lecture pourrait encore infléchir ou nuancer le verdict).
