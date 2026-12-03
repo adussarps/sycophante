@@ -85,7 +85,7 @@ export const DossiersView = DossiersDef.make({
             h.div.class("kpi-grid").children(
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Analyses sourcées"),
-                h.span.class("kpi-val").children("5")
+                h.span.class("kpi-val").children("7")
               ),
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Pièces primaires"),
@@ -106,6 +106,35 @@ export const DossiersView = DossiersDef.make({
                 .attrs({ type: "button" })
                 .on("click", DossiersMessage.SelectedDossier({ dossierId: "banque-de-france-1945-2025" }))
                 .children("Ouvrir le dossier « Banque de France 1945–2025 » →")
+            )
+          )
+        )
+      ),
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("Méthodologie · sycophante"),
+          h.h2.children("Une histoire totale assistée par l'IA et la data science — promesses et garde-fous"),
+          h.p.class("section-sub").children(
+            "Ce site expérimente une manière de faire de l'histoire à l'ère des agents IA et de la donnée structurée : croiser en quelques heures des silos d'archives qui ne se parlaient presque jamais, sans jamais confondre vitesse d'exécution et certitude historique."
+          )
+        ),
+        h.div.class("two-col").children(
+          h.article.class("card", "card-state-power").children(
+            h.div.class("milestone-date").children("Ce que l'IA + la data science rendent possible"),
+            h.h3.children("Croiser les mondes et ouvrir chaque preuve"),
+            h.ul.class("fact-list").children(
+              h.li.children("Histoire totale multi-sources : croiser sur un même sujet textes de loi, PV manuscrits, bulletins de police (AN F/7), séries comptables longues (FRASER, Webstat, DFIH, INSEE) et archives étrangères déclassifiées (FRUS, CIA CREST, FOMC, Bundesbank)."),
+              h.li.children("Reproductibilité et transparence : au lieu d'un livre fermé où personne ne vérifie les notes, chaque chiffre et chaque citation renvoie vers sa cote, son statut de preuve et son fac-similé."),
+              h.li.children("Pont vers la salle de lecture : préparer un plan de tir chirurgical avec les cotes exactes à commander (SPAHI, ANMT 57 AQ, Minutier central, CAEF) au lieu d'y errer des mois.")
+            )
+          ),
+          h.article.class("card", "card-banque-power").children(
+            h.div.class("milestone-date").children("Les deux pièges à verrouiller en permanence"),
+            h.h3.children("L'hallucination polie & le biais du réverbère numérique"),
+            h.ul.class("fact-list").children(
+              h.li.children("Le sur-verdict : sans discipline humaine impitoyable, un modèle lisse les trous, invente une cote ou généralise trop vite à partir d'un extrait. C'est l'humain qui tient le rasoir critique, la question falsifiable et le doute."),
+              h.li.children("Le biais du réverbère : l'IA ne lit que ce qui est numérisé (e-rara, FRASER, FRUS, Persée, HAL). Les cartons papier non scannés restent invisibles — d'où l'obligation stricte des statuts « localisé » et « secondaire à vérifier »."),
+              h.li.children("Règle d'or : l'IA accélère le dépouillement, structure les séries et expose les contradictions ; elle ne remplace jamais l'ouverture physique de la pièce originale.")
             )
           )
         )
