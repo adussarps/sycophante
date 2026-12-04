@@ -1,0 +1,14 @@
+year,share_price_f,dividend_net_f,holders,gold_bn,event,source_ids
+1815,1228,64,,,Fin de l'Empire · Franc germinal intact (définition 1803),BF-020;BF-031
+1825,2225,98,,,Restauration · Rente en monnaie-or sans inflation,BF-031
+1840,3350,139,,,Loi du 30 juin 1840 : privilège prolongé jusqu'en 1867,BF-031
+1845,3890,133,,,"Monarchie de Juillet · Cours multiplié par 3,2 depuis 1815",BF-031
+1848,2150,75,,,"Crise 1848 : cours forcé (48–50), billet 100 F et absorption des 9 banques départementales (monopole national !)",BF-031
+1856,4300,272,,,Essor du Second Empire · Sommet des dividendes avant doublement du capital,BF-031
+1857,4600,247,10 611,,"Loi du 9 juin 1857 : privilège jusqu'en 1897, capital doublé à 182,5 M F, 100 M en rentes 3 %, avance 60 M",BF-031
+1871,3800,270,16 062,,"Commune (16,69 M vs 257–315 M Versailles) & début des avances Thiers à 1 % pour les 5 Mds",BF-031
+1873,4450,350,,,"Record historique absolu : 360,81 F brut / 350 F net (227,1 M distribués sur 1871–1874 !)",BF-031
+1881,6880,250,22 370,0.65,Pic historique du cours de l'action : 6 880 F en octobre 1881 (en franc-or !),BF-031
+1895,3650,103,,,"Creux conjoncturel ; les 200 actionnaires votants ne pèsent plus que ~16,4 % du capital",BF-031
+1897,3720,109,,,Loi du 17 nov. 1897 : privilège jusqu'en 1920 contre redevance annuelle à l'État & 180 M gratuits,BF-031
+1913,4655,200,32 251,3.52,"Veille de 1914 : encaisse-or record (3,52 Mds), 200 F net/action et 18,13 M prélevés par l'État",BF-031;P2-007

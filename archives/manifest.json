@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-04T15:18:38.142Z",
+  "counts": {
+    "pieces": 66,
+    "series": 7,
+    "facsimiles": 10,
+    "pdfs": 6
+  },
+  "series": [
+    {
+      "file": "1800-1815-bdf.csv",
+      "bytes": 1880,
+      "sha256": "7fe7cc526947e0e5"
+    },
+    {
+      "file": "1815-1913-bdf.csv",
+      "bytes": 1509,
+      "sha256": "2882fe4d94d2c8e3"
+    },
+    {
+      "file": "1913-1924-wwi.csv",
+      "bytes": 496,
+      "sha256": "e8bfcd5a991d2050"
+    },
+    {
+      "file": "1924-1936-bdf.csv",
+      "bytes": 1373,
+      "sha256": "2bea620ef48f76d6"
+    },
+    {
+      "file": "1950-2026-dette-france.csv",
+      "bytes": 3993,
+      "sha256": "aa319551b478d15a"
+    },
+    {
+      "file": "2019-2025-resultats-bdf.csv",
+      "bytes": 1499,
+      "sha256": "3101899f55c07d7b"
+    },
+    {
+      "file": "actionnaires-1808.csv",
+      "bytes": 1105,
+      "sha256": "100ea12167f9ba90"
+    }
+  ],
+  "pdfs": [
+    {
+      "file": "BF-001_legislation-bdf-1800-1936.pdf",
+      "kb": 2109,
+      "sha256": "ccdaf8a7e1f9107a"
+    },
+    {
+      "file": "BF-025_salefranque-1898-assignats.pdf",
+      "kb": 389,
+      "sha256": "9fe3c3313d217ae9"
+    },
+    {
+      "file": "BF-028_gobin-2025-admissions-1.pdf",
+      "kb": 743,
+      "sha256": "0606f7059c5c962e"
+    },
+    {
+      "file": "BF-028_gobin-2025-admissions-2.pdf",
+      "kb": 730,
+      "sha256": "d48e1aad241ee156"
+    },
+    {
+      "file": "MOD-018_blancheton-2015-mythe-1973.pdf",
+      "kb": 297,
+      "sha256": "66487693341d5e3d"
+    },
+    {
+      "file": "MOD-026_fed-combined-finstmt-2025.pdf",
+      "kb": 4150,
+      "sha256": "3989982bc83546f1"
+    }
+  ],
+  "facsimiles": [
+    {
+      "file": "ag-banque-1852.jpg",
+      "kb": 1043,
+      "sha256": "26cf19b8c3f07b86"
+    },
+    {
+      "file": "arrete-28-nivose-1800.jpg",
+      "kb": 621,
+      "sha256": "463c2df2849013ee"
+    },
+    {
+      "file": "assignat-original.jpg",
+      "kb": 65,
+      "sha256": "ba242e61210112e2"
+    },
+    {
+      "file": "billet-1000f-germinal.jpg",
+      "kb": 63,
+      "sha256": "075476beb7833dc6"
+    },
+    {
+      "file": "courtois-1881-annexe-m.jpg",
+      "kb": 317,
+      "sha256": "722ae6198d5cdebe"
+    },
+    {
+      "file": "fouche-bulletin-309-1805.jpg",
+      "kb": 206,
+      "sha256": "6370c1ba97ac5149"
+    },
+    {
+      "file": "hotel-toulouse-entree.jpg",
+      "kb": 407,
+      "sha256": "8ce9b63dda446999"
+    },
+    {
+      "file": "loi-22-avril-1806-art19.jpg",
+      "kb": 915,
+      "sha256": "1b10bbad1212dfa5"
+    },
+    {
+      "file": "loi-24-juillet-1936.jpg",
+      "kb": 624,
+      "sha256": "4b79c639a26e6ffc"
+    },
+    {
+      "file": "plan-turgot-toulouse.png",
+      "kb": 517,
+      "sha256": "a84cbdd615fd270e"
+    }
+  ]
+}

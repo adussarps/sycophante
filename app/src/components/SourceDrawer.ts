@@ -3,6 +3,7 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { getSourceById } from "../data/banqueDeFrance.ts"
 import { getModernSourceById } from "../data/banqueDeFranceModern.ts"
+import { ARCHIVE_MIRRORS } from "../generated/archiveMirrors.ts"
 import { LayerBadge, StatusBadge } from "./SourceChips.ts"
 
 export const SourceDrawerMessage = UiSchema.TaggedEnum({
@@ -74,25 +75,47 @@ export const SourceDrawer = SourceDrawerDef.make({
               h.dt.children("Nature"),
               h.dd.children(piece.nature)
             ),
-            h.div.class("drawer-actions").children(
-              h.a
-                .class("btn-primary")
-                .attrs({
-                  href: piece.url,
-                  target: "_blank",
-                  rel: "noopener noreferrer"
-                })
-                .children("Ouvrir la source originale ↗"),
-              piece.secondaryUrl !== undefined &&
+            (() => {
+              const mirror = ARCHIVE_MIRRORS[piece.id]
+              return h.div.class("drawer-actions").children(
+                mirror !== undefined &&
+                  h.a
+                    .class("btn-primary")
+                    .attrs({
+                      href: mirror.mdUrl,
+                      target: "_blank",
+                      rel: "noopener noreferrer"
+                    })
+                    .children("Miroir archivé local (.md) ↗"),
+                ...(mirror?.pdfs ?? []).map((pdf) =>
+                  h.a
+                    .class("btn-primary")
+                    .attrs({
+                      href: pdf.url,
+                      target: "_blank",
+                      rel: "noopener noreferrer"
+                    })
+                    .children(`PDF miroir local (${pdf.kb} Ko) ↗`)
+                ),
                 h.a
                   .class("btn-secondary")
                   .attrs({
-                    href: piece.secondaryUrl,
+                    href: piece.url,
                     target: "_blank",
                     rel: "noopener noreferrer"
                   })
-                  .children("Copie / miroir vérifié ↗")
-            ),
+                  .children("Lien d'origine externe ↗"),
+                piece.secondaryUrl !== undefined &&
+                  h.a
+                    .class("btn-secondary")
+                    .attrs({
+                      href: piece.secondaryUrl,
+                      target: "_blank",
+                      rel: "noopener noreferrer"
+                    })
+                    .children("Copie / miroir externe ↗")
+              )
+            })(),
             piece.facsimile !== undefined &&
               h.section.class("drawer-section").children(
                 h.h3.children("Fac-similé de la pièce originale (cliquer pour agrandir)"),

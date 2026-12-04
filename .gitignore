@@ -1,9 +1,13 @@
 site/
-web/node_modules/
-web/dist/
+app/node_modules/
+app/dist/
+app/public/archives/
+app/src/generated/
 .DS_Store
 *.pdf
 *.jpg
 *.png
-!web/public/images/*
-!web/public/images/facsimiles/*
+!archives/facsimiles/*
+!archives/pdf/*
+!app/public/images/*
+!app/public/images/facsimiles/*

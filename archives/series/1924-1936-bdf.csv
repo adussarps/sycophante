@@ -1,0 +1,14 @@
+year,fx_gbp_avg,fx_gbp_peak,discount_rate_max,discount_rate_end,notes_bn,gold_bn,state_advances_bn,regime,source_ids
+1924,84.35,117.1,7,7,40.6,3.68,22.6,Cours forcé (or compté à la parité 1803),P2-001;P2-005
+1925,101.3,129.2,7,6,51.09,3.68,35.95,"Cours forcé · Plafond relevé 41 → 58,5 Mds",P2-001;P2-005
+1926,149.82,243,7.5,6.5,52.91,3.68,36,Panique juil. (243 F/£) → Stabilisation de fait (20 déc.),BF-011;P2-005
+1927,123.88,,6.5,4,56.55,3.68,24.55,Stabilisation de fait (~124 F/£),BF-011;P2-005
+1928,124.11,,4,3.5,63.92,31.98,3.2,"RUPTURE 25 JUIN : Franc Poincaré (65,5 mg or = 1/5 de 1803)",BF-011;P2-005
+1929,124.02,,3.5,3.5,68.57,41.67,3.2,Étalon-or (Franc Poincaré · couverture ≥ 35 %),P2-005
+1930,123.88,,3.5,2.5,76.44,53.58,3.2,Étalon-or · Clément Moret gouverneur,P2-005
+1931,115.69,,2.5,2.5,85.73,68.86,3.2,Choc du 21 sept. : la livre quitte l'or (86 F/£ en déc.),P2-005
+1932,89.27,,2.5,2.5,85.03,83.02,3.2,Bloc-or · Franc fortement surévalué,P2-005
+1933,84.21,,2.5,2.5,82.61,77.1,3.2,Choc du 19 avr. : le dollar quitte l'or,P2-005
+1934,76.72,,3,2.5,83.41,82.12,3.2,Bloc-or · Déflation Doumergue,P2-005
+1935,74.25,,6,5,81.15,66.3,3.2,Crise Flandin (mai) & Laval (nov.) · Bons du Trésor cachés,P2-005;P2-002
+1936,81.3,105.15,6,2,89.34,60.36,20.9,RUPTURE 1er OCT. : Franc Auriol (43–49 mg) & Loi du 24 juil.,P2-002;P2-003;P2-005
