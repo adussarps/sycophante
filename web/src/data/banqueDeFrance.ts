@@ -1550,11 +1550,11 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
   shareholders1808: [
     {
       rank: "1er",
-      holder: "Buys, Blancke, Kerkhoven & Tideman",
-      role: "Fonds d'investissement hollandais (Amsterdam)",
+      holder: "Buys en Kerkhoven, Tideman & Blancke",
+      role: "Administratiekantoor d'Amsterdam (fondé le 22 oct. 1804)",
       shares: "1 260 actions",
       sharePct: "~1,7–1,8 %",
-      note: "L'article 4 des statuts de 1800 autorisait explicitement les actionnaires étrangers (sans voix à l'AG)."
+      note: "Mystère résolu (ARC-003) : non pas un magnat individuel, mais un fonds fiduciaire (Comptoir van Administratie van Fransche Bank-Aktiën) émettant des certificats au porteur cotés à la Bourse d'Amsterdam (f 620–630 en 1811, encore actif en 1860). Sans voix à l'AG (art. 8). Clary et Napoléon restent donc les deux plus gros actionnaires individuels."
     },
     {
       rank: "2e",

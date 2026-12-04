@@ -269,7 +269,7 @@ export const SeriesView = SeriesDef.make({
               )
             )
           ),
-          SourceChipRow(h, ["BF-029", "BF-019", "BF-004"], openSource)
+          SourceChipRow(h, ["BF-029", "ARC-003", "BF-019", "BF-004"], openSource)
         )
       )
     )

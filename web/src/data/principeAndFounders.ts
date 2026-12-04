@@ -679,17 +679,17 @@ export const FOUNDER_PORTRAITS: ReadonlyArray<FounderPortrait> = [
       "Héritier de la plus vénérable dynastie bancaire catholique française (Rouen puis Paris dès 1670, endogamie familiale systématique, négoce à Cadix et Caisse d'Escompte dès 1776), Le Couteulx traverse cinq régimes sans jamais disparaître : premier échevin de Rouen sous Louis XVI, député constituant, emprisonné onze mois sous la Terreur, acheteur de ~9,55 % des mines d'Anzin en 1795, sénateur dès le 24 décembre 1799, comte d'Empire en 1808, puis Pair de France nommé par Louis XVIII le 4 juin 1814 après avoir voté la déchéance de Napoléon.",
       "Le 30 octobre 1799, il s'entretient avec Bonaparte rue de la Victoire ; son cousin Le Couteulx du Molay vient de vendre le château de Malmaison à Joséphine (325 000 F) ; selon ses propres Souvenirs, il propose sa maison d'Auteuil au général le soir du 18 Brumaire et décline le ministère des Finances."
     ],
-    intrigueTitle: "Le contentieux secret de 17,65 millions du Banco de San Carlos",
+    intrigueTitle: "Le procès de 17,65 millions du Banco de San Carlos — tranché sur pièces espagnoles",
     intrigueText:
-      "Derrière la réussite politique se cache un désastre patrimonial : correspondant parisien de la Banque de Saint-Charles (Madrid), Le Couteulx est rattrapé en 1805 pour plus de 2 millions détournés en 1792 (selon la tradition familiale, pour tenter de corrompre des conventionnels et sauver Louis XVI). Madrid réclame 17,65 M F (6,94 M d'hypothèques sur ses biens). En 1809, Napoléon tranche et l'oblige à payer 2,25 M F — le forçant à emprunter au Neuchâtelois Pourtalès et à vendre ses domaines avant sa mort en 1818.",
+      "Derrière la réussite politique se cache un désastre patrimonial : les 6 mémoires imprimés du procès numérisés par le Banco de España (repositorio.bde.es, 17624, 20251–20255) prouvent que le litige de 1805–1809 naît d'une spéculation ratée de 1788–1791 (31 M réaux d'effets publics français, perte >10 M, séquestre 1793–1795), réglée en 1809 par Cabarrús lui-même (ministre des Finances de Joseph Bonaparte), qui oblige Le Couteulx à emprunter à Pourtalès et vendre ses domaines avant sa mort en 1818.",
     sourcedFacts: [
       "Cinq régimes traversés jusqu'à Pair de France en juin 1814 (primaire_lu)",
       "1er président de la Régence de la Banque (1800–1801) ; co-acheteur d'Anzin (1795)",
-      "Contentieux San Carlos tranché par Napoléon en 1809 (2,25 M F exigés)"
+      "Procès San Carlos documenté sur 6 mémoires imprimés à Madrid (spéculation 1788–1791, tranchée par Cabarrús en 1809)"
     ],
     legendCheck:
-      "À contrôler sur pièces : l'hébergement d'Auteuil repose surtout sur ses propres Souvenirs tardifs ; la destination exacte des 2 M de 1792 (sauver Louis XVI vs pertes maquillées sous la Restauration) reste à vérifier en archives espagnoles et familiales (Versailles).",
-    sourceIds: ["BF-001", "CAP-001", "ARC-001"]
+      "Tranché sur pièces espagnoles (ARC-004) : l'avance politique de 1792–1793 (~2–2,3 M l. via José de Ocáriz, AHN Estado leg. 3446/1) pour sauver Louis XVI existe bien en parallèle, mais Le Couteulx l'utilise surtout comme habillage royaliste en novembre 1814 (AN O/2/1448). L'hébergement d'Auteuil repose encore sur ses Souvenirs tardifs.",
+    sourceIds: ["BF-001", "CAP-001", "ARC-004"]
   },
   {
     id: "perier",
@@ -798,28 +798,28 @@ export const FOUNDER_PORTRAITS: ReadonlyArray<FounderPortrait> = [
     intrigueText:
       "En pleine guerre totale, Amsterdam et Londres acceptent le montage (Londres a besoin d'argent métal pour la Banque d'Angleterre), mais le retard des convois en 1805 (1,6 M de piastres reçues sur 7 M promises) laisse Desprez avec 105 M d'engagements qui vident la Banque. Rentré d'Austerlitz, Napoléon foudroie le syndicat le 27 janvier 1806 aux Tuileries (Mollien : « Desprez fondait en larmes… Ouvrard restait immobile comme un roc »), limoge Barbé-Marbois, arrête le débet à 141–142 M F, confisque les biens de Desprez (faillite 13,13 M en 1807) et envoie Ouvrard en prison à Sainte-Pélagie puis Vincennes — tandis que Hope & Baring empochent finalement le jackpot des piastres en 1806–1808.",
     sourcedFacts: [
-      "Correspondance Hope–Baring–Ouvrard vérifiée à Amsterdam (Toegang 735) et Londres (Baring NP/1/A3/18 numérisé)",
+      "Alexander Baring siège comme Directeur de la Bank of England (1805–1817) tout en pilotant le Plan « SD » (Baring NP/1/B8 & B19–20) avec frégates royales (HMS Resistance…) alimentant à la fois Amsterdam et Londres (pic BoE £7,86 M en 1808)",
       "Desprez encore présent au Comité d'escompte le 29 janv. 1806 (PVCG18060129, primaire_lu) avant confiscation",
       "Fonds personnel Ouvrard librement communicable aux ANMT (164 AQ)"
     ],
     legendCheck:
       "À contrôler sur l'édition originale de Mollien (1845) : le mot exact prêté à Napoléon contre Barbé-Marbois (« la friponnerie a des bornes, la bêtise n'en a point ! »).",
-    sourceIds: ["BF-018", "POL-002", "CAP-001", "ARC-001"]
+    sourceIds: ["BF-018", "POL-002", "CAP-001", "ARC-003"]
   }
 ]
 
 export const PRIVATE_ARCHIVE_LEADS: ReadonlyArray<PrivateArchiveLead> = [
   {
     id: "pa-1",
-    fonds: "The Baring Archive (Northbrook & House Correspondence)",
-    cote: "NP/1/A3 (dont NP/1/A3/18, 15 oct. 1805) · HC7.1 (Hottinguer) · HC7.12 (Laffitte) · HC8 (Hope)",
+    fonds: "The Baring Archive (Northbrook Papers & Plan « SD »)",
+    cote: "NP/1/B8 (Plan « SD » annoté 7 oct. 1805) · NP/1/B19–20 (Lord Grenville) · NP/1/A19/05 · NP/1/A3/18 (12 mars 1806) · HC7 (post-1820)",
     depot: "The Baring Archive (Londres)",
     region: "etranger",
     dates: "1783–1903",
     whyItMatters:
-      "Cœur numérisé en ligne de l'intrigue Louisiane (1803) et piastres mexicaines (1805–1808) ; substitut direct aux archives privées introuvables de Hottinguer et Laffitte.",
-    access: "Numérisé en ligne (NP/1/A3, HC8) & sur RDV",
-    url: "https://baring.access.preservica.com/index.php?name=SO_405599f7-2d55-4d38-a760-03c4aa7d9781"
+      "Vrai cœur londonien du montage des piastres mexicaines : lettres ostensibles vs privées, licences britanniques, frégates royales et rôle d'Alexander Baring, alors Directeur de la Bank of England (1805–1817).",
+    access: "Partiellement numérisé (Preservica) & sur RDV (Londres)",
+    url: "https://baring.access.preservica.com/"
   },
   {
     id: "pa-2",
@@ -952,5 +952,29 @@ export const PRIVATE_ARCHIVE_LEADS: ReadonlyArray<PrivateArchiveLead> = [
       "Dossier diplomatique Perregaux consultable en ligne + papiers privés de son gendre le maréchal Marmont (dot d'1 M F et affaires industrielles).",
     access: "460PAAP/48 en ligne ; Marmont libre sur place",
     url: "https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/nxjphvwc365f/f478886c-52d6-4565-bb8b-71f8470e9b37"
+  },
+  {
+    id: "pa-13",
+    fonds: "Archivo Histórico del Banco de España (Banco de San Carlos) & AHN Madrid",
+    cote: "repositorio.bde.es (6 mémoires 17624, 20251–20255) · AHBE 022693, 000194, 022696, Caja 1072 · AHN Estado leg. 3446/1 (Ocáriz)",
+    depot: "Banco de España & AHN (Madrid)",
+    region: "etranger",
+    dates: "1782–1814",
+    whyItMatters:
+      "Tranche le procès Le Couteulx (spéculation 1788–1791 vs avance royaliste Ocáriz 1792–1793) et documente les traités Godoy / Ouvrard / Consolidación vus de Madrid.",
+    access: "6 mémoires numérisés en ligne (repositorio.bde.es) ; legajos sur place",
+    url: "https://repositorio.bde.es/"
+  },
+  {
+    id: "pa-14",
+    fonds: "Staatsarchiv Zürich — Maison Hottinger & réseau zurichois",
+    cote: "StAZH Z 1256 (Hottinger älter und Compagnie, 1743–1813) · Z 1249 (Escher) · X 169.9 c / X 198.14 (Usteri)",
+    depot: "Staatsarchiv des Kantons Zürich (Suisse)",
+    region: "etranger",
+    dates: "1743–1818",
+    whyItMatters:
+      "Base arrière zurichoise de Jean-Conrad Hottinguer et du syndicat Usteri, Escher, Ott & Co. qui a financé son installation à Paris.",
+    access: "Libre sur place à Zurich ; catalogue en ligne",
+    url: "https://archives-quickaccess.ch/stazh"
   }
 ]
