@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04T15:18:38.142Z",
+  "generatedAt": "2026-12-04T15:48:57.300Z",
   "counts": {
     "pieces": 66,
     "series": 7,
     "facsimiles": 10,
-    "pdfs": 6
+    "pdfs": 25
   },
   "series": [
     {
@@ -45,9 +45,24 @@
   ],
   "pdfs": [
     {
+      "file": "ARC-002_Rouanet2019_Article_TheInterestGroupOriginsOfThe.pdf",
+      "kb": 770,
+      "sha256": "9b647f818a471dad"
+    },
+    {
       "file": "BF-001_legislation-bdf-1800-1936.pdf",
       "kb": 2109,
       "sha256": "ccdaf8a7e1f9107a"
+    },
+    {
+      "file": "BF-015_Colloque_historique_FR.pdf",
+      "kb": 808,
+      "sha256": "32c597c97f55b98b"
+    },
+    {
+      "file": "BF-023_partie2finance.pdf",
+      "kb": 434,
+      "sha256": "89197fcd07410b30"
     },
     {
       "file": "BF-025_salefranque-1898-assignats.pdf",
@@ -65,14 +80,94 @@
       "sha256": "d48e1aad241ee156"
     },
     {
+      "file": "MOD-003_2_c1516006.pdf",
+      "kb": 177,
+      "sha256": "cb1189b1eb322635"
+    },
+    {
+      "file": "MOD-005_i1973_1974_0090.pdf",
+      "kb": 714,
+      "sha256": "8b2bcb09258bd35a"
+    },
+    {
+      "file": "MOD-013_20260422-synthese-RBDE-2025.pdf",
+      "kb": 1000,
+      "sha256": "99fe56c3e88c1dc1"
+    },
+    {
+      "file": "MOD-016_bdf_234-2_monnaie_contreparties.pdf",
+      "kb": 545,
+      "sha256": "206bc1999f1e47d4"
+    },
+    {
+      "file": "MOD-017_2_Presentation-du-Rapport-annuel-2024.pdf",
+      "kb": 1144,
+      "sha256": "a91bb3adf60a1f80"
+    },
+    {
+      "file": "MOD-017_Comprendre-les-comptes-2025.pdf",
+      "kb": 490,
+      "sha256": "aa4395cb86d5940d"
+    },
+    {
+      "file": "MOD-018_2_BanqueDeFrance_0.pdf",
+      "kb": 729,
+      "sha256": "8365df873fc309da"
+    },
+    {
       "file": "MOD-018_blancheton-2015-mythe-1973.pdf",
       "kb": 297,
       "sha256": "66487693341d5e3d"
     },
     {
+      "file": "MOD-019_2013-21.pdf",
+      "kb": 333,
+      "sha256": "17399311f8f8f07a"
+    },
+    {
+      "file": "MOD-020_2_114abb1b-281c-4a4f-93c9-960de5f0414c.pdf",
+      "kb": 344,
+      "sha256": "ca0a29e14bf36816"
+    },
+    {
+      "file": "MOD-021_i1992_1993_0404.pdf",
+      "kb": 1342,
+      "sha256": "2b9a32696fb4c0bd"
+    },
+    {
+      "file": "MOD-022_2011-08-05-letter-from-trichet-and-fernandez-ord.pdf",
+      "kb": 1300,
+      "sha256": "0cc95bd8fef76262"
+    },
+    {
+      "file": "MOD-023_2_150918letter_fernandez.en.pdf",
+      "kb": 26,
+      "sha256": "15b1dd35154b1933"
+    },
+    {
+      "file": "MOD-025_2_apf-annual-report-2025.pdf",
+      "kb": 701,
+      "sha256": "d04f36a489bbc6f2"
+    },
+    {
+      "file": "MOD-026_2_combinedfinstmt2024.pdf",
+      "kb": 4125,
+      "sha256": "59cbe560eb6aba9b"
+    },
+    {
       "file": "MOD-026_fed-combined-finstmt-2025.pdf",
       "kb": 4150,
       "sha256": "3989982bc83546f1"
+    },
+    {
+      "file": "P2-005_duchaussoy-monnet-2019.pdf",
+      "kb": 1893,
+      "sha256": "e9a5bf851c81fb72"
+    },
+    {
+      "file": "P2-005_hautcoeur-sicsic-1998-ner50.pdf",
+      "kb": 158,
+      "sha256": "c230900343e14488"
     }
   ],
   "facsimiles": [
