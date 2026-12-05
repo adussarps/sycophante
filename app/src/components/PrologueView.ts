@@ -26,6 +26,68 @@ const PrologueDef = Html.component({
 
 type PrologueHtml = Parameters<Parameters<typeof PrologueDef.make>[0]["view"]>[0]
 
+interface BraudelCard {
+  readonly tag: string
+  readonly title: string
+  readonly technical: string
+  readonly streetImpact: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
+const BRAUDEL_LAW_CARDS: ReadonlyArray<BraudelCard> = [
+  {
+    tag: "Mécanisme 1 · Pourquoi ça marche (1716–1718)",
+    title: "Un bout de papier plus solide que les pièces du roi",
+    technical: "Billets de la Banque générale payables « en écus de banque de poids et titre invariables » (LP 2 mai 1716).",
+    streetImpact:
+      "Sous l'Ancien Régime, le roi rogne ou manipule sans cesse les pièces : un matin, votre écu d'argent vaut 5 livres, le lendemain 6, puis 4. En promettant un billet figé en poids d'argent pur, Law invente quelque chose d'inouï : un papier à l'abri des caprices du Trésor. Le drapier de Lyon, le négociant de Bordeaux et le banquier d'Amsterdam le préfèrent vite aux espèces qui pèsent lourd et changent de prix. Le crédit tombe de l'usure à 4–6 %, et le change de Paris remonte à Londres (48 d.).",
+    sourceIds: ["PRE-001", "PRE-002"]
+  },
+  {
+    tag: "Mécanisme 2 · Le piège mortel (5 mars 1720)",
+    title: "Le guichet qui transforme la peur en planche à billets",
+    technical: "Garantie d'un prix plancher de l'action Compagnie des Indes à 9 000 L, rachetable à guichet ouvert en billets neufs.",
+    streetImpact:
+      "Tant que tout le monde croit aux richesses du Mississipi, l'action monte (jusqu'à 10 025 L). Mais vient l'heure où les plus malins — les princes du sang, les banquiers avertis — veulent transformer leur fortune de papier en terres, en hôtels particuliers et en or sonnant. Pour empêcher le cours de s'écrouler, Law jure d'acheter toutes les actions à 9 000 L en billets neufs. Effet immédiat : chaque prudent qui vend fait tourner la presse ! En un seul mois d'avril 1720, +792 millions de papier se déversent sur Paris. Il y a bientôt deux fois plus de papier que d'or et d'argent dans tout le royaume.",
+    sourceIds: ["PRE-002", "PRE-003"]
+  },
+  {
+    tag: "Mécanisme 3 · L'étincelle et la rue (mai–juil. 1720)",
+    title: "De l'arrêt de cabinet aux seize morts de la rue Vivienne",
+    technical: "Arrêt du 21 mai 1720 (-50 % programmé sur billets et actions), révoqué le 27 mai ; Visa de 1721.",
+    streetImpact:
+      "Annoncer par décret que le billet de 1 000 livres n'en vaudra plus que 500 demain, c'est jeter toute une ville devant les grilles de la Banque dès l'aube pour sauver sa peau en métal. À Londres, la livre française s'effondre de 48 pence à 6 pence : pour le changeur étranger, le papier parisien a perdu quatre cinquièmes de son poids. Le 17 juillet 1720, seize personnes meurent étouffées rue Vivienne. Quand les frères Pâris ferment les comptes au Visa de 1721, un demi-million de foyers ne récupèrent en réalité que 17 à 20 % — pendant que Conti a déjà vidé la caisse avec trois fourgons d'argent et acheté un duché. Pour quatre-vingts ans, le seul mot « banque » fait horreur aux Français.",
+    sourceIds: ["PRE-003", "PRE-004"]
+  }
+]
+
+const BRAUDEL_ASSIGNAT_CARDS: ReadonlyArray<BraudelCard> = [
+  {
+    tag: "Mécanisme 4 · Caisse d'Escompte (1776–1793)",
+    title: "Une boutique honnête vidée par le seul client qui ne rembourse pas",
+    technical: "Escompte plafonné à 4 %, puis avances secrètes (6 M en 1783) et capture fiscale (265 M prêtés au Trésor fin 1789).",
+    streetImpact:
+      "On n'ose même plus prononcer le mot « banque » : on l'appelle Caisse d'Escompte. Tant qu'elle n'avance de l'argent qu'aux marchands qui remboursent à 90 jours, elle prospère. Mais l'État royal, ruiné par la guerre d'Amérique et incapable de taxer la noblesse, vient puiser dans sa caisse. Dès que le bruit court en août 1783 que le Trésor a pris 6 millions en secret, les porteurs accourent : il ne reste plus que 138 000 livres en cave ! L'État lui impose le cours forcé, absorbe 265 millions, puis la Convention la supprime le 24 août 1793.",
+    sourceIds: ["PRE-005"]
+  },
+  {
+    tag: "Mécanisme 5 · Bon hypothécaire → Cours forcé (1789–1792)",
+    title: "Pourquoi une loi ne commande jamais au boulanger",
+    technical: "Passage de 400 M de bons à 5 % gagés sur les biens du clergé (déc. 1789) au papier-monnaie forcé à 0 % (29 sept. 1790).",
+    streetImpact:
+      "Au départ, l'assignat ressemble à un acte notarié : un bon d'achat sur les terres de l'Église, qui rapporte 5 % et doit être brûlé une fois la terre vendue. Mais dès septembre 1790, on en fait une monnaie obligatoire sans intérêt. Talleyrand voit juste à la tribune : la loi peut forcer un propriétaire à accepter du papier pour un vieux loyer, elle n'empêchera jamais le boulanger ni le paysan de doubler le prix du sac de farine. Et quand la guerre éclate en avril 1792 sans impôts pour la payer, 8 livres sur 10 dépensées par la République sortent de l'imprimerie. Les pièces d'or et d'argent disparaissent aussitôt sous les matelas : personne ne paie avec du bon métal quand on peut payer avec du papier qui fond.",
+    sourceIds: ["PRE-006", "PRE-007"]
+  },
+  {
+    tag: "Mécanisme 6 · Maximum, famine et Deux-Tiers (1793–1799)",
+    title: "La guillotine retient les prix un an — puis tout cède d'un coup",
+    technical: "Rebond coercitif fin 1793 (30 l. → 51,50 l.), puis 45,58 Mds émis (-99,64 % au 19 fév. 1796) et banqueroute des Deux-Tiers (30 sept. 1797).",
+    streetImpact:
+      "Ce ressaut étrange sur la courbe fin 1793, ce n'est pas le retour de la confiance : c'est le Maximum et la Terreur — la peine de mort pour qui refuse l'assignat ou vend au-dessus du tarif. Dès que la Convention lève le couvercle le 24 décembre 1794, toute l'eau accumulée derrière le barrage s'abat sur la vie quotidienne : l'hiver 1795 affame les faubourgs de Paris, tandis que les débiteurs malins et les acquéreurs de biens nationaux paient châteaux et domaines avec des liasses qui ne valent plus le prix du papier. Enfin, en septembre 1797, l'État raye les deux tiers de ses dettes. La rente tombe à 7 francs pour 100 : plus personne ne prête à la France, le métal manque partout, l'argent coûte 24 à 36 % l'an. C'est dans ce désert de défiance que Bonaparte et les banquiers écrivent, deux ans plus tard, les statuts de la Banque de France.",
+    sourceIds: ["PRE-007", "PRE-008", "BF-025"]
+  }
+]
+
 const LawChartSvg = (h: PrologueHtml) => {
   const W = 900
   const H = 320
@@ -140,6 +202,26 @@ const AssignatsChartSvg = (h: PrologueHtml) => {
   )
 }
 
+const renderBraudelCards = (
+  h: PrologueHtml,
+  cards: ReadonlyArray<BraudelCard>,
+  openSource: (id: string) => typeof PrologueMessage.Type
+) =>
+  h.div.class("rivalry-grid", "mt-16").children(
+    ...cards.map((c) =>
+      h.article.class("rivalry-card").children(
+        h.div.class("rivalry-top").children(
+          h.span.class("milestone-date").children(c.tag),
+          h.span.class("rivalry-stat").children("Au ras du quotidien")
+        ),
+        h.h3.children(c.title),
+        h.p.class("essay-p").children(h.strong.children("Le dispositif sur le papier : "), c.technical),
+        h.p.class("essay-p").children(h.strong.children("Ce que cela change dans la rue, la boutique et les coffres : "), c.streetImpact),
+        SourceChipRow(h, c.sourceIds, openSource)
+      )
+    )
+  )
+
 export const PrologueView = PrologueDef.make({
   init: () => ({}),
   update: {
@@ -151,62 +233,62 @@ export const PrologueView = PrologueDef.make({
     return h.div.class("page-section").children(
       h.section.class("wrap", "hero").children(
         h.div.class("hero-kicker").children("Dossier 00 · Prologue sur pièces primaires (1716–1797)"),
-        h.h1.class("hero-title").children("Pourquoi la première banque (Law), la Caisse d'Escompte et les Assignats ont tous failli"),
+        h.h1.class("hero-title").children("Avant 1800 : trois naufrages du papier, de la rue Quincampoix à la place Vendôme"),
         h.p.class("hero-lead").children(
-          "Avant la Banque de France de 1800, la France fait trois fois naufrage avec le papier-monnaie en quatre-vingts ans. En ouvrant les textes primaires (lettres patentes de 1716, Dutot 1738, Archives parlementaires 1790, Tableau de la Seine 1797, Courtois 1877), un même mécanisme saute aux yeux : les deux premières banques ont brillamment fonctionné tant qu'elles sont restées séparées du déficit de l'État — et toutes trois sont mortes dès que la création monétaire est devenue le budget de dernier recours d'un État privé d'impôt et de crédit."
+          "On ne comprend rien à la Banque de France de 1800 si l'on oublie la mémoire physique des Français du XVIIIe siècle : des pièces d'argent lourdes dans la bourse, des billets qui fondent en une saison, des queues devant des guichets fermés et des rentiers ruinés trois fois en quatre-vingts ans. À chaque fois, pourtant, l'aventure commence bien — puis bascule au moment exact où un État sans impôt et sans crédit met la main sur l'imprimerie."
         ),
         h.div.class("kpi-strip", "mt-16").children(
           h.div.class("kpi").children(
             h.span.class("kpi-label").children("Law · Pic réel action / billets"),
             h.span.class("kpi-val").children("10 025 L / 2,36 Mds"),
-            h.span.class("kpi-sub").children("511 000 déposants au Visa (1721) · 80 ans de tabou sur « banque »")
+            h.span.class("kpi-sub").children("511 000 foyers au Visa (1721) · 80 ans de tabou sur le mot « banque »")
           ),
           h.div.class("kpi").children(
             h.span.class("kpi-label").children("Caisse d'Escompte (1776–93)"),
-            h.span.class("kpi-val").children("265 M prêtés à l'État"),
-            h.span.class("kpi-sub").children("Succès à 4 % jusqu'en 1783, vidée par le Trésor puis dissoute en 1793")
+            h.span.class("kpi-val").children("265 M pris par l'État"),
+            h.span.class("kpi-sub").children("Prospère à 4 % jusqu'en 1783, vidée par le Trésor puis dissoute")
           ),
           h.div.class("kpi").children(
             h.span.class("kpi-label").children("Assignats · Planche 1792–95"),
-            h.span.class("kpi-val").children("~82 % des dépenses"),
-            h.span.class("kpi-sub").children("45,58 Mds émis au 19 fév. 1796 · 100 l. = 0,3625 l. (-99,64 %)")
+            h.span.class("kpi-val").children("8 livres sur 10"),
+            h.span.class("kpi-sub").children("~82 % des dépenses imprimées · 45,58 Mds émis · -99,64 % au 19 fév. 1796")
           ),
           h.div.class("kpi").children(
-            h.span.class("kpi-label").children("Épilogue (30 sept. 1797 – 1799)"),
+            h.span.class("kpi-label").children("Désert de crédit (1797–1799)"),
             h.span.class("kpi-val").children("Rente 5 % à 7 F"),
-            h.span.class("kpi-sub").children("Deux-Tiers + déflation métallique : matrice directe de 1800")
+            h.span.class("kpi-sub").children("Après les Deux-Tiers : plus personne ne prête à la France")
           )
         )
       ),
 
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("1. John Law (1716–1720) — Pourquoi la première banque a réussi, puis explosé"),
-          h.h2.children("De la Banque générale prudente (39,5 M L) au piège du prix plancher à 9 000 L"),
+          h.div.class("kicker").children("1. John Law (1716–1720) — Le miracle de deux ans, puis l'avalanche"),
+          h.h2.children("Comment un billet plus fiable que les pièces du roi finit en émeute rue Vivienne"),
           h.p.class("section-sub").children(
-            "Correction sur pièces (Yale ICF / Velde / Murphy) : l'action de la Compagnie des Indes a culminé à 10 025–10 100 L (déc. 1719–janv. 1720), pas 18 000 L. Le vrai déclencheur de l'explosion des billets est l'arrêt du 5 mars 1720 garantissant un rachat illimité de l'action à 9 000 L en billets neufs (+792 M L en un seul mois d'avril), suivi de l'arrêt suicidaire du 21 mai (-50 %) et des 16 étouffés de la rue Vivienne (17 juillet)."
+            "Le trait rouge (les billets) reste sage pendant trente mois (39,5 M L), puis jaillit à la verticale au printemps 1720 : c'est l'instant où Law promet d'échanger n'importe quelle action contre 9 000 livres de papier neuf. Au même moment, les initiés remplissent leurs coffres d'espèces et le change sur Londres s'effondre de 48 à 6 pence."
           )
         ),
         LawChartSvg(h),
-        SourceChipRow(h, ["PRE-001", "PRE-002", "PRE-003", "PRE-004"], openSource)
+        renderBraudelCards(h, BRAUDEL_LAW_CARDS, openSource)
       ),
 
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
           h.div.class("kicker").children("2. Caisse d'Escompte (1776–1793) & Assignats (1789–1799)"),
-          h.h2.children("D'un bon hypothécaire à 5 % à la première hyperinflation moderne (-99,64 %)"),
+          h.h2.children("Du bon sur les terres du clergé à la famine de 1795 et à la rente à 7 francs"),
           h.p.class("section-sub").children(
-            "Notez sur la courbe officielle du Département de la Seine le « rebond terroriste » du Maximum fin 1793 (30 l. → 51,50 l.) puis la chute verticale dès l'abolition du Maximum le 24 décembre 1794 — jusqu'au bris des planches place Vendôme le 19 février 1796, suivi des mandats territoriaux (~1 %) et de la banqueroute des Deux-Tiers (30 sept. 1797)."
+            "Sur la courbe dorée du Département de la Seine, on lit toute la vie matérielle de la Révolution : la défiance lente de 1791, la guerre de 1792, le sursaut forcé sous la guillotine fin 1793 (30 l. → 51,50 l.), puis la chute libre dès la fin du Maximum en décembre 1794 — jusqu'au grand feu de la place Vendôme le 19 février 1796."
           )
         ),
         AssignatsChartSvg(h),
-        SourceChipRow(h, ["PRE-005", "PRE-006", "PRE-007", "PRE-008"], openSource)
+        renderBraudelCards(h, BRAUDEL_ASSIGNAT_CARDS, openSource)
       ),
 
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("3. Mécanisme comparé des trois naufrages (1716–1797)"),
-          h.h2.children("Trois expériences distinctes, une seule cause structurelle — et sa trace dans les statuts de 1800")
+          h.div.class("kicker").children("3. Trois temps longs, une même leçon matérielle"),
+          h.h2.children("Ce que ces trois naufrages ont gravé dans le marbre des statuts de 1800")
         ),
         h.div.class("rivalry-grid").children(
           ...THREE_FAILURES.map((row) =>
