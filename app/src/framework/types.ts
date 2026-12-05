@@ -16,6 +16,7 @@ export const LayerKind = Schema.Literals([
 export type LayerKind = typeof LayerKind.Type
 
 export const VerificationStatus = Schema.Literals([
+  "cite",
   "a_localiser",
   "localise",
   "lu",
@@ -254,6 +255,7 @@ export const LAYER_LABELS: Readonly<Record<LayerKind, string>> = {
 }
 
 export const STATUS_LABELS: Readonly<Record<VerificationStatus, string>> = {
+  cite: "Cité",
   a_localiser: "À localiser",
   localise: "Localisé",
   lu: "Lu sur pièce",

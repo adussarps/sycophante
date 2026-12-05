@@ -1,0 +1,14 @@
+# Index des analyses — Dossier 02 (`1945–2025`)
+
+Dossier : `enquetes/02-banque-de-france-1945-2025/` (Cycle : Monnaie et État)  
+Nombre d'analyses : **7**
+
+| Fichier | Titre | Périmètre | Rôle dans l'enquête |
+| --- | --- | --- | --- |
+| [`01-circuit-du-tresor-1945-1973.md`](01-circuit-du-tresor-1945-1973.md) | Analyse 01 — La nationalisation et le « Circuit du Trésor » (1945–1973) | 1945–1973 | Analyse la loi du 2 décembre 1945, le fonctionnement des planchers de bons du Trésor (1948–1967), le crédit sélectif (CNC) et les dévaluations du franc |
+| [`02-mythe-1973-et-bascule-beregovoy-1973-1993.md`](02-mythe-1973-et-bascule-beregovoy-1973-1993.md) | Analyse 02 — Le mythe de la « loi de 1973 » et la vraie bascule Bérégovoy (1973–1993) | 1973–1993 | Confronte les articles 19 et 25 de la loi n° 73-7 et la convention du 17 septembre 1973 au récit populaire, puis documente la mise en marché de la dette (1984–1987) |
+| [`03-maastricht-censure-1993-et-eurosysteme-1992-2025.md`](03-maastricht-censure-1993-et-eurosysteme-1992-2025.md) | Analyse 03 — Maastricht, la censure du 3 août 1993 et le paradoxe de l'Eurosystème (1992–2025) | 1992–2025 | Établit la rupture juridique (Maastricht, décision DC 93-324, lois de 1993, art. 123 TFUE), le retour du bilan central (QE/PEPP) et le choc comptable BdF 2023–2025 |
+| [`04a-coulisses-americaines-1947-1971-marshall-or-de-gaulle-nixon.md`](04a-coulisses-americaines-1947-1971-marshall-or-de-gaulle-nixon.md) | Analyse 04a — Les coulisses américaines (1947–1971) : Plan Marshall, « guerre de l'or » et fermeture de Camp David | 1947–1971 | Exploite 30 pièces américaines déclassifiées (`MOD-027` : FRUS, CIA CREST, FOMC) sur la conditionnalité Marshall, les conversions d'or 1965–1966, Mai 1968 et août 1971 |
+| [`04b-hommes-et-coulisses-1945-2025.md`](04b-hommes-et-coulisses-1945-2025.md) | Analyse 04b — Les hommes et les coulisses du basculement (1945–2025) | 1945–2025 | Documente l'autonomie de friction des gouverneurs (Baumgartner 1952, Wormser 1974), la continuité des hauts fonctionnaires du Trésor et l'apurement des avances en 1993 |
+| [`05a-coulisses-etrangeres-1979-1992-volcker-1983-maastricht.md`](05a-coulisses-etrangeres-1979-1992-volcker-1983-maastricht.md) | Analyse 05a — Les coulisses étrangères du basculement (1979–1992) : choc Volcker, crise de mars 1983 et « grand troc » de Maastricht | 1979–1992 | Exploite 17 pièces étrangères déclassifiées (`MOD-028` : FOMC, CIA CREST, FRUS, NSArchive, Bundesbank) sur les contraintes externes de 1979–1992 |
+| [`05b-veto-supranational-et-contre-champ-boe-fed.md`](05b-veto-supranational-et-contre-champ-boe-fed.md) | Analyse 05b — Le veto monétaire supranational (2011–2015) et le contre-champ BoE / Fed (2020–2025) | 2011–2025 | Documente les interventions de la BCE en crise (lettres d'août 2011, gel ELA Grèce juin 2015) et compare le régime euro aux pratiques comptables et financières de la BoE et de la Fed |

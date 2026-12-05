@@ -24,24 +24,27 @@ Le dépôt sépare strictement **la vérité brute**, **les enquêtes rédigées
 ```text
 sycophante/
 ├── archives/         # Source unique de vérité & miroir local (anti link-rot)
-│   ├── pieces/       # 1 fichier Markdown + YAML par pièce (BF-001.md … MOD-028.md)
-│   ├── series/       # Séries chiffrées brutes en .csv (1800-2026)
+│   ├── pieces/       # 1 fichier Markdown + YAML par pièce (75 fiches : PRE-001 … MOD-028)
+│   ├── series/       # Séries chiffrées brutes en .csv (1716-2026)
 │   ├── facsimiles/   # Planches originales scannées et gravures libres
 │   ├── pdf/          # Miroir local de petits PDF officiels (< 5 Mo)
-│   └── manifest.json # Empreintes sha256 & inventaire généré au build
-├── enquetes/         # Récits, questions falsifiables, bordereaux et analyses
+│   └── manifest.json # Empreintes sha256, inventaire & compteurs générés au build
+├── enquetes/         # Récits, questions falsifiables, bordereaux CSV et analyses (29 analyses)
+│   ├── 00-law-caisse-escompte-assignats-1716-1797/
 │   ├── 01-banque-de-france-1796-1945/
 │   └── 02-banque-de-france-1945-2025/
-├── scripts/          # build-corpus.ts : contrôle d'intégrité des sourceIds & sync miroirs
+├── scripts/          # build-corpus.ts : contrôle d'intégrité bordereaux/analyses/sourceIds & sync miroirs
 └── app/              # Code pur (@effect/ui + Vite + SVG natifs)
 ```
 
-À chaque `bun run typecheck`, `bun run dev` ou `bun run build` dans `app/`, `scripts/build-corpus.ts` vérifie qu'**aucune référence citée dans le code n'est absente de `archives/pieces/`**, calcule les empreintes `sha256` et expose les miroirs locaux (`.md`, `.csv`, fac-similés et `.pdf`) directement dans le Tiroir de sources du site.
+À chaque `bun run typecheck`, `bun run dev` ou `bun run build` dans `app/`, `scripts/build-corpus.ts` vérifie la présence d'un `bordereau.csv` par dossier, l'absence de collision de préfixes d'analyses, la présence de chaque pièce et `sourceId` dans `archives/pieces/` et dans un bordereau avec un champ `ecart` renseigné, calcule les empreintes `sha256` et génère les compteurs unifiés par dossier et par palier.
 
-## Enquêtes
+## Enquêtes — Cycle « Monnaie et État »
 
-| Dossier | Question | Périodes | État |
-| --- | --- | --- | --- |
-| [`enquetes/00-law-caisse-escompte-assignats-1716-1797/`](enquetes/00-law-caisse-escompte-assignats-1716-1797/) | Pourquoi Law, la Caisse d'Escompte et les Assignats ont-ils tous failli avant 1800 ? | 1716–1797 | Clôturé au stade numérique (2 analyses, 8 pièces, 2 CSV, 2 SVG) |
-| [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | Clôturé au stade numérique (19 analyses, 7 fac-similés, 16 SVG, archives étrangères) |
-| [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | Instruit sur pièces (7 analyses, 47 pièces étrangères déclassifiées FRUS/CIA/FOMC/Bundesbank, contre-champ BoE/Fed) |
+Trois dossiers autonomes rassemblant **29 analyses**, **81 entrées de bordereau** et **75 fiches d'archives** (`archives/pieces/`) :
+
+| Dossier | Question | Période | Analyses & pièces | État |
+| --- | --- | --- | --- | --- |
+| [`enquetes/00-law-caisse-escompte-assignats-1716-1797/`](enquetes/00-law-caisse-escompte-assignats-1716-1797/) | Pourquoi Law, la Caisse d'Escompte et les Assignats ont-ils tous failli avant 1800 ? | 1716–1797 | 4 analyses (dont contre-champ BoE `1797–1815`), 9 entrées au bordereau (`PRE-001`–`PRE-009`), 3 séries CSV | Instruit — verdict provisoire |
+| [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | 18 analyses, 44 entrées au bordereau (38 fiches `.md` + 6 cotes `localise`), 7 fac-similés | Instruit — verdict provisoire |
+| [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | 7 analyses (`01`–`03`, `04a`, `04b`, `05a`, `05b`), 28 entrées au bordereau (`MOD-001`–`MOD-028`), contre-champ BoE/Fed | Instruit — verdict provisoire |

@@ -1,6 +1,6 @@
-# Analyse 05 — Le veto monétaire supranational (2011–2015) et le contre-champ BoE / Fed (2020–2025)
+# Analyse 05b — Le veto monétaire supranational (2011–2015) et le contre-champ BoE / Fed (2020–2025)
 
-En miroir du contre-champ Banque d'Angleterre (`1797–1821`) du Dossier 01, comparer la pratique de l'Eurosystème en crise avec celle de la **Bank of England** et de la **Federal Reserve** permet de mesurer avec précision ce qui relève d'une banque centrale moderne en général et ce qui relève en propre de l'architecture unique de la zone euro.
+En miroir du contre-champ Banque d'Angleterre (`1797–1821`, Dossier 00, analyse 04), comparer la pratique de l'Eurosystème en crise avec celle de la **Bank of England** et de la **Federal Reserve** permet de mesurer avec précision ce qui relève d'une banque centrale moderne en général et ce qui relève en propre de l'architecture unique de la zone euro.
 
 ## 1. Le vrai visage du pouvoir de la BCE : août 2011 (lettres secrètes) et juin 2015 (Grèce)
 

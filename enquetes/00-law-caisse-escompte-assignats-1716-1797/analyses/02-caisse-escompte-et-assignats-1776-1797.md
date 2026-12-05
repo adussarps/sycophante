@@ -1,6 +1,6 @@
 # Analyse 02 — La Caisse d'Escompte (1776–1793), les Assignats (1789–1797) et l'accouchement de la Banque de France (1800)
 
-**Dossier :** `00-law-caisse-escompte-assignats-1716-1797` (Prologue)  
+**Dossier :** `00-law-caisse-escompte-assignats-1716-1797` (Cycle : Monnaie et État)  
 **Question directrice :** Pourquoi la **Caisse d'Escompte** (1776–1793) puis les **Assignats** (1789–1797) ont-ils failli à leur tour après le Système de Law — et comment cette double faillite, suivie du fiasco des mandats territoriaux (1796–1797), de la banqueroute des Deux-Tiers (1797) et de la déflation métallique (1797–1799), accouche-t-elle directement de la **Banque de France** en février 1800 ?
 
 > **Règle de traçabilité documentaire appliquée à cette analyse (zéro chiffre ni date de mémoire) :**

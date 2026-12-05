@@ -1,10 +1,11 @@
-# Filon 3 — Contre-champ : la Banque d'Angleterre contre la Banque de France (1797–1815)
+# Analyse 04 — Contre-champ : la Banque d'Angleterre contre la Banque de France (1797–1815)
 
+**Dossier :** `enquetes/00-law-caisse-escompte-assignats-1716-1797` (Cycle : Monnaie et État — transférée depuis l'ancienne analyse 12 du Dossier 01)  
 Date : 2 décembre 2026.  
 Objet : confronter, pièces comptables et textes fondateurs en main, les deux banques centrales ennemies en guerre totale de **1797 à 1815** — la **Banque d'Angleterre** sous le régime du *Bank Restriction Act* (inconvertibilité de 1797 à 1821) et la **Banque de France** sous le régime du **Franc germinal** et de la convertibilité métallique (1800–1815) — afin de réévaluer le verdict de l'enquête sur le pouvoir réel de la Banque de France.
 
 > **Convention épistémique stricte** : aucun chiffre de mémoire. Chaque montant, taux, cours ou date porte son statut exact dans cette session :
-> - **`primaire_lu`** : lu directement sur une pièce primaire ou comptable officielle (grands livres archivés de la Banque d'Angleterre publiés par la BoE, *Bullion Report* du 8 juin 1810, traités et pamphlets originaux de Thornton 1802 et Ricardo 1809–1811, textes statutaires britanniques et français, *Note du Havre* du 29 mai 1810, ou PV manuscrits et comptes rendus BdF déjà lus dans `analyses/01`, `02`, `08`).
+> - **`primaire_lu`** : lu directement sur une pièce primaire ou comptable officielle (grands livres archivés de la Banque d'Angleterre publiés par la BoE, *Bullion Report* du 8 juin 1810, traités et pamphlets originaux de Thornton 1802 et Ricardo 1809–1811, textes statutaires britanniques et français, *Note du Havre* du 29 mai 1810, ou PV manuscrits et comptes rendus BdF déjà lus dans `analyses/01`, `02`, `08` du Dossier 01).
 > - **`secondaire_a_verifier`** : issu d'une compilation rétrospective institutionnelle (*A Millennium of Macroeconomic Data for the UK* v3.1 de la BoE, Courtois 1881) ou d'un travail académique lu dans cette session (Cannan 1919, Bordo & White 1990/1991, Sargent & Velde 1995, O'Brien & Palma 2016/2020, Antipa & Chamley 2019, Branda 2008/2016, Oosterlinck et al. 2013, Sherwig 1969).
 
 ---

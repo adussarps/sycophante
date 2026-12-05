@@ -7,7 +7,7 @@ import { LayerBadge, StatusBadge } from "./SourceChips.ts"
 const LayerFilter = Schema.Literals(["all", "trace", "interpretation", "memoire"])
 type LayerFilter = typeof LayerFilter.Type
 
-const StatusFilter = Schema.Literals(["all", "confronte", "lu", "localise"])
+const StatusFilter = Schema.Literals(["all", "confronte", "lu", "localise", "cite"])
 type StatusFilter = typeof StatusFilter.Type
 
 export const ModernSourcesMessage = UiSchema.TaggedEnum({
@@ -91,7 +91,8 @@ export const ModernSourcesView = ModernSourcesDef.make({
                 ["all", "Tous"],
                 ["confronte", "Confronté"],
                 ["lu", "Lu sur pièce"],
-                ["localise", "Localisé"]
+                ["localise", "Localisé"],
+                ["cite", "Cité"]
               ] as const
             ).map(([id, label]) =>
               h.button

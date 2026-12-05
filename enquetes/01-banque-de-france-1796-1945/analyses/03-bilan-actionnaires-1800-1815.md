@@ -64,7 +64,7 @@ Le bilan dément **à la fois** la légende d'une spoliation par l'Empereur et l
 
 **Le monopole de 1803-1806 n'est ni une spoliation des actionnaires ni un chèque en blanc.** C'est un **pacte dissymétrique en deux étages** :
 - **Pour l'actionnaire rentier** (dont Napoléon et sa famille deviennent les plus gros bénéficiaires individuels) : rendement moyen de ~8 %/an sur 1800-1815, plancher garanti à 6 % même en 1814, actif quasi-immobilier éligible aux majorats nobles — au prix d'une dilution imposée en 1806.
-- **Pour l'État impérial** : prise de contrôle exécutive (1806) et accès massif à la liquidité en période de crise (722 M cumulés 1800-1806, puis 1 047 M cumulés 1811-1814).
+- **Pour l'État impérial** : prise de contrôle exécutive (1806) et accès massif à la liquidité en période de crise (721,8 M cumulés sur 1800-1805 [An VIII–An XIII], soit 952,0 M avec An XIV–1806, puis 1 046,8 M cumulés sur 1811-1814).
 - **Pour les régents banquiers** : perte de la direction souveraine en 1806, mais conservation de la rente de position au Comité d'escompte et de la place centrale dans le crédit parisien.
 
 *Ce qui reste à vérifier sur pièce primaire :* relever les cours annuels exacts 1800-1815 dans le *Tableau du cours des effets publics… jusqu'au 1er avril 1814* (Gallica `bd6t5741668m`), et vérifier dans les registres d'émargements de la Banque (SPAHI) la part exacte du capital détenue par les régents entre 1800 et 1815.

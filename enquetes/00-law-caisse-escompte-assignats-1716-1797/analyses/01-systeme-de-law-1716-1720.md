@@ -1,6 +1,6 @@
 # Analyse 01 — Le Système de Law (1716–1720) : pourquoi la première banque d'émission de France a réussi deux ans avant de s'effondrer
 
-**Dossier :** `enquetes/00-law-caisse-escompte-assignats-1716-1797` (Prologue — Les trois traumatismes fondateurs avant 1800)  
+**Dossier :** `enquetes/00-law-caisse-escompte-assignats-1716-1797` (Cycle : Monnaie et État)  
 **Question directrice :** *Pourquoi la toute première banque d'émission de France (John Law, 1716–1720) a-t-elle réussi pendant deux ans — puis s'est-elle effondrée en banqueroute ?*
 
 > **Convention épistémique stricte** : aucun chiffre, date ni cote de mémoire. Chaque affirmation quantifiée ou documentaire porte son statut exact dans cette session :

@@ -1,6 +1,6 @@
 # Analyse 03 — Biens nationaux, « rabais révolutionnaire » et qui gagne / qui perd dans les crises monétaires françaises (1720–1928)
 
-**Dossier :** `00-law-caisse-escompte-assignats-1716-1797` (Prologue — Volet social & patrimonial)  
+**Dossier :** `00-law-caisse-escompte-assignats-1716-1797` (Cycle : Monnaie et État — Volet social & patrimonial)  
 **Question directrice :** Comment la chute de l'assignat (`1790–1796`), des mandats territoriaux (`1796–1797`) puis des bons des Deux-Tiers (`1797–1799`) a-t-elle concrètement transformé la vente des **Biens nationaux** en gigantesque transfert de terres, d'abbayes, d'usines et d'hôtels particuliers — et comment ce mécanisme matériel se compare-t-il, au ras du pain, du loyer et du lopin de terre, aux autres grandes crises monétaires françaises (`1720`, `1805`, `1871`, `1914–1928`) ?
 
 > **Règle absolue de traçabilité archivistique appliquée à cette analyse (zéro chiffre, prix, date ou surface de mémoire) :**
