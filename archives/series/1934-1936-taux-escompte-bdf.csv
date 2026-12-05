@@ -1,0 +1,27 @@
+date,rate_pct,event,grade,source_ids
+1934-01-01,2.5,Debut de serie Bloc-or,primaire_lu,P2-005
+1934-02-08,3.0,Relevement de fevrier 1934,primaire_lu,P2-005
+1934-05-31,2.5,Detente Doumergue,primaire_lu,P2-005
+1935-05-23,3.0,Debut de la crise de change de mai 1935,primaire_lu,P2-005
+1935-05-25,4.0,Relevement d'urgence (+1 pt en 48 h),primaire_lu,P2-005
+1935-05-28,6.0,Pic a 6 pct (chute du cabinet Flandin le 31 mai),primaire_lu,P2-005;P2-002
+1935-06-20,5.0,Detente apres formation du cabinet Laval,primaire_lu,P2-005
+1935-07-04,4.0,Baisse a 4 pct,primaire_lu,P2-005
+1935-07-18,3.5,Baisse a 3.5 pct,primaire_lu,P2-005
+1935-08-08,3.0,Retour a 3 pct,primaire_lu,P2-005
+1935-11-14,4.0,Nouvelle tension de novembre 1935,primaire_lu,P2-005
+1935-11-21,5.0,Relevement a 5 pct,primaire_lu,P2-005
+1935-11-25,6.0,Second pic a 6 pct (sorties d'or),primaire_lu,P2-005
+1935-12-31,5.0,Cloture 1935 a 5 pct,primaire_lu,P2-005
+1936-01-09,4.0,Detente de janvier 1936,primaire_lu,P2-005
+1936-02-06,3.5,Baisse a 3.5 pct,primaire_lu,P2-005
+1936-03-28,5.0,Tension pre-electorale et remilitarisation rhenane,primaire_lu,P2-005
+1936-05-06,6.0,Pic post-elections Front populaire (6 pct),primaire_lu,P2-005;P2-002
+1936-06-23,5.0,Detente apres convention du 18 juin 1936,primaire_lu,P2-005;P2-002
+1936-06-25,4.0,Baisse rapide a 4 pct,primaire_lu,P2-005
+1936-07-09,3.0,Baisse a 3 pct avant la loi du 24 juillet 1936,primaire_lu,P2-005;P2-003
+1936-09-24,5.0,Dernier sursaut avant sortie du Bloc-or,primaire_lu,P2-005
+1936-10-02,3.0,Detente au lendemain de la devaluation (1er oct.),primaire_lu,P2-005
+1936-10-08,2.5,Baisse a 2.5 pct,primaire_lu,P2-005
+1936-10-15,2.0,Plancher a 2 pct apres ajustement du franc Auriol,primaire_lu,P2-005
+1936-12-31,2.0,Fin 1936 a 2 pct,primaire_lu,P2-005

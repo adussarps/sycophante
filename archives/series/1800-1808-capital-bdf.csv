@@ -1,0 +1,10 @@
+year,exercise,cap_shares,paid_shares_s1,paid_shares_s2,public_shares,grade,note,source_ids
+1800,An VIII,30000,7590,7590,5000,primaire_lu,2e sem. An VIII : 7 590 actions remunerees dont 5 000 Caisse d'amortissement,BF-001;BF-030
+1801,An IX,30000,15000,15000,5000,primaire_lu,Souscription progressive en An IX (15 000 actions remunerees),BF-001;BF-030
+1802,An X,30000,30000,30000,500,primaire_lu,Moniteur vend. an XI : 30 000 actions liberees ; Caisse d'amortissement ramenee de 5 000 a 500 actions,BF-030
+1803,An XI,45000,30000,30000,0,primaire_lu,Loi 14 avr. 1803 portant le plafond a 45 000 actions ; 30 000 actions remunerees,BF-002;BF-030
+1804,An XII,45000,34734,34944,0,primaire_lu,Comptes rendus An XII : 34 734 actions au 1er sem. puis 34 944 au 2e sem.,BF-002;BF-030
+1805,An XIII,45000,44841,44841,0,mixte,"Capital verse en nov. 1805 (44 841 161 F, Goldsmith) ; AG oct. 1805 non trouvee hors Gallica",BF-030;BF-020
+1806,An XIV-06,90000,45000,45000,0,secondaire_a_verifier,Loi 22 avr. 1806 (plafond 90 000) ; exercice 1806 non controle sur compte rendu primaire,BF-003;BF-020
+1807,1807,90000,45000,45000,0,primaire_lu,CR 1807 : aucune des 45 000 nouvelles actions n'est encore remuneree au dividende,BF-019;BF-030
+1808,1808,90000,62480,73449,0,primaire_lu,CR 1808 : placement progressif (62 480 actions au 1er sem. puis 73 449 au 2e sem.),BF-019;BF-030

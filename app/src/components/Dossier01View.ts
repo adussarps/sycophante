@@ -32,18 +32,17 @@ import { LACROIX_RIZ_NOTES } from "../data/lacroixRizNotes.ts"
 import { buildWorkfileUrl } from "../framework/dossierTemplate.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
 import {
-  Crisis1805ChartSvg,
-  DiscountRateStep1934_1936ChartSvg,
-  DividendAndRedevanceChartSvg,
-  LrAuditDonutSvg,
-  Monopoly1848_1865ChartSvg,
-  NotesVsCeiling1924_1926ChartSvg,
-  SharesIssuedVsPaidChartSvg,
-  TutelleTwoPanelChartSvg
+  renderD1AuditBarsFigure,
+  renderD1Section1Figure,
+  renderD1Section3Figure,
+  renderD1Section4Figure,
+  renderD1Section5Figure,
+  renderD1Section6Figure,
+  renderD1Section7Figure,
+  renderD1Section8Figure
 } from "./Dossier01Charts.ts"
 import {
   renderAnnexHeader,
-  renderChartFigure,
   renderDossierEntry,
   renderDossierShell,
   renderGapLine,
@@ -83,7 +82,8 @@ export const Dossier01Message = UiSchema.TaggedEnum({
   SelectedLrStatus: { status: Schema.String },
   SelectedLrCategory: { category: Schema.String },
   ChangedLrQuery: { query: Schema.String },
-  SelectedArchiveRegion: { region: Schema.String }
+  SelectedArchiveRegion: { region: Schema.String },
+  InspectedChartPoint: { key: Schema.String }
 })
 
 export const Dossier01Events = UiSchema.TaggedEnum({
@@ -103,7 +103,8 @@ const Dossier01Def = Html.component({
     lrStatus: Schema.String,
     lrCategory: Schema.String,
     lrQuery: Schema.String,
-    archiveRegion: Schema.String
+    archiveRegion: Schema.String,
+    inspectedKey: Schema.String
   }),
   message: Dossier01Message,
   events: Dossier01Events
@@ -149,7 +150,8 @@ export const Dossier01View = Dossier01Def.make({
     lrStatus: "all",
     lrCategory: "all",
     lrQuery: "",
-    archiveRegion: "all"
+    archiveRegion: "all",
+    inspectedKey: ""
   }),
   update: {
     ClickedNavigate: ($, { page }) =>
@@ -163,7 +165,8 @@ export const Dossier01View = Dossier01Def.make({
     SelectedLrStatus: ($, { status }) => $.evolve({ lrStatus: status }),
     SelectedLrCategory: ($, { category }) => $.evolve({ lrCategory: category }),
     ChangedLrQuery: ($, { query }) => $.evolve({ lrQuery: query }),
-    SelectedArchiveRegion: ($, { region }) => $.evolve({ archiveRegion: region })
+    SelectedArchiveRegion: ($, { region }) => $.evolve({ archiveRegion: region }),
+    InspectedChartPoint: ($, { key }) => $.evolve({ inspectedKey: key })
   },
   view: (h, model) => {
     const page: Dossier01PageId = h.props.page
@@ -171,6 +174,11 @@ export const Dossier01View = Dossier01Def.make({
       Dossier01Message.ClickedOpenSource({ sourceId })
     const onNavigate = (nextPage: string) =>
       Dossier01Message.ClickedNavigate({ page: nextPage })
+    const chartInteraction = {
+      activeKey: model.inspectedKey,
+      onInspect: (key: string) => Dossier01Message.InspectedChartPoint({ key }),
+      onOpenSource
+    }
 
     const renderPageContent = (): View.Content<
       typeof Dossier01Message.Type,
@@ -186,19 +194,13 @@ export const Dossier01View = Dossier01Def.make({
             SECTION_1,
             onOpenSource,
             undefined,
-            renderChartFigure(
-              h,
-              {
-                title: "Actions libérées et rémunérées, 1800–1808",
-                subtitle:
-                  "Plafond statutaire comparé aux actions effectivement rémunérées au dividende (dont les 5 000 actions de la Caisse d'amortissement en 1800–1803).",
-                chart: SharesIssuedVsPaidChartSvg(h),
-                caption:
-                  "Les comptes rendus annuels corrigent la lecture qui suppose le capital nominal intégralement libéré dès l'origine : en An VIII, seules 7 590 actions sont rémunérées, dont 5 000 souscrites avec les cautionnements publics ; en 1807, aucune des 45 000 actions nouvelles votées en avril 1806 n'est encore placée.",
-                sourceIds: ["BF-001", "BF-002", "BF-019", "BF-030"]
-              },
-              onOpenSource
-            )
+            renderD1Section1Figure(h, {
+              title: "Actions libérées et rémunérées, 1800–1808",
+              caption:
+                "Les comptes rendus annuels corrigent la lecture qui suppose le capital nominal intégralement libéré dès l'origine : en An VIII, seules 7 590 actions sont rémunérées, dont 5 000 souscrites par la Caisse d'amortissement (réduites à 500 dès l'An X selon BF-030) ; en 1807, aucune des 45 000 actions nouvelles votées en avril 1806 n'est encore placée.",
+              sourceIds: ["BF-001", "BF-002", "BF-019", "BF-030"],
+              interaction: chartInteraction
+            })
           )
 
         case "d1_s2":
@@ -240,19 +242,13 @@ export const Dossier01View = Dossier01Def.make({
             SECTION_3,
             onOpenSource,
             undefined,
-            renderChartFigure(
-              h,
-              {
-                title: "Encaisse métallique et escomptes, 1803–1806",
-                subtitle:
-                  "Volumes annuels d'escomptes et d'avances au Trésor face à la fourchette d'encaisse métallique et au plafond annuel des billets (millions de francs).",
-                chart: Crisis1805ChartSvg(h),
-                caption:
-                  "L'encaisse métallique tombe à 1,2 million le 23 septembre 1805 alors que les avances au Trésor atteignent 274,3 millions sur l'exercice. La reprise des paiements à vue en janvier 1806 suit le reflux des contributions de guerre et la réorganisation du Trésor par Mollien.",
-                sourceIds: ["BF-017", "BF-018", "BF-020", "BF-021"]
-              },
-              onOpenSource
-            )
+            renderD1Section3Figure(h, {
+              title: "Encaisse métallique et escomptes, 1803–1806",
+              caption:
+                "L'encaisse métallique tombe à 1,2 million le 23 septembre 1805 alors que les avances au Trésor atteignent 274,3 millions sur l'exercice. La reprise des paiements à vue en janvier 1806 suit le reflux des contributions de guerre et la réorganisation du Trésor par Mollien (exercice An XIV–1806 de 15 mois).",
+              sourceIds: ["BF-017", "BF-018", "BF-020", "BF-021"],
+              interaction: chartInteraction
+            })
           )
 
         case "d1_s4":
@@ -271,22 +267,13 @@ export const Dossier01View = Dossier01Def.make({
                 PieceChip(h, "BF-004", onOpenSource)
               )
             ),
-            renderChartFigure(
-              h,
-              {
-                title: "Avances au Trésor et escomptes commerciaux, 1800–1814",
-                subtitle:
-                  "Présentation en deux panneaux à échelles distinctes afin de représenter sans troncature le basculement de 1811–1814 (317,2 % en 1814).",
-                chart: TutelleTwoPanelChartSvg(
-                  h,
-                  BANQUE_DE_FRANCE_INQUIRY.annualSeries
-                ),
-                caption:
-                  "Panneau 1 (1800–1810, axe ratio 0 à 80 %) : la tutelle de 1806 et la Caisse de service ramènent le ratio de 71,8 % (1806) à 6,3 % (1808). Panneau 2 (1811–1814, axe ratio 0 à 350 %) : les dernières campagnes font remonter les avances à 343,3 millions en 1813 et à 317,2 % des escomptes commerciaux en 1814.",
-                sourceIds: ["BF-003", "BF-019", "BF-020", "BF-030"]
-              },
-              onOpenSource
-            )
+            renderD1Section4Figure(h, {
+              title: "Avances au Trésor et escomptes commerciaux, 1800–1815",
+              caption:
+                "Panneau A (volumes en millions de francs, origine 0) et panneau B (ratio avances/escomptes scindé entre 1800–1810 à 0–80 % et 1811–1815 à 0–350 %) : la tutelle de 1806 ramène le ratio de 71,8 % à 6,3 % (1808), avant le basculement impérial de 1813–1814 (317,2 %).",
+              sourceIds: ["BF-003", "BF-019", "BF-020", "BF-030"],
+              interaction: chartInteraction
+            })
           )
 
         case "d1_s5":
@@ -295,19 +282,13 @@ export const Dossier01View = Dossier01Def.make({
             SECTION_5,
             onOpenSource,
             undefined,
-            renderChartFigure(
-              h,
-              {
-                title: "Capital social et émissions, 1848–1865",
-                subtitle:
-                  "Jalons primaires du capital social, des plafonds d'émission sous cours forcé (1848–1850) et des contreparties versées au Trésor en 1857 (millions de francs).",
-                chart: Monopoly1848_1865ChartSvg(h),
-                caption:
-                  "Le capital passe de 67,90 M à 91,25 M par absorption des neuf banques départementales (avril–mai 1848, plafond unifié de 452 M puis 525 M, circulation moyenne de 356 M en 1848), puis double à 182,50 M en juin 1857 contre 100 M de rentes 3 % et 60 M d'avance permanente.",
-                sourceIds: ["BF-031", "BF-020", "BF-005"]
-              },
-              onOpenSource
-            )
+            renderD1Section5Figure(h, {
+              title: "Capital social, succursales et contreparties au Trésor, 1848–1865",
+              caption:
+                "Le capital passe de 67,90 M à 91,25 M par absorption des neuf banques départementales (avril–mai 1848, plafond provisoire de 452 M puis 525 M sous cours forcé jusqu'en 1850), puis double à 182,50 M en juin 1857 contre 100 M de rentes 3 % immobilisées et 60 M d'avance permanente.",
+              sourceIds: ["BF-031", "BF-020", "BF-005"],
+              interaction: chartInteraction
+            })
           )
 
         case "d1_s6":
@@ -316,19 +297,13 @@ export const Dossier01View = Dossier01Def.make({
             SECTION_6,
             onOpenSource,
             undefined,
-            renderChartFigure(
-              h,
-              {
-                title: "Dividende par action et redevance à l'État, 1815–1913",
-                subtitle:
-                  "Série des dividendes bruts annuels en franc-or (panneau A) et montée de la redevance instituée en 1897 jusqu'aux prélèvements totaux de 1913 (panneau B).",
-                chart: DividendAndRedevanceChartSvg(h),
-                caption:
-                  "En franc-or constant, les dividendes bruts cumulés représentent 4 874,8 F par action sur 1815–1857 puis 18 219,84 F pour deux actions sur 1858–1913 (162,7 F par an et par action). La loi de 1897 instaure une redevance annuelle (50,13 M sur 1897–1907) ; en 1913 (*), impôts et redevance atteignent 18,13 M contre 36,50 M de dividendes nets.",
-                sourceIds: ["BF-031", "BF-005", "BF-029"]
-              },
-              onOpenSource
-            )
+            renderD1Section6Figure(h, {
+              title: "Dividende par action (1815–1913) et prélèvements de l'État (1897–1913)",
+              caption:
+                "Panneau A : série annuelle complète DFIH des 99 dividendes bruts en franc-or (pic 1873 à 360,81 F, rupture d'assiette au doublement du capital en 1857). Panneau B : redevance seule (1897–1910) séparée du total fiscal impôts + redevance (18,13 M contre 36,50 M de dividendes nets en 1913).",
+              sourceIds: ["BF-031", "BF-005", "BF-029"],
+              interaction: chartInteraction
+            })
           )
 
         case "d1_s7":
@@ -352,19 +327,13 @@ export const Dossier01View = Dossier01Def.make({
                 )
               )
             ),
-            renderChartFigure(
-              h,
-              {
-                title: "Billets en circulation et plafond légal, 1924–1926",
-                subtitle:
-                  "Évolution du plafond voté par le Parlement face aux billets en circulation (milliards de francs) ; période d'ajustement comptable de mars 1924 à avril 1925.",
-                chart: NotesVsCeiling1924_1926ChartSvg(h),
-                caption:
-                  "Maintenu à 41 milliards depuis décembre 1920, le plafond est dépassé en fait dès 1924. La publication du chiffre réel (43,0 milliards) le 9 avril 1925 précède de vingt-quatre heures la chute d'Édouard Herriot au Sénat ; le Parlement relève le plafond à 45 milliards dès le 15 avril, puis à 51 et 58,5 milliards avant fin 1925.",
-                sourceIds: ["P2-001", "P2-005", "P2-007"]
-              },
-              onOpenSource
-            )
+            renderD1Section7Figure(h, {
+              title: "De la guerre de 1914–1918 à la crise du plafond légal (1913–1926)",
+              caption:
+                "Maintenu à 41 milliards depuis décembre 1920 après la montée de guerre (5,7 → 41 Mds), le plafond est dépassé en fait dès 1924 (point évidé : chiffre ajusté de 40,6 Mds). La publication du bilan réel (43,0 Mds, écart +2,0 Mds) le 9 avril 1925 précède de vingt-quatre heures la chute d'Édouard Herriot.",
+              sourceIds: ["P2-001", "P2-005", "P2-007"],
+              interaction: chartInteraction
+            })
           )
 
         case "d1_s8":
@@ -373,19 +342,13 @@ export const Dossier01View = Dossier01Def.make({
             SECTION_8,
             onOpenSource,
             undefined,
-            renderChartFigure(
-              h,
-              {
-                title: "Taux d'escompte officiel au jour près, 1934–1936",
-                subtitle:
-                  "Courbe en escalier des vingt-quatre variations du taux officiel (Webstat Banque de France, février 1934 à octobre 1936).",
-                chart: DiscountRateStep1934_1936ChartSvg(h),
-                caption:
-                  "L'escalade de 2,5 % à 6 % en cinq jours (23–28 mai 1935) accompagne la chute du cabinet Flandin le 31 mai. Après le pic du 6 mai 1936 (6 %), le taux est ramené par paliers à 3 % dès le 9 juillet, avant de descendre à 2 % après la dévaluation du 1er octobre 1936.",
-                sourceIds: ["P2-005", "P2-002", "P2-003"]
-              },
-              onOpenSource
-            )
+            renderD1Section8Figure(h, {
+              title: "Taux d'escompte officiel (1934–1936) et encaisse-or (1932–1936)",
+              caption:
+                "L'escalade du taux officiel de 2,5 % à 6 % en cinq jours (23–28 mai 1935) puis le pic du 6 mai 1936 accompagnent l'hémorragie d'encaisse-or (83,02 Mds fin 1932 → 60,36 Mds fin 1936) jusqu'à la réforme du 24 juillet et la dévaluation du 1er octobre 1936.",
+              sourceIds: ["P2-005", "P2-002", "P2-003"],
+              interaction: chartInteraction
+            })
           )
 
         case "d1_a1": {
@@ -614,9 +577,10 @@ export const Dossier01View = Dossier01Def.make({
               h.p.class("annales-prose").children(
                 `L'examen des ${lrTotal} notes d'archives de l'étude de 2016 distingue deux mesures qui ne doivent pas être confondues : la complétude formelle des références atteint 71,0 % (49 notes sur ${lrTotal} comportent dépôt, carton ou registre et date), mais 39,1 % de l'ensemble (27 notes) reposent sur des rapports de police (AN F/7 et Préfecture de police) à faible valeur probante financière, contre 30,4 % de notes complètes d'archives de la Banque de France (21 notes) et 0 % d'archives du Trésor au CAEF.`
               ),
-              h.div.class("audit-chart-wrap").children(
-                LrAuditDonutSvg(h, BANQUE_DE_FRANCE_INQUIRY.lrAuditSlices)
-              ),
+              renderD1AuditBarsFigure(h, {
+                slices: BANQUE_DE_FRANCE_INQUIRY.lrAuditSlices,
+                interaction: chartInteraction
+              }),
               h.div.class("index-controls").children(
                 h.input
                   .class("search-input")

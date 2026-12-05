@@ -1,3 +1,4 @@
+import "./styles/charts.css"
 import "./styles.css"
 import "./styles/reader.css"
 import { BrowserHost } from "@effect/ui/html"

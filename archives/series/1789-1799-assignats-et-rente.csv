@@ -1,22 +1,22 @@
-date,cum_issued_bn,seine_value_100l,depreciation_pct,rente_5pct_f,phase,event,status
-1789-12,0.40,100.00,0.0,,Acte I - Bon 5 pct,Decret 19-21 dec. 1789 : 400 M de bons hypothecaires a 5 pct,primaire_lu
-1790-09,1.20,95.50,-4.5,,Acte II - Cours force,Decret 29 sept. 1790 : 0 pct et cours force (malgre Talleyrand et Dupont),primaire_lu
-1791-01,0.56,91.50,-8.5,,Acte II - Cours force,Debut de l'echelle officielle du Departement de la Seine,primaire_lu
-1791-06,1.80,85.00,-15.0,,Acte II - Cours force,Fuite a Varennes ; nouvelles emissions autorisees,primaire_lu
-1791-12,1.80,68.50,-31.5,,Acte II - Cours force,Fin de la Constituante ; depreciation acceleree,primaire_lu
-1792-06,2.00,58.50,-41.5,,Acte III - Guerre,Guerre declaree le 20 avr. 1792 (~82 pct des depenses sur la planche),primaire_lu
-1792-10,2.40,69.00,-31.0,,Acte III - Guerre,Rebond militaire apres Valmy (20 sept. 1792),primaire_lu
-1793-01,3.07,51.00,-49.0,,Acte III - Guerre,Execution de Louis XVI ; guerre europeenne generale,primaire_lu
-1793-08,4.12,32.00,-68.0,,Acte III - Guerre,Suppression de la Caisse d'Escompte par Cambon (24 aout 1793),primaire_lu
-1793-10,5.00,30.00,-70.0,,Acte III - Maximum,Creux pre-Maximum general (29 sept. 1793),primaire_lu
-1793-12,6.50,51.50,-48.5,,Acte III - Maximum,Pic du Maximum et de la Terreur (rebond coercitif a 51.50 l.),primaire_lu
-1794-07,8.00,34.00,-66.0,,Acte III - Maximum,9 Thermidor (27 juil. 1794) : maintien force autour de 34 l.,primaire_lu
-1794-12,10.00,23.75,-76.25,,Acte IV - Hyperinflation,Abolition du Maximum (24 dec. 1794) : rupture de la digue,primaire_lu
-1795-04,14.00,10.25,-89.75,,Acte IV - Hyperinflation,Germinal-Floreal an III : famine urbaine (impots = 6.4 pct des depenses),primaire_lu
-1795-06,18.00,5.50,-94.5,,Acte IV - Hyperinflation,Prairial an III : emeutes ecrasees,primaire_lu
-1795-12,30.00,0.46,-99.54,,Acte IV - Hyperinflation,Chute sous 0.50 l. pour 100 l. (frimaire/nivose an IV),primaire_lu
-1796-02,45.58,0.3625,-99.64,,Acte IV - Bris planches,19 fev. 1796 (30 pluv. IV) : bris des planches place Vendome (45.58 Mds),primaire_lu
-1797-01,45.58,0.00,-100.0,8.25,Post-assignats,1re cotation en metal de la rente 5 pct ; mandats demonetises le 4 fev.,primaire_lu
-1797-06,45.58,0.00,-100.0,36.75,Post-assignats,Pic pre-Fructidor avant la banqueroute des Deux-Tiers (30 sept. 1797),primaire_lu
-1798-01,45.58,0.00,-100.0,17.00,Deflation 1797-99,Ouverture du Tiers consolide 5 pct apres effacement des deux tiers,primaire_lu
-1799-09,45.58,0.00,-100.0,7.00,Deflation 1797-99,Plancher absolu a 7 F (deflation 2-3 pct/mois ; veille de Brumaire et BdF),primaire_lu
+date,cum_issued_bn,net_circ_bn,seine_value_100l,depreciation_pct,rente_5pct_f,phase,event,status
+1789-12,0.40,0.40,100.00,0.0,,Acte I - Bon 5 pct,Decret 19-21 dec. 1789 : 400 M de bons hypothecaires a 5 pct,primaire_lu
+1790-09,1.20,,95.50,-4.5,,Acte II - Cours force,Decret 29 sept. 1790 : plafond 1.2 Md a 0 pct et cours force,primaire_lu
+1791-01,1.20,0.56,91.50,-8.5,,Acte II - Cours force,Debut de l'echelle officielle de la Seine (0.56 Md en circulation nette),primaire_lu
+1791-06,1.80,,85.00,-15.0,,Acte II - Cours force,Fuite a Varennes ; nouvelles emissions autorisees (plafond 1.8 Md),primaire_lu
+1791-12,1.80,,68.50,-31.5,,Acte II - Cours force,Fin de la Constituante ; depreciation acceleree,primaire_lu
+1792-06,2.00,,58.50,-41.5,,Acte III - Guerre,Guerre declaree le 20 avr. 1792 (~82 pct des depenses sur la planche),primaire_lu
+1792-10,2.40,1.97,69.00,-31.0,,Acte III - Guerre,Rebond militaire apres Valmy (20 sept. 1792 ; 1.97 Md emis),primaire_lu
+1793-01,3.07,,51.00,-49.0,,Acte III - Guerre,Execution de Louis XVI ; guerre europeenne generale,primaire_lu
+1793-08,4.12,,32.00,-68.0,,Acte III - Guerre,Suppression de la Caisse d'Escompte par Cambon (24 aout 1793),primaire_lu
+1793-10,5.00,,30.00,-70.0,,Acte III - Maximum,Creux pre-Maximum general (29 sept. 1793),primaire_lu
+1793-12,6.50,,51.50,-48.5,,Acte III - Maximum,Pic du Maximum et de la Terreur (rebond coercitif a 51.50 l.),primaire_lu
+1794-07,8.00,5.50,34.00,-66.0,,Acte III - Maximum,9 Thermidor (27 juil. 1794) : maintien force autour de 34 l. (5.5 Mds nets),primaire_lu
+1794-12,10.00,,23.75,-76.25,,Acte IV - Hyperinflation,Abolition du Maximum (24 dec. 1794) : rupture de la digue,primaire_lu
+1795-04,14.00,,10.25,-89.75,,Acte IV - Hyperinflation,Germinal-Floreal an III : famine urbaine (impots = 6.4 pct des depenses),primaire_lu
+1795-06,18.00,,5.50,-94.5,,Acte IV - Hyperinflation,Prairial an III : emeutes ecrasees,primaire_lu
+1795-12,30.00,,0.46,-99.54,,Acte IV - Hyperinflation,Chute sous 0.50 l. pour 100 l. (frimaire/nivose an IV),primaire_lu
+1796-02,45.58,,0.3625,-99.64,,Acte IV - Bris planches,19 fev. 1796 (30 pluv. IV) : bris des planches place Vendome (45.58 Mds),primaire_lu
+1797-01,45.58,,0.00,-100.0,8.25,Post-assignats,1re cotation en metal de la rente 5 pct ; mandats demonetises le 4 fev.,primaire_lu
+1797-06,45.58,,0.00,-100.0,36.75,Post-assignats,Pic pre-Fructidor avant la banqueroute des Deux-Tiers (30 sept. 1797),primaire_lu
+1798-01,45.58,,0.00,-100.0,17.00,Deflation 1797-99,Ouverture du Tiers consolide 5 pct apres effacement des deux tiers,primaire_lu
+1799-09,45.58,,0.00,-100.0,7.00,Deflation 1797-99,Plancher absolu a 7 F (deflation 2-3 pct/mois ; veille de Brumaire et BdF),primaire_lu

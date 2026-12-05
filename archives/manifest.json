@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T21:54:16.034Z",
+  "generatedAt": "2026-12-05T22:26:37.331Z",
   "counts": {
     "dossiers": 3,
     "analyses": 29,
     "bordereauEntries": 81,
     "pieces": 81,
-    "series": 10,
+    "series": 19,
     "facsimiles": 10,
     "thumbs": 10,
     "pdfs": 27
@@ -77,7 +77,7 @@
     "analyses": 29,
     "bordereauEntries": 81,
     "piecesMd": 81,
-    "series": 10,
+    "series": 19,
     "facsimiles": 10,
     "pdfs": 27,
     "byStatus": {
@@ -102,9 +102,24 @@
       "sha256": "50a40e5637c4ac7a"
     },
     {
+      "file": "1776-1793-caisse-escompte.csv",
+      "bytes": 1641,
+      "sha256": "eb3589d239f6c468"
+    },
+    {
       "file": "1789-1799-assignats-et-rente.csv",
-      "bytes": 2598,
-      "sha256": "5da00227f515ca27"
+      "bytes": 2697,
+      "sha256": "7423e66321b3bff5"
+    },
+    {
+      "file": "1793-1821-boe.csv",
+      "bytes": 832,
+      "sha256": "84eec0e09ae56138"
+    },
+    {
+      "file": "1800-1808-capital-bdf.csv",
+      "bytes": 1359,
+      "sha256": "2d5cb6183392a6f5"
     },
     {
       "file": "1800-1815-bdf.csv",
@@ -117,6 +132,16 @@
       "sha256": "2882fe4d94d2c8e3"
     },
     {
+      "file": "1815-1913-dividendes-dfih.csv",
+      "bytes": 3747,
+      "sha256": "f1ab515e9d83ea16"
+    },
+    {
+      "file": "1897-1913-redevance-bdf.csv",
+      "bytes": 1486,
+      "sha256": "ee84a87c3afded0d"
+    },
+    {
       "file": "1913-1924-wwi.csv",
       "bytes": 496,
       "sha256": "e8bfcd5a991d2050"
@@ -127,14 +152,34 @@
       "sha256": "2bea620ef48f76d6"
     },
     {
+      "file": "1934-1936-taux-escompte-bdf.csv",
+      "bytes": 1758,
+      "sha256": "39f2e07feb1c816a"
+    },
+    {
+      "file": "1945-1983-devaluations-franc.csv",
+      "bytes": 966,
+      "sha256": "64f3388ca90485d2"
+    },
+    {
       "file": "1950-2026-dette-france.csv",
       "bytes": 3993,
       "sha256": "aa319551b478d15a"
     },
     {
+      "file": "1965-1969-or-france-us.csv",
+      "bytes": 512,
+      "sha256": "0e3521a495fcd2f5"
+    },
+    {
       "file": "2019-2025-resultats-bdf.csv",
       "bytes": 1499,
       "sha256": "3101899f55c07d7b"
+    },
+    {
+      "file": "2025-detenteurs-dette.csv",
+      "bytes": 1313,
+      "sha256": "a22f3eec8317a28f"
     },
     {
       "file": "actionnaires-1808.csv",
@@ -143,8 +188,8 @@
     },
     {
       "file": "biens-nationaux-1791-1798.csv",
-      "bytes": 4343,
-      "sha256": "081154c83e360aaf"
+      "bytes": 4345,
+      "sha256": "bf643374233ef2ec"
     }
   ],
   "pdfs": [

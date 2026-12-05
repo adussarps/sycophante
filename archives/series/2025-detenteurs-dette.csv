@@ -1,0 +1,6 @@
+id,label,pct,grade,rounding_note,note,source_ids
+non_residents,Investisseurs non-résidents,55.4,primaire_lu,"Total des 5 parts = 100,3 % du fait des arrondis publies par l'AFT (BM n° 425, T2 2025).","Banques centrales etrangeres, fonds souverains, gestionnaires d'actifs et banques hors France (55.1 pct au T3 2025 ; 80.8 pct sur BTF court terme).",MOD-014;MOD-015
+autres_fr,Autres résidents français (incl. Eurosystème),23.1,primaire_lu,"Total des 5 parts = 100,3 % du fait des arrondis publies par l'AFT (BM n° 425, T2 2025).","Inclut les OAT detenues par la Banque de France et l'Eurosysteme au titre du PSPP et du PEPP.",MOD-014;MOD-015
+banques_fr,Établissements de crédit français,10.3,primaire_lu,"Total des 5 parts = 100,3 % du fait des arrondis publies par l'AFT (BM n° 425, T2 2025).","Banques commerciales residentes (notamment SVT sur les adjudications).",MOD-014
+assurances_fr,Compagnies d'assurance françaises,9.8,primaire_lu,"Total des 5 parts = 100,3 % du fait des arrondis publies par l'AFT (BM n° 425, T2 2025).","Fonds en euros de l'assurance-vie (socle domestique de detention longue).",MOD-014
+opcvm_fr,OPCVM français,1.7,primaire_lu,"Total des 5 parts = 100,3 % du fait des arrondis publies par l'AFT (BM n° 425, T2 2025).","Fonds monetaires et obligataires residents.",MOD-014

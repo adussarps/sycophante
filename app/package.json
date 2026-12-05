@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "build:corpus": "bun ../scripts/build-corpus.ts",
+    "build:series": "bun ../scripts/build-series.ts",
     "check:editorial": "bun ../scripts/check-editorial.ts",
-    "predev": "bun ../scripts/build-corpus.ts",
+    "predev": "bun ../scripts/build-corpus.ts && bun ../scripts/build-series.ts",
     "dev": "vite",
-    "prebuild": "bun ../scripts/build-corpus.ts && bun ../scripts/check-editorial.ts",
+    "prebuild": "bun ../scripts/build-corpus.ts && bun ../scripts/build-series.ts && bun ../scripts/check-editorial.ts",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "bun ../scripts/build-corpus.ts && tsc --noEmit"
+    "typecheck": "bun ../scripts/build-corpus.ts && bun ../scripts/build-series.ts && tsc --noEmit"
   },
   "dependencies": {
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@6679263",
