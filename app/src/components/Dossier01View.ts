@@ -262,7 +262,7 @@ export const Dossier01View = Dossier01Def.make({
             onOpenSource,
             h.figure.class("doc-photo-fig").children(
               h.img.class("doc-photo-img").attrs({
-                src: "./images/hotel-toulouse-entree.jpg",
+                src: "./archives/facsimiles/hotel-toulouse-entree.webp",
                 alt: "Portail de l'hôtel de Toulouse, rue de La Vrillière à Paris, siège de la Banque de France acquis par décret du 6 mars 1808",
                 loading: "lazy"
               }),
