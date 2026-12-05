@@ -125,7 +125,7 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     secondaryUrl: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000313937",
     summary:
       "Transfère intégralement le capital de la Banque de France à l'État au 1er janvier 1946 (art. 1), met fin aux représentants des actionnaires au 31 décembre 1945, indemnise les porteurs en obligations nominatives amortissables (art. 2 : 4 obligations 3 % sur 20 ans), nationalise les 4 grandes banques de dépôts et crée le Conseil national du crédit.",
-    gap: "Souvent idéalisée en « nationalisation absolue mettant la monnaie au service gratuit du peuple » : en réalité, les anciens actionnaires sont indemnisés jusqu'en 1965 et la politique monétaire reste encadrée par le CNC et la contrainte extérieure.",
+    gap: "Souvent idéalisée en « nationalisation absolue mettant la monnaie au service gratuit du peuple » : les anciens actionnaires sont indemnisés jusqu'en 1965 et la politique monétaire reste encadrée par le CNC et la contrainte extérieure.",
     limits: "Texte fondateur de la propriété publique ; ne documente pas les tensions ultérieures entre gouverneurs (Baumgartner) et ministres des Finances.",
     excerpts: [
       {
@@ -404,7 +404,7 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     secondaryUrl: "https://www.insee.fr/fr/statistiques/8997691",
     summary:
       "Mesure homogène de la dette des administrations publiques : 21,4 % du PIB en 1978 (74,5 Md€), 21,1 % en 1980, 31,5 % en 1985, 36,5 % en 1990, 57,6 % en 1995, 59,5 % en 2000, 68,2 % en 2008, 97,9 % en 2019, 114,8 % en 2020, 112,6 % en 2024, 115,7 % fin 2025 (3 460,1 Md€) et 119,0 % au T2 2026 (3 595,5 Md€).",
-    gap: "Infirme l'idée d'une explosion mécanique dès janvier 1973 : en 1980, sept ans après la loi de 1973, la dette n'est encore qu'à 21,1 % du PIB. Les trois vraies marches d'escalier sont 1981–1996 (+39 pts), 2008–2014 (+28 pts) et 2020–2026 (+21 pts).",
+    gap: "Infirme l'idée d'une explosion mécanique dès janvier 1973 : en 1980, sept ans après la loi de 1973, la dette n'est encore qu'à 21,1 % du PIB. Les trois principales marches d'escalier sont 1981–1996 (+39 pts), 2008–2014 (+28 pts) et 2020–2026 (+21 pts).",
     limits: "Avant 1978, pas de série Maastricht homogène INSEE : les repères 1950–1975 proviennent de la reconstitution France Stratégie / Reinhart-Rogoff (marqués mixte).",
     excerpts: [
       {
@@ -500,7 +500,7 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     secondaryUrl: "https://www.banque-france.fr/fr/statistiques/monnaie/situation-mensuelle-monetaire-de-la-banque-de-france-2024-12",
     summary:
       "Sur les 57 années 1949–2006 (qui incluent tout le Circuit du Trésor), le bilan de la Banque de France ne représente en moyenne que 13,2 % du PIB. Il double à 27,6 % en 2007–2014, bondit à 68,2 % en juin 2020, culmine à 2 042,8 Md€ fin 2021 (situation mensuelle), puis redescend à 1 884 Md€ (2022), 1 597 Md€ (2023), 1 516 Md€ (2024) et 1 521 Md€ (2025).",
-    gap: "Renverse le cliché d'un Circuit du Trésor « inflationniste à bilan obèse » face à une BCE « frugale » : en proportion du PIB, le bilan central sous QE européen a été cinq fois plus massif que sous le Circuit du Trésor !",
+    gap: "Renverse le cliché d'un Circuit du Trésor « inflationniste à bilan obèse » face à une BCE « frugale » : en proportion du PIB, le bilan central sous QE européen a été cinq fois plus massif que sous le Circuit du Trésor.",
     limits: "La situation mensuelle monétaire (2 042,8 Md€ fin 2021 ; 1 889,4 Md€ fin 2022) présente un écart technique de ~2–5 Md€ (pièces et écritures d'arrêté) par rapport au bilan comptable annuel certifié.",
     excerpts: [
       {
@@ -870,7 +870,7 @@ export const MODERN_TIMELINE: ReadonlyArray<ModernTimelineNode> = [
     regime: "marche",
     regimeLabel: "Mythe & Marchéisation",
     title: "Tournant de la rigueur (21 mars)",
-    metric: "3e dévaluation (-8 % vs DM)",
+    metric: "3e dévaluation (-8 % contre DM)",
     summary:
       "Après 3 dévaluations en 18 mois (oct. 1981, juin 1982, mars 1983), Mitterrand choisit le maintien dans le SME et la « désinflation compétitive » (franc fort).",
     keyShift: "Abandon politique de la souveraineté monétaire autonome avant même Maastricht.",
@@ -884,7 +884,7 @@ export const MODERN_TIMELINE: ReadonlyArray<ModernTimelineNode> = [
     metric: "Fin encadrement crédit (1987)",
     summary:
       "Après la loi bancaire (1984), le Trésor crée les OAT (1985), le MATIF (1986), les SVT (1987), supprime l'encadrement du crédit (1987) et le contrôle des changes (1990).",
-    keyShift: "La vraie bascule vers l'ordre de la dette de marché, voulue par Bercy.",
+    keyShift: "Bascule vers l'ordre de la dette de marché, voulue par Bercy.",
     sourceIds: ["MOD-006", "MOD-018"]
   },
   {
@@ -928,7 +928,7 @@ export const MODERN_TIMELINE: ReadonlyArray<ModernTimelineNode> = [
     metric: "~830 Md€ rachetés · Bilan 2 043 Md€",
     summary:
       "L'Eurosystème rachète ~830 Md€ de titres publics français sur le marché secondaire ; la charge d'intérêts tombe à 1,3 % du PIB en 2020 malgré le choc Covid.",
-    keyShift: "Retour du bilan central sans souveraineté nationale ; bras de fer CJUE vs Karlsruhe (2020).",
+    keyShift: "Retour du bilan central sans souveraineté nationale ; conflit entre la CJUE et Karlsruhe (2020).",
     sourceIds: ["MOD-011", "MOD-015", "MOD-016"]
   },
   {
@@ -1189,7 +1189,7 @@ export const DEVALUATIONS_1945_1983: ReadonlyArray<DevaluationRow> = [
   {
     date: "1981–1983 (3 actes)",
     name: "Les 3 dévaluations Mitterrand (SME)",
-    rate: "-3 % · -5,75 % · -8 % vs DM",
+    rate: "-3 % · -5,75 % · -8 % contre DM",
     parityNote: "4 oct. 1981 · 12 juin 1982 · 21 mars 1983",
     context: "Impasse de la relance en solo ; le 21 mars 1983, choix du maintien dans le SME et du « tournant de la rigueur ».",
     sourceIds: ["MOD-012", "MOD-018"]
@@ -1200,7 +1200,7 @@ export const LAW_1973_COMPARISON: ReadonlyArray<Law1973ComparisonRow> = [
   {
     claim: "« L'article 25 de la loi du 3 janvier 1973 a interdit à l'État d'emprunter à la Banque de France. »",
     textQuote: "Art. 19 : « Les conditions dans lesquelles l'État peut obtenir de la Banque des avances et des prêts sont fixées par des conventions […] approuvées par le Parlement. »",
-    articleRef: "Loi n° 73-7, art. 19 vs art. 25",
+    articleRef: "Loi n° 73-7, art. 19 et art. 25",
     verdict: "refute",
     gap: "L'article 25 exclut seulement le Trésor comme « présentateur de ses propres effets à l'escompte » (règle déjà pratiquée depuis 1936). Les avances directes restent pleinement légales via l'article 19.",
     sourceIds: ["MOD-004"]
@@ -1374,7 +1374,7 @@ export const MODERN_SCHOOLS: ReadonlyArray<ModernSchoolTest> = [
     verdict: "confirme",
     verdictLabel: "Confirmé sur pièces",
     confirmedPart:
-      "Confirmé par la taille modeste du bilan BdF de 1949 à 2006 (13,2 % du PIB en moyenne vs 68 % en 2020), par le mécanisme des planchers (gel de liquidités), et par la démonstration textuelle de Blancheton sur la loi et la convention de 1973.",
+      "Confirmé par la taille modeste du bilan BdF de 1949 à 2006 (13,2 % du PIB en moyenne, contre 68 % en 2020), par le mécanisme des planchers (gel de liquidités), et par la démonstration textuelle de Blancheton sur la loi et la convention de 1973.",
     blindSpot:
       "En insistant sur les continuités techniques de long terme, cette approche peut sous-estimer la rupture politique vécue après 1993–1999 (disparition complète de l'arme de change et transfert à une instance supranationale).",
     sourceIds: ["MOD-002", "MOD-003", "MOD-005", "MOD-016", "MOD-018"]
@@ -1408,7 +1408,7 @@ export const MODERN_VERDICT_POINTS: ReadonlyArray<VerdictPoint> = [
   },
   {
     id: "mv2",
-    title: "2. La vraie bascule financière vient du Trésor lui-même (1967, puis 1984–1987)",
+    title: "2. La bascule financière vient du Trésor lui-même (1967, puis 1984–1987)",
     statement:
       "Le Circuit du Trésor reposait sur la répression financière (planchers 25 %, correspondants captifs) au prix de 6 dévaluations (1945–1969) puis 3 autres (1981–1983). C'est Bercy (Debré 1967, puis Bérégovoy 1984–1986) qui a démonté le circuit pour créer la dette de marché (OAT, MATIF, SVT).",
     detail:
@@ -1462,7 +1462,7 @@ export const MODERN_DOUBTS: ReadonlyArray<DoubtItem> = [
   },
   {
     id: "md4",
-    title: "Périmètre BCE (secteur public élargi) vs AFT (dette négociable de l'État)",
+    title: "Périmètre BCE (secteur public élargi) et AFT (dette négociable de l'État)",
     explanation:
       "Les séries CSV BCE (PSPP/PEPP) agrègent État, agences publiques et collectivités en valeur d'acquisition, tandis que l'AFT mesure la seule dette négociable de l'État en valeur de marché (où l'Eurosystème est inclus dans « Autres résidents français », 23,1 %).",
     nextStep: "Maintenir explicitement la distinction de périmètre à chaque citation chiffrée.",
@@ -1496,7 +1496,7 @@ export const MODERN_ACTORS: ReadonlyArray<ModernActorProfile> = [
     eraLabel: "Circuit du Trésor",
     trajectory: "Inspecteur des Finances, Résistance (financement), architecte du Circuit du Trésor rue de Rivoli puis à la CDC.",
     decisiveAct: "Codifie le financement captif de l'État (planchers de bons, correspondants du Trésor, CDC, CCP) pour assurer l'autonomie de la reconstruction vis-à-vis des banques privées.",
-    tension: "Qualifie avec ironie la remontrance publique de Baumgartner du 29 février 1952 de « dernier éclat d'un astre éclipsé » : sous le Circuit, le vrai centre de gravité monétaire est au Trésor, pas rue de La Vrillière.",
+    tension: "Qualifie avec ironie la remontrance publique de Baumgartner du 29 février 1952 de « dernier éclat d'un astre éclipsé » : sous le Circuit, le centre de gravité monétaire est au Trésor, pas rue de La Vrillière.",
     sourceIds: ["MOD-003", "MOD-019"]
   },
   {
@@ -1572,7 +1572,7 @@ export const MODERN_CRISES: ReadonlyArray<ModernCrisisEpisode> = [
     id: "cr_1952",
     date: "28–29 février 1952",
     title: "La remontrance publique de Baumgartner à Edgar Faure",
-    arena: "Banque nationalisée vs IVe République",
+    arena: "Banque nationalisée face à la IVe République",
     verdictTag: "Autonomie de friction",
     mechanism:
       "Caisse vide et inflation à 17 % : Edgar Faure demande 25 Md d'anciens francs d'avances le 28 février et tombe à l'Assemblée. Le 29, Baumgartner publie une lettre-remontrance solennelle appelant au redressement budgétaire.",
@@ -1584,7 +1584,7 @@ export const MODERN_CRISES: ReadonlyArray<ModernCrisisEpisode> = [
     id: "cr_1974",
     date: "25 mai – juin 1974",
     title: "Le limogeage d'Olivier Wormser par Giscard",
-    arena: "Exécutif vs Gouverneur (après la loi de 1973)",
+    arena: "Exécutif face au Gouverneur (après la loi de 1973)",
     verdictTag: "Tutelle exécutive intacte",
     mechanism:
       "Dix-sept mois après la loi du 3 janvier 1973, le gouverneur Wormser critique publiquement dans Le Figaro la ligne anti-inflation trop douce du nouveau pouvoir.",
@@ -1596,7 +1596,7 @@ export const MODERN_CRISES: ReadonlyArray<ModernCrisisEpisode> = [
     id: "cr_2011",
     date: "5–7 août 2011",
     title: "Les lettres secrètes de la BCE à Madrid et Rome",
-    arena: "Francfort vs gouvernements espagnol et italien",
+    arena: "Francfort face aux gouvernements espagnol et italien",
     verdictTag: "Conditionnalité politique",
     mechanism:
       "Trichet (avec Fernández Ordóñez et Draghi) écrit en « STRICTLY CONFIDENTIAL » à Zapatero et Berlusconi pour exiger des réformes précises du marché du travail et des salaires.",
@@ -1608,7 +1608,7 @@ export const MODERN_CRISES: ReadonlyArray<ModernCrisisEpisode> = [
     id: "cr_2015",
     date: "28 juin – 16 juillet 2015",
     title: "Le gel de l'ELA grecque par la BCE",
-    arena: "Conseil des gouverneurs BCE vs gouvernement Tsipras",
+    arena: "Conseil des gouverneurs BCE face au gouvernement Tsipras",
     verdictTag: "Veto monétaire supranational",
     mechanism:
       "Au lendemain de l'annonce du référendum grec, la BCE gèle le plafond d'Emergency Liquidity Assistance au niveau du 26 juin en invoquant les règles de collatéral souverain.",
@@ -1639,7 +1639,7 @@ export const CENTRAL_BANK_COMPARISON: ReadonlyArray<CentralBankCompareRow> = [
   },
   {
     dimension: "Rachats massifs de dette publique (QE)",
-    eurosystem: "~830 Md€ sur la France (pic 2022) sous contrôle judiciaire tendu (CJUE vs Karlsruhe mai 2020)",
+    eurosystem: "~830 Md€ sur la France (pic 2022) sous contrôle judiciaire tendu (CJUE et Karlsruhe, mai 2020)",
     boe: "Asset Purchase Facility (APF, £704,2 bn avril 2024) sous mandat explicite du Chancelier",
     fed: "Portefeuille massif de Treasuries & MBS (bilan Fed $6 884 bn fin 2025)",
     sourceIds: ["MOD-011", "MOD-015", "MOD-025", "MOD-026"]

@@ -24,7 +24,7 @@ const DOSSIERS_BY_CODE: Readonly<
     cycle: "Monnaie et État"
   },
   "00": {
-    id: "prologue-1716-1797",
+    id: "law-escompte-assignats-1716-1797",
     code: "00",
     title: "Law, Escompte et Assignats, 1716–1797",
     question:
@@ -33,7 +33,7 @@ const DOSSIERS_BY_CODE: Readonly<
       "Les banques d'émission tiennent tant qu'elles restent séparées du déficit public ; les trois s'effondrent dès que cette frontière saute (1720, 1787, 1790). La Banque d'Angleterre traverse le siècle grâce à l'impôt voté par le Parlement.",
     proofStatus: "etabli",
     proofGap:
-      "Les séries françaises sont lues ; le contre-champ anglais repose encore sur des éditions imprimées et reste à approfondir sur fonds londoniens.",
+      "Les séries françaises et les grands livres de la Banque d'Angleterre sont lus ; les brouillons de Law (AN G/7) et l'annexe C.1 des Lords (1819) restent à ouvrir sur pièces d'archives.",
     cycle: "Monnaie et État"
   },
   "02": {

@@ -19,5 +19,5 @@ Ce dossier se lit indépendamment du Dossier 01 (`1796–1945`), tout en éclair
 
 ## Suivi du corpus
 
-- **Bordereau :** [`bordereau.csv`](bordereau.csv) (`PRE-001` à `PRE-009`, 9 pièces `lu` ; pièce `BF-027` rattachée au bordereau du Dossier 01 pour la comparaison Banque d'Angleterre / Banque de France).
+- **Bordereau :** [`bordereau.csv`](bordereau.csv) (`PRE-001` à `PRE-009` et `BF-027`, 10 pièces `lu`, incluant le contre-champ Banque d'Angleterre 1797–1821).
 - **Index des analyses :** [`analyses/README.md`](analyses/README.md) (4 analyses).
