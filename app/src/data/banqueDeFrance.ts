@@ -85,7 +85,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     },
     summary:
       "Acte de capture institutionnelle après la crise de 1805 : suppression du Comité central privé, nomination d'un Gouverneur et de 2 Sous-Gouverneurs assermentés à l'Empereur, droit de veto absolu du Gouverneur sur toute délibération et tout escompte (art. 19), 3 receveurs généraux imposés parmi les 15 régents (art. 9), discipline interne transférée au Conseil d'État sans recours (art. 21). Contrepartie : privilège prorogé jusqu'en 1843 et dividende déplafonné.",
-    gap: "Euphémisée par Crétet (1806) et Villeroy de Galhau (2025) en « simple substitution » ou « renforcement d'influence », et entièrement omise par les thèses d'une Banque souveraine sur l'Empire (Guillemin, Lacroix-Riz).",
+    gap: "Euphémisée par Crétet (1806) et Villeroy de Galhau (2025) en « simple substitution » ou « renforcement d'influence », inversée par Guillemin (pp. 142–143 : « gouverneur pour rire », receveurs généraux « placés » par la Banque) et omise par Lacroix-Riz.",
     limits: "Établit la souveraineté juridique de l'État sur la direction, pas encore la pratique effective des séances de 1806–1814.",
     excerpts: [
       {
@@ -690,7 +690,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     id: "BF-027",
     title: "Contre-champ : La Banque d'Angleterre en guerre (Bank Restriction Act 1797–1821 & Bullion Report 1810)",
     cote: "37 Geo. 3 c. 45 (3 mai 1797) · Bullion Report (8 juin 1810) · Grands livres BoE 1696–2019",
-    depot: "Bank of England Archives / Parliamentary Papers (analyse 12)",
+    depot: "Bank of England Archives / Parliamentary Papers (Dossier 00, analyse 04)",
     date: "1797–1821",
     period: "1800-1815",
     nature: "Statuts, séries statistiques officielles BoE & rapport parlementaire",
@@ -703,7 +703,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     excerpts: [
       {
         label: "Le paradoxe du contre-champ Londres vs Paris (1797–1815)",
-        locator: "Analyse 12 — synthèse chiffrée BoE / BdF",
+        locator: "Dossier 00, analyse 04 — synthèse chiffrée BoE / BdF",
         text: "Banque d'Angleterre (1694, gouvernance 100 % élue) : inconvertible 24 ans, circulation 407–658 M F, couverture or 7,9 % en 1815, dette souveraine ~22,4 Mds F à 4,2–5,25 %.\nBanque de France (1800, capturée en 1806) : convertible métallique, circulation 11–134 M F, dette perpétuelle ~1,26 Md F, financée par >26 % de contributions extérieures puis 343,3 M d'avances en 1813."
       }
     ]
@@ -915,7 +915,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
   slug: "banque-de-france-1796-1945",
   title: "Banque de France · 1796–1945",
   subtitle: "Dossier 01 — Autonomie relative, rentes privées et bras de fer avec l'État : de la Caisse des comptes courants (1796) à la nationalisation (1945)",
-  periodLabel: "1796–1945 · Dossier 01 clôturé",
+  periodLabel: "1796–1945 · Dossier 01 instruit — verdict provisoire",
   updatedAt: "2 décembre 2026",
   question:
     "La Banque de France a-t-elle dicté sa loi à l'État, ou l'État l'a-t-il mise sous tutelle — et quel est le pouvoir réel du capital financier derrière les procès-verbaux ?",

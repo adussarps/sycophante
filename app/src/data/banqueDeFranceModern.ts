@@ -799,7 +799,7 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     excerpts: [
       {
         label: "Choc Volcker, réserves de mars 1983 et modèle Bundesbank à Maastricht",
-        locator: "Analyse 05 — FOMC 1981, CIA CREST & Bundesbank 19 sept. 1990",
+        locator: "Analyse 05a — FOMC 1981, CIA CREST & Bundesbank 19 sept. 1990",
         text: "18 mai 1981 (8 jours après Mitterrand) : FOMC porte la bande Fed Funds à 16–22 % (pic hebdo 19,93 % en juil. 1981). Mars 1983 : ~$14 Mds de sorties de devises depuis août 1982, réserves constituées « en totalité par des ressources empruntées ». 19 sept. 1990 : la Bundesbank fixe ses conditions (indépendance absolue, stabilité des prix, interdiction du financement monétaire) qui deviennent les art. 104–107 de Maastricht."
       }
     ]

@@ -1,10 +1,98 @@
 {
-  "generatedAt": "2026-12-05T11:02:37.659Z",
+  "generatedAt": "2026-12-05T20:03:52.861Z",
   "counts": {
+    "dossiers": 3,
+    "analyses": 29,
+    "bordereauEntries": 81,
     "pieces": 75,
     "series": 10,
     "facsimiles": 10,
     "pdfs": 27
+  },
+  "dossiers": {
+    "00-law-caisse-escompte-assignats-1716-1797": {
+      "slug": "00-law-caisse-escompte-assignats-1716-1797",
+      "analyses": 4,
+      "bordereauEntries": 9,
+      "piecesMd": 9,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 0,
+        "lu": 9,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 0,
+        "lu": 9,
+        "confronte": 0
+      }
+    },
+    "01-banque-de-france-1796-1945": {
+      "slug": "01-banque-de-france-1796-1945",
+      "analyses": 18,
+      "bordereauEntries": 44,
+      "piecesMd": 38,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 15,
+        "lu": 14,
+        "confronte": 15
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 9,
+        "lu": 14,
+        "confronte": 15
+      }
+    },
+    "02-banque-de-france-1945-2025": {
+      "slug": "02-banque-de-france-1945-2025",
+      "analyses": 7,
+      "bordereauEntries": 28,
+      "piecesMd": 28,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 1,
+        "lu": 11,
+        "confronte": 16
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 1,
+        "lu": 11,
+        "confronte": 16
+      }
+    }
+  },
+  "totals": {
+    "dossiers": 3,
+    "analyses": 29,
+    "bordereauEntries": 81,
+    "piecesMd": 75,
+    "series": 10,
+    "facsimiles": 10,
+    "pdfs": 27,
+    "byStatus": {
+      "cite": 0,
+      "a_localiser": 0,
+      "localise": 16,
+      "lu": 34,
+      "confronte": 31
+    },
+    "mdByStatus": {
+      "cite": 0,
+      "a_localiser": 0,
+      "localise": 10,
+      "lu": 34,
+      "confronte": 31
+    }
   },
   "series": [
     {

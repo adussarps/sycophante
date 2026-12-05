@@ -1,6 +1,6 @@
-# Analyse 05 — Les coulisses étrangères du basculement (1979–1992) : choc Volcker, crise de mars 1983 et « grand troc » de Maastricht
+# Analyse 05a — Les coulisses étrangères du basculement (1979–1992) : choc Volcker, crise de mars 1983 et « grand troc » de Maastricht
 
-Les analyses `01` à `04` ont établi la chronologie interne du basculement monétaire français : la loi du 3 janvier 1973 n'a pas interdit les avances au Trésor ; le démantèlement du Circuit du Trésor a été orchestré rue de Rivoli (1966–1967, puis 1984–1987) ; et la rupture juridique de souveraineté a été actée en 1992–1994 sous le contrôle du Conseil constitutionnel (`93-324 DC`).
+Les analyses `01` à `04b` ont établi la chronologie interne du basculement monétaire français : la loi du 3 janvier 1973 n'a pas interdit les avances au Trésor ; le démantèlement du Circuit du Trésor a été orchestré rue de Rivoli (1966–1967, puis 1984–1987) ; et la rupture juridique de souveraineté a été actée en 1992–1994 sous le contrôle du Conseil constitutionnel (`93-324 DC`).
 
 Mais ce récit franco-français laisse dans l'ombre le **champ de forces international** qui a contraint chaque arbitrage parisien entre 1979 et 1992. Les archives étrangères déclassifiées — **verbatim du FOMC (`FRASER`)**, **notes de la CIA (`CREST`)**, **archives diplomatiques américaines (`FRUS` et `National Security Archive`)**, **procès-verbaux du Comité des gouverneurs européens (archives `BCE`)**, **dossiers britanniques (`TNA/PREM19` via *Margaret Thatcher Foundation*)** et **pièces allemandes (`Bundesbank`, *Bundesregierung*, *Auswärtiges Amt*)** — permettent de documenter sur pièces les trois verrous extérieurs qui ont redessiné la Banque de France contemporaine.
 

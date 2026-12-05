@@ -1,4 +1,4 @@
-# Analyse 04 — Les hommes et les coulisses du basculement (1945–2025)
+# Analyse 04b — Les hommes et les coulisses du basculement (1945–2025)
 
 Dans le Dossier 01 (`1796–1945`), le pouvoir monétaire s'incarnait dans des banquiers privés régents (Perregaux, Delessert, Rothschild, Wendel). Après la nationalisation du 2 décembre 1945, le théâtre change d'acteurs : ce sont désormais de **hauts fonctionnaires — inspecteurs des Finances, directeurs du Trésor, gouverneurs et présidents de la BCE** — qui arbitrent la frontière entre État, marchés et Europe.
 

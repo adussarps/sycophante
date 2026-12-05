@@ -1,4 +1,4 @@
-# Analyse 04 — Les coulisses américaines (1947–1971) : Plan Marshall, « guerre de l'or » et fermeture de Camp David
+# Analyse 04a — Les coulisses américaines (1947–1971) : Plan Marshall, « guerre de l'or » et fermeture de Camp David
 
 Dans le Dossier 01 (`1796–1945`), les bulletins quotidiens de la police de Fouché offraient un contre-champ externe au récit officiel de la Banque de France en mesurant, depuis l'extérieur, la crédibilité réelle du billet et les tensions entre le pouvoir politique et l'institut d'émission. Pour la période `1947–1971` — celle du régime de **Bretton Woods** et du **Circuit du Trésor** —, ce rôle de contre-champ est assuré par les **archives américaines déclassifiées** : télégrammes diplomatiques et mémorandums présidentiels des *Foreign Relations of the United States* (`FRUS`), bulletins de renseignement de la `CIA` (*President's Daily Brief* et *Intelligence Memoranda* du fonds `CREST`), procès-verbaux verbatim du *Federal Open Market Committee* (`FOMC`) et statistiques officielles du Trésor américain (`FRASER`).
 

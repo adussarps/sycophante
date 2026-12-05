@@ -502,7 +502,8 @@ button {
 }
 
 .badge-status-localise,
-.badge-status-a_localiser {
+.badge-status-a_localiser,
+.badge-status-cite {
   background: var(--surface-2);
   color: var(--muted);
 }

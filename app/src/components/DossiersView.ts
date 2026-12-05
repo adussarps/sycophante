@@ -76,7 +76,7 @@ export const DossiersView = DossiersDef.make({
           ),
           h.article.class("dossier-card", "dossier-card-active").children(
             h.div.class("milestone-head").children(
-              h.span.class("milestone-date").children("Dossier 01 · Clôturé"),
+              h.span.class("milestone-date").children("Dossier 01 · Instruit — verdict provisoire"),
               h.span.class("badge", "badge-verdict-confirme").children("1796–1945")
             ),
             h.h2.class("dossier-title").children("Banque de France (1796–1945)"),
