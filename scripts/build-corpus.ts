@@ -91,7 +91,7 @@ const walkTs = (dir: string): Array<string> => {
 }
 
 const missingRefs: Array<{ file: string; id: string }> = []
-const idRegex = /"(BF-\d{3}|POL-\d{3}|CAP-\d{3}|P2-\d{3}|ARC-\d{3}|MOD-\d{3})"/g
+const idRegex = /"(PRE-\d{3}|BF-\d{3}|POL-\d{3}|CAP-\d{3}|P2-\d{3}|ARC-\d{3}|MOD-\d{3})"/g
 for (const file of walkTs(srcRoot)) {
   const text = readFileSync(file, "utf8")
   let m: RegExpExecArray | null

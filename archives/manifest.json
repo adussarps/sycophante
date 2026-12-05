@@ -1,12 +1,22 @@
 {
-  "generatedAt": "2026-12-04T15:48:57.300Z",
+  "generatedAt": "2026-12-05T10:10:03.783Z",
   "counts": {
-    "pieces": 66,
-    "series": 7,
+    "pieces": 74,
+    "series": 9,
     "facsimiles": 10,
-    "pdfs": 25
+    "pdfs": 27
   },
   "series": [
+    {
+      "file": "1716-1720-law.csv",
+      "bytes": 2666,
+      "sha256": "50a40e5637c4ac7a"
+    },
+    {
+      "file": "1789-1799-assignats-et-rente.csv",
+      "bytes": 2598,
+      "sha256": "5da00227f515ca27"
+    },
     {
       "file": "1800-1815-bdf.csv",
       "bytes": 1880,
@@ -168,6 +178,16 @@
       "file": "P2-005_hautcoeur-sicsic-1998-ner50.pdf",
       "kb": 158,
       "sha256": "c230900343e14488"
+    },
+    {
+      "file": "PRE-007_neymarck-1889-centenaire.pdf",
+      "kb": 3979,
+      "sha256": "42144df37e807284"
+    },
+    {
+      "file": "PRE-008_courtois-1877-cours-bourse.pdf",
+      "kb": 1579,
+      "sha256": "d23f374e23b3a733"
     }
   ],
   "facsimiles": [

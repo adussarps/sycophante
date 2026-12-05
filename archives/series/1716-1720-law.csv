@@ -1,0 +1,22 @@
+date,notes_net_m,share_price_l,fx_london_d,phase,event,status
+1716-05,0,,48.0,Phase 1 - Banque generale,Lettres patentes 2 et 20 mai 1716 (capital 6 M L en ecus invariables),primaire_lu
+1717-04,40,,47.1,Phase 1 - Banque generale,Arret 10 avr. 1717 : billets recus en paiement des impots royaux,primaire_lu
+1717-08,45,500,,Phase 1 - Banque generale,Creation Compagnie d'Occident (actions 500 L en billets d'Etat),secondaire_a_verifier
+1718-12,39.5,283,,Phase 2 - Banque royale,Declaration 4 dec. 1718 : nationalisation en Banque royale,localise
+1719-04,38.0,445,30.0,Phase 2 - Banque royale,Abandon de l'ecu invariable pour la livre tournois (22 avr. 1719),secondaire_a_verifier
+1719-05,109.9,570,,Phase 2 - Banque royale,Fusion en Compagnie des Indes ; debut de la bulle,secondaire_a_verifier
+1719-07,159.9,2225,,Phase 2 - Banque royale,Concession des Monnaies (25 juil.) ; emissions filles,secondaire_a_verifier
+1719-08,380.6,4050,,Phase 2 - Banque royale,Conversion de 1.5 Md L de dette royale en actions (31 aout),secondaire_a_verifier
+1719-09,500.6,4800,,Phase 2 - Banque royale,Emissions soumissions a 5 000 L ; billets de 10 000 L,secondaire_a_verifier
+1719-11,620.6,9825,25.25,Phase 2 - Banque royale,Frenesie rue Quincampoix ; debut de depreciation sur Londres,secondaire_a_verifier
+1719-12,769.0,10025,,Phase 2 - Banque royale,Pic de l'action (10 025 L le 2 dec. ; 10 100 L le 8 janv. 1720),primaire_lu
+1720-02,1069.7,8825,,Phase 2 - Banque royale,Fusion Banque-Compagnie (22 fev.) ; plafond 500 L d'especes (27 fev.),primaire_lu
+1720-03,1261.5,9000,19.25,Phase 2 - Piege plancher,Arret 5 mars : prix plancher 9 000 L a guichet ouvert en billets,primaire_lu
+1720-04,2054.0,9033,18.75,Phase 2 - Piege plancher,Explosion de la planche (+792 M L en 1 mois) pour racheter les actions,primaire_lu
+1720-05,2235.1,4100,17.00,Phase 3 - Chute,Arret du 21 mai (-50 pct) revoque le 27 mai ; panique et destitution de Law,primaire_lu
+1720-06,2359.0,4740,15.00,Phase 3 - Chute,Pic absolu du stock papier (2.36-2.38 Mds L sur 2.92 Mds imprimes),primaire_lu
+1720-07,2081.7,4840,11.75,Phase 3 - Chute,17 juillet : 16 morts rue Vivienne ; suspension definitive en especes,primaire_lu
+1720-08,2006.8,4367,8.13,Phase 3 - Chute,Demonetisation programmee ; Pulteney releve 8 d. le 23-24 aout,primaire_lu
+1720-09,2001.7,5133,6.00,Phase 3 - Chute,Plancher absolu du change papier a 6.0 d. (-80 pct vs 1719),primaire_lu
+1720-10,2069.0,4117,14.00,Phase 3 - Chute,Arret du 10 oct. : demonetisation totale des billets au 1er nov. 1720,primaire_lu
+1721-01,685.3,240,,Phase 3 - Visa,Fuite de Law (dec. 1720) ; ouverture du Visa (26 janv. 1721 - 511 000 deposants),secondaire_a_verifier

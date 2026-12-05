@@ -42,5 +42,6 @@ sycophante/
 
 | Dossier | Question | Périodes | État |
 | --- | --- | --- | --- |
+| [`enquetes/00-law-caisse-escompte-assignats-1716-1797/`](enquetes/00-law-caisse-escompte-assignats-1716-1797/) | Pourquoi Law, la Caisse d'Escompte et les Assignats ont-ils tous failli avant 1800 ? | 1716–1797 | Clôturé au stade numérique (2 analyses, 8 pièces, 2 CSV, 2 SVG) |
 | [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | Clôturé au stade numérique (19 analyses, 7 fac-similés, 16 SVG, archives étrangères) |
 | [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | Instruit sur pièces (7 analyses, 47 pièces étrangères déclassifiées FRUS/CIA/FOMC/Bundesbank, contre-champ BoE/Fed) |

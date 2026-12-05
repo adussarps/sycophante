@@ -3,6 +3,7 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { SOURCES } from "../data/banqueDeFrance.ts"
 import { MODERN_SOURCES } from "../data/banqueDeFranceModern.ts"
+import { PROLOGUE_SOURCES } from "../data/prologueData.ts"
 
 export const DossiersMessage = UiSchema.TaggedEnum({
   SelectedDossier: { dossierId: Schema.String }
@@ -38,6 +39,41 @@ export const DossiersView = DossiersDef.make({
       ),
       h.section.class("wrap", "section-block").children(
         h.div.class("dossier-grid").children(
+          h.article.class("dossier-card", "dossier-card-active").children(
+            h.div.class("milestone-head").children(
+              h.span.class("milestone-date").children("Dossier 00 · Prologue"),
+              h.span.class("badge", "badge-verdict-confirme").children("1716–1797")
+            ),
+            h.h2.class("dossier-title").children("Law, Caisse d'Escompte & Assignats (1716–1797)"),
+            h.p.class("essay-p").children(
+              "Pourquoi les trois premières expériences françaises de papier-monnaie ont toutes failli — du succès initial de la Banque générale (1716–18) au piège du plancher à 9 000 L, à la capture fiscale de la Caisse d'Escompte (265 M) et à l'hyperinflation des assignats (45,58 Mds, -99,64 %)."
+            ),
+            h.div.class("kpi-grid").children(
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Analyses primaires"),
+                h.span.class("kpi-val").children("2")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Pièces & séries CSV"),
+                h.span.class("kpi-val").children(`${PROLOGUE_SOURCES.length} (2 CSV)`)
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Graphiques SVG"),
+                h.span.class("kpi-val").children("2")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Épilogue"),
+                h.span.class("kpi-val").children("Matrice 1800")
+              )
+            ),
+            h.div.class("cta-strip").children(
+              h.button
+                .class("btn-primary")
+                .attrs({ type: "button" })
+                .on("click", DossiersMessage.SelectedDossier({ dossierId: "prologue-1716-1797" }))
+                .children("Ouvrir le prologue « Law & Assignats 1716–1797 » →")
+            )
+          ),
           h.article.class("dossier-card", "dossier-card-active").children(
             h.div.class("milestone-head").children(
               h.span.class("milestone-date").children("Dossier 01 · Clôturé"),

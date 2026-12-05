@@ -56,6 +56,7 @@ export interface SourcePiece {
   readonly depot: string
   readonly date: string
   readonly period:
+    | "1716-1797"
     | "1800-1815"
     | "1924-1936"
     | "1945-1973"

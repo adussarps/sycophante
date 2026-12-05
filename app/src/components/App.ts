@@ -17,6 +17,7 @@ import { ModernThesesView } from "./ModernThesesView.ts"
 import { Pole2View } from "./Pole2View.ts"
 import { PoliceView } from "./PoliceView.ts"
 import { PrincipeView } from "./PrincipeView.ts"
+import { PrologueView } from "./PrologueView.ts"
 import { SeriesView } from "./SeriesView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesView } from "./SourcesView.ts"
@@ -24,6 +25,8 @@ import { SyntheseView } from "./SyntheseView.ts"
 
 export const TabId = Schema.Literals([
   "dossiers",
+  // Dossier 00 : Prologue 1716–1797
+  "p_prologue",
   // Dossier 01 : Banque de France 1796–1945
   "synthese",
   "principe",
@@ -46,11 +49,15 @@ export const TabId = Schema.Literals([
 export type TabId = typeof TabId.Type
 
 const isModernTab = (tab: TabId): boolean => tab.startsWith("m_")
+const isPrologueTab = (tab: TabId): boolean => tab.startsWith("p_")
 
 export const parseHashToTab = (rawHash: string): TabId => {
   const clean = rawHash.replace(/^#/, "").toLowerCase().trim()
   if (clean === "" || clean === "dossiers" || clean === "index" || clean === "bibliotheque") {
     return "dossiers"
+  }
+  if (clean.startsWith("prologue") || clean === "p_prologue" || clean === "assignats") {
+    return "p_prologue"
   }
   if (clean.startsWith("banque-de-france-1945-2025") || clean.startsWith("m_")) {
     const sub = clean.replace(/^banque-de-france-1945-2025\/?/, "").replace(/^m_/, "")
@@ -88,9 +95,11 @@ const SyncHash = Command.make(
       const target =
         tab === "dossiers"
           ? "#dossiers"
-          : isModernTab(tab)
-            ? `#banque-de-france-1945-2025/${tab.replace(/^m_/, "")}`
-            : `#banque-de-france-1796-1945/${tab}`
+          : isPrologueTab(tab)
+            ? "#prologue-1716-1797"
+            : isModernTab(tab)
+              ? `#banque-de-france-1945-2025/${tab.replace(/^m_/, "")}`
+              : `#banque-de-france-1796-1945/${tab}`
       if (window.location.hash !== target) {
         window.history.replaceState(null, "", target)
       }
@@ -206,12 +215,19 @@ export const App = AppDef.make({
   ],
   view: (h, model) => {
     const inModern = isModernTab(model.tab)
-    const activeTabs = inModern ? TABS_BDF2 : TABS_BDF1
-    const activeDossierTitle = inModern
-      ? "Banque de France 1945–2025"
-      : "Banque de France 1796–1945"
-    const activeDossierHome: TabId = inModern ? "m_synthese" : "synthese"
-    const activeDossierCode = inModern ? "Dossier 02" : "Dossier 01"
+    const inPrologue = isPrologueTab(model.tab)
+    const activeTabs: ReadonlyArray<TabItem> = inPrologue
+      ? [{ id: "p_prologue", label: "Law, Caisse & Assignats (1716–1797)", shortLabel: "1716–97" }]
+      : inModern
+        ? TABS_BDF2
+        : TABS_BDF1
+    const activeDossierTitle = inPrologue
+      ? "Law & Assignats 1716–1797"
+      : inModern
+        ? "Banque de France 1945–2025"
+        : "Banque de France 1796–1945"
+    const activeDossierHome: TabId = inPrologue ? "p_prologue" : inModern ? "m_synthese" : "synthese"
+    const activeDossierCode = inPrologue ? "Dossier 00" : inModern ? "Dossier 02" : "Dossier 01"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -266,10 +282,21 @@ export const App = AppDef.make({
               RequestedOpenDossier: ({ dossierId }) =>
                 AppMessage.ClickedTab({
                   tab:
-                    dossierId === "banque-de-france-1945-2025"
-                      ? "m_synthese"
-                      : "synthese"
+                    dossierId === "prologue-1716-1797"
+                      ? "p_prologue"
+                      : dossierId === "banque-de-france-1945-2025"
+                        ? "m_synthese"
+                        : "synthese"
                 })
+            }
+          }),
+
+        // Vue Dossier 00 (Prologue 1716–1797)
+        model.tab === "p_prologue" &&
+          PrologueView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
             }
           }),
 

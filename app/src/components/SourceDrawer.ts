@@ -3,6 +3,7 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { getSourceById } from "../data/banqueDeFrance.ts"
 import { getModernSourceById } from "../data/banqueDeFranceModern.ts"
+import { getPrologueSourceById } from "../data/prologueData.ts"
 import { ARCHIVE_MIRRORS } from "../generated/archiveMirrors.ts"
 import { LayerBadge, StatusBadge } from "./SourceChips.ts"
 
@@ -34,7 +35,10 @@ export const SourceDrawer = SourceDrawerDef.make({
       $.emit(SourceDrawerEvents.RequestedSelect({ sourceId }))
   },
   view: (h) => {
-    const piece = getSourceById(h.props.sourceId) ?? getModernSourceById(h.props.sourceId)
+    const piece =
+      getSourceById(h.props.sourceId) ??
+      getModernSourceById(h.props.sourceId) ??
+      getPrologueSourceById(h.props.sourceId)
     if (piece === undefined) {
       return h.div.class("drawer-backdrop").on("click", SourceDrawerMessage.ClickedClose()).children()
     }
