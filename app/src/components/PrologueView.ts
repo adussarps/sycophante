@@ -3,6 +3,8 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import {
   ASSIGNATS_SERIES,
+  BIENS_NATIONAUX,
+  CRISIS_WINNERS_LOSERS,
   LAW_SERIES,
   PROLOGUE_SOURCES,
   THREE_FAILURES
@@ -310,8 +312,95 @@ export const PrologueView = PrologueDef.make({
 
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("4. Pièces primaires & miroirs locaux du Dossier 00"),
-          h.h2.children("8 pièces vérifiées (PRE-001 à PRE-008) — cliquables avec miroirs archivés")
+          h.div.class("kicker").children("4. Biens nationaux (1790–1799) : la grande bascule foncière au prix réel du métal"),
+          h.h2.children("4,7 millions d'hectares changent de mains — 18 ventes passées au crible des quittances"),
+          h.p.class("section-sub").children(
+            "Tout dépend du calendrier de paiement. En 1790–1791 (12 annuités à 5 %), l'enchère est encore proche du vrai prix — sauf pour qui laisse courir ses annuités et solde en papier fondu de 1795 (19,7 % réel dans le Cher, 2,97 % à Toulouse). En 1796, la loi du 28 ventôse an IV ouvre le vrai jackpot : ventes sans enchères en mandats territoriaux payés entre 4 % et 17 % de leur valeur réelle. Sur ~1,1 million de lots (~8,5 à <10 % du territoire français, Bodinier & Teyssier 2000), la bourgeoisie (8,4 % de la population) rafle ~50 % des surfaces et augmente son patrimoine foncier de moitié ; la paysannerie en prend 35–40 %."
+          )
+        ),
+        h.div.class("kpi-strip").children(
+          h.div.class("kpi").children(
+            h.span.class("kpi-label").children("Terres transférées"),
+            h.span.class("kpi-val").children("~4,725 M ha"),
+            h.span.class("kpi-sub").children("~1,1 M lots · ~600 000 acquéreurs (~8,5 à <10 % du territoire)")
+          ),
+          h.div.class("kpi").children(
+            h.span.class("kpi-label").children("Part de la bourgeoisie"),
+            h.span.class("kpi-val").children("~50 % des surfaces"),
+            h.span.class("kpi-sub").children("Pour 8,4 % de la population (+50 % de patrimoine foncier)")
+          ),
+          h.div.class("kpi").children(
+            h.span.class("kpi-label").children("Rabais réel 1795–1796"),
+            h.span.class("kpi-val").children("3 % à 20 % du prix"),
+            h.span.class("kpi-sub").children("Quittances Cher (19,7 %), Toulouse (2,97 %), Vosges (11,8 %)")
+          ),
+          h.div.class("kpi").children(
+            h.span.class("kpi-label").children("Mises au point critiques"),
+            h.span.class("kpi-val").children("Vizille ≠ bien national"),
+            h.span.class("kpi-sub").children("Acheté en 1780 (solde purgé en assignats 1793) ; Cluny payé en bons Deux-Tiers")
+          )
+        ),
+        h.div.class("table-scroll", "mt-16").children(
+          h.table.class("data-table").children(
+            h.thead.children(
+              h.tr.children(
+                h.th.children("Date"),
+                h.th.children("Bien & département"),
+                h.th.children("Acquéreur"),
+                h.th.children("Prix nominal"),
+                h.th.children("Valeur réelle métal"),
+                h.th.children("Régime & note de calcul")
+              )
+            ),
+            h.tbody.children(
+              ...BIENS_NATIONAUX.map((r) =>
+                h.tr.children(
+                  h.td.class("mono").children(r.date),
+                  h.td.children(h.strong.children(r.bien), h.br, h.span.class("muted").children(r.dept)),
+                  h.td.children(r.acquereur),
+                  h.td.class("mono").children(r.prixNominal),
+                  h.td.class("mono").children(h.strong.children(r.valeurReelle)),
+                  h.td.children(r.regime, " — ", h.span.class("muted").children(r.note))
+                )
+              )
+            )
+          )
+        ),
+        h.p.class("section-sub", "mt-16").children(
+          "Mises au point anti-mythe (Analyse 03) : le château de Vizille n'est pas un bien national (Claude Périer l'achète en 1780 pour 1,024 M l., mais purge les 430 000 l. de solde en assignats en 1793) ; le château de Neuilly est une vente privée de panique en assignats (230 000 F papier = ~84 000 F métal en mai 1794, revendu 230 000 F or à Murat en 1804 — presque ×3 réel !) ; le Raincy est loué puis acheté privément par Ouvrard en 1806. Les 18 ventes complètes sont téléchargeables en CSV brut dans archives/series/biens-nationaux-1791-1798.csv."
+        ),
+        SourceChipRow(h, ["PRE-009", "PRE-007", "PRE-008"], openSource)
+      ),
+
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("5. Étude transversale braudélienne (1720–1928)"),
+          h.h2.children("Qui gagne et qui perd dans chaque grande crise monétaire ?"),
+          h.p.class("section-sub").children(
+            "La monnaie n'est jamais neutre : selon que la crise détruit le billet (inflation : 1720, 1795, 1914–1928) ou défend farouchement le métal (déflation / rationnement : 1805, 1871), le même transfert de richesse bascule d'un camp à l'autre — des rentiers et ouvriers vers les débiteurs et propriétaires d'actifs réels, ou inversement."
+          )
+        ),
+        h.div.class("rivalry-grid").children(
+          ...CRISIS_WINNERS_LOSERS.map((c) =>
+            h.article.class("rivalry-card").children(
+              h.div.class("rivalry-top").children(
+                h.span.class("milestone-date").children(c.dates),
+                h.span.class("rivalry-stat").children("Transfert de richesse")
+              ),
+              h.h3.children(c.crisis),
+              h.p.class("essay-p").children(h.strong.children("Qui gagne : "), c.winners),
+              h.p.class("essay-p").children(h.strong.children("Qui perd : "), c.losers),
+              h.p.class("essay-p").children(h.strong.children("Au ras du quotidien : "), c.mechanism),
+              SourceChipRow(h, c.sourceIds, openSource)
+            )
+          )
+        )
+      ),
+
+      h.section.class("wrap", "section-block").children(
+        h.div.class("section-head").children(
+          h.div.class("kicker").children("6. Pièces primaires & miroirs locaux du Dossier 00"),
+          h.h2.children("9 pièces vérifiées (PRE-001 à PRE-009) — cliquables avec miroirs archivés")
         ),
         h.div.class("sources-grid").children(
           ...PROLOGUE_SOURCES.map((s) =>

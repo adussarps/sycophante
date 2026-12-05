@@ -51,11 +51,11 @@ export const DossiersView = DossiersDef.make({
             h.div.class("kpi-grid").children(
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Analyses primaires"),
-                h.span.class("kpi-val").children("2")
+                h.span.class("kpi-val").children("3")
               ),
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Pièces & séries CSV"),
-                h.span.class("kpi-val").children(`${PROLOGUE_SOURCES.length} (2 CSV)`)
+                h.span.class("kpi-val").children(`${PROLOGUE_SOURCES.length} (3 CSV)`)
               ),
               h.div.class("kpi").children(
                 h.span.class("kpi-label").children("Graphiques SVG"),

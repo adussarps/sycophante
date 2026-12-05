@@ -29,6 +29,28 @@ export interface ThreeFailuresRow {
   readonly sourceIds: ReadonlyArray<string>
 }
 
+export interface BienNationalRow {
+  readonly id: number
+  readonly date: string
+  readonly bien: string
+  readonly dept: string
+  readonly acquereur: string
+  readonly regime: string
+  readonly prixNominal: string
+  readonly valeurReelle: string
+  readonly note: string
+  readonly status: "primaire_lu" | "localise" | "secondaire_a_verifier"
+}
+
+export interface CrisisTransferRow {
+  readonly crisis: string
+  readonly dates: string
+  readonly winners: string
+  readonly losers: string
+  readonly mechanism: string
+  readonly sourceIds: ReadonlyArray<string>
+}
+
 export const PROLOGUE_SOURCES: ReadonlyArray<SourcePiece> = [
   {
     id: "PRE-001",
@@ -208,6 +230,29 @@ export const PROLOGUE_SOURCES: ReadonlyArray<SourcePiece> = [
         text: "17 janv. 1797 : 8,25 F ; juin 1797 : 36,75 F ; 7 janv. 1798 (après Deux-Tiers) : 7,00 F ; Tiers consolidé 5 % : 17,00 F (janv. 1798) → 7,00 F (sept.–oct. 1799) → 11,38 F (8 nov. 1799, veille du 18 Brumaire)."
       }
     ]
+  },
+  {
+    id: "PRE-009",
+    title: "Biens nationaux (1790–1799) : Marion (1908), sommiers AD 31 6 Q / Vosges, Bodinier & Teyssier (2000) & AN Q/2",
+    cote: "AN Q/2/1–222 · AP DQ10 · AD Cher Q (Marion 1908 p. XVII) · AD Haute-Garonne 6 Q · AD Vosges · AN MC/ET/XLVIII/550 (Anzin)",
+    depot: "Archives nationales / Archives départementales / Internet Archive",
+    date: "1790–1799 (éd. 1908–2010)",
+    period: "1716-1797",
+    nature: "Sommiers des Domaines, quittances d'acquéreurs & bilans statistiques nationaux",
+    layer: "trace",
+    status: "lu",
+    url: "https://archive.org/details/laventedesbiens00marigoog",
+    secondaryUrl: "https://archive.org/details/dpartementdesvos01schw",
+    summary:
+      "Sur ~1,1 million de lots et ~4,725 millions d'hectares (~8,5 à <10 % du territoire français, Bodinier & Teyssier 2000), la bourgeoisie (8,4 % de la population) rafle ~50 % des surfaces et la paysannerie 35–40 %. Les quittances dépouillées sur sommiers (Marion p. XVII, Martin AD 31 6 Q, Schwab Vosges) montrent des prix réels tombant entre 3 % et 20 % du nominal dès que les paiements glissent en 1795–1796.",
+    limits: "Les 18 cas nominatifs distinguent strictement les calculs directs sur quittances échelonnées des bornes hautes calculées au cours officiel Seine de la date d'adjudication.",
+    excerpts: [
+      {
+        label: "Cas-écoles comptables vérifiés sur quittances & sommiers (1793–1798)",
+        locator: "Marion (1908 p. XVII) · H. Martin (AD 31 6 Q) · L. Schwab (Vosges) · AN MC/ET/XLVIII/550",
+        text: "Cher (Marion p. XVII) : 30 000 F adjugés en janv. 1793 → 5 903,80 F réels (19,7 %) grâce aux annuités soldées en 1795.\nToulouse, Las Brugues (AD 31 6 Q) : 125 000 l. (févr. 1795) → 3 708 l. réelles (2,97 %).\nMines d'Anzin (46,18 %, 10 juil. 1795) : Claude Périer & Le Couteulx, 2 261 700 l. en assignats = ~79 160 à 84 814 l. métal.\nAbbaye de Chaumousey & >48 ha (mandats mai 1796) : estimée 54 989 l. → ~6 500 F réels (11,8 %)."
+      }
+    ]
   }
 ]
 
@@ -292,6 +337,70 @@ export const THREE_FAILURES: ReadonlyArray<ThreeFailuresRow> = [
     legacy1800:
       "Impose en 1800 l'anti-assignat : capital privé, convertibilité en métal, escompte commercial à 90 jours, billets de gros (500 F / 1 000 F) — la matrice exacte de la Banque de France.",
     sourceIds: ["PRE-006", "PRE-007", "PRE-008", "BF-025"]
+  }
+]
+
+export const BIENS_NATIONAUX: ReadonlyArray<BienNationalRow> = [
+  { id: 1, date: "2 janv. 1791", bien: "Domaine du Terral (ex-évêques de Maguelone)", dept: "Hérault (34)", acquereur: "Pierre-Joseph Cambon & frères (négociants ; futur liquidateur Caisse d'Escompte)", regime: "14 mai 1790 (12 annuités)", prixNominal: "131 000 l.", valeurReelle: "~119 865 l.", note: "Cours Seine 91,5 % (borne haute si étalé sur 12 ans)", status: "primaire_lu" },
+  { id: 2, date: "4 janv. 1791", bien: "Château & domaine de Saint-Drézéry", dept: "Hérault (34)", acquereur: "J.-J.-R. de Cambacérès (futur Deuxième Consul)", regime: "14 mai 1790 (12 annuités)", prixNominal: "50 100 l.", valeurReelle: "~45 842 l.", note: "Via prête-nom ; borne haute au cours janv. 1791 (91,5 %)", status: "secondaire_a_verifier" },
+  { id: 3, date: "17 janv. 1791", bien: "Clos de Vougeot (~50 ha vignes) & Château de Gilly", dept: "Côte-d'Or (21)", acquereur: "Focard puis banquiers L. & P.-A. Ravel", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 140 600 l.", valeurReelle: "~1 043 649 l.", note: "Estimé 400 000 l. ; borne haute au cours janv. 1791", status: "secondaire_a_verifier" },
+  { id: 4, date: "Janv. 1791", bien: "Granges de Vaulerent (234 ha) & Longperrier (643 ha)", dept: "Seine-et-Oise (95)", acquereur: "L.-M. Lepeletier de Saint-Fargeau (député)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 312 000 l.", valeurReelle: "~1 200 480 l.", note: "Ex-abbaye de Chaalis ; borne haute au cours janv. 1791", status: "secondaire_a_verifier" },
+  { id: 5, date: "Janv.–mars 1791", bien: "Ferme du Château de Tremblay (1 240 arpents)", dept: "Seine-et-Oise (93)", acquereur: "Jean Girardot de Marigny (haute banque ; Caisse d'Escompte)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 079 700 l.", valeurReelle: "~977 129 – 987 926 l.", note: "AD Yvelines Q 354 ; borne haute si étalé sur 12 ans", status: "localise" },
+  { id: 6, date: "4 mai 1791", bien: "Abbaye de Cîteaux (bâtiments & ~800 ha)", dept: "Côte-d'Or (21)", acquereur: "Société Duleu/Dardelin puis J.-F.-X. Fromme d'Amance", regime: "14 mai 1790 (12 annuités)", prixNominal: "862 000 l.", valeurReelle: "~734 855 l.", note: "AD Côte-d'Or Q 822–825 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
+  { id: 7, date: "Mai 1791", bien: "Abbaye de Royaumont (transformée en filature ~300 ouvriers)", dept: "Seine-et-Oise (95)", acquereur: "Marquis Bourguet de Guilhem de Travanet", regime: "14 mai 1790 (12 annuités)", prixNominal: "642 341 l.", valeurReelle: "~547 596 l.", note: "AN F/17/1263 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
+  { id: 8, date: "25–30 mai 1791", bien: "Fermes de Chalmassy & de l'Archevêché à Tremblay", dept: "Seine-et-Oise (93)", acquereur: "Guillaume Mallet (3e régent fondateur Banque de France)", regime: "14 mai 1790 (12 annuités)", prixNominal: "270 000 l.", valeurReelle: "~230 175 l.", note: "ANMT 57 AQ ; Chalmassy érigée en majorat impérial (1813)", status: "localise" },
+  { id: 9, date: "17 janv. 1792", bien: "Abbaye de Saint-Wandrille (Fontenelle)", dept: "Seine-Inf. (76)", acquereur: "Nicolas-Cyprien Lenoir (industriel d'Yvetot)", regime: "14 mai 1790 (12 annuités)", prixNominal: "100 000 l.", valeurReelle: "~64 500 l.", note: "Cours Seine janv. 1792 = 64,5 % (borne haute)", status: "secondaire_a_verifier" },
+  { id: 10, date: "10 févr. 1792", bien: "Abbaye de Clairvaux (papeterie puis prison d'État en 1808)", dept: "Aube (10)", acquereur: "Pierre Cauzon (architecte à Bar-sur-Aube)", regime: "14 mai 1790 (12 annuités)", prixNominal: "160 500 l.", valeurReelle: "~91 485 – 103 523 l.", note: "Confirmé décret 8 avr. 1794 (primaire_lu) ; borne haute", status: "primaire_lu" },
+  { id: 11, date: "Janv. 1793", bien: "Domaine rural du Cher (cas-école comptable sur quittances)", dept: "Cher (18)", acquereur: "Acquéreur du Cher (relevé AD Cher Q)", regime: "Annuités soldées 1793–95", prixNominal: "30 000 F", valeurReelle: "5 903,80 F (19,7 %)", note: "CALCUL DIRECT SUR QUITTANCES par M. Marion (1908, p. XVII) !", status: "primaire_lu" },
+  { id: 12, date: "28 sept. 1793", bien: "Abbaye royale de Chaalis (bâtiments & bois)", dept: "Oise (60)", acquereur: "Pierre-Étienne-Joseph Paris (négociant)", regime: "Assignats (2e phase)", prixNominal: "159 000 l.", valeurReelle: "~47 700 l.", note: "Estimé 331 405 l. en 1791 ; cours Seine sept. 1793 = 30 %", status: "secondaire_a_verifier" },
+  { id: 13, date: "Févr.–mars 1795", bien: "Domaine de Las Brugues (Saint-Simon, Toulouse)", dept: "Haute-Garonne (31)", acquereur: "Acquéreur toulousain (sommier AD 31 6 Q)", regime: "Assignats hyperinflation", prixNominal: "125 000 l.", valeurReelle: "3 708 l. (2,97 %)", note: "CALCUL DIRECT SUR SOMMIERS 6 Q par Henri Martin !", status: "primaire_lu" },
+  { id: 14, date: "10 juil. 1795", bien: "Compagnie des Mines d'Anzin (46,18 % du capital)", dept: "Nord (59)", acquereur: "Claude Périer (5e régent BdF) & Le Couteulx (2e régent BdF) + Sabatier/Desprez", regime: "Biens d'émigrés (assignats)", prixNominal: "2 261 700 l.", valeurReelle: "~79 160 – 84 814 l.", note: "AN MC/ET/XLVIII/550 ; cours Seine juil. 1795 = 3,50–3,75 % !", status: "localise" },
+  { id: 15, date: "Mai–juin 1796", bien: "Abbaye de Chaumousey & >48 ha de terres", dept: "Vosges (88)", acquereur: "Soumissionnaire sans enchères (Vosges)", regime: "Mandats (28 ventôse IV)", prixNominal: "54 989 l. (estim.)", valeurReelle: "~6 500 F (11,8 %)", note: "CALCUL DIRECT sur dossiers Vosges par Léon Schwab !", status: "primaire_lu" },
+  { id: 16, date: "12 juin 1796", bien: "Château & domaine de Vilgénis (455,5 ha ex-Condé)", dept: "Seine-et-Oise (91)", acquereur: "Dettmar Basse (diplomate de Francfort / fournisseur)", regime: "Mandats (28 ventôse IV)", prixNominal: "727 588 l.", valeurReelle: "~29 104 – 58 207 l.", note: "Soumission sans enchères ; cours mandats prairial IV = 4–8 %", status: "secondaire_a_verifier" },
+  { id: 17, date: "Juil.–août 1796", bien: "Maison rue Tolosane (Toulouse)", dept: "Haute-Garonne (31)", acquereur: "Soumissionnaire toulousain (sommier AD 31 6 Q)", regime: "Mandats (28 ventôse IV)", prixNominal: "36 000 l. (estim.)", valeurReelle: "6 048 l. (16,8 %)", note: "Soldée par 151 200 l. de mandats à 4 % — calcul direct H. Martin", status: "primaire_lu" },
+  { id: 18, date: "21 avr. 1798", bien: "Abbaye de Cluny (Cluny III — démolie à 92 % en carrière)", dept: "Saône-et-Loire (71)", acquereur: "Bâtonnard (marchand Mâcon) + Vachier & Génillon", regime: "Bons des Deux-Tiers (an VI)", prixNominal: "2 014 000 F", valeurReelle: "~38 266 – 50 000 F", note: "Payé en bons des Deux-Tiers (1,90 %) + fraction numéraire (pas en assignats !)", status: "secondaire_a_verifier" }
+]
+
+export const CRISIS_WINNERS_LOSERS: ReadonlyArray<CrisisTransferRow> = [
+  {
+    crisis: "Effondrement du Système de John Law",
+    dates: "1720",
+    winners: "Princes initiés & spéculateurs précoces (Conti, Bourbon, Cantillon) ; débiteurs aristocratiques ; Couronne (-44 % métal sur la livre entre 1715 et 1726) ; petits porteurs ≤ 500 L protégés au nominal au Visa.",
+    losers: "Rentiers de l'Hôtel de Ville reconvertis à 2–2,5 % ; porteurs tardifs de billets/actions (bourgeoisie provinciale, marchands, domestiques) ne récupérant que 17–20 % réels ; salariés frappés par la flambée des prix.",
+    mechanism: "Les initiés sortent en fourgons d'espèces et achètent des duchés (Mercœur) ou rénovent Chantilly ; les 511 000 foyers restés en papier encaissent la décote du Visa pendant que 16 personnes meurent étouffées rue Vivienne.",
+    sourceIds: ["PRE-003", "PRE-004"]
+  },
+  {
+    crisis: "Assignats, Mandats territoriaux & Deux-Tiers",
+    dates: "1789–1797",
+    winners: "Bourgeoisie urbaine et haute banque (~50 % des 4,725 M ha de biens nationaux : Mallet, Périer, Le Couteulx, Delessert, fournisseurs) ; paysannerie aisée (35–40 % des terres, libérée de la dîme) ; débiteurs privés jusqu'en 1795.",
+    losers: "Salariés urbains et journaliers (pain ×9 en 1795, famine de Germinal–Prairial) ; rentiers ruinés deux fois (assignats -99,64 % puis Deux-Tiers le 30 sept. 1797) ; Clergé exproprié ; État sans crédit (rente à 7 F en 1799).",
+    mechanism: "L'ouvrier fait la queue la nuit pour quelques onces de pain pendant que les acquéreurs soldent leurs annuités en papier fondu (19,7 % réel dans le Cher, 3 % à Toulouse) ou soumissionnent en mandats (5–17 % réel) : la taxe inflationniste paie la guerre (~82 %) et la terre passe aux détenteurs de liquidités.",
+    sourceIds: ["PRE-007", "PRE-008", "PRE-009"]
+  },
+  {
+    crisis: "Crise des Négociants réunis (crise de liquidité SANS inflation)",
+    dates: "1805–1806",
+    winners: "Haute banque prudente (Mallet, Delessert, Hottinguer, Perregaux) qui survit au rationnement et sauve le franc germinal ; État impérial qui reprend la tutelle de la Banque (gouverneur nommé, loi du 22 avril 1806).",
+    losers: "Banquiers et munitionnaires surendettés (Ouvrard emprisonné, Desprez faillite 13,1 M, Récamier passif ~21 M) ; artisans et négociants parisiens étranglés par la coupure de l'escompte et les queues aux guichets rationnés.",
+    mechanism: "Aucun effacement de dette par l'inflation : la Banque sacrifie le crédit commercial pour défendre la parité-argent du billet. Ce sont les spéculateurs endettés qui sautent, pas les créanciers.",
+    sourceIds: ["BF-017", "BF-018", "POL-002"]
+  },
+  {
+    crisis: "Guerre de 1870, Commune & indemnité des 5 milliards",
+    dates: "1870–1875",
+    winners: "Actionnaires de la Banque de France (227,1 M F de dividendes en 4 ans = 124 % du capital figé, pic à 350 F net en 1873 !) ; syndicats bancaires (Rothschild et 55 banquiers) ; rentiers payés à 5–6 % en franc-or intact.",
+    losers: "Contribuables frappés par la hausse durable des impôts indirects pour rembourser les 5 Mds et les avances BdF ; classes populaires parisiennes et Commune asphyxiées (16,7 M vs 257–315 M pour Versailles).",
+    mechanism: "Cours forcé maîtrisé sans inflation : le transfert ne passe plus par la fonte du billet mais par l'impôt indirect qui rémunère les emprunts Thiers et le dividende record de la Banque privée.",
+    sourceIds: ["BF-031"]
+  },
+  {
+    crisis: "Grande Guerre, mort du franc germinal & Franc Poincaré",
+    dates: "1914–1928",
+    winners: "Débiteurs privés (paysans désendettés, industriels reconstituant à crédit) ; propriétaires d'actifs réels (terres, usines, or/devises) ; exportateurs de 1926–1928 ; État allégeant sa dette intérieure colossale.",
+    losers: "Rentiers de la Belle Époque et épargnants amputés définitivement des 4/5e de leur capital-or (loi du 25 juin 1928 : 65,5 mg d'or au lieu de 322,58 mg) ; porteurs d'emprunts russes (-100 %) ; retraités et fonctionnaires.",
+    mechanism: "Quatorze ans de cours forcé (1914–1928) mettent le billet dans toutes les poches pendant que la livre passe de 25,22 F à 243 F (juil. 1926) puis 124,21 F : la rente bourgeoise du XIXe siècle ne paie plus que le loyer et le pain.",
+    sourceIds: ["P2-001", "P2-006"]
   }
 ]
 

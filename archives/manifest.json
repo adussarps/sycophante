@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-05T10:10:03.783Z",
+  "generatedAt": "2026-12-05T11:02:37.659Z",
   "counts": {
-    "pieces": 74,
-    "series": 9,
+    "pieces": 75,
+    "series": 10,
     "facsimiles": 10,
     "pdfs": 27
   },
@@ -51,6 +51,11 @@
       "file": "actionnaires-1808.csv",
       "bytes": 1105,
       "sha256": "100ea12167f9ba90"
+    },
+    {
+      "file": "biens-nationaux-1791-1798.csv",
+      "bytes": 4343,
+      "sha256": "081154c83e360aaf"
     }
   ],
   "pdfs": [
