@@ -13,6 +13,7 @@ import {
   COMMENSURABILITY_CLAUSE,
   DOSSIER01_ENTRY,
   DOSSIER01_NAV_ITEMS,
+  PRIVATE_ARCHIVE_LEADS,
   SECTION_1,
   SECTION_2_BLOCKS,
   SECTION_2_GAP,
@@ -28,14 +29,13 @@ import {
   type Dossier01SectionSpec
 } from "../data/dossier01Content.ts"
 import { LACROIX_RIZ_NOTES } from "../data/lacroixRizNotes.ts"
-import { PRIVATE_ARCHIVE_LEADS } from "../data/principeAndFounders.ts"
 import { buildWorkfileUrl } from "../framework/dossierTemplate.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
-import { LrAuditDonutSvg } from "./Charts.ts"
 import {
   Crisis1805ChartSvg,
   DiscountRateStep1934_1936ChartSvg,
   DividendAndRedevanceChartSvg,
+  LrAuditDonutSvg,
   Monopoly1848_1865ChartSvg,
   NotesVsCeiling1924_1926ChartSvg,
   SharesIssuedVsPaidChartSvg,
@@ -538,12 +538,17 @@ export const Dossier01View = Dossier01Def.make({
             return true
           })
 
+          const lrTotal = LACROIX_RIZ_NOTES.length
+          const lrConfronte = LACROIX_RIZ_NOTES.filter((n) => n.status === "confronte").length
+          const lrLocalise = LACROIX_RIZ_NOTES.filter((n) => n.status === "localise").length
+          const lrCite = LACROIX_RIZ_NOTES.filter((n) => n.status === "cite").length
+
           return h.div.class("dossier-section-body").children(
             renderAnnexHeader(h, {
               code: "A2",
               title: "Inventaire et contrôle",
               summary:
-                "Bordereau intégral des 44 pièces du Dossier 01, contrôle primaire des 10 exercices vérifiés sur 16 (1800–1815), recensement des séances et audit du bordereau Lacroix-Riz."
+                `Bordereau intégral des ${DOSSIER01_BORDEREAU.length} pièces du Dossier 01, contrôle primaire des 10 exercices vérifiés sur 16 (1800–1815), recensement des séances et audit du bordereau Lacroix-Riz.`
             }),
 
             // 1. Contrôle primaire 10/16 exercices
@@ -601,13 +606,13 @@ export const Dossier01View = Dossier01Def.make({
               )
             ),
 
-            // 3. Audit Lacroix-Riz (complétude formelle 71 % vs notes de police 39 %)
+            // 3. Audit Lacroix-Riz (complétude formelle et notes de police)
             h.section.class("annex-block").children(
               h.h2
                 .class("annales-h2")
-                .children("Audit du bordereau Annie Lacroix-Riz (69 notes)"),
+                .children(`Audit du bordereau Annie Lacroix-Riz (${lrTotal} notes)`),
               h.p.class("annales-prose").children(
-                "L'examen des 69 notes d'archives de l'étude de 2016 distingue deux mesures qui ne doivent pas être confondues : la complétude formelle des références atteint 71,0 % (49 notes sur 69 comportent dépôt, carton ou registre et date), mais 39,1 % de l'ensemble (27 notes) reposent sur des rapports de police (AN F/7 et Préfecture de police) à faible valeur probante financière, contre 30,4 % de notes complètes d'archives de la Banque de France (21 notes) et 0 % d'archives du Trésor au CAEF."
+                `L'examen des ${lrTotal} notes d'archives de l'étude de 2016 distingue deux mesures qui ne doivent pas être confondues : la complétude formelle des références atteint 71,0 % (49 notes sur ${lrTotal} comportent dépôt, carton ou registre et date), mais 39,1 % de l'ensemble (27 notes) reposent sur des rapports de police (AN F/7 et Préfecture de police) à faible valeur probante financière, contre 30,4 % de notes complètes d'archives de la Banque de France (21 notes) et 0 % d'archives du Trésor au CAEF.`
               ),
               h.div.class("audit-chart-wrap").children(
                 LrAuditDonutSvg(h, BANQUE_DE_FRANCE_INQUIRY.lrAuditSlices)
@@ -617,9 +622,9 @@ export const Dossier01View = Dossier01Def.make({
                   .class("search-input")
                   .attrs({
                     type: "search",
-                    placeholder: "Filtrer les 69 notes par cote, dépôt ou contenu...",
+                    placeholder: `Filtrer les ${lrTotal} notes par cote, dépôt ou contenu...`,
                     value: model.lrQuery,
-                    "aria-label": "Filtrer les 69 notes Lacroix-Riz"
+                    "aria-label": `Filtrer les ${lrTotal} notes Lacroix-Riz`
                   })
                   .on("input", ({ value }) =>
                     Dossier01Message.ChangedLrQuery({ query: value })
@@ -627,10 +632,10 @@ export const Dossier01View = Dossier01Def.make({
                 h.div.class("index-filter-groups").children(
                   h.div.class("filter-bar").children(
                     ...[
-                      { id: "all", label: "Tous paliers (69)" },
-                      { id: "confronte", label: "Confronté (9)" },
-                      { id: "localise", label: "Localisé (14)" },
-                      { id: "cite", label: "Cité (46)" }
+                      { id: "all", label: `Tous paliers (${lrTotal})` },
+                      { id: "confronte", label: `Confronté (${lrConfronte})` },
+                      { id: "localise", label: `Localisé (${lrLocalise})` },
+                      { id: "cite", label: `Cité (${lrCite})` }
                     ].map((s) =>
                       h.button
                         .class("pill", model.lrStatus === s.id && "is-active")
@@ -694,7 +699,7 @@ export const Dossier01View = Dossier01Def.make({
               )
             ),
 
-            // 4. Inventaire complet des 44 pièces du bordereau Dossier 01
+            // 4. Inventaire complet des pièces du bordereau Dossier 01
             h.section.class("annex-block").children(
               h.h2
                 .class("annales-h2")
@@ -703,7 +708,7 @@ export const Dossier01View = Dossier01Def.make({
                 ),
               h.div.class("filter-bar").children(
                 ...[
-                  { id: "all", label: "Toutes (44)" },
+                  { id: "all", label: `Toutes (${DOSSIER01_BORDEREAU.length})` },
                   { id: "confronte", label: "Confronté" },
                   { id: "lu", label: "Lu sur pièce" },
                   { id: "localise", label: "Localisé" }

@@ -12,7 +12,7 @@
 | Fichier | Rôle |
 | --- | --- |
 | `question.md` | Fiche d'enquête : question, réponse établie sur pièces et portée du contre-exemple anglais |
-| `bordereau.csv` | Suivi pièce par pièce (`PRE-001` à `PRE-009`) : cotes, dépôts, statuts et écarts |
+| `bordereau.csv` | Suivi pièce par pièce (`PRE-001` à `PRE-009` et `BF-027`) : cotes, dépôts, statuts et écarts |
 | `analyses/README.md` | Index des 4 analyses du dossier |
 | `analyses/01-systeme-de-law-1716-1720.md` | Le Système de John Law (`1716–1720`) : Banque générale privée (`1716–1718`), nationalisation en Banque royale, pic réel à `10 025–10 100 L`, prix plancher à `9 000 L` (5 mars 1720), arrêt du 21 mai, 16 morts rue Vivienne et bilan du *Visa* de 1721 (`552 362` déclarations) |
 | `analyses/02-caisse-escompte-et-assignats-1776-1797.md` | La Caisse d'Escompte (`1776–1793`, capture fiscale à `265 M`) et les Assignats (`1789–1797`) : débats de sept. 1790, `~82 %` des dépenses financées par la planche (`1792–1795`), Maximum, chute à `0,3625 l.` (`45,58 Mds` au 19 févr. 1796), mandats territoriaux, banqueroute des Deux-Tiers (`30 sept. 1797`) et déflation (`1797–1799`) |
@@ -21,7 +21,7 @@
 
 ## Séries et pièces archivées dans `archives/`
 
-- **Pièces brutes :** `archives/pieces/PRE-001.md` à `PRE-009.md` (9 fiches `PRE-` suivies dans `bordereau.csv`, plus `BF-027.md` du Dossier 01 mobilisée en contre-champ britannique)
+- **Pièces brutes :** `archives/pieces/PRE-001.md` à `PRE-009.md` et `BF-027.md` (10 fiches suivies dans `bordereau.csv`, incluant le contre-champ britannique)
 - **Séries CSV :** `archives/series/1716-1720-law.csv`, `archives/series/1789-1799-assignats-et-rente.csv` et `archives/series/biens-nationaux-1791-1798.csv`
 
 Méthode générale : [`../../methode.md`](../../methode.md).

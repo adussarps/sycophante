@@ -14,7 +14,7 @@ Ils sont choisis comme **pôles inverses**. En 1800–1815, l'État prend (nomin
 | Fichier | Rôle |
 | --- | --- |
 | `question.md` | Fiche d'enquête : question, clause de commensurabilité, thèses adverses, verdict provisoire, doute et journal |
-| `bordereau.csv` | Suivi pièce par pièce (`cité` → `localisé` → `lu` → `confronté`) : 44 entrées couvrant toutes les pièces du dossier (`BF-*`, `POL-*`, `CAP-*`, `P2-*`, `ARC-*`) |
+| `bordereau.csv` | Suivi pièce par pièce (`cité` → `localisé` → `lu` → `confronté`) : 43 entrées couvrant toutes les pièces du dossier (`BF-*`, `POL-*`, `CAP-*`, `P2-*`, `ARC-*` ; `BF-027` transférée au Dossier 00 avec le contre-champ anglais) |
 | `bordereau-lacroix-riz.csv` | Extraction des 69 notes Banque de France de *Léon Blum haïssait-il la finance ?* (`9 confronte`, `14 localise`, `46 cite`) |
 | `livres.md` | Ouvrages à consulter ou à se procurer, classés par priorité |
 | `corpus/imprime.md` | Sources primaires imprimées en accès libre (Gallica, Légifrance, Yale) |

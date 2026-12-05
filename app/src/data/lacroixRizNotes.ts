@@ -79,7 +79,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "noteNum": "39",
     "pagePdf": "5",
     "status": "cite",
-    "verif": "Écart interne de date dans le PDF : « discours du 22 février 1937 » en p. 5 vs « 13 février 1937 » en n. 39 et p. 29 ; discours public conservé en dossier APP"
+    "verif": "Écart interne de date dans le PDF : « discours du 22 février 1937 » en p. 5, « 13 février 1937 » en n. 39 et p. 29 ; discours public conservé en dossier APP"
   },
   {
     "id": "LR-006",
@@ -105,7 +105,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "noteNum": "41",
     "pagePdf": "5",
     "status": "confronte",
-    "verif": "ÉCART DE DATE : PVCG19360522.pdf et PVCG19360528.pdf lus (1069201116 AR 64, Reg. 126). La séance 25 (p. 235-246) est celle du 22 MAI (cf. sa propre n. 70), pas du 28 mai ! Le 28 mai ne fait que transcrire les lettres du 22 mai et une question de Vogüé."
+    "verif": "ÉCART DE DATE : PVCG19360522.pdf et PVCG19360528.pdf lus (1069201116 AR 64, Reg. 126). La séance 25 (p. 235-246) est celle du 22 mai (cf. sa propre n. 70), pas du 28 mai. Le 28 mai ne fait que transcrire les lettres du 22 mai et une question de Vogüé."
   },
   {
     "id": "LR-008",
@@ -166,7 +166,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "category": "police",
     "dateDoc": "1952-11-25",
     "claim": "Mention du « Comité d'experts » nommé fin mai 1926 « pour aider [Poincaré] dans sa tâche de stabilisation du franc »",
-    "inference": "Gaston Jèze y siégeait pour légitimer et dépolitiser la baisse des salaires du cabinet Poincaré (note : le Comité d'experts est en réalité nommé le 31 mai 1926 par Briand-Péret, avant le retour de Poincaré en juillet !)",
+    "inference": "Gaston Jèze y siégeait pour légitimer et dépolitiser la baisse des salaires du cabinet Poincaré (note : le Comité d'experts est nommé le 31 mai 1926 par Briand-Péret, avant le retour de Poincaré en juillet)",
     "noteNum": "51",
     "pagePdf": "6",
     "status": "cite",
@@ -261,7 +261,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "noteNum": "63",
     "pagePdf": "8",
     "status": "cite",
-    "verif": "COTE TOTALEMENT INCOMPLÈTE/GÉNÉRIQUE : ni date de séance, ni n° de registre, ni folio, ni citation. Aucune source primaire de 1924-1925 (ni d'avril 1925) citée pour le « mur d'argent » ! Et le même paragraphe p. 8 contient la date fausse « 1802 » (confrontée en analyse 04)."
+    "verif": "COTE INCOMPLÈTE/GÉNÉRIQUE : ni date de séance, ni n° de registre, ni folio, ni citation. Aucune source primaire de 1924-1925 (ni d'avril 1925) citée pour le « mur d'argent ». Le même paragraphe p. 8 contient la date erronée « 1802 » (confrontée en analyse 04)."
   },
   {
     "id": "LR-020",
@@ -296,7 +296,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "category": "seconde_main",
     "dateDoc": "1991",
     "claim": "Présentation par Margairaz des « trois vagues de réformes » du gouvernement Blum (dont la Banque de France) début juin 1936",
-    "inference": "Cible historiographique : juge que l'information de Margairaz sur la SFIO repose surtout sur l'imprimé et accrédite le mythe d'une vraie réforme",
+    "inference": "Cible historiographique : juge que l'information de Margairaz sur la SFIO repose surtout sur l'imprimé et accrédite le récit d'une réforme substantielle",
     "noteNum": "66",
     "pagePdf": "9",
     "status": "cite",
@@ -443,7 +443,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "noteNum": "77",
     "pagePdf": "10",
     "status": "confronte",
-    "verif": "ERREUR DE REGISTRE + COTE INCOMPLÈTE : p. 389-391 (30 juillet 1936) est dans le REGISTRE 126 (1069201116 AR 64), PAS dans le PV 127 (qui ne commence que le 18 août 1936) ! Aucune date ni n° de séance pour p. 267-275."
+    "verif": "ERREUR DE REGISTRE + COTE INCOMPLÈTE : p. 389-391 (30 juillet 1936) est dans le REGISTRE 126 (1069201116 AR 64), pas dans le PV 127 (qui ne commence que le 18 août 1936). Aucune date ni n° de séance pour p. 267-275."
   },
   {
     "id": "LR-034",
@@ -469,7 +469,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "noteNum": "79",
     "pagePdf": "10",
     "status": "confronte",
-    "verif": "ERREUR DE REGISTRE : PVCG19360813.pdf est la dernière séance du REGISTRE 126 (1069201116 AR 64), PAS PV 127 ! Effectif clairsemé exact (p. 1 : 7 régents/censeurs + gouverneur = 8 présents)."
+    "verif": "ERREUR DE REGISTRE : PVCG19360813.pdf est la dernière séance du REGISTRE 126 (1069201116 AR 64), pas PV 127. Effectif clairsemé exact (p. 1 : 7 régents/censeurs + gouverneur = 8 présents)."
   },
   {
     "id": "LR-036",
@@ -482,7 +482,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "noteNum": "80",
     "pagePdf": "10",
     "status": "cite",
-    "verif": "Non ouvert ; note policière APP du 10 juillet. ÉCART NORMATIF : le décret d'application du 13 août 1936 (art. 8, lu p. 211 du recueil Législation BdF) interdit formellement tout vote par procuration à l'AG (« sans pouvoir se faire représenter ») !"
+    "verif": "Non ouvert ; note policière APP du 10 juillet. ÉCART NORMATIF : le décret d'application du 13 août 1936 (art. 8, lu p. 211 du recueil Législation BdF) interdit formellement tout vote par procuration à l'AG (« sans pouvoir se faire représenter »)."
   },
   {
     "id": "LR-037",
@@ -516,7 +516,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "depot": "ABF",
     "category": "abf",
     "dateDoc": "1936-08-27",
-    "claim": "Absence de Léon Jouhaux au Comité permanent le 27 août 1936 (note : le texte p. 10 attribue par erreur le Comité permanent à l'« article III » de la loi du 24 juillet au lieu de l'article 11 !)",
+    "claim": "Absence de Léon Jouhaux au Comité permanent le 27 août 1936 (note : le texte p. 10 attribue par erreur le Comité permanent à l'« article III » de la loi du 24 juillet au lieu de l'article 11)",
     "inference": "Jouhaux, seul représentant syndical au Comité permanent, « eut peu à y dire, s'absenta souvent »",
     "noteNum": "83",
     "pagePdf": "11",
@@ -543,7 +543,7 @@ export const LACROIX_RIZ_NOTES: ReadonlyArray<LacroixRizNote> = [
     "category": "seconde_main",
     "dateDoc": "1986-2010",
     "claim": "Tactique du grand patronat se présentant comme porte-drapeau du petit commerce et de l'artisanat",
-    "inference": "Les représentants du petit commerce au nouveau Conseil général de la BdF représentaient en réalité le grand capital",
+    "inference": "Selon l'auteure, les représentants du petit commerce au nouveau Conseil général de la BdF défendaient les intérêts du grand capital",
     "noteNum": "85",
     "pagePdf": "11",
     "status": "cite",

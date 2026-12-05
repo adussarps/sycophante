@@ -17,23 +17,23 @@ const DOSSIERS_BY_CODE: Readonly<
     title: "Banque de France, 1796–1945",
     question: "Qui, de l'État ou de la Banque, a obtenu le dernier mot ?",
     result:
-      "L'État, trois fois : en avril 1806, en juillet 1936 et en décembre 1945. La Banque ne renverse qu'un ministère, le 10 avril 1925, en publiant un dépassement de plafond jusque-là masqué.",
+      "L'État, trois fois : en avril 1806, en juillet 1936 et en décembre 1945. En avril 1925, la Banque exerce une pression documentée en publiant un dépassement de plafond jusque-là masqué, suivie de la chute d'Herriot au Sénat le 10 avril.",
     proofStatus: "provisoire",
     proofGap:
       "Six exercices de comptes rendus 1800–1815 restent non contrôlés sur Gallica et les Situations générales de 1805 attendent la salle de lecture.",
     cycle: "Monnaie et État"
   },
   "00": {
-    id: "prologue-1716-1797",
+    id: "law-escompte-assignats-1716-1797",
     code: "00",
     title: "Law, Escompte et Assignats, 1716–1797",
     question:
       "Pourquoi trois expériences françaises de papier-monnaie ont-elles cédé là où Londres a tenu ?",
     result:
       "Les banques d'émission tiennent tant qu'elles restent séparées du déficit public ; les trois s'effondrent dès que cette frontière saute (1720, 1787, 1790). La Banque d'Angleterre traverse le siècle grâce à l'impôt voté par le Parlement.",
-    proofStatus: "etabli",
+    proofStatus: "provisoire",
     proofGap:
-      "Les séries françaises sont lues ; le contre-champ anglais repose encore sur des éditions imprimées et reste à approfondir sur fonds londoniens.",
+      "Les séries françaises et les grands livres de la Banque d'Angleterre sont lus ; les brouillons de Law (AN G/7) et l'annexe C.1 des Lords (1819) restent à ouvrir sur pièces d'archives.",
     cycle: "Monnaie et État"
   },
   "02": {

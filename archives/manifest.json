@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T20:03:52.861Z",
+  "generatedAt": "2026-12-05T21:10:06.761Z",
   "counts": {
     "dossiers": 3,
     "analyses": 29,
@@ -13,40 +13,40 @@
     "00-law-caisse-escompte-assignats-1716-1797": {
       "slug": "00-law-caisse-escompte-assignats-1716-1797",
       "analyses": 4,
-      "bordereauEntries": 9,
-      "piecesMd": 9,
+      "bordereauEntries": 10,
+      "piecesMd": 10,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 0,
-        "lu": 9,
+        "lu": 10,
         "confronte": 0
       },
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 0,
-        "lu": 9,
+        "lu": 10,
         "confronte": 0
       }
     },
     "01-banque-de-france-1796-1945": {
       "slug": "01-banque-de-france-1796-1945",
       "analyses": 18,
-      "bordereauEntries": 44,
-      "piecesMd": 38,
+      "bordereauEntries": 43,
+      "piecesMd": 37,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 15,
-        "lu": 14,
+        "lu": 13,
         "confronte": 15
       },
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 9,
-        "lu": 14,
+        "lu": 13,
         "confronte": 15
       }
     },

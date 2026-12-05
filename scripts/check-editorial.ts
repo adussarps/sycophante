@@ -1,0 +1,473 @@
+import { existsSync, readFileSync } from "node:fs"
+import { join, resolve } from "node:path"
+import { SOURCES } from "../app/src/data/banqueDeFrance.ts"
+import {
+  CENTRAL_BANK_COMPARISON,
+  LAW_1973_COMPARISON,
+  MODERN_ACTORS,
+  MODERN_DOUBTS,
+  MODERN_SOURCES
+} from "../app/src/data/banqueDeFranceModern.ts"
+import * as D0 from "../app/src/data/dossier00Content.ts"
+import * as D1 from "../app/src/data/dossier01Content.ts"
+import * as D2 from "../app/src/data/dossier02Content.ts"
+import { DOSSIERS_CATALOG } from "../app/src/data/dossiersCatalog.ts"
+import { LACROIX_RIZ_NOTES } from "../app/src/data/lacroixRizNotes.ts"
+import type {
+  DossierEntrySpec,
+  DossierNavItem,
+  PieceEvidenceBlock,
+  SectionGapSpec,
+  WorkfileLink
+} from "../app/src/framework/dossierTemplate.ts"
+import { BORDEREAU_ENTRIES } from "../app/src/generated/archiveMirrors.ts"
+
+const ROOT = resolve(import.meta.dir, "..")
+
+interface Violation {
+  readonly scope: string
+  readonly rule: string
+  readonly detail: string
+}
+
+const violations: Array<Violation> = []
+
+const fail = (scope: string, rule: string, detail: string) => {
+  violations.push({ scope, rule, detail })
+}
+
+const BANNED_TRUTH_RE =
+  /\b(vrai|vraie|vrais|vraies|vraiment|véritable|véritables)\b/iu
+const BANNED_REALITE_RE = /\ben\s+réalité\b/iu
+const BANNED_VS_RE = /\bvs\b/i
+const BANNED_TITLE_TICS_RE = /[—~→!]/
+const PROLOGUE_RE = /\bprologue\b/i
+
+const countWords = (text: string): number =>
+  text
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length > 0).length
+
+const checkEditorialProse = (
+  scope: string,
+  text: string,
+  options?: { readonly forbidPrologue?: boolean }
+) => {
+  if (text.includes("!")) {
+    fail(scope, "no-exclamation", `Point d'exclamation interdit : "${text.slice(0, 120)}"`)
+  }
+  const mTruth = text.match(BANNED_TRUTH_RE)
+  if (mTruth) {
+    fail(scope, "no-banned-word", `Mot banni "${mTruth[0]}" : "${text.slice(0, 120)}"`)
+  }
+  const mReal = text.match(BANNED_REALITE_RE)
+  if (mReal) {
+    fail(scope, "no-en-realite", `Expression bannie "${mReal[0]}" : "${text.slice(0, 120)}"`)
+  }
+  const mVs = text.match(BANNED_VS_RE)
+  if (mVs) {
+    fail(scope, "no-vs", `Abréviation "vs" bannie : "${text.slice(0, 120)}"`)
+  }
+  if (options?.forbidPrologue && PROLOGUE_RE.test(text)) {
+    fail(scope, "no-prologue", `Terme "prologue" banni : "${text.slice(0, 120)}"`)
+  }
+}
+
+const checkTitle = (
+  scope: string,
+  title: string,
+  maxLen: number,
+  options?: { readonly forbidPrologue?: boolean }
+) => {
+  if (title.length > maxLen) {
+    fail(
+      scope,
+      `title-max-${maxLen}`,
+      `Titre trop long (${title.length} > ${maxLen} car.) : "${title}"`
+    )
+  }
+  const mTic = title.match(BANNED_TITLE_TICS_RE)
+  if (mTic) {
+    fail(scope, "no-title-tics", `Caractère interdit "${mTic[0]}" dans le titre : "${title}"`)
+  }
+  checkEditorialProse(scope, title, options)
+}
+
+// 1. Catalogue d'accueil (titres <= 40 c., zéro "prologue")
+for (const card of DOSSIERS_CATALOG) {
+  const scope = `DOSSIERS_CATALOG[${card.code}]`
+  if (PROLOGUE_RE.test(card.id)) {
+    fail(scope, "no-prologue-id", `L'identifiant de dossier contient "prologue" : "${card.id}"`)
+  }
+  checkTitle(`${scope}.title`, card.title, 40, { forbidPrologue: true })
+  checkEditorialProse(`${scope}.question`, card.question, { forbidPrologue: true })
+  checkEditorialProse(`${scope}.result`, card.result, { forbidPrologue: true })
+  checkEditorialProse(`${scope}.proofGap`, card.proofGap, { forbidPrologue: true })
+}
+
+// Ensemble des IDs de sources résolvables
+const KNOWN_SOURCE_IDS = new Set<string>([
+  ...BORDEREAU_ENTRIES.map((e) => e.id),
+  ...SOURCES.map((s) => s.id),
+  ...D0.DOSSIER00_SOURCES.map((s) => s.id),
+  ...MODERN_SOURCES.map((s) => s.id),
+  ...LACROIX_RIZ_NOTES.map((n) => n.id)
+])
+
+const checkSourceIds = (scope: string, ids: ReadonlyArray<string> | undefined) => {
+  if (!ids) return
+  for (const id of ids) {
+    if (!KNOWN_SOURCE_IDS.has(id)) {
+      fail(scope, "valid-source-id", `SourceId introuvable : "${id}"`)
+    }
+  }
+}
+
+const checkWorkfiles = (scope: string, links: ReadonlyArray<WorkfileLink>) => {
+  for (const link of links) {
+    checkEditorialProse(`${scope}.workfile.label`, link.label)
+    const full = join(ROOT, link.repoPath)
+    if (!existsSync(full)) {
+      fail(scope, "workfile-exists", `Chemin d'analyse introuvable sur disque : "${link.repoPath}"`)
+    }
+  }
+}
+
+// 2. Entrées des 3 dossiers (bloc "Ce qui est contesté" <= 150 mots, titres <= 60 c.)
+const contestedWordCount = (entry: DossierEntrySpec): number =>
+  entry.contested.reduce(
+    (sum, item) => sum + countWords(item.label) + countWords(item.statement),
+    0
+  )
+
+const checkEntry = (
+  name: string,
+  entry: DossierEntrySpec,
+  forbidPrologue: boolean
+) => {
+  checkTitle(`${name}.title`, entry.title, 60, { forbidPrologue })
+  checkEditorialProse(`${name}.question`, entry.question, { forbidPrologue })
+  checkEditorialProse(`${name}.answer`, entry.answer, { forbidPrologue })
+  checkEditorialProse(`${name}.proofDetail`, entry.proofDetail, { forbidPrologue })
+  checkEditorialProse(`${name}.firstSectionLabel`, entry.firstSectionLabel, { forbidPrologue })
+
+  for (let i = 0; i < entry.contested.length; i++) {
+    const item = entry.contested[i]!
+    checkTitle(`${name}.contested[${i}].label`, item.label, 60, { forbidPrologue })
+    checkEditorialProse(`${name}.contested[${i}].statement`, item.statement, { forbidPrologue })
+    checkSourceIds(`${name}.contested[${i}].sourceIds`, item.sourceIds)
+  }
+
+  const words = contestedWordCount(entry)
+  if (words > 150) {
+    fail(
+      `${name}.contested`,
+      "contested-max-150-words",
+      `Bloc "Ce qui est contesté" trop long (${words} > 150 mots)`
+    )
+  }
+}
+
+checkEntry("DOSSIER00_ENTRY", D0.DOSSIER00_ENTRY, true)
+checkEntry("DOSSIER01_ENTRY", D1.DOSSIER01_ENTRY, false)
+checkEntry("DOSSIER02_ENTRY", D2.DOSSIER02_ENTRY, false)
+
+// 3. Items de navigation des 3 dossiers (titres <= 60 c.)
+for (const [label, items, forbidPrologue] of [
+  ["DOSSIER00_NAV_ITEMS", D0.DOSSIER00_NAV_ITEMS, true],
+  ["DOSSIER01_NAV_ITEMS", D1.DOSSIER01_NAV_ITEMS, false],
+  ["DOSSIER02_NAV_ITEMS", D2.DOSSIER02_NAV_ITEMS, false]
+] as ReadonlyArray<readonly [string, ReadonlyArray<DossierNavItem>, boolean]>) {
+  for (const item of items) {
+    checkTitle(`${label}[${item.id}].shortTitle`, item.shortTitle, 60, { forbidPrologue })
+    if (item.question !== undefined) {
+      checkEditorialProse(`${label}[${item.id}].question`, item.question, { forbidPrologue })
+    }
+  }
+}
+
+// 4. Sections standard et sections 2 "Ce qui est contesté" des 3 dossiers
+interface GenericSectionSpec {
+  readonly code: string
+  readonly title: string
+  readonly question: string
+  readonly answer: string
+  readonly blocks?: ReadonlyArray<PieceEvidenceBlock>
+  readonly evidenceBlocks?: ReadonlyArray<PieceEvidenceBlock>
+  readonly chartTitle?: string
+  readonly chartCaption?: string
+  readonly chartSourceIds?: ReadonlyArray<string>
+  readonly noChartNote?: string
+  readonly gap: SectionGapSpec
+  readonly workfiles: ReadonlyArray<WorkfileLink>
+}
+
+const checkSectionSpec = (
+  scope: string,
+  spec: GenericSectionSpec,
+  forbidPrologue: boolean
+) => {
+  checkTitle(`${scope}.title`, spec.title, 60, { forbidPrologue })
+  checkEditorialProse(`${scope}.question`, spec.question, { forbidPrologue })
+  checkEditorialProse(`${scope}.answer`, spec.answer, { forbidPrologue })
+  if (spec.chartTitle !== undefined) {
+    checkTitle(`${scope}.chartTitle`, spec.chartTitle, 60, { forbidPrologue })
+  }
+  if (spec.chartCaption !== undefined) {
+    checkEditorialProse(`${scope}.chartCaption`, spec.chartCaption, { forbidPrologue })
+  }
+  checkSourceIds(`${scope}.chartSourceIds`, spec.chartSourceIds)
+  if (spec.noChartNote !== undefined) {
+    checkEditorialProse(`${scope}.noChartNote`, spec.noChartNote, { forbidPrologue })
+  }
+  checkEditorialProse(`${scope}.gap`, spec.gap.text, { forbidPrologue })
+  checkSourceIds(`${scope}.gap.sourceIds`, spec.gap.sourceIds)
+  checkWorkfiles(scope, spec.workfiles)
+
+  const blocks = spec.blocks ?? spec.evidenceBlocks ?? []
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i]!
+    const bScope = `${scope}.blocks[${i}]`
+    if (b.contextBefore !== undefined) {
+      checkEditorialProse(`${bScope}.contextBefore`, b.contextBefore, { forbidPrologue })
+    }
+    if (b.pieceHeading !== undefined) {
+      checkEditorialProse(`${bScope}.pieceHeading`, b.pieceHeading, { forbidPrologue })
+    }
+    checkEditorialProse(`${bScope}.conclusion`, b.conclusion, { forbidPrologue })
+    if (b.cannotDraw !== undefined) {
+      checkEditorialProse(`${bScope}.cannotDraw`, b.cannotDraw, { forbidPrologue })
+    }
+    checkSourceIds(`${bScope}.sourceId`, [b.sourceId])
+  }
+}
+
+for (const [name, spec] of [
+  ["D0_SECTION_1", D0.D0_SECTION_1],
+  ["D0_SECTION_3", D0.D0_SECTION_3],
+  ["D0_SECTION_4", D0.D0_SECTION_4],
+  ["D0_SECTION_5", D0.D0_SECTION_5],
+  ["D0_SECTION_6", D0.D0_SECTION_6]
+] as const) {
+  checkSectionSpec(name, spec, true)
+}
+
+for (const [name, spec] of [
+  ["D1_SECTION_1", D1.SECTION_1],
+  ["D1_SECTION_3", D1.SECTION_3],
+  ["D1_SECTION_4", D1.SECTION_4],
+  ["D1_SECTION_5", D1.SECTION_5],
+  ["D1_SECTION_6", D1.SECTION_6],
+  ["D1_SECTION_7", D1.SECTION_7],
+  ["D1_SECTION_8", D1.SECTION_8]
+] as const) {
+  checkSectionSpec(name, spec, false)
+}
+
+for (const [name, spec] of [
+  ["D2_SECTION_1", D2.D2_SECTION_1],
+  ["D2_SECTION_3", D2.D2_SECTION_3],
+  ["D2_SECTION_4", D2.D2_SECTION_4],
+  ["D2_SECTION_5", D2.D2_SECTION_5],
+  ["D2_SECTION_6", D2.D2_SECTION_6],
+  ["D2_SECTION_7", D2.D2_SECTION_7]
+] as const) {
+  checkSectionSpec(name, spec, false)
+}
+
+// Sections 2 "Ce qui est contesté"
+for (const [name, header, blocks, gap, workfiles, forbidPrologue] of [
+  [
+    "D0_SECTION_2",
+    D0.D0_SECTION_2_HEADER,
+    D0.D0_SECTION_2_BLOCKS,
+    D0.D0_SECTION_2_GAP,
+    D0.D0_SECTION_2_WORKFILES,
+    true
+  ],
+  [
+    "D1_SECTION_2",
+    D1.SECTION_2_HEADER,
+    D1.SECTION_2_BLOCKS,
+    D1.SECTION_2_GAP,
+    D1.SECTION_2_WORKFILES,
+    false
+  ],
+  [
+    "D2_SECTION_2",
+    D2.D2_SECTION_2_HEADER,
+    D2.D2_SECTION_2_BLOCKS,
+    D2.D2_SECTION_2_GAP,
+    D2.D2_SECTION_2_WORKFILES,
+    false
+  ]
+] as const) {
+  checkTitle(`${name}.title`, header.title, 60, { forbidPrologue })
+  checkEditorialProse(`${name}.question`, header.question, { forbidPrologue })
+  checkEditorialProse(`${name}.answer`, header.answer, { forbidPrologue })
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i] as {
+      readonly heading: string
+      readonly holds?: string
+      readonly breaks?: string
+      readonly bestArgument?: string
+      readonly pieceLimit?: string
+      readonly sourceIds: ReadonlyArray<string>
+    }
+    checkTitle(`${name}.blocks[${i}].heading`, b.heading, 60, { forbidPrologue })
+    const leftText = b.holds ?? b.bestArgument ?? ""
+    const rightText = b.breaks ?? b.pieceLimit ?? ""
+    checkEditorialProse(`${name}.blocks[${i}].holds`, leftText, { forbidPrologue })
+    checkEditorialProse(`${name}.blocks[${i}].breaks`, rightText, { forbidPrologue })
+    checkSourceIds(`${name}.blocks[${i}].sourceIds`, b.sourceIds)
+  }
+  checkEditorialProse(`${name}.gap`, gap.text, { forbidPrologue })
+  checkSourceIds(`${name}.gap.sourceIds`, gap.sourceIds)
+  checkWorkfiles(name, workfiles)
+}
+
+// 5. Workfiles complets A1/A2/A3 + tableaux annexes
+checkWorkfiles("D0_A3_WORKFILES", D0.D0_A3_WORKFILES)
+checkWorkfiles("D1_ALL_WORKFILES", D1.A3_WORKFILES)
+checkWorkfiles("D2_ALL_WORKFILES", D2.D2_ALL_WORKFILES)
+
+for (const row of D0.D0_A1_CLAIMS) {
+  checkEditorialProse(`D0_A1_CLAIMS[${row.id}].claim`, row.claim, { forbidPrologue: true })
+  checkEditorialProse(`D0_A1_CLAIMS[${row.id}].verdictLabel`, row.verdictLabel, {
+    forbidPrologue: true
+  })
+  checkEditorialProse(`D0_A1_CLAIMS[${row.id}].evidenceGap`, row.evidenceGap, {
+    forbidPrologue: true
+  })
+  checkSourceIds(`D0_A1_CLAIMS[${row.id}]`, row.sourceIds)
+}
+
+for (const row of D1.A1_CLAIMS) {
+  checkEditorialProse(`D1_A1_CLAIMS[${row.id}].quote`, row.quote)
+  checkEditorialProse(`D1_A1_CLAIMS[${row.id}].verdictLabel`, row.verdictLabel)
+  checkEditorialProse(`D1_A1_CLAIMS[${row.id}].ecart`, row.ecart)
+  checkSourceIds(`D1_A1_CLAIMS[${row.id}]`, row.sourceIds)
+}
+
+for (const row of D1.A1_SEVEN_SCHOOLS) {
+  checkEditorialProse(`D1_A1_SEVEN_SCHOOLS[${row.id}].name`, row.name)
+  checkEditorialProse(`D1_A1_SEVEN_SCHOOLS[${row.id}].thesis`, row.thesis)
+  checkEditorialProse(`D1_A1_SEVEN_SCHOOLS[${row.id}].confirmed`, row.confirmed)
+  checkEditorialProse(`D1_A1_SEVEN_SCHOOLS[${row.id}].limited`, row.limited)
+  checkSourceIds(`D1_A1_SEVEN_SCHOOLS[${row.id}]`, row.sourceIds)
+}
+
+for (const row of D2.D2_A1_SCHOOLS) {
+  checkEditorialProse(`D2_A1_SCHOOLS[${row.id}].school`, row.school)
+  checkEditorialProse(`D2_A1_SCHOOLS[${row.id}].holds`, row.holds)
+  checkEditorialProse(`D2_A1_SCHOOLS[${row.id}].gap`, row.gap)
+  checkSourceIds(`D2_A1_SCHOOLS[${row.id}]`, row.sourceIds)
+}
+
+for (const row of LAW_1973_COMPARISON) {
+  checkEditorialProse(`LAW_1973_COMPARISON`, row.articleRef)
+  checkEditorialProse(`LAW_1973_COMPARISON`, row.gap)
+  checkSourceIds(`LAW_1973_COMPARISON`, row.sourceIds)
+}
+
+for (const actor of MODERN_ACTORS) {
+  checkEditorialProse(`MODERN_ACTORS[${actor.id}].decisiveAct`, actor.decisiveAct)
+  checkEditorialProse(`MODERN_ACTORS[${actor.id}].tension`, actor.tension)
+  checkSourceIds(`MODERN_ACTORS[${actor.id}]`, actor.sourceIds)
+}
+
+for (const row of CENTRAL_BANK_COMPARISON) {
+  checkEditorialProse(`CENTRAL_BANK_COMPARISON[${row.dimension}].eurosystem`, row.eurosystem)
+  checkEditorialProse(`CENTRAL_BANK_COMPARISON[${row.dimension}].boe`, row.boe)
+  checkEditorialProse(`CENTRAL_BANK_COMPARISON[${row.dimension}].fed`, row.fed)
+  checkSourceIds(`CENTRAL_BANK_COMPARISON[${row.dimension}]`, row.sourceIds)
+}
+
+for (const d of MODERN_DOUBTS) {
+  checkEditorialProse(`MODERN_DOUBTS[${d.id}].title`, d.title)
+  checkEditorialProse(`MODERN_DOUBTS[${d.id}].explanation`, d.explanation)
+  checkEditorialProse(`MODERN_DOUBTS[${d.id}].nextStep`, d.nextStep)
+  checkSourceIds(`MODERN_DOUBTS[${d.id}]`, d.sourceIds)
+}
+
+for (const p of D1.PRIVATE_ARCHIVE_LEADS) {
+  checkEditorialProse(`PRIVATE_ARCHIVE_LEADS[${p.id}].fonds`, p.fonds)
+  checkEditorialProse(`PRIVATE_ARCHIVE_LEADS[${p.id}].whyItMatters`, p.whyItMatters)
+  checkEditorialProse(`PRIVATE_ARCHIVE_LEADS[${p.id}].access`, p.access)
+}
+
+for (const n of LACROIX_RIZ_NOTES) {
+  checkEditorialProse(`LACROIX_RIZ_NOTES[${n.id}].claim`, n.claim)
+  checkEditorialProse(`LACROIX_RIZ_NOTES[${n.id}].inference`, n.inference)
+  checkEditorialProse(`LACROIX_RIZ_NOTES[${n.id}].verif`, n.verif)
+}
+
+// 6. Fiches sources (métadonnées éditoriales hors extraits primaires verbatim)
+for (const [group, list, forbidPrologue] of [
+  ["DOSSIER00_SOURCES", D0.DOSSIER00_SOURCES, true],
+  ["SOURCES", SOURCES, false],
+  ["MODERN_SOURCES", MODERN_SOURCES, false]
+] as const) {
+  for (const s of list) {
+    checkEditorialProse(`${group}[${s.id}].summary`, s.summary, { forbidPrologue })
+    if (s.gap !== undefined) {
+      checkEditorialProse(`${group}[${s.id}].gap`, s.gap, { forbidPrologue })
+    }
+    if (s.limits !== undefined) {
+      checkEditorialProse(`${group}[${s.id}].limits`, s.limits, { forbidPrologue })
+    }
+    if (s.facsimile !== undefined) {
+      checkEditorialProse(`${group}[${s.id}].facsimile.caption`, s.facsimile.caption, {
+        forbidPrologue
+      })
+    }
+  }
+}
+
+// 7. Vérification que Dossier 00 n'utilise plus jamais le terme "prologue" dans ses vues
+for (const rel of [
+  "app/src/data/dossier00Content.ts",
+  "app/src/components/Dossier00View.ts",
+  "app/src/components/Dossier00Charts.ts"
+]) {
+  const raw = readFileSync(join(ROOT, rel), "utf8")
+  if (PROLOGUE_RE.test(raw)) {
+    fail(rel, "no-prologue-in-d0", `Occurrence de "prologue" trouvée dans ${rel}`)
+  }
+}
+
+// 8. Rattachement strict de BF-027 au Dossier 00
+const bf027Entries = BORDEREAU_ENTRIES.filter((e) => e.id === "BF-027")
+if (bf027Entries.length !== 1) {
+  fail(
+    "BORDEREAU_ENTRIES[BF-027]",
+    "bf027-single-owner",
+    `BF-027 doit apparaître exactement 1 fois dans les bordereaux (trouvé : ${bf027Entries.length})`
+  )
+} else if (!bf027Entries[0]!.dossier.startsWith("00-")) {
+  fail(
+    "BORDEREAU_ENTRIES[BF-027]",
+    "bf027-in-d0",
+    `BF-027 doit appartenir au Dossier 00 (trouvé : ${bf027Entries[0]!.dossier})`
+  )
+}
+
+// Rapport final
+if (violations.length > 0) {
+  console.error(`[check-editorial] ${violations.length} violation(s) détectée(s) :`)
+  for (const v of violations) {
+    console.error(`  - [${v.rule}] ${v.scope}: ${v.detail}`)
+  }
+  process.exit(1)
+}
+
+const d0Words = contestedWordCount(D0.DOSSIER00_ENTRY)
+const d1Words = contestedWordCount(D1.DOSSIER01_ENTRY)
+const d2Words = contestedWordCount(D2.DOSSIER02_ENTRY)
+
+console.log(
+  `[check-editorial] OK — 0 violation · cartes accueil=${DOSSIERS_CATALOG.length} · ` +
+    `blocs contestés=${d0Words}/${d1Words}/${d2Words} mots (<=150) · ` +
+    `bordereaux=${BORDEREAU_ENTRIES.length} pièces · BF-027 -> Dossier 00`
+)

@@ -1,7 +1,7 @@
 # Question de recherche — Dossier 00 (`1716–1797`)
 
 **Cycle :** Monnaie et État  
-**Statut :** Établi sur pièces
+**Statut :** Instruit, verdict provisoire
 
 > **Pourquoi la première banque d'émission française (John Law, `1716–1720`), puis la Caisse d'Escompte (`1776–1793`) et les Assignats (`1789–1797`), se sont-elles toutes effondrées — alors que la Banque d'Angleterre fondée en 1694 a traversé le même siècle sans faillite ?**
 
@@ -19,5 +19,5 @@ Ce dossier se lit indépendamment du Dossier 01 (`1796–1945`), tout en éclair
 
 ## Suivi du corpus
 
-- **Bordereau :** [`bordereau.csv`](bordereau.csv) (`PRE-001` à `PRE-009`, 9 pièces `lu` ; pièce `BF-027` rattachée au bordereau du Dossier 01 pour la comparaison Banque d'Angleterre / Banque de France).
+- **Bordereau :** [`bordereau.csv`](bordereau.csv) (`PRE-001` à `PRE-009` et `BF-027`, 10 pièces `lu`, incluant le contre-champ Banque d'Angleterre 1797–1821).
 - **Index des analyses :** [`analyses/README.md`](analyses/README.md) (4 analyses).

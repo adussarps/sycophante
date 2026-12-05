@@ -107,7 +107,7 @@ export const DOSSIER01_ENTRY: DossierEntrySpec = {
   title: "Banque de France, 1796–1945",
   question: "Qui, de l'État ou de la Banque, a obtenu le dernier mot ?",
   answer:
-    "L'État, trois fois : la loi du 22 avril 1806 retire la direction à un gouverneur nommé par l'Empereur, la loi du 24 juillet 1936 retire les banquiers du Conseil général, la loi du 2 décembre 1945 retire le capital aux actionnaires. La Banque ne renverse qu'un ministère, le 10 avril 1925, et elle le fait en publiant un chiffre, non en fermant ses guichets.",
+    "L'État, trois fois : la loi du 22 avril 1806 retire la direction aux régents pour la confier à un gouverneur nommé par l'Empereur, la loi du 24 juillet 1936 retire les banquiers du Conseil général, la loi du 2 décembre 1945 retire le capital aux actionnaires. En avril 1925, la Banque exerce une pression documentée en publiant un chiffre jusque-là masqué, sans fermer ses guichets, suivie de la chute d'Herriot au Sénat le 10 avril.",
   contested: [
     {
       label: "Mémoire de la Banque",
@@ -306,14 +306,14 @@ export const SECTION_3: Dossier01SectionSpec = {
   ],
   evidenceBlocks: [
     {
-      pieceHeading: "Procès-verbal du Conseil général du 24 septembre 1805 (2 vendémiaire an XIV)",
+      pieceHeading: "Procès-verbal du Conseil général, séances des 21 et 24 septembre 1805",
       sourceId: "BF-017",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 2",
       folio: "Registre 3, f° 276–279",
       pieceSays:
-        "Le Conseil général se réunit le 24 septembre 1805 (2 vendémiaire an XIV). Les régents constatent que le métal manque. Ils décident de limiter les remboursements à 500 000 francs par jour, et un billet par porteur. Puis, dans le même procès-verbal, ils votent une démarche auprès du préfet de police pour lui demander d'empêcher les huissiers de dresser protêt contre les billets présentés au guichet qui ne seront pas payés le jour même.",
+        "Le 21 septembre 1805, le Conseil admet encore à l'escompte 477 000 francs pour compléter le crédit de douze millions accordé au Trésor ; le 23 septembre, Perregaux écrit à l'Empereur qu'il ne reste qu'environ douze cent mille francs en numéraire. Le 24 septembre (2 vendémiaire an XIV), les régents décident que les deux Caisses de Dépense ne paieront en espèces que « les appoints audessous de cinq cents francs » et qu'il ne sera payé « qu'un Billet à chacune des parties prenantes », puis demandent aux ministres une « défense confidentielle à tous les agents de l'administration des Domaines à Paris et aux environs d'enregistrer les protêts faute de payement » lorsque le débiteur offre des billets de Banque.",
       conclusion:
-        "Pour éviter le dépôt de bilan formel, la banque privée demande à la police consulaire de suspendre de fait l'application du droit commercial."
+        "Pour éviter le dépôt de bilan formel après avoir absorbé le papier du Trésor, la banque privée rationne le remboursement en espèces dès le 24 septembre et sollicite de l'administration des Domaines la suspension confidentielle de l'enregistrement des protêts."
     },
     {
       pieceHeading: "Bulletins du ministère de la Police générale, octobre–novembre 1805",
@@ -326,14 +326,14 @@ export const SECTION_3: Dossier01SectionSpec = {
         "La perte sur le billet et la faillite d'un régent traduisent la rupture de confiance dès que la convertibilité à vue cesse d'être assurée."
     },
     {
-      pieceHeading: "Procès-verbal du Conseil général du 27 janvier 1806",
+      pieceHeading: "Procès-verbaux du Conseil général des 25 et 29 janvier 1806",
       sourceId: "BF-018",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 2",
-      folio: "Registre 4, f° 23–25",
+      folio: "Registre 4, f° 16–20",
       pieceSays:
-        "Le 27 janvier 1806, de retour d'Austerlitz, l'Empereur convoque les régents aux Tuileries. Il accuse le conseil de faiblesse, écarte Barbé-Marbois, nomme Mollien au Trésor, et prononce une phrase que les régents ne consignent pas mais que le procès-verbal du lendemain reflète dans sa soumission : la Banque n'appartient pas aux seuls actionnaires, elle appartient aussi à l'État.",
+        "Le 25 janvier 1806, la Régence vote de ne pas envoyer de lettre justificative à l'Empereur et abroge tous les arrêtés d'exception pris entre le 24 septembre et le 8 novembre 1805 (rationnement des espèces, distribution des bulletins de remboursement par les maires des douze arrondissements de Paris, et acheminement de monnaie de cuivre dans un rayon de soixante lieues). Le 29 janvier 1806, deux jours après le renvoi de Barbé-Marbois aux Tuileries, le régent Médard Desprez siège encore au Comité d'escompte.",
       conclusion:
-        "Le règlement de la crise ouvre directement la reprise en main politique qui aboutit trois mois plus tard à la loi du 22 avril 1806."
+        "Le rationnement court effectivement du 24 septembre 1805 au 25 janvier 1806 ; l'abrogation des mesures d'urgence précède de trois mois la reprise en main statutaire par la loi du 22 avril 1806."
     }
   ],
   closingParagraphs: [
@@ -540,8 +540,8 @@ export const SECTION_7: Dossier01SectionSpec = {
     {
       pieceHeading: "Procès-verbaux du Conseil général des 2, 7 et 8 avril 1925",
       sourceId: "P2-001",
-      cote: "Archives historiques de la Banque de France, 1069201116 AR 53",
-      folio: "Registre 113, séances des 2, 7 et 8 avril 1925",
+      cote: "Archives historiques de la Banque de France, 1069201116 AR 57",
+      folio: "Registre 113, f° 208, 217–224 (séances des 2, 7 et 8 avril 1925)",
       pieceSays:
         "Le 2 avril 1925, le gouverneur Georges Robineau lit au Conseil général l'état réel de la circulation : elle dépasse de 2 milliards le plafond légal de 41 milliards fixé par la loi. Depuis le 13 mars 1924, les bilans hebdomadaires étaient présentés de manière à masquer le dépassement. Le 6 avril, une délégation de la Banque va à l'Élysée en informer le président Doumergue. Le 7, le Conseil adresse une lettre aux commissions des finances de la Chambre et du Sénat. Le 8, il vote la publication du bilan réel le lendemain : 43 milliards au lieu de 41.",
       conclusion:
@@ -781,7 +781,7 @@ export const A1_CLAIMS: ReadonlyArray<AnnexClaimRow> = [
     quote:
       "La loi du 24 juillet 1936 aurait été une réforme de façade laissant intact le pouvoir des banquiers par le maintien du capital privé et du vote par procuration.",
     verdict: "tronque",
-    verdictLabel: "Vrai sur le capital, faux sur la gouvernance",
+    verdictLabel: "Exact sur le capital, erroné sur la gouvernance",
     ecart:
       "Le capital reste bien privé jusqu'en 1945, mais l'article 9 exclut tout administrateur de banque du Conseil général et l'article 8 du décret du 13 août interdit le vote par procuration.",
     sourceIds: ["P2-003", "BF-023"]
@@ -1019,6 +1019,189 @@ export const A3_FORTUNES_SUMMARY: ReadonlyArray<{
     role: "Absente de 1800–1815 ; fauteuil 9 de 1855 à 1936",
     verified: "En 1808, la maison de Francfort doit 58 121 F à la succession Perregaux (MC/ET/X/882). Alphonse entre au Conseil de régence le 25 janvier 1855 ; Édouard y siège jusqu'en juillet 1936.",
     sourceIds: ["ARC-001", "BF-031", "P2-002"]
+  }
+]
+
+export interface PrivateArchiveLead {
+  readonly id: string
+  readonly fonds: string
+  readonly cote: string
+  readonly depot: string
+  readonly region: "etranger" | "france_banques" | "france_politique"
+  readonly dates: string
+  readonly whyItMatters: string
+  readonly access: string
+  readonly url: string
+}
+
+export const PRIVATE_ARCHIVE_LEADS: ReadonlyArray<PrivateArchiveLead> = [
+  {
+    id: "pa-1",
+    fonds: "The Baring Archive (Northbrook Papers et Plan « SD »)",
+    cote: "NP/1/B8 (Plan « SD » annoté 7 oct. 1805) · NP/1/B19–20 (Lord Grenville) · NP/1/A19/05 · NP/1/A3/18 (12 mars 1806) · HC7 (post-1820)",
+    depot: "The Baring Archive (Londres)",
+    region: "etranger",
+    dates: "1783–1903",
+    whyItMatters:
+      "Centre londonien du montage des piastres mexicaines : lettres ostensibles et privées, licences britanniques, frégates royales et rôle d'Alexander Baring, alors directeur de la Bank of England (1805–1817).",
+    access: "Partiellement numérisé (Preservica) et sur rendez-vous (Londres)",
+    url: "https://baring.access.preservica.com/"
+  },
+  {
+    id: "pa-2",
+    fonds: "Archief van de Firma Hope & Co.",
+    cote: "Toegangsnummer 735 (185 mètres linéaires)",
+    depot: "Stadsarchief Amsterdam (Pays-Bas)",
+    region: "etranger",
+    dates: "1679–1981",
+    whyItMatters:
+      "Premier gisement européen sur les coulisses de 1803–1808 : lettres intégrales de Labouchère et Hope avec Baring, Ouvrard, Barbé-Marbois et Parish.",
+    access: "Libre sur place ; inventaire en ligne",
+    url: "https://www.amsterdam.nl/stadsarchief/stukken/geld/louisiana-purchase/"
+  },
+  {
+    id: "pa-3",
+    fonds: "British Library (Lettres Perregaux et Auckland Papers)",
+    cote: "Add MS 45691 (Perregaux-Laffitte 1804–07) · Add MS 28060 · Add MS 54224 · Add MS 34412–34471",
+    depot: "British Library (Londres)",
+    region: "etranger",
+    dates: "1785–1807",
+    whyItMatters:
+      "Contournement de la destruction des papiers Perregaux : lettres originales à Carmarthen, Lord Auckland et aux prisonniers britanniques à Verdun.",
+    access: "Libre sur Reader Pass (BL Londres)",
+    url: "https://searcharchives.bl.uk/catalog/040-001959713"
+  },
+  {
+    id: "pa-4",
+    fonds: "Société typographique de Neuchâtel (327 lettres de Perregaux)",
+    cote: "MS 1192 (ff. 7–675)",
+    depot: "BPUN Neuchâtel (Suisse)",
+    region: "etranger",
+    dates: "1769–1783",
+    whyItMatters:
+      "327 lettres originales de Jean-Frédéric Perregaux : gisement épistolaire sur son implantation parisienne et ses réseaux suisses avant 1789.",
+    access: "Libre à Neuchâtel ; base métadonnées en ligne",
+    url: "https://fbtee.westernsydney.edu.au/stn/interface/browse.php?id=cl1684&t=client"
+  },
+  {
+    id: "pa-5",
+    fonds: "Trinity College Cambridge (Lettre Perregaux et Sérurier)",
+    cote: "Crewe MS/11/f. 15 (19 janv. 1798, lue) · Add. MS c/66/42 (13 mars 1806)",
+    depot: "Trinity College Library (Cambridge)",
+    region: "etranger",
+    dates: "1798 et 1806",
+    whyItMatters:
+      "Transcription intégrale en ligne d'une lettre de Perregaux au ministre Ramel-Nogaret et lettre du maréchal Sérurier en pleine crise de mars 1806.",
+    access: "Catalogue et transcription en ligne",
+    url: "https://archives.trin.cam.ac.uk/index.php/letter-from-jean-frederic-perregaux-to-dominique-vincent-ramel-nogaret"
+  },
+  {
+    id: "pa-6",
+    fonds: "Banque Mallet Frères & Cie",
+    cote: "57 AQ et 2003 056 (dont 2003 056 267 : correspondances 1791–1809)",
+    depot: "ANMT (Roubaix)",
+    region: "france_banques",
+    dates: "1714–1999",
+    whyItMatters:
+      "Principal gisement français d'une maison fondatrice : 285 ans d'archives de la famille qui a tenu le 3e fauteuil de régent sans interruption de 1800 à 1936.",
+    access: "Privé, sur autorisation du déposant",
+    url: "http://www.archivesnationales.culture.gouv.fr/camt/fr/egf/listeAlpha1.html"
+  },
+  {
+    id: "pa-7",
+    fonds: "Banque Greffulhe (Greffulhe, Montz & Cie)",
+    cote: "61 AQ/1 à 61 AQ/383 (+ T//1710 à Paris)",
+    depot: "Archives nationales (Pierrefitte-sur-Seine)",
+    region: "france_banques",
+    dates: "1736–1867",
+    whyItMatters:
+      "Conservé à Pierrefitte (non à Roubaix). Correspondances européennes, arbitrages franco-genevois-hollandais et emprunts de 1816 avec Baring et Hope.",
+    access: "Libre (salle de lecture AN)",
+    url: "https://francearchives.gouv.fr/fr/facomponent/5edbe142b06dc72a7dd22a69cbc9b604aa183cdf"
+  },
+  {
+    id: "pa-8",
+    fonds: "Fonds Ouvrard-Rochechouart-La Rochejacquelein",
+    cote: "164 AQ (2 mètres linéaires)",
+    depot: "ANMT (Roubaix)",
+    region: "france_banques",
+    dates: "1613–1907",
+    whyItMatters:
+      "Archives personnelles de Gabriel-Julien Ouvrard : dossiers financiers, créances et contentieux postérieurs à 1806.",
+    access: "Librement communicable",
+    url: "https://www2.assemblee-nationale.fr/sycomore/fiche/9175"
+  },
+  {
+    id: "pa-9",
+    fonds: "Compagnie des mines d'Anzin",
+    cote: "49 AQ (12–16) · 40 AS 251 · AN F/14/7820–7822",
+    depot: "ANMT (Roubaix) et Centre historique minier de Lewarde",
+    region: "france_banques",
+    dates: "1720–1990",
+    whyItMatters:
+      "Pivot industriel commun où siègent Périer, Le Couteulx, Sabatier et Desprez après le rachat de 46,18 % en 1795.",
+    access: "Libre (selon fonds)",
+    url: "https://archives-nationales-travail.culture.gouv.fr/Mediatheque/Images/Expo-mines2/Synopsis-de-l-exposition"
+  },
+  {
+    id: "pa-10",
+    fonds: "Fonds château de Vizille et famille Périer (+ Chaper)",
+    cote: "AD Isère 11 J (dont 11 J 30) et 3 E 3509–3510 · BM Grenoble R 90564",
+    depot: "AD Isère et BM Grenoble",
+    region: "france_banques",
+    dates: "1741–1931",
+    whyItMatters:
+      "Plus de 1 000 lettres familiales des frères Périer (Scipion, Casimir, Augustin), biens nationaux et liquidation de la succession de 1801.",
+    access: "Libre (inventaire Blanc et Chomel 1985)",
+    url: "https://web.archive.org/web/20151007064521/http:/www.archives-isere.fr/2887-archives-privees-personnelles-et-familiales.htm"
+  },
+  {
+    id: "pa-11",
+    fonds: "Papiers Mollien, Gaudin, Roederer et Sieyès",
+    cote: "AN 132 AP (Mollien) · 188 AP (Gaudin) · 29 AP (Roederer) · 284 AP (Sieyès, lettre Perregaux juin 1799)",
+    depot: "Archives nationales (Pierrefitte-sur-Seine)",
+    region: "france_politique",
+    dates: "1799–1815",
+    whyItMatters:
+      "Côté État : préparation du 18 Brumaire, lettres de banquiers reçues au ministère, liquidation des Négociants réunis et genèse de la loi du 22 avril 1806.",
+    access: "Libre (AN Pierrefitte)",
+    url: "https://www.siv.archives-nationales.culture.gouv.fr/siv/NP/FRAN_NP_050538"
+  },
+  {
+    id: "pa-12",
+    fonds: "Dossier Perregaux (Affaires étrangères) et Fonds Marmont",
+    cote: "Archives diplomatiques 460PAAP/48 (numérisé) · AM Châtillon-sur-Seine (Marmont)",
+    depot: "Archives diplomatiques (La Courneuve) et Châtillon-sur-Seine",
+    region: "france_politique",
+    dates: "1774–1852",
+    whyItMatters:
+      "Dossier diplomatique Perregaux consultable en ligne et papiers privés de son gendre le maréchal Marmont (dot de 1 M F et affaires industrielles).",
+    access: "460PAAP/48 en ligne ; Marmont libre sur place",
+    url: "https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/nxjphvwc365f/f478886c-52d6-4565-bb8b-71f8470e9b37"
+  },
+  {
+    id: "pa-13",
+    fonds: "Archivo Histórico del Banco de España et AHN Madrid",
+    cote: "repositorio.bde.es (6 mémoires 17624, 20251–20255) · AHBE 022693, 000194, 022696, Caja 1072 · AHN Estado leg. 3446/1 (Ocáriz)",
+    depot: "Banco de España et AHN (Madrid)",
+    region: "etranger",
+    dates: "1782–1814",
+    whyItMatters:
+      "Tranche le procès Le Couteulx (spéculation 1788–1791 et avance royaliste Ocáriz 1792–1793) et documente les traités Godoy, Ouvrard et Consolidación vus de Madrid.",
+    access: "6 mémoires numérisés en ligne (repositorio.bde.es) ; legajos sur place",
+    url: "https://repositorio.bde.es/"
+  },
+  {
+    id: "pa-14",
+    fonds: "Staatsarchiv Zürich (Maison Hottinger et réseau zurichois)",
+    cote: "StAZH Z 1256 (Hottinger älter und Compagnie, 1743–1813) · Z 1249 (Escher) · X 169.9 c / X 198.14 (Usteri)",
+    depot: "Staatsarchiv des Kantons Zürich (Suisse)",
+    region: "etranger",
+    dates: "1743–1818",
+    whyItMatters:
+      "Base arrière zurichoise de Jean-Conrad Hottinguer et du syndicat Usteri, Escher, Ott & Co. qui a financé son installation à Paris.",
+    access: "Libre sur place à Zurich ; catalogue en ligne",
+    url: "https://archives-quickaccess.ch/stazh"
   }
 ]
 

@@ -1,6 +1,8 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
+import { LACROIX_RIZ_NOTES } from "../data/lacroixRizNotes.ts"
+import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
 import { LayerBadge, PieceChip, StatusBadge } from "./SourceChips.ts"
 
 export const MethodeMessage = UiSchema.TaggedEnum({
@@ -59,6 +61,10 @@ interface GlossaryTerm {
   readonly sourceId?: string
 }
 
+const DOSSIER01_BORDEREAU_COUNT = BORDEREAU_ENTRIES.filter((e) =>
+  e.dossier.startsWith("01-")
+).length
+
 const GLOSSARY_TERMS: ReadonlyArray<GlossaryTerm> = [
   {
     term: "Cote",
@@ -73,7 +79,7 @@ const GLOSSARY_TERMS: ReadonlyArray<GlossaryTerm> = [
     definition:
       "Inventaire tabulaire qui recense toutes les pièces d'un dossier, leur cote, leur dépôt, leur palier de lecture et l'écart constaté avec les récits. C'est l'unique source de vérité du corpus.",
     example:
-      "Le bordereau du Dossier 01 recense 44 pièces principales et un bordereau complémentaire de 69 notes pour le contrôle d'Annie Lacroix-Riz."
+      `Le bordereau du Dossier 01 recense ${DOSSIER01_BORDEREAU_COUNT} pièces principales et un bordereau complémentaire de ${LACROIX_RIZ_NOTES.length} notes pour le contrôle d'Annie Lacroix-Riz.`
   },
   {
     term: "Écart",

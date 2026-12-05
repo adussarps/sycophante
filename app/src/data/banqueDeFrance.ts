@@ -286,7 +286,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://archive.org/details/lapolicesecrte02hautuoft",
     facsimile: {
       src: "./images/facsimiles/fouche-bulletin-309-1805.jpg",
-      caption: "Scan original d'Ernest d'Hauterive, La Police secrète du Premier Empire (t. 2, 1913, p. 103) : bulletin de Fouché n° 309 du 28 sept. 1805 (arrestation de 2 commissionnaires de Perregaux, intervention de Laffitte — avec en note 1 la correction marginale de la main de Fouché !). Internet Archive."
+      caption: "Scan original d'Ernest d'Hauterive, La Police secrète du Premier Empire (t. 2, 1913, p. 103) : bulletin de Fouché n° 309 du 28 sept. 1805 (arrestation de 2 commissionnaires de Perregaux, intervention de Laffitte, avec en note 1 la correction marginale de la main de Fouché). Internet Archive."
     },
     summary:
       "L'envers du décor que les PV cachent : arrestation le 28 sept. 1805 de deux commissionnaires de la maison Perregaux dans la queue devant la Banque (Laffitte vient se disculper), exportations de numéraire par Fould/Worms, émissaires de la Cour aux guichets, dénonciation de Delessert à Hambourg, faillite Récamier et plongeon de l'action à 1 077,50 F le 8 mai 1806 cinq jours avant le discours de Crétet.",
@@ -368,7 +368,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "confronte",
     url: "https://archives-historiques.banque-france.fr/archive/recherche/procesverbaux/n:94",
     summary:
-      "Dément l'image d'un veto frontal de la Régence contre Léon Blum : vote unanime de +1,5 Md le 22 mai, +750 M le 15 juin (avec Duchemin et Rothschild), et Convention de 24 Mds à 2 ‰ le 18 juin. Permet aussi de confronter directement 9 notes d'Annie Lacroix-Riz (écarts sur le 22 mai, les registres PV 126 vs 127 et les mesures anti-spéculation du 14 mai).",
+      "Dément l'image d'un veto frontal de la Régence contre Léon Blum : vote unanime de +1,5 Md le 22 mai, +750 M le 15 juin (avec Duchemin et Rothschild), et Convention de 24 Mds à 2 ‰ le 18 juin. Permet aussi de confronter directement 9 notes d'Annie Lacroix-Riz (écarts sur le 22 mai, les registres PV 126 et 127 et les mesures anti-spéculation du 14 mai).",
     gap: "Le 22 mai 1936 (n. 70 Lacroix-Riz), Tannery rencontre Régnier (non Auriol, absent de Paris) et Rothschild/Wendel ne posent aucune « condition » à l'octroi du réescompte.",
     limits: "Séances de mai 1935 (Flandin) et juillet 1926 / juin 1928 (Moreau/Poincaré) restent à ouvrir sur le même portail.",
     excerpts: [
@@ -470,7 +470,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://justitia-veritas.be/france-histoire-napoleon-en-france/",
     secondaryUrl: "https://www.youtube.com/watch?v=0kPuO4e6m-w",
     summary:
-      "La lecture intégrale des pp. 86–93, 108–109 et 142–144 corrige un cliché : Guillemin ne s'arrête pas à 1800 — il suit la Banque jusqu'en 1814 en citant Mollien et Le Moniteur. Juste sur le caractère privé de févr. 1800, mais contredit par les pièces sur 5 points : date « 6 février 1800 », inversion de la loi de 1806 (il écrit que la Banque y « place » 3 receveurs généraux alors que Napoléon les lui impose à l'art. 9), prêts à l'État « à 9 % » (4–6 % en réalité), bénéfice 1808 à 6,5 M (5,40 M au CR original) et omission de la confiscation de Desprez.",
+      "La lecture intégrale des pp. 86–93, 108–109 et 142–144 corrige un cliché : Guillemin ne s'arrête pas à 1800 — il suit la Banque jusqu'en 1814 en citant Mollien et Le Moniteur. Juste sur le caractère privé de févr. 1800, mais contredit par les pièces sur 5 points : date « 6 février 1800 », inversion de la loi de 1806 (il écrit que la Banque y « place » 3 receveurs généraux alors que Napoléon les lui impose à l'art. 9), prêts à l'État « à 9 % » (4–6 % selon les bilans), bénéfice 1808 à 6,5 M (5,40 M au CR original) et omission de la confiscation de Desprez.",
     gap: "Inverse le sens de la loi du 22 avril 1806 (omet l'art. 19 veto du gouverneur), attribue 9 % aux prêts à l'État et gonfle les bénéfices 1808 et 1814.",
     limits: "Essai polémique nourri des Mémoires de Mollien, qui choisit ses citations à charge et inverse les textes de 1806.",
     excerpts: [
@@ -676,35 +676,13 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "confronte",
     url: "https://archive.org/details/gazettenationale18031panc",
     summary:
-      "Votes très contestés : 42 vs 21 au Tribunat et 159 vs 63 au Corps législatif en 1803 (promesse d'« indépendance absolue »), puis 186 vs 70 (27,3 % d'opposition) en avril 1806 (Regnaud dénonce les « frippiers de Banque » ; Gillet-Lajaqueminière fustige une « république financière dans un État »). Documente aussi les liens coloniaux/négriers de plusieurs fondateurs (Journu-Auber membre du Club Massiac, Le Couteulx 6,8 % de la traite havraise, Barrillon, Hottinguer).",
+      "Votes très contestés : 42 contre 21 au Tribunat et 159 contre 63 au Corps législatif en 1803 (promesse d'« indépendance absolue »), puis 186 contre 70 (27,3 % d'opposition) en avril 1806 (Regnaud dénonce les « frippiers de Banque » ; Gillet-Lajaqueminière fustige une « république financière dans un État »). Documente aussi les liens coloniaux/négriers de plusieurs fondateurs (Journu-Auber membre du Club Massiac, Le Couteulx 6,8 % de la traite havraise, Barrillon, Hottinguer).",
     limits: "Acte notarié exact de cession de l'Hôtel Massiac entre le marquis de Massiac et Jean Godard (1791–1796) encore non vérifié.",
     excerpts: [
       {
         label: "La volte-face rhétorique entre 1803 et 1806 (Le Moniteur)",
-        locator: "14 avr. 1803 vs 12 & 22 avr. 1806",
+        locator: "14 avr. 1803 et 12 & 22 avr. 1806",
         text: "Avril 1803 : « l'autorité publique n'est pour rien dans la banque » (promesse d'indépendance absolue pour justifier le monopole).\n12 avril 1806 (Regnaud de Saint-Jean d'Angély) : dénonce les « frippiers de Banque » et une « oligarchie commerciale » ; « la propriété est à l'État […] autant qu'aux actionnaires ».\n22 avril 1806 (Gillet-Lajaqueminière, orateur du Tribunat) : dénonce une « véritable république financière dans un État »."
-      }
-    ]
-  },
-  {
-    id: "BF-027",
-    title: "Contre-champ : La Banque d'Angleterre en guerre (Bank Restriction Act 1797–1821 & Bullion Report 1810)",
-    cote: "37 Geo. 3 c. 45 (3 mai 1797) · Bullion Report (8 juin 1810) · Grands livres BoE 1696–2019",
-    depot: "Bank of England Archives / Parliamentary Papers (Dossier 00, analyse 04)",
-    date: "1797–1821",
-    period: "1800-1815",
-    nature: "Statuts, séries statistiques officielles BoE & rapport parlementaire",
-    layer: "trace",
-    status: "lu",
-    url: "https://www.bankofengland.co.uk/statistics/research-datasets",
-    summary:
-      "Londres suspend la convertibilité or pendant 24 ans (1797–1821) avec une inflation contenue (+33,3 % sur 1797–1815, soit +1,61 %/an) et une décote maximale du billet de -29,2 % (août 1813), tout en portant la dette publique à £888,7 M (~22,4 Mds F = 18× la dette perpétuelle française) grâce au Parlement, à l'Income Tax (1799) et aux Consols 3 %.",
-    limits: "Modèle de crédibilité institutionnelle parlementaire impossible à transposer tel quel dans la France post-assignats.",
-    excerpts: [
-      {
-        label: "Le paradoxe du contre-champ Londres vs Paris (1797–1815)",
-        locator: "Dossier 00, analyse 04 — synthèse chiffrée BoE / BdF",
-        text: "Banque d'Angleterre (1694, gouvernance 100 % élue) : inconvertible 24 ans, circulation 407–658 M F, couverture or 7,9 % en 1815, dette souveraine ~22,4 Mds F à 4,2–5,25 %.\nBanque de France (1800, capturée en 1806) : convertible métallique, circulation 11–134 M F, dette perpétuelle ~1,26 Md F, financée par >26 % de contributions extérieures puis 343,3 M d'avances en 1813."
       }
     ]
   },
@@ -785,7 +763,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://www.persee.fr/doc/ahess_0395-2649_1988_num_43_4_283531",
     secondaryUrl: "https://www.numdam.org/item/JSFS_1880__21__213_0.pdf",
     summary:
-      "Documente l'inversion de 1806 sur un siècle de franc-or sans inflation : monopole national par absorption des 9 banques départementales (1848), doublement du capital à 182,5 M (1857), Commune de 1871 (16,69 M à la Commune vs 257–315 M à Versailles) et jackpot de 1871–1874 (dividendes jusqu'à 350 F net = 227,1 M en 4 ans ; pic du cours à 6 880 F en oct. 1881), puis reprise fiscale républicaine dès 1897 (18,13 M prélevés par l'État en 1913 ≈ 50 % des dividendes nets).",
+      "Documente l'inversion de 1806 sur un siècle de franc-or sans inflation : monopole national par absorption des 9 banques départementales (1848), doublement du capital à 182,5 M (1857), Commune de 1871 (16,69 M à la Commune face à 257–315 M à Versailles) et rente exceptionnelle de 1871–1874 (dividendes jusqu'à 350 F net = 227,1 M en 4 ans ; pic du cours à 6 880 F en oct. 1881), puis reprise fiscale républicaine dès 1897 (18,13 M prélevés par l'État en 1913 ≈ 50 % des dividendes nets).",
     limits: "Les séries de cours, dividendes, actionnaires et redevances proviennent de sources primaires statistiques (DFIH, JSFS, comptes rendus) ; les fortunes successorales XIXe (James de Rothschild ~193 M, Greffulhe 71 M) reposent sur travaux historiques (Ferguson, Plessis — secondaire_a_verifier ; Alphonse de Rothschild 1905 et Eugène Schneider 1875 restent à relever sur DQ7).",
     excerpts: [
       {
@@ -979,18 +957,18 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
     },
     {
       id: "v3",
-      title: "3. Le vrai bilan des actionnaires : une rente assurée (7,97 %/an) + l'accès au réescompte à 4–5 %",
+      title: "3. Le bilan des actionnaires : une rente assurée (7,97 %/an) et l'accès au réescompte à 4–5 %",
       statement:
         "Un actionnaire fondateur récupère 1 235 F en cash en 15,5 ans avec un plancher garanti à 6 % même lors de l'invasion de 1814 ; et d'après le registre d'émargements du 2e sem. 1808 cité par Bergeron et Plessis (secondaire_a_verifier, BF-029), les dirigeants ne possèdent que ~6,7 % du capital, derrière un fonds hollandais, Clary et Napoléon.",
       detail:
-        "Le vrai profit de la haute banque protestante franco-suisse (pas les Rothschild, absents jusqu'en 1817/1855) tient au Comité d'escompte, au réescompte à 4–5 % (vs 24–36 % sous le Directoire), aux majorats insaisissables et, pour Delessert ou Périer, à la rente industrielle du Blocus.",
+        "Le principal profit de la haute banque protestante franco-suisse (pas les Rothschild, absents jusqu'en 1817/1855) tient au Comité d'escompte, au réescompte à 4–5 % (contre 24–36 % sous le Directoire), aux majorats insaisissables et, pour Delessert ou Périer, à la rente industrielle du Blocus.",
       sourceIds: ["BF-004", "BF-019", "CAP-001"]
     },
     {
       id: "v4",
       title: "4. Le renversement de 1925… et son inversion en 1936",
       statement:
-        "Le pouvoir de la Banque n'est pas une constante depuis 1800 : fort en avril 1925 (où la publication du vrai bilan de 43,00 Mds renverse Herriot), il s'efface en mai–juin 1936 où l'ancienne Régence vote 24 Mds à 2 ‰ sans poser de veto.",
+        "Le pouvoir de la Banque n'est pas une constante depuis 1800 : fort en avril 1925 (où la publication du bilan de 43,00 Mds renverse Herriot), il s'efface en mai–juin 1936 où l'ancienne Régence vote 24 Mds à 2 ‰ sans poser de veto.",
       detail:
         "La loi du 24 juillet 1936 supprime les 200 familles (1 actionnaire = 1 voix, sans procuration) et exclut expressément les banquiers du Conseil général, neuf ans avant la nationalisation du capital (2 décembre 1945).",
       sourceIds: ["P2-001", "P2-002", "P2-003"]
@@ -999,7 +977,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       id: "v5",
       title: "5. Verdict sur les trois récits confrontés : mémoire officielle, Guillemin, Lacroix-Riz",
       statement:
-        "Aucun des trois récits ne sort indemne des pièces brutes — et l'audit des 69 notes d'Annie Lacroix-Riz montre un contraste net entre son prologue non vérifié sur Napoléon et un vrai travail d'archives sur 1936, mais biaisé par 39 % de police, 0 % CAEF et des écarts vérifiés sur PV.",
+        "Aucun des trois récits ne sort indemne des pièces brutes — et l'audit des 69 notes d'Annie Lacroix-Riz montre un contraste net entre son ouverture non vérifiée sur Napoléon et un travail d'archives effectif sur 1936, mais biaisé par 39 % de police, 0 % CAEF et des écarts vérifiés sur PV.",
       detail:
         "La mémoire officielle (Villeroy 2025) lisse la fondation privée et la crise de 1805 ; Guillemin (1969, lu intégralement pp. 86–144) touche juste sur février 1800 mais inverse la loi de 1806 et gonfle taux (9 %) et bénéfices ; Lacroix-Riz écrit « 1802 » et projette à tort un pouvoir dictatorial sur l'Empire.",
       sourceIds: ["BF-015", "BF-016", "BF-022", "BF-023", "P2-002"]
@@ -1019,7 +997,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       id: "d2",
       title: "Successions nettes et écarts de faillite à trancher aux archives notariales",
       explanation:
-        "Les successions nettes globales de Perregaux, Le Couteulx et Mallet ne sont pas encore vérifiées sur pièces ; deux écarts majeurs subsistent dans la littérature (Claude Périer : ~5,8 M vs 3,65–4,65 M ; faillite Récamier : ~21 M vs 9,61 M).",
+        "Les successions nettes globales de Perregaux, Le Couteulx et Mallet ne sont pas encore vérifiées sur pièces ; deux écarts majeurs subsistent dans la littérature (Claude Périer : environ 5,8 M contre 3,65–4,65 M ; faillite Récamier : environ 21 M contre 9,61 M).",
       nextStep:
         "Vérifier MC/ET/X/882 (Perregaux), MC/ET/XCVIII/878 (Le Couteulx), AP DQ7/5616 (Hottinguer), AP D11U3 33 (Récamier) et BM Grenoble R 90564 (Périer).",
       sourceIds: ["CAP-001"]
@@ -1507,7 +1485,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       dividendAnnualizedPct: 7.55,
       grade: "primaire_lu",
       regime: "Tutelle — campagne d'Allemagne",
-      note: "Contrôle primaire (AG 27 janv. 1814, BF-030) : escomptes 640,45 M, dividende 75,50 F, mais Jaubert et le censeur Martin avouent que le portefeuille commercial est tombé à 10–19 M pendant que les effets du gouvernement (jusqu'à 75 M) produisent « la majeure partie du dividende » !",
+      note: "Contrôle primaire (AG 27 janv. 1814, BF-030) : escomptes 640,45 M, dividende 75,50 F, mais Jaubert et le censeur Martin avouent que le portefeuille commercial est tombé à 10–19 M pendant que les effets du gouvernement (jusqu'à 75 M) produisent « la majeure partie du dividende ».",
       sourceIds: ["BF-030", "BF-020"]
     },
     {
@@ -1688,7 +1666,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       amountLabel: "Majorat Chalmassy 7 600 F/an (succession 1826 à relever)",
       amountKind: "dot_compte",
       originAndAssets: "Dynastie bancaire genevoise établie à Paris dès 1713 ; banque de dépôt prudente qui traverse toutes les crises sans faillite.",
-      stateHonors: "Baron d'Empire (1810) ; la famille siège encore au Conseil en 1936 (Ernest Mallet !).",
+      stateHonors: "Baron d'Empire (1810) ; la famille siège encore au Conseil en 1936 (Ernest Mallet).",
       archiveNote: "Fonds privé aux Archives nationales (57 AQ) et succession 1826 (DQ7) à consulter.",
       sourceIds: ["BF-001", "CAP-001"]
     },
@@ -1763,7 +1741,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       winners: "Industrie continentale protégée (sucre de betterave Delessert, mines d'Anzin Périer, filatures Davillier)",
       losers: "Négoce maritime atlantique et armateurs (Bordeaux, Nantes, Marseille)",
       mechanism: "Le Blocus continental ruine les grands ports (le trafic de Bordeaux est divisé par 5) mais crée des rentes protégées de substitution qui font la fortune de Delessert (> 11 M F) et des Périer.",
-      keyStat: "Trafic de Bordeaux ÷ 5 vs > 11 M F chez Delessert",
+      keyStat: "Trafic de Bordeaux ÷ 5 contre > 11 M F chez Delessert",
       sourceIds: ["CAP-001"]
     }
   ],
@@ -1850,7 +1828,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
     {
       id: "p2-1925",
       period: "Avril 1925 · Cartel des gauches",
-      title: "Le vrai mécanisme du « mur d'argent » : dévoilement comptable et pression politique",
+      title: "Le mécanisme du « mur d'argent » : dévoilement comptable et pression politique",
       verdictTag: "Banque → État (prouvé sur PV)",
       summary:
         "Les procès-verbaux originaux des 2, 7 et 8 avril 1925 (Reg. 113, primaire_lu) montrent que la Banque n'a ni fermé ses guichets ni relevé son taux d'escompte — mais elle a déclenché une offensive politique datée qui a renversé le cabinet Herriot en quatre jours.",

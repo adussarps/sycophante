@@ -1,6 +1,6 @@
 import type { View } from "@effect/ui"
 import type { Html } from "@effect/ui/html"
-import type { AnnualPoint } from "../framework/types.ts"
+import type { AnnualPoint, LrAuditSlice } from "../framework/types.ts"
 
 /**
  * Graphiques SVG dédiés aux sections du Dossier 01 (1796–1945).
@@ -1656,5 +1656,76 @@ export const DiscountRateStep1934_1936ChartSvg = <M>(
           })
           .children(t.label)
       )
+    )
+}
+
+/**
+ * Anneau SVG — Audit quantitatif du bordereau Lacroix-Riz (Annexe A2).
+ */
+export const LrAuditDonutSvg = <M>(
+  h: Html.H<M>,
+  slices: ReadonlyArray<LrAuditSlice>
+): View.Content<M, never> => {
+  const size = 240
+  const cx = 120
+  const cy = 120
+  const r = 84
+  const circ = 2 * Math.PI * r
+  const total = slices.reduce((acc, s) => acc + s.count, 0) || 1
+  let offset = 0
+
+  const darkPalette: Readonly<Record<string, string>> = {
+    police: C.red,
+    abf_ok: C.green,
+    abf_inc: C.gold,
+    sec: C.blue,
+    other: "#6c788c"
+  }
+
+  return h.svg
+    .class("syc-donut")
+    .attrs({
+      viewBox: `0 0 ${size} ${size}`,
+      role: "img",
+      "aria-label": `Répartition des ${total} notes Banque de France d'Annie Lacroix-Riz`
+    })
+    .children(
+      ...slices.map((sl) => {
+        const seg = (sl.count / total) * circ
+        const el = h.circle.attrs({
+          cx: String(cx),
+          cy: String(cy),
+          r: String(r),
+          fill: "none",
+          stroke: darkPalette[sl.id] ?? sl.color,
+          "stroke-width": "30",
+          "stroke-dasharray": `${fmt(seg)} ${fmt(circ - seg)}`,
+          "stroke-dashoffset": fmt(-offset),
+          transform: `rotate(-90 ${cx} ${cy})`
+        })
+        offset += seg
+        return el
+      }),
+      h.svgText
+        .attrs({
+          x: String(cx),
+          y: String(cy - 4),
+          "text-anchor": "middle",
+          fill: C.ink,
+          "font-size": "28",
+          "font-weight": "700",
+          "font-family": "var(--mono)"
+        })
+        .children(String(total)),
+      h.svgText
+        .attrs({
+          x: String(cx),
+          y: String(cy + 16),
+          "text-anchor": "middle",
+          fill: C.muted,
+          "font-size": "11",
+          "font-family": "var(--sans)"
+        })
+        .children("notes auditées")
     )
 }

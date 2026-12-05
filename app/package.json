@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "build:corpus": "bun ../scripts/build-corpus.ts",
+    "check:editorial": "bun ../scripts/check-editorial.ts",
     "predev": "bun ../scripts/build-corpus.ts",
     "dev": "vite",
-    "prebuild": "bun ../scripts/build-corpus.ts",
+    "prebuild": "bun ../scripts/build-corpus.ts && bun ../scripts/check-editorial.ts",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "bun ../scripts/build-corpus.ts && tsc --noEmit"
