@@ -2,19 +2,34 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { LACROIX_RIZ_NOTES } from "../data/lacroixRizNotes.ts"
-import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
+import {
+  supportKindClass,
+  supportKindShortLabel,
+  supportKindTooltip
+} from "../framework/supportBadge.ts"
 import type { VerificationStatus } from "../framework/types.ts"
+import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
+import { PIECES_INDEX, type PieceSupportKind } from "../generated/piecesIndex.ts"
 import { StatusBadge } from "./SourceChips.ts"
 
 export const SourcesIndexMessage = UiSchema.TaggedEnum({
   ChangedQuery: { query: Schema.String },
   SelectedDossier: { dossier: Schema.String },
   SelectedStatus: { status: Schema.String },
-  ClickedOpenSource: { sourceId: Schema.String }
+  SelectedSupport: { support: Schema.String },
+  ClickedOpenSource: { sourceId: Schema.String },
+  ClickedOpenReader: {
+    pieceId: Schema.String,
+    page: Schema.NullOr(Schema.Number)
+  }
 })
 
 export const SourcesIndexEvents = UiSchema.TaggedEnum({
-  RequestedOpenSource: { sourceId: Schema.String }
+  RequestedOpenSource: { sourceId: Schema.String },
+  RequestedOpenReader: {
+    pieceId: Schema.String,
+    page: Schema.NullOr(Schema.Number)
+  }
 })
 
 const SourcesIndexDef = Html.component({
@@ -23,7 +38,8 @@ const SourcesIndexDef = Html.component({
   model: Schema.Struct({
     query: Schema.String,
     dossierFilter: Schema.String,
-    statusFilter: Schema.String
+    statusFilter: Schema.String,
+    supportFilter: Schema.String
   }),
   message: SourcesIndexMessage,
   events: SourcesIndexEvents
@@ -38,6 +54,8 @@ interface IndexedRow {
   readonly depot: string
   readonly date: string
   readonly status: VerificationStatus
+  readonly supportKind: PieceSupportKind | "note"
+  readonly defaultPage: number | null
   readonly ecart: string
   readonly kind: "bordereau" | "note_lr"
 }
@@ -57,6 +75,7 @@ const DOSSIER_SHORT_LABELS: Readonly<Record<"00" | "01" | "02", string>> = {
 const ALL_INDEXED_ROWS: ReadonlyArray<IndexedRow> = [
   ...BORDEREAU_ENTRIES.map((e): IndexedRow => {
     const code = dossierCodeFromSlug(e.dossier)
+    const indexed = PIECES_INDEX[e.id]
     return {
       id: e.id,
       dossierCode: code,
@@ -66,6 +85,11 @@ const ALL_INDEXED_ROWS: ReadonlyArray<IndexedRow> = [
       depot: e.depot,
       date: e.date,
       status: e.statut,
+      supportKind: indexed?.supportKind ?? (e.statut === "localise" ? "salle" : "external"),
+      defaultPage:
+        indexed?.supportKind === "pdf" || indexed?.supportKind === "iiif"
+          ? indexed.defaultPage
+          : null,
       ecart: e.ecart,
       kind: "bordereau"
     }
@@ -79,6 +103,8 @@ const ALL_INDEXED_ROWS: ReadonlyArray<IndexedRow> = [
     depot: n.depot,
     date: n.dateDoc || "1924–1952",
     status: n.status,
+    supportKind: "note",
+    defaultPage: null,
     ecart: n.verif,
     kind: "note_lr"
   }))
@@ -105,18 +131,35 @@ const DOSSIER_FILTERS: ReadonlyArray<{
   { id: "02", label: "Dossier 02" }
 ]
 
+const SUPPORT_FILTERS: ReadonlyArray<{
+  readonly id: string
+  readonly label: string
+}> = [
+  { id: "all", label: "Tous les supports" },
+  { id: "facsimile", label: "Scan" },
+  { id: "pdf", label: "PDF" },
+  { id: "iiif", label: "IIIF" },
+  { id: "normatif", label: "Texte officiel" },
+  { id: "external", label: "Portail" },
+  { id: "salle", label: "Salle" }
+]
+
 export const SourcesIndexView = SourcesIndexDef.make({
   init: () => ({
     query: "",
     dossierFilter: "all",
-    statusFilter: "all"
+    statusFilter: "all",
+    supportFilter: "all"
   }),
   update: {
     ChangedQuery: ($, { query }) => $.evolve({ query }),
     SelectedDossier: ($, { dossier }) => $.evolve({ dossierFilter: dossier }),
     SelectedStatus: ($, { status }) => $.evolve({ statusFilter: status }),
+    SelectedSupport: ($, { support }) => $.evolve({ supportFilter: support }),
     ClickedOpenSource: ($, { sourceId }) =>
-      $.emit(SourcesIndexEvents.RequestedOpenSource({ sourceId }))
+      $.emit(SourcesIndexEvents.RequestedOpenSource({ sourceId })),
+    ClickedOpenReader: ($, { pieceId, page }) =>
+      $.emit(SourcesIndexEvents.RequestedOpenReader({ pieceId, page }))
   },
   view: (h, model) => {
     const q = model.query.trim().toLowerCase()
@@ -127,9 +170,12 @@ export const SourcesIndexView = SourcesIndexDef.make({
       if (model.statusFilter !== "all" && row.status !== model.statusFilter) {
         return false
       }
+      if (model.supportFilter !== "all" && row.supportKind !== model.supportFilter) {
+        return false
+      }
       if (q.length > 0) {
         const hay =
-          `${row.id} ${row.title} ${row.cote} ${row.depot} ${row.date} ${row.ecart}`.toLowerCase()
+          `${row.id} ${row.title} ${row.cote} ${row.depot} ${row.date} ${row.ecart} ${supportKindShortLabel(row.supportKind)}`.toLowerCase()
         if (!hay.includes(q)) return false
       }
       return true
@@ -148,7 +194,7 @@ export const SourcesIndexView = SourcesIndexDef.make({
             .class("search-input")
             .attrs({
               type: "search",
-              placeholder: "Rechercher par identifiant, cote, dépôt ou écart...",
+              placeholder: "Rechercher par identifiant, cote, dépôt, support ou écart...",
               value: model.query,
               "aria-label": "Rechercher dans l'index des sources"
             })
@@ -185,6 +231,21 @@ export const SourcesIndexView = SourcesIndexDef.make({
                     )
                     .children(f.label)
                 )
+              ),
+            h.div
+              .class("filter-bar", "sources-support-filters")
+              .attrs({ role: "group", "aria-label": "Filtrer par support" })
+              .children(
+                ...SUPPORT_FILTERS.map((f) =>
+                  h.button
+                    .class("pill", model.supportFilter === f.id && "is-active")
+                    .attrs({ type: "button" })
+                    .on(
+                      "click",
+                      SourcesIndexMessage.SelectedSupport({ support: f.id })
+                    )
+                    .children(f.label)
+                )
               )
           )
         ),
@@ -194,6 +255,7 @@ export const SourcesIndexView = SourcesIndexDef.make({
               h.tr.children(
                 h.th.children("Pièce"),
                 h.th.children("Palier"),
+                h.th.children("Support"),
                 h.th.children("Dossier"),
                 h.th.children("Cote et dépôt"),
                 h.th.children("Écart constaté")
@@ -201,14 +263,14 @@ export const SourcesIndexView = SourcesIndexDef.make({
             ),
             h.tbody.children(
               ...filtered.map((row) =>
-                h.tr
-                  .class("clickable-row")
-                  .on(
-                    "click",
-                    SourcesIndexMessage.ClickedOpenSource({ sourceId: row.id })
-                  )
-                  .children(
-                    h.td.class("mono").children(
+                h.tr.class("clickable-row").children(
+                  h.td
+                    .class("mono")
+                    .on(
+                      "click",
+                      SourcesIndexMessage.ClickedOpenSource({ sourceId: row.id })
+                    )
+                    .children(
                       h.button
                         .class("table-id-btn")
                         .attrs({ type: "button" })
@@ -220,16 +282,61 @@ export const SourcesIndexView = SourcesIndexDef.make({
                         )
                         .children(row.id)
                     ),
-                    h.td.children(StatusBadge(h, row.status)),
-                    h.td.class("mono", "cell-dossier").children(row.dossierLabel),
-                    h.td.children(
+                  h.td
+                    .on(
+                      "click",
+                      SourcesIndexMessage.ClickedOpenSource({ sourceId: row.id })
+                    )
+                    .children(StatusBadge(h, row.status)),
+                  h.td.children(
+                    h.div.class("sources-support-cell").children(
+                      h.span
+                        .class(supportKindClass(row.supportKind))
+                        .attrs({ title: supportKindTooltip(row.supportKind) })
+                        .children(supportKindShortLabel(row.supportKind)),
+                      row.kind === "bordereau" &&
+                        h.button
+                          .class("sources-reader-inline-btn")
+                          .attrs({
+                            type: "button",
+                            title: `Ouvrir ${row.id} dans la liseuse`
+                          })
+                          .on(
+                            "click",
+                            SourcesIndexMessage.ClickedOpenReader({
+                              pieceId: row.id,
+                              page: row.defaultPage
+                            })
+                          )
+                          .children("Liseuse →")
+                    )
+                  ),
+                  h.td
+                    .class("mono", "cell-dossier")
+                    .on(
+                      "click",
+                      SourcesIndexMessage.ClickedOpenSource({ sourceId: row.id })
+                    )
+                    .children(row.dossierLabel),
+                  h.td
+                    .on(
+                      "click",
+                      SourcesIndexMessage.ClickedOpenSource({ sourceId: row.id })
+                    )
+                    .children(
                       h.div.class("cell-title").children(row.title),
                       h.div.class("mono", "cell-cote").children(
                         `${row.cote}${row.depot ? ` · ${row.depot}` : ""}`
                       )
                     ),
-                    h.td.class("cell-ecart").children(row.ecart)
-                  )
+                  h.td
+                    .class("cell-ecart")
+                    .on(
+                      "click",
+                      SourcesIndexMessage.ClickedOpenSource({ sourceId: row.id })
+                    )
+                    .children(row.ecart)
+                )
               )
             )
           )

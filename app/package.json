@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@6679263",
-    "effect": "^4.1.6"
+    "effect": "^4.1.6",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "typescript": "^5.8.0",

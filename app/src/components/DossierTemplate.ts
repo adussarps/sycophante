@@ -9,6 +9,11 @@ import {
   type SectionGapSpec,
   type WorkfileLink
 } from "../framework/dossierTemplate.ts"
+import {
+  buildPieceHash,
+  supportKindShortLabel
+} from "../framework/supportBadge.ts"
+import { PIECES_INDEX } from "../generated/piecesIndex.ts"
 import { PieceChip, SourceChipRow } from "./SourceChips.ts"
 
 /**
@@ -255,15 +260,35 @@ export const renderPieceEvidenceBlock = <M>(
   h: Html.H<M>,
   block: PieceEvidenceBlock,
   onOpenSource: (id: string) => M
-): View.Content<M, never> =>
-  h.div.class("evidence-unit").children(
+): View.Content<M, never> => {
+  const indexed = PIECES_INDEX[block.sourceId]
+  const readerPage =
+    indexed?.supportKind === "pdf" || indexed?.supportKind === "iiif"
+      ? indexed.defaultPage
+      : null
+  const readerHref = indexed ? buildPieceHash(indexed.id, readerPage) : undefined
+  const readerLabel = indexed
+    ? readerPage
+      ? `Liseuse · ${supportKindShortLabel(indexed.supportKind)} p. ${readerPage} →`
+      : `Liseuse · ${supportKindShortLabel(indexed.supportKind)} →`
+    : ""
+
+  return h.div.class("evidence-unit").children(
     block.contextBefore !== undefined &&
       h.p.class("evidence-context").children(block.contextBefore),
     h.div.class("evidence-pair").children(
       h.div.class("evidence-piece").children(
         h.div.class("evidence-piece-head").children(
           h.span.class("evidence-tag-piece").children("Ce que dit la pièce"),
-          PieceChip(h, block.sourceId, onOpenSource)
+          PieceChip(h, block.sourceId, onOpenSource),
+          readerHref !== undefined &&
+            h.a
+              .class("evidence-reader-link")
+              .attrs({
+                href: readerHref,
+                title: `Ouvrir ${block.sourceId} dans la liseuse de pièces originales`
+              })
+              .children(readerLabel)
         ),
         block.pieceHeading !== undefined &&
           h.div.class("evidence-piece-heading").children(block.pieceHeading),
@@ -287,6 +312,7 @@ export const renderPieceEvidenceBlock = <M>(
         )
     )
   )
+}
 
 /**
  * Cadre d'une courbe unique répondant à la question de la section.
