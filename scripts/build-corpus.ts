@@ -182,11 +182,18 @@ if (dossierDirs.length === 0) {
 interface BordereauRow {
   readonly id: string
   readonly dossier: string
+  readonly title: string
+  readonly cote: string
+  readonly depot: string
+  readonly date: string
+  readonly nature: string
   readonly statut: VerificationStatus
   readonly ecart: string
+  readonly url: string
 }
 
 const bordereauById = new Map<string, BordereauRow>()
+const bordereauEntries: Array<BordereauRow> = []
 const analysesCountByDossier = new Map<string, number>()
 const bordereauCountsByDossier = new Map<string, { entries: number; byStatus: StatusCounts }>()
 
@@ -209,6 +216,13 @@ for (const slug of dossierDirs) {
       const idIdx = headers.indexOf("id")
       const statutIdx = headers.indexOf("statut")
       const ecartIdx = headers.indexOf("ecart")
+      const coteIdx = headers.indexOf("cote")
+      const depotIdx = headers.indexOf("depot")
+      const dateIdx = headers.indexOf("date")
+      const natureIdx = headers.indexOf("nature")
+      const titreIdx = headers.indexOf("titre")
+      const chercheIdx = headers.indexOf("ce_qu_on_y_cherche")
+      const urlIdx = headers.indexOf("url")
 
       if (idIdx < 0 || statutIdx < 0 || ecartIdx < 0) {
         errors.push(
@@ -221,6 +235,17 @@ for (const slug of dossierDirs) {
           const id = (cols[idIdx] ?? "").trim()
           const statut = (cols[statutIdx] ?? "").trim()
           const ecart = (cols[ecartIdx] ?? "").trim()
+          const cote = coteIdx >= 0 ? (cols[coteIdx] ?? "").trim() : ""
+          const depot = depotIdx >= 0 ? (cols[depotIdx] ?? "").trim() : ""
+          const date = dateIdx >= 0 ? (cols[dateIdx] ?? "").trim() : ""
+          const nature = natureIdx >= 0 ? (cols[natureIdx] ?? "").trim() : ""
+          const rawTitle =
+            titreIdx >= 0
+              ? (cols[titreIdx] ?? "").trim()
+              : chercheIdx >= 0
+                ? (cols[chercheIdx] ?? "").trim()
+                : ""
+          const url = urlIdx >= 0 ? (cols[urlIdx] ?? "").trim() : ""
 
           if (!id) {
             errors.push(`enquetes/${slug}/bordereau.csv:${lineNo} : id vide`)
@@ -246,7 +271,20 @@ for (const slug of dossierDirs) {
           }
 
           const typedStatus = statut as VerificationStatus
-          bordereauById.set(id, { id, dossier: slug, statut: typedStatus, ecart })
+          const row: BordereauRow = {
+            id,
+            dossier: slug,
+            title: rawTitle || nature || id,
+            cote,
+            depot,
+            date,
+            nature: nature || "Pièce d'archive",
+            statut: typedStatus,
+            ecart,
+            url
+          }
+          bordereauById.set(id, row)
+          bordereauEntries.push(row)
           dossierStatusCounts[typedStatus]++
           dossierEntries++
         }
@@ -578,7 +616,22 @@ export interface CorpusStats {
   }
 }
 
+export interface BordereauEntry {
+  readonly id: string
+  readonly dossier: string
+  readonly title: string
+  readonly cote: string
+  readonly depot: string
+  readonly date: string
+  readonly nature: string
+  readonly statut: "cite" | "a_localiser" | "localise" | "lu" | "confronte"
+  readonly ecart: string
+  readonly url: string
+}
+
 export const CORPUS_STATS: CorpusStats = ${JSON.stringify(corpusStats, null, 2)} as const
+
+export const BORDEREAU_ENTRIES: ReadonlyArray<BordereauEntry> = ${JSON.stringify(bordereauEntries, null, 2)} as const
 
 export const ARCHIVE_MIRRORS: Readonly<Record<string, ArchiveMirrorEntry>> = ${JSON.stringify(mirrorRecord, null, 2)} as const
 

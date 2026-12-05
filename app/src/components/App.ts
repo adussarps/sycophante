@@ -1,12 +1,11 @@
 import { Command, Subscription, UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Effect, Schema } from "effect"
-import { SOURCES } from "../data/banqueDeFrance.ts"
 import { MODERN_SOURCES } from "../data/banqueDeFranceModern.ts"
-import { CapitalPoliceView } from "./CapitalPoliceView.ts"
-import { Century19View } from "./Century19View.ts"
-import { DissectionView } from "./DissectionView.ts"
+import type { Dossier01PageId } from "../data/dossier01Content.ts"
+import { Dossier01View } from "./Dossier01View.ts"
 import { DossiersView } from "./DossiersView.ts"
+import { MethodeView } from "./MethodeView.ts"
 import { Modern1973View } from "./Modern1973View.ts"
 import { ModernActorsCrisesView } from "./ModernActorsCrisesView.ts"
 import { ModernCircuitView } from "./ModernCircuitView.ts"
@@ -14,30 +13,31 @@ import { ModernEuroView } from "./ModernEuroView.ts"
 import { ModernSourcesView } from "./ModernSourcesView.ts"
 import { ModernSyntheseView } from "./ModernSyntheseView.ts"
 import { ModernThesesView } from "./ModernThesesView.ts"
-import { Pole2View } from "./Pole2View.ts"
-import { PoliceView } from "./PoliceView.ts"
-import { PrincipeView } from "./PrincipeView.ts"
 import { PrologueView } from "./PrologueView.ts"
-import { SeriesView } from "./SeriesView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
-import { SourcesView } from "./SourcesView.ts"
-import { SyntheseView } from "./SyntheseView.ts"
+import { SourcesIndexView } from "./SourcesIndexView.ts"
 
 export const TabId = Schema.Literals([
+  // Étage site transversal
   "dossiers",
-  // Dossier 00 : Prologue 1716–1797
-  "p_prologue",
-  // Dossier 01 : Banque de France 1796–1945
-  "synthese",
-  "principe",
-  "chiffres",
-  "capital",
-  "police",
-  "siecle19",
-  "pole2",
-  "dissection",
+  "methode",
   "sources",
-  // Dossier 02 : Banque de France 1945–2025
+  // Dossier 00 : 1716–1797 (réécriture prévue en PR 3)
+  "p_prologue",
+  // Dossier 01 : Banque de France, 1796–1945 (8 sections + 3 annexes)
+  "d1_entree",
+  "d1_s1",
+  "d1_s2",
+  "d1_s3",
+  "d1_s4",
+  "d1_s5",
+  "d1_s6",
+  "d1_s7",
+  "d1_s8",
+  "d1_a1",
+  "d1_a2",
+  "d1_a3",
+  // Dossier 02 : Banque de France, 1945–2025 (réécriture prévue en PR 3)
   "m_synthese",
   "m_circuit",
   "m_1973",
@@ -48,25 +48,77 @@ export const TabId = Schema.Literals([
 ])
 export type TabId = typeof TabId.Type
 
+const isDossier01Tab = (tab: TabId): tab is Dossier01PageId =>
+  tab.startsWith("d1_")
 const isModernTab = (tab: TabId): boolean => tab.startsWith("m_")
 const isPrologueTab = (tab: TabId): boolean => tab.startsWith("p_")
+const isSiteTab = (tab: TabId): boolean =>
+  tab === "dossiers" || tab === "methode" || tab === "sources"
+
+const D1_SLUG_BY_TAB: Readonly<Record<Dossier01PageId, string>> = {
+  d1_entree: "",
+  d1_s1: "contrat-prive",
+  d1_s2: "conteste",
+  d1_s3: "caisse-vide",
+  d1_s4: "tutelle",
+  d1_s5: "monopole-national",
+  d1_s6: "commune-redevance",
+  d1_s7: "chiffre",
+  d1_s8: "reforme",
+  d1_a1: "a1",
+  d1_a2: "a2",
+  d1_a3: "a3"
+}
 
 export const parseHashToTab = (rawHash: string): TabId => {
   const clean = rawHash.replace(/^#/, "").toLowerCase().trim()
-  if (clean === "" || clean === "dossiers" || clean === "index" || clean === "bibliotheque") {
+  if (
+    clean === "" ||
+    clean === "dossiers" ||
+    clean === "index" ||
+    clean === "bibliotheque"
+  ) {
     return "dossiers"
   }
-  if (clean.startsWith("prologue") || clean === "p_prologue" || clean === "assignats") {
+  if (clean === "methode" || clean === "méthode") return "methode"
+  if (clean === "sources" || clean === "index-des-sources" || clean === "bordereau") {
+    return "sources"
+  }
+
+  if (
+    clean.startsWith("prologue") ||
+    clean === "p_prologue" ||
+    clean === "assignats"
+  ) {
     return "p_prologue"
   }
-  if (clean.startsWith("banque-de-france-1945-2025") || clean.startsWith("m_")) {
-    const sub = clean.replace(/^banque-de-france-1945-2025\/?/, "").replace(/^m_/, "")
+
+  if (
+    clean.startsWith("banque-de-france-1945-2025") ||
+    clean.startsWith("m_")
+  ) {
+    const sub = clean
+      .replace(/^banque-de-france-1945-2025\/?/, "")
+      .replace(/^m_/, "")
     if (sub === "circuit" || sub === "1945" || sub === "tresor") return "m_circuit"
     if (sub === "1973" || sub === "beregovoy" || sub === "dette") return "m_1973"
-    if (sub === "euro" || sub === "maastricht" || sub === "qe" || sub === "pertes" || sub === "1993") {
+    if (
+      sub === "euro" ||
+      sub === "maastricht" ||
+      sub === "qe" ||
+      sub === "pertes" ||
+      sub === "1993"
+    ) {
       return "m_euro"
     }
-    if (sub === "acteurs" || sub === "hommes" || sub === "crises" || sub === "grece" || sub === "boe" || sub === "fed") {
+    if (
+      sub === "acteurs" ||
+      sub === "hommes" ||
+      sub === "crises" ||
+      sub === "grece" ||
+      sub === "boe" ||
+      sub === "fed"
+    ) {
       return "m_acteurs"
     }
     if (sub === "theses" || sub === "ecoles" || sub === "dissection") return "m_theses"
@@ -74,16 +126,52 @@ export const parseHashToTab = (rawHash: string): TabId => {
     return "m_synthese"
   }
 
+  // Identifiants internes directs Dossier 01
+  if (clean === "d1_entree") return "d1_entree"
+  if (clean === "d1_s1") return "d1_s1"
+  if (clean === "d1_s2") return "d1_s2"
+  if (clean === "d1_s3") return "d1_s3"
+  if (clean === "d1_s4") return "d1_s4"
+  if (clean === "d1_s5") return "d1_s5"
+  if (clean === "d1_s6") return "d1_s6"
+  if (clean === "d1_s7") return "d1_s7"
+  if (clean === "d1_s8") return "d1_s8"
+  if (clean === "d1_a1") return "d1_a1"
+  if (clean === "d1_a2") return "d1_a2"
+  if (clean === "d1_a3") return "d1_a3"
+
+  // Routes propres et compatibilité des anciens hashes Dossier 01
   const h = clean.replace(/^banque-de-france-1796-1945\/?/, "")
-  if (h === "principe" || h === "law" || h === "monopole" || h === "levier") return "principe"
-  if (h === "chiffres" || h === "series" || h === "actionnaires") return "chiffres"
-  if (h === "capital" || h === "fondateurs" || h === "intrigues") return "capital"
-  if (h === "police" || h === "fouche" || h === "coulisses") return "police"
-  if (h === "siecle19" || h === "1815" || h === "1848" || h === "commune" || h === "1871") return "siecle19"
-  if (h === "pole2" || h === "1924" || h === "1936" || h === "lacroix-riz") return "pole2"
-  if (h === "dissection" || h === "confrontation") return "dissection"
-  if (h === "sources" || h === "bordereau" || h === "archives") return "sources"
-  return "synthese"
+  if (h === "" || h === "entree" || h === "synthese") return "d1_entree"
+  if (h === "contrat-prive" || h === "principe" || h === "1800") return "d1_s1"
+  if (h === "conteste" || h === "dissection") return "d1_s2"
+  if (h === "caisse-vide" || h === "1805" || h === "police") return "d1_s3"
+  if (h === "tutelle" || h === "1806" || h === "chiffres") return "d1_s4"
+  if (h === "monopole-national" || h === "1848" || h === "siecle19") return "d1_s5"
+  if (h === "commune-redevance" || h === "commune" || h === "1871") return "d1_s6"
+  if (h === "chiffre" || h === "1925") return "d1_s7"
+  if (h === "reforme" || h === "1936" || h === "pole2") return "d1_s8"
+  if (h === "a1" || h === "recits" || h === "confrontation") return "d1_a1"
+  if (h === "a2" || h === "inventaire" || h === "sources") return "d1_a2"
+  if (h === "a3" || h === "archives" || h === "capital") return "d1_a3"
+  return "d1_entree"
+}
+
+const tabToHash = (tab: TabId): string => {
+  if (tab === "dossiers") return "#dossiers"
+  if (tab === "methode") return "#methode"
+  if (tab === "sources") return "#sources"
+  if (isPrologueTab(tab)) return "#prologue-1716-1797"
+  if (isModernTab(tab)) {
+    return `#banque-de-france-1945-2025/${tab.replace(/^m_/, "")}`
+  }
+  if (isDossier01Tab(tab)) {
+    const sub = D1_SLUG_BY_TAB[tab]
+    return sub === ""
+      ? "#banque-de-france-1796-1945"
+      : `#banque-de-france-1796-1945/${sub}`
+  }
+  return "#dossiers"
 }
 
 const SyncHash = Command.make(
@@ -92,14 +180,7 @@ const SyncHash = Command.make(
   ({ tab, scrollTop }) =>
     Effect.sync(() => {
       if (typeof window === "undefined") return
-      const target =
-        tab === "dossiers"
-          ? "#dossiers"
-          : isPrologueTab(tab)
-            ? "#prologue-1716-1797"
-            : isModernTab(tab)
-              ? `#banque-de-france-1945-2025/${tab.replace(/^m_/, "")}`
-              : `#banque-de-france-1796-1945/${tab}`
+      const target = tabToHash(tab)
       if (window.location.hash !== target) {
         window.history.replaceState(null, "", target)
       }
@@ -138,30 +219,18 @@ const AppDef = Html.component({
   message: AppMessage
 })
 
-interface TabItem {
+interface LegacyTabItem {
   readonly id: TabId
   readonly label: string
   readonly shortLabel: string
 }
 
-const TABS_BDF1: ReadonlyArray<TabItem> = [
-  { id: "synthese", label: "L'affaire", shortLabel: "Affaire" },
-  { id: "principe", label: "Le mécanisme", shortLabel: "Mécanisme" },
-  { id: "chiffres", label: "1800–1815", shortLabel: "1800–15" },
-  { id: "capital", label: "Les hommes", shortLabel: "Hommes" },
-  { id: "police", label: "La police", shortLabel: "Police" },
-  { id: "siecle19", label: "1815–1914", shortLabel: "1815–14" },
-  { id: "pole2", label: "1911–1936", shortLabel: "1911–36" },
-  { id: "dissection", label: "Les thèses", shortLabel: "Thèses" },
-  { id: "sources", label: `Sources (${SOURCES.length})`, shortLabel: "Sources" }
-]
-
-const TABS_BDF2: ReadonlyArray<TabItem> = [
-  { id: "m_synthese", label: "L'affaire", shortLabel: "Affaire" },
+const TABS_BDF2: ReadonlyArray<LegacyTabItem> = [
+  { id: "m_synthese", label: "Synthèse", shortLabel: "Synthèse" },
   { id: "m_circuit", label: "Circuit 1945–73", shortLabel: "Circuit" },
-  { id: "m_1973", label: "1973 & Bérégovoy", shortLabel: "1973–90" },
-  { id: "m_euro", label: "Euro, QE & Pertes", shortLabel: "Euro/QE" },
-  { id: "m_acteurs", label: "Hommes & Crises", shortLabel: "Crises" },
+  { id: "m_1973", label: "1973 et Bérégovoy", shortLabel: "1973–90" },
+  { id: "m_euro", label: "Euro, QE et pertes", shortLabel: "Euro/QE" },
+  { id: "m_acteurs", label: "Hommes et crises", shortLabel: "Crises" },
   { id: "m_theses", label: "Les thèses", shortLabel: "Thèses" },
   { id: "m_sources", label: `Sources (${MODERN_SOURCES.length})`, shortLabel: "Sources" }
 ]
@@ -214,20 +283,22 @@ export const App = AppDef.make({
     )
   ],
   view: (h, model) => {
+    const inD1 = isDossier01Tab(model.tab)
     const inModern = isModernTab(model.tab)
     const inPrologue = isPrologueTab(model.tab)
-    const activeTabs: ReadonlyArray<TabItem> = inPrologue
-      ? [{ id: "p_prologue", label: "Law, Caisse & Assignats (1716–1797)", shortLabel: "1716–97" }]
-      : inModern
-        ? TABS_BDF2
-        : TABS_BDF1
+    const inAnyDossier = !isSiteTab(model.tab)
+
     const activeDossierTitle = inPrologue
-      ? "Law & Assignats 1716–1797"
+      ? "Law, Escompte et Assignats, 1716–1797"
       : inModern
-        ? "Banque de France 1945–2025"
-        : "Banque de France 1796–1945"
-    const activeDossierHome: TabId = inPrologue ? "p_prologue" : inModern ? "m_synthese" : "synthese"
-    const activeDossierCode = inPrologue ? "Dossier 00" : inModern ? "Dossier 02" : "Dossier 01"
+        ? "Banque de France, 1945–2025"
+        : "Banque de France, 1796–1945"
+
+    const activeDossierHome: TabId = inPrologue
+      ? "p_prologue"
+      : inModern
+        ? "m_synthese"
+        : "d1_entree"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -238,26 +309,46 @@ export const App = AppDef.make({
             h.div.class("brand-group").children(
               h.button
                 .class("brand")
-                .attrs({ type: "button", title: "Tous les dossiers de sycophante" })
+                .attrs({
+                  type: "button",
+                  title: "Accueil de sycophante"
+                })
                 .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
                 .children(
-                  h.span.class("brand-greek").children("συκοφάντης"),
                   h.span.class("brand-name").children("sycophante")
                 ),
-              model.tab !== "dossiers" && h.span.class("brand-sep").children("/"),
-              model.tab !== "dossiers" &&
+              inAnyDossier && h.span.class("brand-sep").children("/"),
+              inAnyDossier &&
                 h.button
                   .class("dossier-crumb", "is-active")
                   .attrs({ type: "button" })
                   .on("click", AppMessage.ClickedTab({ tab: activeDossierHome }))
                   .children(activeDossierTitle)
             ),
-            model.tab !== "dossiers" &&
+            h.div
+              .class("site-nav-links")
+              .attrs({ role: "navigation", "aria-label": "Pages transversales" })
+              .children(
+                h.button
+                  .class("site-nav-link", model.tab === "methode" && "is-active")
+                  .attrs({ type: "button" })
+                  .on("click", AppMessage.ClickedTab({ tab: "methode" }))
+                  .children("Méthode"),
+                h.button
+                  .class("site-nav-link", model.tab === "sources" && "is-active")
+                  .attrs({ type: "button" })
+                  .on("click", AppMessage.ClickedTab({ tab: "sources" }))
+                  .children("Index des sources")
+              )
+          ),
+          // Sous-barre provisoire pour le Dossier 02 (en attendant sa refonte en PR 3)
+          inModern &&
+            h.div.class("legacy-subbar").children(
               h.div
-                .class("nav-tabs")
+                .class("wrap", "nav-tabs")
                 .attrs({ role: "tablist" })
                 .children(
-                  ...activeTabs.map((t) => {
+                  ...TABS_BDF2.map((t) => {
                     const active = model.tab === t.id
                     return h.button
                       .class("nav-tab", active && "is-active")
@@ -273,9 +364,11 @@ export const App = AppDef.make({
                       )
                   })
                 )
-          )
+            )
         ),
+
       h.main.attrs({ id: "contenu" }).children(
+        // Accueil
         model.tab === "dossiers" &&
           DossiersView(h, {
             onEmit: {
@@ -286,12 +379,44 @@ export const App = AppDef.make({
                       ? "p_prologue"
                       : dossierId === "banque-de-france-1945-2025"
                         ? "m_synthese"
-                        : "synthese"
+                        : "d1_entree"
                 })
             }
           }),
 
-        // Vue Dossier 00 (Prologue 1716–1797)
+        // Page transversale Méthode
+        model.tab === "methode" &&
+          MethodeView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Page transversale Index des sources
+        model.tab === "sources" &&
+          SourcesIndexView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Dossier 01 (gabarit commun Annales, 8 sections + 3 annexes)
+        inD1 &&
+          Dossier01View(h, {
+            props: { page: model.tab },
+            onEmit: {
+              RequestedNavigate: ({ page }) =>
+                AppMessage.ClickedTab({ tab: parseHashToTab(page) }),
+              RequestedBackHome: () =>
+                AppMessage.ClickedTab({ tab: "dossiers" }),
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Dossier 00 (conservé fonctionnel avant PR 3)
         model.tab === "p_prologue" &&
           PrologueView(h, {
             onEmit: {
@@ -300,74 +425,7 @@ export const App = AppDef.make({
             }
           }),
 
-        // Vues Dossier 01 (1796–1945)
-        model.tab === "synthese" &&
-          SyntheseView(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId }),
-              RequestedJumpTab: ({ tab }) =>
-                AppMessage.ClickedTab({ tab: parseHashToTab(tab) })
-            }
-          }),
-        model.tab === "principe" &&
-          PrincipeView(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-        model.tab === "chiffres" &&
-          SeriesView(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-        model.tab === "capital" &&
-          CapitalPoliceView(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-        model.tab === "police" &&
-          PoliceView(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-        model.tab === "siecle19" &&
-          Century19View(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-        model.tab === "pole2" &&
-          Pole2View(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-        model.tab === "dissection" &&
-          DissectionView(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-        model.tab === "sources" &&
-          SourcesView(h, {
-            onEmit: {
-              RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
-            }
-          }),
-
-        // Vues Dossier 02 (1945–2025)
+        // Dossier 02 (conservé fonctionnel avant PR 3)
         model.tab === "m_synthese" &&
           ModernSyntheseView(h, {
             onEmit: {
@@ -420,13 +478,17 @@ export const App = AppDef.make({
             }
           }),
 
-        model.tab !== "dossiers" &&
+        // Pagination provisoire uniquement pour Dossier 00 et Dossier 02
+        (inPrologue || inModern) &&
           (() => {
-            const idx = activeTabs.findIndex((t) => t.id === model.tab)
-            const prev = idx > 0 ? activeTabs[idx - 1] : undefined
+            const legacyTabs: ReadonlyArray<LegacyTabItem> = inPrologue
+              ? [{ id: "p_prologue", label: "Law, Escompte et Assignats", shortLabel: "1716–97" }]
+              : TABS_BDF2
+            const idx = legacyTabs.findIndex((t) => t.id === model.tab)
+            const prev = idx > 0 ? legacyTabs[idx - 1] : undefined
             const next =
-              idx >= 0 && idx < activeTabs.length - 1
-                ? activeTabs[idx + 1]
+              idx >= 0 && idx < legacyTabs.length - 1
+                ? legacyTabs[idx + 1]
                 : undefined
             return h.nav
               .class("wrap", "chapter-pager")
@@ -438,7 +500,7 @@ export const App = AppDef.make({
                       .attrs({ type: "button" })
                       .on("click", AppMessage.ClickedTab({ tab: prev.id }))
                       .children(
-                        h.span.class("pager-dir").children("← Chapitre précédent"),
+                        h.span.class("pager-dir").children("Précédent"),
                         h.span.class("pager-title").children(prev.label)
                       )
                   : h.button
@@ -446,7 +508,7 @@ export const App = AppDef.make({
                       .attrs({ type: "button" })
                       .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
                       .children(
-                        h.span.class("pager-dir").children("← Bibliothèque"),
+                        h.span.class("pager-dir").children("Accueil"),
                         h.span.class("pager-title").children("Tous les dossiers")
                       ),
                 next !== undefined
@@ -455,7 +517,7 @@ export const App = AppDef.make({
                       .attrs({ type: "button" })
                       .on("click", AppMessage.ClickedTab({ tab: next.id }))
                       .children(
-                        h.span.class("pager-dir").children("Chapitre suivant →"),
+                        h.span.class("pager-dir").children("Suivant"),
                         h.span.class("pager-title").children(next.label)
                       )
                   : h.button
@@ -463,26 +525,36 @@ export const App = AppDef.make({
                       .attrs({ type: "button" })
                       .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
                       .children(
-                        h.span.class("pager-dir").children(`Fin du ${activeDossierCode.toLowerCase()} →`),
-                        h.span.class("pager-title").children("Retour aux dossiers")
+                        h.span.class("pager-dir").children("Retour"),
+                        h.span.class("pager-title").children("Tous les dossiers")
                       )
               )
           })()
       ),
+
       h.footer.class("site-footer").children(
         h.div.class("wrap", "footer-inner").children(
-          h.span.children(
-            model.tab === "dossiers"
-              ? "sycophante (συκοφάντης) · Bibliothèque d'enquêtes sur pièces · Aucune cote sans source qui l'atteste."
-              : `sycophante (συκοφάντης) · ${activeDossierCode} : ${activeDossierTitle} · Aucune cote sans source qui l'atteste.`
-          ),
-          h.button
-            .class("footer-link-btn")
-            .attrs({ type: "button" })
-            .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
-            .children("Bibliothèque des dossiers")
+          h.span.children("sycophante · Enquêtes sur pièces"),
+          h.div.class("footer-links").children(
+            h.button
+              .class("footer-link-btn")
+              .attrs({ type: "button" })
+              .on("click", AppMessage.ClickedTab({ tab: "dossiers" }))
+              .children("Accueil"),
+            h.button
+              .class("footer-link-btn")
+              .attrs({ type: "button" })
+              .on("click", AppMessage.ClickedTab({ tab: "methode" }))
+              .children("Méthode"),
+            h.button
+              .class("footer-link-btn")
+              .attrs({ type: "button" })
+              .on("click", AppMessage.ClickedTab({ tab: "sources" }))
+              .children("Index des sources")
+          )
         )
       ),
+
       model.activeSourceId !== null &&
         SourceDrawer(h, {
           props: { sourceId: model.activeSourceId },
