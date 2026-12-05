@@ -13,6 +13,7 @@ import {
   COMMENSURABILITY_CLAUSE,
   DOSSIER01_ENTRY,
   DOSSIER01_NAV_ITEMS,
+  DOSSIER01_TIMELINE,
   PRIVATE_ARCHIVE_LEADS,
   SECTION_1,
   SECTION_2_BLOCKS,
@@ -43,8 +44,8 @@ import {
 } from "./Dossier01Charts.ts"
 import {
   renderAnnexHeader,
-  renderDossierEntry,
   renderDossierShell,
+  renderDossierTimeline,
   renderGapLine,
   renderPieceEvidenceBlock,
   renderSectionHeader,
@@ -117,6 +118,7 @@ const DOSSIER01_BORDEREAU = BORDEREAU_ENTRIES.filter(
 const renderStandardSection = <M>(
   h: Html.H<M>,
   spec: Dossier01SectionSpec,
+  onNavigate: (id: string) => M,
   onOpenSource: (id: string) => M,
   extraMiddle?: View.Content<M, never>,
   chartBlock?: View.Content<M, never>
@@ -124,12 +126,16 @@ const renderStandardSection = <M>(
   h.div.class("dossier-section-body").children(
     renderSectionHeader(h, {
       code: spec.code,
+      dateLabel: spec.dateLabel,
       title: spec.title,
       question: spec.question,
-      answer: spec.answer
+      answer: spec.answer,
+      contestedTargetId: spec.contestedTargetId,
+      contestedTag: spec.contestedTag,
+      onNavigate
     }),
     ...(spec.introParagraphs ?? []).map((p) =>
-      h.p.class("annales-prose").children(p)
+      h.p.class("annales-prose", "episode-intro").children(p)
     ),
     ...spec.evidenceBlocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
@@ -186,12 +192,18 @@ export const Dossier01View = Dossier01Def.make({
     > => {
       switch (page) {
         case "d1_entree":
-          return renderDossierEntry(h, DOSSIER01_ENTRY, onNavigate, onOpenSource)
+          return renderDossierTimeline(h, {
+            entry: DOSSIER01_ENTRY,
+            timeline: DOSSIER01_TIMELINE,
+            onNavigate,
+            onOpenSource
+          })
 
         case "d1_s1":
           return renderStandardSection(
             h,
             SECTION_1,
+            onNavigate,
             onOpenSource,
             undefined,
             renderD1Section1Figure(h, {
@@ -205,7 +217,11 @@ export const Dossier01View = Dossier01Def.make({
 
         case "d1_s2":
           return h.div.class("dossier-section-body").children(
-            renderSectionHeader(h, SECTION_2_HEADER),
+            renderSectionHeader(h, {
+              ...SECTION_2_HEADER,
+              kindLabel: "Volet transversal · Banc de confrontation",
+              onNavigate
+            }),
             ...SECTION_2_BLOCKS.map((item) =>
               h.section.class("contested-narrative-card").children(
                 h.div.class("contested-narrative-head").children(
@@ -230,7 +246,13 @@ export const Dossier01View = Dossier01Def.make({
               )
             ),
             h.p.class("annales-prose", "muted-note").children(
-              "Cette section historiographique ne comporte pas de courbe propre : la confrontation détaillée des neuf énoncés et le panorama des sept écoles figurent en Annexe A1."
+              "Volet transversal sans courbe propre : la confrontation détaillée des neuf énoncés et le panorama des sept écoles figurent en ",
+              h.button
+                .class("inline-nav-link")
+                .attrs({ type: "button" })
+                .on("click", onNavigate("d1_a1"))
+                .children("annexe A1 (Les récits et l'écart)"),
+              "."
             ),
             renderGapLine(h, SECTION_2_GAP, onOpenSource),
             renderWorkfileLinks(h, SECTION_2_WORKFILES)
@@ -240,6 +262,7 @@ export const Dossier01View = Dossier01Def.make({
           return renderStandardSection(
             h,
             SECTION_3,
+            onNavigate,
             onOpenSource,
             undefined,
             renderD1Section3Figure(h, {
@@ -255,6 +278,7 @@ export const Dossier01View = Dossier01Def.make({
           return renderStandardSection(
             h,
             SECTION_4,
+            onNavigate,
             onOpenSource,
             h.figure.class("doc-photo-fig").children(
               h.img.class("doc-photo-img").attrs({
@@ -280,6 +304,7 @@ export const Dossier01View = Dossier01Def.make({
           return renderStandardSection(
             h,
             SECTION_5,
+            onNavigate,
             onOpenSource,
             undefined,
             renderD1Section5Figure(h, {
@@ -295,6 +320,7 @@ export const Dossier01View = Dossier01Def.make({
           return renderStandardSection(
             h,
             SECTION_6,
+            onNavigate,
             onOpenSource,
             undefined,
             renderD1Section6Figure(h, {
@@ -310,13 +336,14 @@ export const Dossier01View = Dossier01Def.make({
           return renderStandardSection(
             h,
             SECTION_7,
+            onNavigate,
             onOpenSource,
             h.aside.class("commensurability-box").children(
               h.h2
                 .class("commensurability-title")
                 .children("Clause de commensurabilité : 1805 et 1925"),
               h.p.class("commensurability-lead").children(
-                "Rapprocher la crise de septembre 1805 (Section 3) et celle d'avril 1925 exige de fixer trois différences de régime qui bornent la comparaison :"
+                "Rapprocher la crise de septembre 1805 (épisode 2) et celle d'avril 1925 exige de fixer trois différences de régime qui bornent la comparaison :"
               ),
               h.ul.class("commensurability-list").children(
                 ...COMMENSURABILITY_CLAUSE.map((row) =>
@@ -340,6 +367,7 @@ export const Dossier01View = Dossier01Def.make({
           return renderStandardSection(
             h,
             SECTION_8,
+            onNavigate,
             onOpenSource,
             undefined,
             renderD1Section8Figure(h, {

@@ -25,6 +25,7 @@ import {
   D2_SECTION_7,
   DOSSIER02_ENTRY,
   DOSSIER02_NAV_ITEMS,
+  DOSSIER02_TIMELINE,
   type Dossier02PageId,
   type Dossier02SectionSpec
 } from "../data/dossier02Content.ts"
@@ -38,8 +39,8 @@ import {
 } from "./Dossier02Charts.ts"
 import {
   renderAnnexHeader,
-  renderDossierEntry,
   renderDossierShell,
+  renderDossierTimeline,
   renderGapLine,
   renderPieceEvidenceBlock,
   renderSectionHeader,
@@ -102,15 +103,20 @@ const DOSSIER02_BORDEREAU = BORDEREAU_ENTRIES.filter((e) =>
 const renderStandardSection = <M>(
   h: Html.H<M>,
   spec: Dossier02SectionSpec,
+  onNavigate: (id: string) => M,
   onOpenSource: (sourceId: string) => M,
   figureNode?: View.Content<M, never>
 ): View.Content<M, never> =>
   h.div.class("dossier-section-body").children(
     renderSectionHeader(h, {
       code: spec.code,
+      dateLabel: spec.dateLabel,
       title: spec.title,
       question: spec.question,
-      answer: spec.answer
+      answer: spec.answer,
+      contestedTargetId: spec.contestedTargetId,
+      contestedTag: spec.contestedTag,
+      onNavigate
     }),
     ...spec.blocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
@@ -154,17 +160,18 @@ export const Dossier02View = Dossier02Def.make({
     const body = ((): View.Content<typeof Dossier02Message.Type, never> => {
       switch (page) {
         case "d2_entree":
-          return renderDossierEntry(
-            h,
-            DOSSIER02_ENTRY,
+          return renderDossierTimeline(h, {
+            entry: DOSSIER02_ENTRY,
+            timeline: DOSSIER02_TIMELINE,
             onNavigate,
             onOpenSource
-          )
+          })
 
         case "d2_s1":
           return renderStandardSection(
             h,
             D2_SECTION_1,
+            onNavigate,
             onOpenSource,
             renderD2Section1Figure(h, {
               title: D2_SECTION_1.chartTitle!,
@@ -178,9 +185,11 @@ export const Dossier02View = Dossier02Def.make({
           return h.div.class("dossier-section-body").children(
             renderSectionHeader(h, {
               code: D2_SECTION_2_HEADER.code,
+              kindLabel: "Volet transversal · Banc de confrontation",
               title: D2_SECTION_2_HEADER.title,
               question: D2_SECTION_2_HEADER.question,
-              answer: D2_SECTION_2_HEADER.answer
+              answer: D2_SECTION_2_HEADER.answer,
+              onNavigate
             }),
             h.div.class("contested-section-stack").children(
               ...D2_SECTION_2_BLOCKS.map((b) =>
@@ -202,7 +211,7 @@ export const Dossier02View = Dossier02Def.make({
               )
             ),
             h.p.class("annales-note").children(
-              "Section sans courbe : la confrontation porte sur des textes normatifs et des bilans détaillés dans les sections 3 à 7. L'examen des cinq écoles et le tableau article par article de la loi de 1973 figurent en ",
+              "Volet transversal sans courbe : la confrontation porte sur les textes normatifs et bilans détaillés dans les épisodes de la frise. L'examen des cinq écoles et le tableau article par article de la loi de 1973 figurent en ",
               h.button
                 .class("inline-nav-link")
                 .attrs({ type: "button" })
@@ -218,6 +227,7 @@ export const Dossier02View = Dossier02Def.make({
           return renderStandardSection(
             h,
             D2_SECTION_3,
+            onNavigate,
             onOpenSource,
             renderD2Section3Figure(h, {
               title: D2_SECTION_3.chartTitle!,
@@ -231,6 +241,7 @@ export const Dossier02View = Dossier02Def.make({
           return renderStandardSection(
             h,
             D2_SECTION_4,
+            onNavigate,
             onOpenSource,
             renderD2Section4Figure(h, {
               title: "Dette publique et charge d'intérêts sur axe temps linéaire, 1950–2025",
@@ -245,6 +256,7 @@ export const Dossier02View = Dossier02Def.make({
           return renderStandardSection(
             h,
             D2_SECTION_5,
+            onNavigate,
             onOpenSource,
             renderD2Section5Figure(h, {
               title: "Détenteurs de la dette (T2 2025) et apurement des concours BdF (1983–1993)",
@@ -256,12 +268,13 @@ export const Dossier02View = Dossier02Def.make({
           )
 
         case "d2_s6":
-          return renderStandardSection(h, D2_SECTION_6, onOpenSource)
+          return renderStandardSection(h, D2_SECTION_6, onNavigate, onOpenSource)
 
         case "d2_s7":
           return renderStandardSection(
             h,
             D2_SECTION_7,
+            onNavigate,
             onOpenSource,
             renderD2Section7Figure(h, {
               title: "Compte de résultat (2021–2025) et bilan de la Banque de France par régime",

@@ -1,3 +1,9 @@
+import "@fontsource-variable/newsreader/opsz.css"
+import "@fontsource-variable/newsreader/opsz-italic.css"
+import "@fontsource-variable/inter/index.css"
+import "@fontsource/ibm-plex-mono/400.css"
+import "@fontsource/ibm-plex-mono/500.css"
+import "@fontsource/ibm-plex-mono/600.css"
 import "./styles/charts.css"
 import "./styles.css"
 import "./styles/reader.css"
@@ -6,8 +12,14 @@ import { Effect, Layer } from "effect"
 import {
   App,
   parseHashToPieceRoute,
-  parseHashToTab
+  parseHashToTab,
+  readInitialTheme
 } from "./components/App.ts"
+
+const initialTheme = readInitialTheme()
+if (typeof document !== "undefined") {
+  document.documentElement.dataset.theme = initialTheme
+}
 
 const rootEl = document.getElementById("app")
 if (rootEl) {
@@ -19,7 +31,8 @@ if (rootEl) {
     {
       initialTab,
       initialPieceId: pieceRoute?.pieceId ?? null,
-      initialPiecePage: pieceRoute?.page ?? null
+      initialPiecePage: pieceRoute?.page ?? null,
+      initialTheme
     },
     rootEl
   )

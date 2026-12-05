@@ -1,6 +1,7 @@
 import type {
   DossierEntrySpec,
   DossierNavItem,
+  DossierTimelineSpec,
   PieceEvidenceBlock,
   SectionGapSpec,
   WorkfileLink
@@ -21,55 +22,69 @@ export type Dossier02PageId =
   | "d2_a3"
 
 export const DOSSIER02_NAV_ITEMS: ReadonlyArray<DossierNavItem> = [
-  { id: "d2_entree", kind: "entry", code: "00", shortTitle: "Entrée" },
+  { id: "d2_entree", kind: "entry", code: "00", shortTitle: "Grande frise" },
   {
     id: "d2_s1",
     kind: "section",
     code: "1",
+    dateLabel: "1945–1973",
     shortTitle: "Le Circuit",
-    question: "Comment le Circuit du Trésor finance-t-il l'État de 1945 à 1973 ?"
-  },
-  {
-    id: "d2_s2",
-    kind: "section",
-    code: "2",
-    shortTitle: "Ce qui est contesté",
-    question: "Sur quels points les récits de 1945–2025 cèdent-ils aux textes ?"
+    question:
+      "Comment l'État finance-t-il la reconstruction avec un bilan central contenu à 13,2 % du PIB ?"
   },
   {
     id: "d2_s3",
     kind: "section",
-    code: "3",
+    code: "2",
+    dateLabel: "1948–1983",
     shortTitle: "La contrainte extérieure",
-    question: "Pourquoi le Circuit cède-t-il malgré le contrôle des changes ?"
+    question:
+      "Pourquoi le franc dévalue-t-il neuf fois malgré le contrôle des changes, jusqu'à l'épuisement des réserves en mars 1983 ?"
   },
   {
     id: "d2_s4",
     kind: "section",
-    code: "4",
+    code: "3",
+    dateLabel: "1973",
     shortTitle: "Le mythe de 1973",
-    question: "La loi du 3 janvier 1973 interdit-elle les avances au Trésor ?"
+    question:
+      "Que dit l'article 19 de la loi du 3 janvier 1973, et pourquoi 36 milliards d'avances subsistent-ils encore fin 1992 ?"
   },
   {
     id: "d2_s5",
     kind: "section",
-    code: "5",
+    code: "4",
+    dateLabel: "1984–1990",
     shortTitle: "La mise en marché",
-    question: "Qui construit l'ordre de la dette de marché entre 1984 et 1990 ?"
+    question:
+      "Pourquoi Bercy construit-il seul les OAT, le MATIF et les SVT avant même le traité de Maastricht ?"
   },
   {
     id: "d2_s6",
     kind: "section",
-    code: "6",
+    code: "5",
+    dateLabel: "Août–Déc. 1993",
     shortTitle: "La censure",
-    question: "Quelle décision acte le transfert de souveraineté monétaire ?"
+    question:
+      "Pourquoi le Conseil constitutionnel censure-t-il l'indépendance le 3 août 1993 avant son entrée en vigueur le 1er janvier 1994 ?"
   },
   {
     id: "d2_s7",
     kind: "section",
-    code: "7",
+    code: "6",
+    dateLabel: "2008–2025",
     shortTitle: "Le bilan central",
-    question: "Que change le retour du bilan géant sous QE puis le choc des taux ?"
+    question:
+      "Comment l'Eurosystème rachète-t-il 830 milliards de dette française sans lever le veto de Francfort ni éviter le choc comptable de 2023–2025 ?"
+  },
+  {
+    id: "d2_s2",
+    kind: "transversal",
+    code: "T1",
+    dateLabel: "Débats",
+    shortTitle: "Ce qui est contesté",
+    question:
+      "Sur quels points le mythe de 1973, la mémoire officielle et la lecture franco-française cèdent-ils aux textes ?"
   },
   {
     id: "d2_a1",
@@ -100,9 +115,9 @@ export const DOSSIER02_ENTRY: DossierEntrySpec = {
   code: "02",
   title: "Banque de France, 1945–2025",
   question:
-    "Y a-t-il eu dépossession de la souveraineté monétaire, et à quelle date exacte ?",
+    "Quand et par quels textes l'État cesse-t-il de financer sa trésorerie par sa propre banque centrale : en 1973, entre 1984 et 1986, ou en 1993 ?",
   answer:
-    "Non en 1973 : l'article 19 de la loi du 3 janvier 1973 maintient les avances au Trésor et la convention du 17 septembre fixe un plafond de 20,5 milliards dont 10,5 gratuits. Oui le 3 août 1993 : le Conseil constitutionnel censure l'indépendance au nom des articles 20 et 21, avant son entrée en droit le 1er janvier 1994 sur le fondement de Maastricht.",
+    "Non en 1973 : l'article 19 de la loi du 3 janvier 1973 maintient les avances au Trésor et la convention du 17 septembre fixe un plafond de 20,5 milliards dont 10,5 gratuits. La mise en marché s'opère entre 1984 et 1990 sous impulsion de Bercy, et la rupture juridique intervient le 3 août 1993 (censure 93-324 DC) avant l'entrée en vigueur du 1er janvier 1994.",
   contested: [
     {
       label: "Récit sur la loi de 1973",
@@ -127,16 +142,194 @@ export const DOSSIER02_ENTRY: DossierEntrySpec = {
   proofDetail:
     "Vingt-huit pièces du bordereau (lois verbatim, décision 93-324 DC, arrêts européens, comptes INSEE, AFT, BCE et BdF, 47 pièces étrangères déclassifiées) établissent la chronologie des trois régimes. La série annuelle continue des concours directs 1945–1993, les délibérations du Conseil national du crédit (ABF 1427200301) et le dossier Vide-Gousset (ABF 1280200801 AR 411) restent à ouvrir en salle.",
   firstSectionId: "d2_s1",
-  firstSectionLabel: "Lire la section 1",
+  firstSectionLabel: "Ouvrir l'épisode 1 (1945–1973)",
   updatedLabel: "Mis à jour déc. 2026"
+}
+
+export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
+  spanLabel: "1945–2025",
+  stripTitle: "Trajectoire de la dette publique en % du PIB (1950–2025)",
+  stripSubtitle:
+    "Série INSEE et comptes longs (MOD-012) : reflux sous le Circuit (27,4 % à 15,2 %), stagnation après 1973 (21,1 % en 1980), décollage après le choc Volcker puis 115,7 % fin 2025.",
+  stripUnit: "Dette publique en % du PIB · cliquer un jalon",
+  stripPoints: [
+    { year: "1950", label: "Circuit", value: 27.4, targetId: "d2_s1" },
+    { year: "1970", label: "Point bas", value: 15.2, targetId: "d2_s1" },
+    { year: "1980", label: "Après 1973", value: 21.1, targetId: "d2_s4" },
+    { year: "1983", label: "Mars 1983", value: 27.4, targetId: "d2_s3", alert: true },
+    { year: "1990", label: "Marché OAT", value: 36.5, targetId: "d2_s5" },
+    { year: "1993", label: "Censure DC", value: 47.9, targetId: "d2_s6", alert: true },
+    { year: "2008", label: "Crise", value: 68.2, targetId: "d2_s7" },
+    { year: "2020", label: "PEPP Covid", value: 114.8, targetId: "d2_s7", alert: true },
+    { year: "2025", label: "115,7 % PIB", value: 115.7, targetId: "d2_s7", alert: true }
+  ],
+  episodes: [
+    {
+      id: "d2_s1",
+      dateLabel: "1945–1973",
+      code: "1",
+      title: "Le Circuit",
+      question:
+        "Comment l'État finance-t-il la reconstruction avec un bilan central contenu à 13,2 % du PIB ?",
+      summary:
+        "Nationalisée au 1er janvier 1946, la Banque encadre un système de répression financière (planchers de bons du Trésor à 25 % puis 20 %, crédit dirigé) tout en gardant une autonomie publique de friction (Baumgartner 1952).",
+      quote:
+        "A compter du 1er janvier 1946, la Banque de France est nationalisée. […] Les actions de la Banque sont transférées à l'État, qui les détient en propriété.",
+      quoteSourceId: "MOD-001",
+      quoteCote: "Loi n° 45-015 du 2 décembre 1945, art. 1er · JORF 3 déc. 1945",
+      quoteKind: "statute",
+      depthLabel: "2 pièces · 1 graphique · bilan 13,2 % PIB"
+    },
+    {
+      id: "d2_s3",
+      dateLabel: "1948–1983",
+      code: "2",
+      title: "La contrainte extérieure",
+      question:
+        "Pourquoi le franc dévalue-t-il neuf fois malgré le contrôle des changes, jusqu'à l'épuisement des réserves en mars 1983 ?",
+      summary:
+        "Des contreparties du Plan Marshall à la guerre de l'or (1965–1966) renversée par Mai 1968 puis au choc Volcker (19,93 % en juillet 1981), les archives étrangères documentent l'étau de balance des paiements qui ferme l'ancien régime.",
+      quote:
+        "Entre le 15 août 1982 — date à laquelle les pressions sur le franc français sont réapparues — et le 21 mars 1983 les sorties ont été de l'ordre de $14 milliards",
+      quoteSourceId: "MOD-028",
+      quoteCote: "Renaud de La Genière, Comité des gouverneurs européens, 10 mai 1983",
+      quoteKind: "archive",
+      depthLabel: "47 pièces étrangères lues · 1 graphique"
+    },
+    {
+      id: "d2_s4",
+      dateLabel: "Janv.–Sept. 1973",
+      code: "3",
+      title: "Le mythe de 1973",
+      question:
+        "Que dit l'article 19 de la loi du 3 janvier 1973, et pourquoi 36 milliards d'avances subsistent-ils encore fin 1992 ?",
+      summary:
+        "Loin d'interdire les avances au Trésor, la loi n° 73-7 les maintient expressément à l'article 19 ; la convention du 17 septembre consolide 20,5 milliards dont 10,5 gratuits, et l'encours atteint encore 36,03 milliards fin 1992.",
+      quote:
+        "Les concours de trésorerie apportés par la Banque au Trésor public s'élèvent à un montant maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés.",
+      quoteSourceId: "MOD-005",
+      quoteCote: "Convention du 17 septembre 1973, art. 2 · Rapport Sénat n° 90",
+      quoteKind: "statute",
+      depthLabel: "3 pièces verbatim · 1 graphique · 1970–1996",
+      contestedTargetId: "d2_s2",
+      contestedTag: "Récit confronté"
+    },
+    {
+      id: "d2_s5",
+      dateLabel: "1984–1990",
+      code: "4",
+      title: "La mise en marché",
+      question:
+        "Pourquoi Bercy construit-il seul les OAT, le MATIF et les SVT avant même le traité de Maastricht ?",
+      summary:
+        "De la loi bancaire du 24 janvier 1984 à la levée du contrôle des changes (1990), la Direction du Trésor bâtit un marché obligataire standardisé qui finance aujourd'hui 115,7 % du PIB dont 55,4 % détenus par des non-résidents.",
+      quote:
+        "Sont abrogés […] la loi n° 45-015 du 2 décembre 1945 relative à la nationalisation de la Banque de France et des grandes banques et à l'organisation du crédit, à l'exception de ses articles 1er, 3, 6, 7 et 8.",
+      quoteSourceId: "MOD-006",
+      quoteCote: "Loi bancaire n° 84-46 du 24 janvier 1984, art. 94 · JORF",
+      quoteKind: "statute",
+      depthLabel: "2 pièces · 1 graphique dette et détenteurs"
+    },
+    {
+      id: "d2_s6",
+      dateLabel: "Août–Déc. 1993",
+      code: "5",
+      title: "La censure",
+      question:
+        "Pourquoi le Conseil constitutionnel censure-t-il l'indépendance le 3 août 1993 avant son entrée en vigueur le 1er janvier 1994 ?",
+      summary:
+        "La décision 93-324 DC établit que la politique monétaire appartient au Gouvernement (art. 20–21) et ne peut être transférée que par l'entrée en vigueur du traité de Maastricht ; l'interdiction absolue des avances s'applique le 1er janvier 1994.",
+      quote:
+        "Considérant que la définition de la politique monétaire est un élément essentiel et indissociable de la politique économique générale dont la détermination et la conduite incombent au Gouvernement",
+      quoteSourceId: "MOD-008",
+      quoteCote: "Conseil constitutionnel, Décision n° 93-324 DC, 3 août 1993, cons. 8",
+      quoteKind: "statute",
+      depthLabel: "2 pièces constitutionnelles et légales verbatim",
+      contestedTargetId: "d2_s2",
+      contestedTag: "Récit confronté"
+    },
+    {
+      id: "d2_s7",
+      dateLabel: "2008–2025",
+      code: "6",
+      title: "Le bilan central",
+      question:
+        "Comment l'Eurosystème rachète-t-il 830 milliards de dette française sans lever le veto de Francfort ni éviter le choc comptable de 2023–2025 ?",
+      summary:
+        "Le marché secondaire (PSPP/PEPP) porte le bilan BdF à 2 042,8 Mds€ fin 2021 mais maintient la conditionnalité supranationale (2011, 2015), avant que la hausse des taux ne creuse -17,9 Mds€ de résultat ordinaire en 2024.",
+      quote:
+        "Given the current circumstances, the Governing Council decided to maintain the ceiling to the provision of emergency liquidity assistance (ELA) to Greek banks at the level decided on Friday (26 June 2015).",
+      quoteSourceId: "MOD-023",
+      quoteCote: "ECB Press Release, 28 juin 2015 · pr150628.en.html",
+      quoteKind: "statute",
+      depthLabel: "4 pièces · 1 graphique 2021–2025",
+      mirrorTag: "Contre-champ : Bank of England et Fed",
+      mirrorTargetId: "d2_a3"
+    }
+  ],
+  transversals: [
+    {
+      id: "d2_s2",
+      kind: "confrontation",
+      kicker: "Banc de confrontation",
+      title: "Ce qui est contesté",
+      summary:
+        "Mythe de 1973, neutralité technique de l'Eurosystème et thèse d'un basculement purement franco-français confrontés aux textes.",
+      sourceIds: ["MOD-004", "MOD-008", "MOD-022", "MOD-028"]
+    },
+    {
+      id: "d2_a3",
+      kind: "counterpart",
+      kicker: "Contre-champ synchronisé",
+      title: "Bank of England et Federal Reserve",
+      summary:
+        "Ways and Means britannique (2020), transferts APF/HMT, Deferred Asset de la Fed ($243,5 Mds fin 2025) et 47 pièces étrangères.",
+      sourceIds: ["MOD-024", "MOD-025", "MOD-026"]
+    },
+    {
+      id: "d2_a1",
+      kind: "balance",
+      kicker: "Confrontation verbatim",
+      title: "Loi de 1973 article par article",
+      summary:
+        "Cinq écoles contemporaines et tableau article par article des dispositions de la loi n° 73-7 du 3 janvier 1973.",
+      sourceIds: ["MOD-004", "MOD-005"]
+    }
+  ],
+  annexes: [
+    {
+      id: "d2_a1",
+      kind: "annex",
+      kicker: "A1",
+      title: "Les récits et l'écart",
+      summary: "Cinq lectures confrontées et loi de 1973 article par article."
+    },
+    {
+      id: "d2_a2",
+      kind: "annex",
+      kicker: "A2",
+      title: "Inventaire et contrôle",
+      summary: "Clause des trois régimes, bordereau des 28 pièces et limites."
+    },
+    {
+      id: "d2_a3",
+      kind: "annex",
+      kicker: "A3",
+      title: "Archives et chantiers ouverts",
+      summary: "47 pièces étrangères, contre-champ BoE/Fed et acteurs."
+    }
+  ]
 }
 
 export interface Dossier02SectionSpec {
   readonly id: Dossier02PageId
   readonly code: string
+  readonly dateLabel?: string
   readonly title: string
   readonly question: string
   readonly answer: string
+  readonly contestedTargetId?: string
+  readonly contestedTag?: string
   readonly blocks: ReadonlyArray<PieceEvidenceBlock>
   readonly chartTitle?: string
   readonly chartCaption?: string
@@ -149,36 +342,46 @@ export interface Dossier02SectionSpec {
 export const D2_SECTION_1: Dossier02SectionSpec = {
   id: "d2_s1",
   code: "1",
+  dateLabel: "1945–1973",
   title: "Le Circuit",
-  question: "Comment le Circuit du Trésor finance-t-il l'État de 1945 à 1973 ?",
+  question:
+    "Comment l'État finance-t-il la reconstruction avec un bilan central contenu à 13,2 % du PIB ?",
   answer:
-    "Non par une planche à billets sans limite, mais par un système administré de répression financière : nationalisation du 2 décembre 1945, planchers obligatoires de bons du Trésor (25 % des dépôts bancaires dès 1948, ramenés à 20 % en 1961 puis supprimés en 1967), contrôle des changes et crédit sélectif du Conseil national du crédit, avec un bilan central contenu à 13,2 % du PIB.",
+    "Par un système administré de répression financière plutôt que par la planche à billets : nationalisation du 2 décembre 1945, planchers obligatoires de bons du Trésor (25 % des dépôts dès 1948, 20 % en 1961, supprimés en 1967), contrôle des changes et crédit sélectif du Conseil national du crédit.",
   blocks: [
     {
       contextBefore:
-        "La nationalisation votée le 2 décembre 1945 transfère la propriété de la Banque de France à l'État au 1er janvier 1946, mais n'en fait pas un guichet monétaire discrétionnaire. Elle organise un partage précis entre le Trésor (François Bloch-Lainé) et le Conseil national du crédit.",
-      pieceHeading: "Loi n° 45-015 du 2 décembre 1945 et planchers de bons du Trésor (1948–1967)",
+        "La loi du 2 décembre 1945 transfère la propriété intégrale de la Banque de France à l'État au 1er janvier 1946 en indemnisant les actionnaires par obligations négociables, tout en organisant le crédit dirigé avec le Trésor.",
+      pieceHeading: "Loi n° 45-015 du 2 décembre 1945, article 1er",
       sourceId: "MOD-001",
-      cote: "JORF 3 déc. 1945 · JO CEE 1961 P038 · Rapport MEC AN n° 6 (2015–2016)",
-      folio: "Art. 1–2 ; planchers 25 % (1948), 20 % (1961), suppression (1967)",
+      cote: "JORF 3 déc. 1945 · Légifrance LEGITEXT000006072686",
+      folio: "Art. 1er et 2",
+      date: "2 décembre 1945",
+      quoteKind: "statute",
       pieceSays:
-        "Les actionnaires privés sont indemnisés en obligations à 3 % remboursables sur vingt ans. Dès 1948, les banques commerciales doivent immobiliser 25 % de leurs dépôts en bons du Trésor en compte courant. Sur 1949–2006, le bilan de la Banque de France reste en moyenne à 13,2 % du PIB (Bulletin BdF n° 234), pendant que la dette publique reflue de 27,4 % du PIB en 1950 à 15,2 % en 1970.",
+        "A compter du 1er janvier 1946, la Banque de France est nationalisée. Elle continue à assurer seule l'émission des billets de banque sur l'ensemble du territoire métropolitain. Les actions de la Banque sont transférées à l'État, qui les détient en propriété. Les conseillers et censeurs désignés par les actionnaires cessent d'exercer leurs fonctions le 31 décembre 1945.",
+      pieceContext:
+        "À partir du 30 septembre 1948, les banques commerciales doivent immobiliser 25 % de leurs dépôts en bons du Trésor (ramenés à 20 % en 1961 puis supprimés en 1967 sous Michel Debré, MOD-003). Sur 1949–2006, le bilan de la Banque de France reste à 13,2 % du PIB en moyenne (MOD-016), tandis que la dette publique reflue de 27,4 % du PIB en 1950 à 15,2 % en 1970.",
       conclusion:
         "Le Circuit du Trésor finance la reconstruction par répression financière et gel des liquidités bancaires, pas par une planche à billets illimitée.",
       cannotDraw:
-        "Ce bilan contenu n'implique pas un financement gratuit sans coût : l'inflation et la contrainte extérieure pèsent sur toute la période."
+        "Ce bilan contenu n'implique pas un financement sans coût : l'inflation et la contrainte extérieure pèsent sur toute la période."
     },
     {
       contextBefore:
-        "Même nationalisée à 100 %, la Banque de France conserve une capacité publique de friction face au gouvernement lorsque l'inflation et le déficit menacent la parité du franc.",
+        "Même nationalisée à 100 %, la Banque de France conserve une autonomie publique de friction. Face à 17 % d'inflation en 1951 et à la demande de 25 milliards d'anciens francs d'avances formulée par Edgar Faure le 28 février 1952, le gouverneur Wilfrid Baumgartner publie le lendemain une lettre-remontrance retentissante.",
       pieceHeading: "Lettre-remontrance de Wilfrid Baumgartner à Edgar Faure (29 février 1952)",
       sourceId: "MOD-019",
-      cote: "Feiertag (IGPDE 2006, ch. VIII) · Blancheton (GREThA 2013-21) · Paris Match n° 156",
-      folio: "Paris Match n° 156 (8 mars 1952)",
+      cote: "Paris Match n° 156 (8 mars 1952) · Feiertag (IGPDE 2006, ch. VIII)",
+      folio: "Paris Match n° 156, 8 mars 1952",
+      date: "29 février 1952",
+      quoteKind: "archive",
       pieceSays:
-        "Face à une inflation de 17 % en 1951 et à la demande d'avance de 25 milliards d'anciens francs formulée par Edgar Faure le 28 février 1952, le gouverneur Baumgartner adresse le lendemain une lettre publique exigeant le redressement budgétaire. François Bloch-Lainé parle du « dernier éclat d'un astre éclipsé ».",
+        "Les Français se croient riches alors qu'ils sont pauvres. L'ouvrier comme l'agriculteur, comme l'industriel et l'État lui-même se partagent les responsabilités de la crise.",
+      pieceContext:
+        "Selon le témoignage de François Bloch-Lainé, cet affrontement public marque le « dernier éclat d'un astre éclipsé » : le centre de gravité du crédit passe au Trésor, sans réduire la Banque à un simple guichet passif.",
       conclusion:
-        "Sous le Circuit, le centre de gravité du crédit passe au Trésor, mais la Banque nationalisée conserve une autonomie publique de friction."
+        "Sous le Circuit, le Trésor pilote le financement administré mais la Banque nationalisée conserve une capacité publique d'alerte."
     }
   ],
   chartTitle: "Bilan BdF (% PIB) et dette publique (1950–2020)",
@@ -197,9 +400,10 @@ export const D2_SECTION_1: Dossier02SectionSpec = {
 }
 
 export const D2_SECTION_2_HEADER = {
-  code: "2",
+  code: "T1",
   title: "Ce qui est contesté",
-  question: "Sur quels points les récits de 1945–2025 cèdent-ils aux textes ?",
+  question:
+    "Sur quels points le mythe de 1973, la mémoire officielle et la lecture franco-française cèdent-ils aux textes ?",
   answer:
     "Trois récits se partagent l'interprétation des quatre-vingts dernières années : la légende de la loi du 3 janvier 1973, la mémoire officielle d'une indépendance purement technique et la lecture purement franco-française du tournant des années 1980. Les textes de loi et les archives déclassifiées corrigent chacun des trois."
 } as const
@@ -260,35 +464,45 @@ export const D2_SECTION_2_WORKFILES: ReadonlyArray<WorkfileLink> = [
 
 export const D2_SECTION_3: Dossier02SectionSpec = {
   id: "d2_s3",
-  code: "3",
+  code: "2",
+  dateLabel: "1948–1983",
   title: "La contrainte extérieure",
-  question: "Pourquoi le Circuit cède-t-il malgré le contrôle des changes ?",
+  question:
+    "Pourquoi le franc dévalue-t-il neuf fois malgré le contrôle des changes, jusqu'à l'épuisement des réserves en mars 1983 ?",
   answer:
-    "Parce qu'une économie ouverte ne peut défendre indéfiniment sa monnaie par la réglementation interne : entre 1945 et 1969, la France dévalue six fois, perd 925 millions de dollars d'or en 1968–1969 après Mai 1968, puis subit le choc Volcker (19,93 % en juillet 1981) et trois dévaluations en dix-huit mois avant l'épuisement de ses réserves propres en mars 1983.",
+    "Parce qu'une économie ouverte ne peut défendre indéfiniment sa parité par la seule réglementation interne : six dévaluations sous le Circuit (1945–1969), revente de 925 millions de dollars d'or après Mai 1968, puis choc Volcker (19,93 % en juillet 1981) et 14 milliards de dollars de sorties jusqu'en mars 1983.",
   blocks: [
     {
       contextBefore:
-        "Les archives américaines déclassifiées (23 câbles FRUS, 3 notes CIA CREST et 4 comptes rendus FOMC) éclairent l'envers externe du Circuit du Trésor, du Plan Marshall à la fin de Bretton Woods.",
-      pieceHeading: "Guerre de l'or (1965–1966), retournement de Mai 1968 et Camp David (15 août 1971)",
+        "Les archives américaines déclassifiées (23 câbles FRUS, 3 notes CIA CREST et 4 comptes rendus FOMC) montrent la limite externe du Circuit, de la conditionnalité Marshall jusqu'à la « guerre de l'or » de 1965–1966. Dès le 17 mars 1965, le secrétaire au Trésor Douglas Dillon rend compte à Lyndon Johnson des conversions françaises en or.",
+      pieceHeading: "Câble FRUS de Douglas Dillon à Lyndon Johnson (17 mars 1965) et retournement de 1968",
       sourceId: "MOD-027",
-      cote: "FRUS 1964–68 Vol. VIII (d99, d203) · FRUS 1969–76 Vol. III · ABF 1280200801 AR 411",
-      folio: "FRUS Vol. VIII, doc. 99 et 203 ; U.S. Treasury Bulletin janv. 1971",
+      cote: "FRUS 1964–68 Vol. VIII, Doc. 53, 99 et 203 · U.S. Treasury Bulletin janv. 1971",
+      folio: "FRUS Vol. VIII, Doc. 53 (17 mars 1965)",
+      date: "17 mars 1965",
+      quoteKind: "archive",
       pieceSays:
-        "En 1965–1966, la France convertit 1 485,1 millions de dollars en or auprès des États-Unis (environ 1 320 tonnes, depuis la Fed de New York via l'opération Vide-Gousset). Dès Mai 1968, la crise fait perdre près de 3 milliards de dollars de réserves et oblige Paris à revendre 925 millions de dollars d'or au Trésor américain en 1968–1969 (62,3 % des achats de 1965–1966), avant la sixième dévaluation le 9 août 1969 et la suspension du dollar-or le 15 août 1971.",
+        "We have backgrounded the financial press thoroughly so that the drop in the gold stock should be attributed to France.",
+      pieceContext:
+        "Entre 1965 et 1966, Paris convertit 1 485,1 millions de dollars en or auprès de Washington (~1 320 tonnes rapatriées via l'opération Vide-Gousset) au point que Washington étudie dès 1966 une « inconvertibilité sélective ». Mais Mai 1968 fait perdre près de 3 milliards de dollars de réserves et force la France à revendre 925 millions de dollars d'or au Trésor américain en 1968–1969 avant la sixième dévaluation du 9 août 1969 et la fermeture du guichet-or de Camp David le 15 août 1971.",
       conclusion:
         "Même sous contrôle des changes strict, la balance des paiements impose six dévaluations entre 1945 et 1969 et renverse en deux ans les gains de la guerre de l'or."
     },
     {
       contextBefore:
-        "Douze ans plus tard, la tentative de relance française de 1981–1982 se heurte de plein fouet au resserrement monétaire américain et aux règles de change européennes.",
-      pieceHeading: "Choc Volcker (18 mai 1981), épuisement des réserves (mars 1983) et prêt CEE",
+        "Douze ans plus tard, la relance française de 1981–1982 percute de front le resserrement de la Réserve fédérale (bande Fed Funds portée à 16–22 % le 18 mai 1981, pic hebdomadaire à 19,93 % en juillet 1981). Devant ses homologues européens le 10 mai 1983, le gouverneur Renaud de La Genière chiffre l'hémorragie qui précède le tournant de la rigueur.",
+      pieceHeading: "Bilan du gouverneur Renaud de La Genière à Bâle (10 mai 1983)",
       sourceId: "MOD-028",
-      cote: "FOMC FRASER (18 mai 1981) · CIA EUR M 82-10038 / DI IEEW 83-027 · Décision 83/298/CEE",
-      folio: "FOMC 18 mai 1981 ; JO L 153 (pp. 44–45)",
+      cote: "Archives BCE, Comité des gouverneurs (176e séance) · FOMC 18 mai 1981 · Décision 83/298/CEE",
+      folio: "176e séance du Comité des gouverneurs, 10 mai 1983",
+      date: "10 mai 1983",
+      quoteKind: "archive",
       pieceSays:
-        "Huit jours après l'élection de François Mitterrand, le 18 mai 1981, le FOMC porte sa bande cible des Fed Funds à 16–22 % (taux hebdomadaire à 19,93 % en juillet 1981), précipitant 11,4 milliards de dollars de sorties de capitaux hors de France dès 1981. Après trois dévaluations en dix-huit mois et 14 milliards de dollars de sorties entre août 1982 et mars 1983, les réserves propres sont épuisées et le prêt communautaire de 4 milliards d'Écus (16 mai 1983) impose le plafond de 3 % de déficit et la désindexation.",
+        "Entre le 15 août 1982 — date à laquelle les pressions sur le franc français sont réapparues — et le 21 mars 1983 les sorties ont été de l'ordre de $14 milliards dont la moitié environ a été récupérée entre le 21 mars et début mai 1983.",
+      pieceContext:
+        "Dès le 7 janvier 1983, une note à l'Élysée constatait que les réserves étaient « constituées en totalité par des ressources empruntées ». Après trois dévaluations en dix-huit mois, le prêt communautaire de 4 milliards d'Écus (16 mai 1983) grave dans le droit européen le plafond de 3 % de déficit et la désindexation.",
       conclusion:
-        "Le tournant de mars 1983 est dicté par l'épuisement des réserves sous le choc Volcker et les conditions du prêt européen, avant même les réformes financières de Bercy."
+        "Le tournant de mars 1983 est dicté par l'épuisement des réserves propres sous le choc Volcker et la conditionnalité du prêt européen, avant même les réformes financières de Bercy."
     }
   ],
   chartTitle: "Dévaluations du franc et réserves d'or (1945–1983)",
@@ -309,33 +523,46 @@ export const D2_SECTION_3: Dossier02SectionSpec = {
 
 export const D2_SECTION_4: Dossier02SectionSpec = {
   id: "d2_s4",
-  code: "4",
+  code: "3",
+  dateLabel: "Janv.–Sept. 1973",
   title: "Le mythe de 1973",
-  question: "La loi du 3 janvier 1973 interdit-elle les avances au Trésor ?",
+  question:
+    "Que dit l'article 19 de la loi du 3 janvier 1973, et pourquoi 36 milliards d'avances subsistent-ils encore fin 1992 ?",
   answer:
-    "Non. Son article 25 interdit seulement au Trésor de présenter ses propres effets à l'escompte, mais son article 19 maintient explicitement les avances et prêts par convention, son article 24 autorise l'achat de titres publics, la convention du 17 septembre 1973 fixe 20,5 milliards de concours dont 10,5 gratuits, et 36,03 milliards d'avances subsistent encore fin 1992.",
+    "L'article 19 maintient explicitement les avances et prêts à l'État par convention approuvée au Parlement, et la convention du 17 septembre 1973 ouvre 20,5 milliards de concours dont 10,5 milliards sans intérêt. L'article 25 interdit seulement au Trésor d'escompter ses propres effets, et 36,03 milliards d'avances subsistent encore au 31 décembre 1992.",
+  contestedTargetId: "d2_s2",
+  contestedTag: "Récit confronté",
   blocks: [
     {
       contextBefore:
-        "La lecture verbatim de la loi n° 73-7 du 3 janvier 1973 et de sa convention d'application de septembre 1973 suffit à trancher un débat qui dure depuis près de vingt ans.",
-      pieceHeading: "Loi n° 73-7 du 3 janvier 1973 (art. 19, 24 et 25) et convention du 17 septembre 1973",
-      sourceId: "MOD-004",
-      cote: "JORF 4 janv. 1973 (JORFTEXT000000334815) · Rapport Sénat 1973–1974 n° 90",
-      folio: "Art. 19, 24 et 25 ; convention art. 1, 2 et 5",
+        "La lecture verbatim de l'article 19 de la loi n° 73-7 et de l'article 2 de sa convention d'application suffit à trancher un débat qui dure depuis près de vingt ans.",
+      pieceHeading: "Loi n° 73-7 du 3 janvier 1973 (art. 19) et convention du 17 septembre 1973 (art. 2)",
+      sourceId: "MOD-005",
+      cote: "JORF 4 janv. 1973 (MOD-004) · Rapport Sénat 1973–1974 n° 90 (MOD-005)",
+      folio: "Loi n° 73-7 art. 19, 24, 25 ; convention art. 2",
+      date: "3 janvier & 17 septembre 1973",
+      quoteKind: "statute",
       pieceSays:
-        "L'article 19 dispose que « les conditions dans lesquelles l'État peut obtenir de la Banque des avances et des prêts sont fixées par des conventions passées entre le ministre de l'économie et des finances et le gouverneur, autorisées par le conseil général » et approuvées par le Parlement. La convention du 17 septembre 1973 (loi n° 73-1121) consolide un plafond de 20,5 milliards de francs dont 10,5 milliards non rémunérés, majorés automatiquement des pertes du Fonds de stabilisation des changes.",
+        "ARTICLE 2. — Les concours de trésorerie apportés par la Banque au Trésor public s'élèvent à un montant maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés. À concurrence de 10 milliards de francs, ils sont rémunérés au taux le plus bas pratiqué par la Banque à l'occasion de ses interventions les plus récentes, au jour le jour ou à très court terme, sur le marché monétaire.",
+      pieceContext:
+        "L'article 19 de la loi n° 73-7 (MOD-004) prévoit expressément ces conventions d'avances et l'article 24 autorise l'achat de créances sur l'État ; seul l'article 25 reprend la règle de 1936 interdisant au Trésor de présenter lui-même ses effets à l'escompte. Sept ans après la loi, la dette publique reste à 21,1 % du PIB (1980).",
       conclusion:
-        "La loi du 3 janvier 1973 ne supprime ni les avances au Trésor (art. 19) ni les achats de titres publics (art. 24) ; la dette reste à 21,1 % du PIB en 1980."
+        "La loi du 3 janvier 1973 ne supprime ni les avances au Trésor (art. 19) ni les achats de titres publics (art. 24) ; elle ne déclenche pas la hausse de la dette publique."
     },
     {
       contextBefore:
-        "Deux faits postérieurs confirment que 1973 n'a institué ni l'indépendance du gouverneur ni la disparition des concours directs au Trésor.",
-      pieceHeading: "Limogeage d'Olivier Wormser (juin 1974) et apurement des 36,03 milliards (juillet 1993)",
+        "Vingt ans plus tard, lorsque la France prépare l'entrée en vigueur du traité de Maastricht, le rapport du sénateur Jean Arthuis sur l'apurement des concours de la Banque au Trésor confirme que le guichet ouvert en 1973 fonctionne toujours.",
+      pieceHeading: "Rapport Sénat n° 404 (Jean Arthuis, 6 juillet 1993) — Concours au 31 décembre 1992",
       sourceId: "MOD-021",
-      cote: "Archives diplomatiques 314PAAP · Loi n° 93-944 (23 juil. 1993) · Rapport Sénat n° 404",
-      folio: "Répertoire 314PAAP ; Sénat n° 404 (Jean Arthuis), pp. 18–19",
+      cote: "Sénat 1992–1993, Rapport n° 404 · Loi n° 93-944 (23 juil. 1993)",
+      folio: "pp. 18–19",
+      page: 18,
+      date: "6 juillet 1993",
+      quoteKind: "archive",
       pieceSays:
-        "Pour avoir critiqué la ligne budgétaire de Valéry Giscard d'Estaing dans Le Figaro du 25 mai 1974, le gouverneur Olivier Wormser est remplacé dès juin 1974 par Bernard Clappier. Quant aux concours directs de la Banque au Trésor, le rapport du sénateur Jean Arthuis (6 juillet 1993) établit qu'ils s'élèvent encore à 36,03 milliards de francs au 31 décembre 1992, soldés par 12,03 milliards prélevés sur la réserve de réévaluation de l'or et 24 milliards remboursés sur dix ans.",
+        "L'article 2 de la convention du 10 juin 1993 organise le remboursement des concours au Trésor public, s'élevant à 36,03 milliards au 31 décembre 1992. Le montant de ces concours résulte de l'enveloppe maximale de 20,5 milliards de francs, augmentée des pertes du Fonds de stabilisation des changes, liées notamment à la politique du « franc fort ».",
+      pieceContext:
+        "Ces 36,03 milliards sont apurés en 1993 par 12,03 milliards prélevés sur la réserve de réévaluation de l'or et 24 milliards remboursés sur dix ans. Quant à l'indépendance du gouverneur, Olivier Wormser avait été remplacé dès juin 1974 après une tribune critique dans Le Figaro (MOD-020).",
       conclusion:
         "En 1974 comme en 1992, le gouverneur reste révocable et les avances directes restent actives ; la bascule juridique ne date pas de 1973."
     }
@@ -357,33 +584,43 @@ export const D2_SECTION_4: Dossier02SectionSpec = {
 
 export const D2_SECTION_5: Dossier02SectionSpec = {
   id: "d2_s5",
-  code: "5",
+  code: "4",
+  dateLabel: "1984–1990",
   title: "La mise en marché",
-  question: "Qui construit l'ordre de la dette de marché entre 1984 et 1990 ?",
+  question:
+    "Pourquoi Bercy construit-il seul les OAT, le MATIF et les SVT avant même le traité de Maastricht ?",
   answer:
-    "La Direction du Trésor elle-même, sous Pierre Bérégovoy et Jean-Charles Naouri (1984–1986) puis Édouard Balladur (1986–1988) : loi bancaire de 1984, obligations assimilables du Trésor (1985), marché à terme MATIF (1986), spécialistes en valeurs du Trésor (1987), fin de l'encadrement du crédit (1987) et levée du contrôle des changes (1990). Fin 2025, 55 % de la dette négociable est détenue par des non-résidents.",
+    "Pour capter l'épargne internationale et réduire la prime de risque après l'épuisement des réserves de 1983 : la loi bancaire de 1984 abroge le cadre dirigiste de 1945, puis Pierre Bérégovoy et Édouard Balladur créent les OAT (1985), le MATIF (1986), les SVT (1987) et lèvent le contrôle des changes (1990). Fin 2025, 55,4 % de la dette négociable est détenue par des non-résidents.",
   blocks: [
     {
       contextBefore:
-        "Après le tournant de mars 1983, Bercy choisit délibérément de remplacer le financement administré par un marché obligataire liquide et standardisé, capable d'attirer l'épargne internationale et d'abaisser la prime de risque sur la signature française.",
-      pieceHeading: "Loi bancaire du 24 janvier 1984 et création des OAT, du MATIF et des SVT (1985–1990)",
+        "Après le tournant de mars 1983, la Direction du Trésor remplace délibérément le financement administré par un marché obligataire liquide. L'acte fondateur est l'abrogation quasi totale du dispositif dirigiste de 1945.",
+      pieceHeading: "Loi bancaire n° 84-46 du 24 janvier 1984, article 94",
       sourceId: "MOD-006",
-      cote: "JORF 25 janv. 1984 (art. 94) · Lemoine (2016) · Blancheton (2015)",
-      folio: "Loi n° 84-46, art. 94 ; décrets 1985–1987",
+      cote: "JORF 25 janv. 1984 · JORFTEXT000000504724, art. 94",
+      folio: "Article 94",
+      date: "24 janvier 1984",
+      quoteKind: "statute",
       pieceSays:
-        "L'article 94 de la loi bancaire du 24 janvier 1984 abroge l'essentiel de l'architecture dirigiste de 1945 (hors propriété publique de la Banque). En trois ans, le Trésor crée les obligations assimilables du Trésor (OAT, 1985), ouvre le marché à terme financier (MATIF, février 1986), institue les spécialistes en valeurs du Trésor (SVT, 1987), supprime l'encadrement du crédit (1987) et lève totalement le contrôle des changes au 1er janvier 1990.",
+        "Sont abrogés […] la loi n° 45-015 du 2 décembre 1945 relative à la nationalisation de la Banque de France et des grandes banques et à l'organisation du crédit, à l'exception de ses articles 1er, 3, 6, 7 et 8.",
+      pieceContext:
+        "Seule subsiste la propriété publique de la Banque. En trois ans, le Trésor crée les obligations assimilables du Trésor (OAT, 1985), ouvre le marché à terme financier (MATIF, février 1986), institue les spécialistes en valeurs du Trésor (SVT, 1987), supprime l'encadrement du crédit (1987) et lève totalement le contrôle des changes au 1er janvier 1990.",
       conclusion:
         "L'architecture de la dette de marché est construite par la Direction du Trésor entre 1984 et 1990, avant même le traité de Maastricht."
     },
     {
       contextBefore:
-        "Quarante ans après cette mise en marché, les bilans de l'Agence France Trésor et de la Banque de France mesurent l'exposition structurelle qui en résulte sur une dette portée à 3 460,1 milliards d'euros fin 2025.",
-      pieceHeading: "Structure de détention de la dette négociable de l'État (AFT et Banque de France, 2025)",
+        "Quarante ans après cette mise en marché, les comptes de l'INSEE et les bulletins de l'Agence France Trésor chiffrent la taille de la dette négociable et la part détenue hors de France.",
+      pieceHeading: "Insee Première n° 2106 et Bulletin mensuel AFT n° 425 (2025–2026)",
       sourceId: "MOD-014",
-      cote: "AFT Bulletin mensuel n° 425 (oct. 2025) et n° 428 (janv. 2026) · INSEE Première 2106",
-      folio: "BM AFT n° 425 ; encours négociable fin 2025 = 2 737 Mds€",
+      cote: "BM AFT n° 425 (oct. 2025) et n° 428 · Insee Première 2106 (MOD-012)",
+      folio: "Structure de détention T2 2025 ; dette fin 2025",
+      date: "Octobre 2025 – Mai 2026",
+      quoteKind: "statute",
       pieceSays:
-        "Au deuxième trimestre 2025, les investisseurs non-résidents détiennent 55,4 % de la dette négociable française (55,1 % au T3 2025, et 80,8 % des bons du Trésor à court terme BTF). Les autres résidents français (incluant l'Eurosystème) représentent 23,1 %, devant les banques françaises (10,3 %), les compagnies d'assurance françaises (9,8 %) et les OPCVM (1,7 %). La dette publique totale atteint 115,7 % du PIB fin 2025 (3 460,1 Mds€) puis 119,0 % au T2 2026 (3 595,5 Mds€).",
+        "Détention des titres de la dette négociable de l'État (2e trimestre 2025, en valeur de marché) : Non-résidents 55,4 % · Autres (français, incluant Eurosystème) 23,1 % · Établissements de crédit français 10,3 % · Compagnies d'assurance françaises 9,8 % · OPCVM français 1,7 %.",
+      pieceContext:
+        "Sur les bons à court terme (BTF), les non-résidents détiennent 82,5 % au T2 2025 (80,8 % au T3). La dette publique totale au sens de Maastricht atteint 115,7 % du PIB fin 2025 (3 460,1 Mds€) puis 119,0 % au T2 2026 (3 595,5 Mds€, MOD-012).",
       conclusion:
         "La mise en marché procure un accès profond à l'épargne mondiale, au prix d'une détention majoritaire de la dette négociable par des investisseurs non-résidents.",
       cannotDraw:
@@ -407,39 +644,51 @@ export const D2_SECTION_5: Dossier02SectionSpec = {
 
 export const D2_SECTION_6: Dossier02SectionSpec = {
   id: "d2_s6",
-  code: "6",
+  code: "5",
+  dateLabel: "Août–Déc. 1993",
   title: "La censure",
-  question: "Quelle décision acte le transfert de souveraineté monétaire ?",
+  question:
+    "Pourquoi le Conseil constitutionnel censure-t-il l'indépendance le 3 août 1993 avant son entrée en vigueur le 1er janvier 1994 ?",
   answer:
-    "La décision n° 93-324 DC du Conseil constitutionnel du 3 août 1993. En censurant l'indépendance de la Banque de France tant que le traité de Maastricht n'est pas en vigueur, le juge constitutionnel établit par texte que la politique monétaire appartenait au Gouvernement (art. 20 et 21). L'interdiction des avances au Trésor et l'indépendance entrent en droit le 1er janvier 1994.",
+    "Parce que la politique monétaire relève des articles 20 et 21 de la Constitution tant que le traité de Maastricht n'est pas entré en vigueur. La décision 93-324 DC du 3 août 1993 prouve par texte que l'indépendance est un transfert politique ; l'interdiction absolue des avances et l'indépendance entrent en vigueur le 1er janvier 1994.",
+  contestedTargetId: "d2_s2",
+  contestedTag: "Récit confronté",
   blocks: [
     {
       contextBefore:
-        "Le transfert juridique de souveraineté monétaire trouve sa source dans la négociation de Maastricht (1989–1992), où la Bundesbank pose dès le 19 septembre 1990 ses conditions constitutionnelles (indépendance, stabilité des prix, interdiction du financement monétaire), ratifiées par référendum le 20 septembre 1992 à 51,04 % des suffrages exprimés.",
-      pieceHeading: "Traité de Maastricht (art. 104 et 107) et décision 93-324 DC du 3 août 1993",
+        "Négocié sur la base des conditions posées par la Bundesbank le 19 septembre 1990 et ratifié par référendum le 20 septembre 1992 (51,04 % de oui), le traité de Maastricht n'est pas encore en vigueur lorsque le gouvernement Balladur fait voter dès l'été 1993 l'indépendance de la Banque de France. Le juge constitutionnel censure le texte.",
+      pieceHeading: "Conseil constitutionnel · Décision n° 93-324 DC du 3 août 1993, cons. 8",
       sourceId: "MOD-008",
-      cote: "Proclamation 20 sept. 1992 · Conseil constitutionnel 93-324 DC (cons. 3, 4, 8 et 10)",
-      folio: "Décision 93-324 DC, considérants 8 et 10",
+      cote: "Conseil constitutionnel, Décision n° 93-324 DC (cons. 3, 4, 8 et 10)",
+      folio: "Considérants 8 et 10",
+      date: "3 août 1993",
+      quoteKind: "statute",
       pieceSays:
-        "Saisi de la loi Balladur rendant la Banque de France indépendante avant l'entrée en vigueur du traité, le Conseil constitutionnel censure le texte le 3 août 1993 : il juge que « la définition de la politique monétaire est un élément essentiel et indissociable de la politique économique générale dont la détermination et la conduite incombent au Gouvernement » (art. 20 et 21) et que ce retrait est inconstitutionnel hors entrée en vigueur de Maastricht (art. 88-2).",
+        "Considérant que la définition de la politique monétaire est un élément essentiel et indissociable de la politique économique générale dont la détermination et la conduite incombent au Gouvernement, sous la direction du Premier ministre, en vertu des dispositions constitutionnelles précitées ;",
+      pieceContext:
+        "Au considérant 10, le Conseil censure les dispositions organisant l'indépendance au motif qu'elles « ne peuvent être regardées comme résultant de l'application du Traité visé par l'article 88-2 » avant son entrée en vigueur effective (1er novembre 1993).",
       conclusion:
-        "La décision 93-324 DC établit en droit positif que l'indépendance de la banque centrale constitue un transfert de prérogative constitutionnelle, et non un aménagement technique."
+        "La décision 93-324 DC établit en droit positif que l'indépendance de la banque centrale constitue un transfert de prérogative constitutionnelle, et non un simple aménagement technique."
     },
     {
       contextBefore:
-        "La chronologie des lois promulguées entre août et décembre 1993 fixe la date exacte de basculement du droit positif français, vingt ans après le mythe de 1973.",
-      pieceHeading: "Loi n° 93-980 du 4 août 1993 (art. 3 et 35), loi n° 93-1444 du 31 décembre 1993 et TFUE art. 123",
+        "Les deux lois promulguées en août puis décembre 1993 fixent la date exacte de basculement du droit positif français, vingt ans après le mythe de 1973.",
+      pieceHeading: "Loi n° 93-980 du 4 août 1993 (art. 3) et loi n° 93-1444 du 31 décembre 1993 (art. 1er)",
       sourceId: "MOD-009",
-      cote: "JORFTEXT000000180850 · JORFTEXT000000361988 · CELEX:12008E123",
-      folio: "Loi n° 93-980 art. 3 ; loi n° 93-1444 art. 1 ; TFUE art. 123 et 130",
+      cote: "JORFTEXT000000180850 (art. 3) · JORFTEXT000000361988 (art. 1er) · TFUE art. 123",
+      folio: "Loi n° 93-980 art. 3 ; loi n° 93-1444 art. 1er",
+      date: "4 août & 31 décembre 1993",
+      quoteKind: "statute",
       pieceSays:
-        "L'article 3 de la loi du 4 août 1993 interdit à compter du 1er janvier 1994 à la Banque de France « d'autoriser des découverts ou d'accorder tout autre type de crédit au Trésor public » (abrogeant la loi de 1973 à l'art. 35). Après l'entrée en vigueur de Maastricht le 1er novembre 1993, la loi du 31 décembre 1993 rétablit l'indépendance au 1er janvier 1994. L'article 123 du TFUE proscrit l'acquisition directe sur le marché primaire, mais ne prohibe pas les achats sur le marché secondaire.",
+        "Il est interdit à la Banque de France d'autoriser des découverts ou d'accorder tout autre type de crédit au Trésor public ou à tout autre organisme ou entreprise publics. L'acquisition directe par la Banque de France de titres de leur dette est également interdite.",
+      pieceContext:
+        "L'article 35 abroge la loi de 1973 au 1er janvier 1994. Après l'entrée en vigueur de Maastricht le 1er novembre 1993, la loi du 31 décembre 1993 rétablit l'indépendance : le gouverneur « ne peut ni solliciter ni accepter d'instructions du Gouvernement ». L'article 123 TFUE proscrit l'acquisition directe sur le marché primaire mais laisse ouvert le marché secondaire.",
       conclusion:
         "L'interdiction absolue des avances au Trésor et l'indépendance statutaire entrent ensemble en vigueur le 1er janvier 1994, sur la base du traité ratifié par référendum."
     }
   ],
   noChartNote:
-    "Section sans courbe : la rupture du 3 août 1993 au 1er janvier 1994 est une césure constitutionnelle et législative établie sur texte verbatim (93-324 DC, lois n° 93-980 et 93-1444), non un fait statistique.",
+    "Épisode sans courbe : la rupture du 3 août 1993 au 1er janvier 1994 est une césure constitutionnelle et législative établie sur texte verbatim (93-324 DC, lois n° 93-980 et 93-1444), non un fait statistique.",
   gap: {
     text:
       "Les délibérations internes du Conseil constitutionnel sur la décision 93-324 DC ont été versées aux Archives nationales en 2018 (règle des 25 ans) et restent à consulter pour éclairer l'arbitrage exact entre les articles 20–21 et 88-2.",
@@ -454,48 +703,62 @@ export const D2_SECTION_6: Dossier02SectionSpec = {
 
 export const D2_SECTION_7: Dossier02SectionSpec = {
   id: "d2_s7",
-  code: "7",
+  code: "6",
+  dateLabel: "2008–2025",
   title: "Le bilan central",
   question:
-    "Que change le retour du bilan géant sous QE puis le choc des taux ?",
+    "Comment l'Eurosystème rachète-t-il 830 milliards de dette française sans lever le veto de Francfort ni éviter le choc comptable de 2023–2025 ?",
   answer:
-    "Entre 2015 et 2022, l'Eurosystème contourne de fait l'article 123 TFUE par le marché secondaire en rachetant 830 milliards d'euros de titres publics français (bilan BdF à 2 042,8 milliards fin 2021), mais sans souveraineté nationale et sous veto possible de Francfort (2011, 2015). Lorsque les taux remontent en 2022–2024, les pertes ordinaires atteignent -12,4 puis -17,9 milliards, apurées en 2025 par 9,7 milliards repris sur la réserve d'or et devises.",
+    "En contournant l'article 123 TFUE par le marché secondaire (830,4 milliards d'euros de titres publics français rachetés au pic de 2022, bilan BdF à 2 042,8 milliards), tout en gardant la liquidité subordonnée à Francfort (2011, 2015). Lorsque les taux remontent en 2022–2024, le résultat ordinaire plonge à -17,9 milliards en 2024 avant un apurement 2025 de +9,7 milliards repris sur la réserve d'or et devises.",
   blocks: [
     {
       contextBefore:
-        "Le paradoxe de l'Eurosystème apparaît dans toute son ampleur après 2015 : la banque centrale qui interdit le marché primaire devient le premier acheteur de dette publique française par le marché secondaire, au prix d'un conflit ouvert entre juges européens et allemands.",
-      pieceHeading: "Programmes PSPP et PEPP (2015–2026) et arrêts Gauweiler, Weiss et Karlsruhe",
-      sourceId: "MOD-015",
-      cote: "BCE PSPP/PEPP CSV · CJUE C-62/14 et C-493/17 · BVerfG 2 BvR 859/15 (5 mai 2020)",
-      folio: "Pic 830,4 Mds€ (printemps 2022) ; arrêt BVerfG 5 mai 2020",
+        "Entre 2015 et 2022, les achats cumulés de dette publique française (PSPP + PEPP) culminent à 830,4 milliards d'euros et abaissent la charge d'intérêts au plancher historique de 1,3–1,4 % du PIB en 2020. Le 5 mai 2020, la Cour constitutionnelle de Karlsruhe conteste l'arrêt Weiss de la CJUE sur ce contournement.",
+      pieceHeading: "Bundesverfassungsgericht (Karlsruhe) · Arrêt du 5 mai 2020",
+      sourceId: "MOD-011",
+      cote: "BVerfG 2 BvR 859/15 (version française officielle) · BCE PSPP/PEPP CSV (MOD-015)",
+      folio: "2 BvR 859/15, 5 mai 2020",
+      date: "5 mai 2020",
+      quoteKind: "statute",
       pieceSays:
-        "Au printemps 2022, les achats cumulés de dette publique française atteignent 830,4 milliards d'euros (528,1 Mds€ en PSPP et 302,3 Mds€ en PEPP), abaissant la charge d'intérêts au plancher historique de 1,3–1,4 % du PIB en 2020 (32,7 Mds€). La CJUE valide le programme (Weiss, 2018), mais la Cour de Karlsruhe qualifie cet arrêt d'ultra vires le 5 mai 2020. Le bilan BdF atteint 2 042,8 milliards fin 2021 avant le reflux du QT (650 Mds€ de titres publics fin 2025).",
+        "Dans la mesure où l'arrêt de la Cour de justice du 11 décembre 2018 considère qu'il n'y a pas violation de l'article 123, paragraphe 1, TFUE, cette appréciation suscite de sérieuses objections.",
+      pieceContext:
+        "Le bilan de la Banque de France atteint 2 042,8 milliards d'euros fin 2021 (68,2 % du PIB dès juin 2020, soit plus de cinq fois la moyenne du Circuit du Trésor, MOD-016), avant le reflux du resserrement quantitatif (650 Mds€ de titres publics fin 2025, MOD-015).",
       conclusion:
-        "Sous QE européen, le bilan central rapporté au PIB dépasse cinq fois sa moyenne du Circuit du Trésor, tout en ouvrant un conflit constitutionnel non résolu."
+        "Sous QE européen, le bilan central devient le premier acheteur de dette publique sur le marché secondaire, tout en ouvrant un conflit constitutionnel non résolu."
     },
     {
       contextBefore:
-        "Ce retour du bilan central ne restitue aucune souveraineté nationale : en crise souveraine, la liquidité reste subordonnée au Conseil des gouverneurs de Francfort, comme le prouvent deux épisodes documentés sur archives publiques BCE.",
-      pieceHeading: "Lettres confidentielles du 5 août 2011 et gel de l'ELA grecque (28 juin 2015)",
-      sourceId: "MOD-022",
-      cote: "BCE déclassifiée 19 déc. 2014 · ECB Press Release pr150628 · Lettres L/MD/15/543",
-      folio: "Lettre à Zapatero (5 août 2011) ; communiqué 28 juin 2015",
+        "Ce retour du bilan géant ne restitue aucune souveraineté nationale : en crise souveraine, la BCE conditionne son soutien à des réformes nationales (lettres confidentielles du 5 août 2011 à Zapatero et Berlusconi, MOD-022) ou gèle la liquidité d'urgence d'un État membre.",
+      pieceHeading: "Communiqué BCE du 28 juin 2015 (gel ELA grecque) et lettre Trichet du 5 août 2011",
+      sourceId: "MOD-023",
+      cote: "ECB Press Release pr150628 · Lettres L/MD/15/543 · Lettre 5 août 2011 (MOD-022)",
+      folio: "pr150628.en.html (28 juin 2015)",
+      date: "5 août 2011 · 28 juin 2015",
+      quoteKind: "statute",
       pieceSays:
-        "Le 5 août 2011, Jean-Claude Trichet (avec Fernández Ordóñez puis Mario Draghi) prescrit en « STRICTLY CONFIDENTIAL » à Madrid et Rome des réformes du marché du travail et des salaires quarante-huit heures avant de réactiver les achats souverains (SMP). Le 28 juin 2015, au lendemain de l'annonce du référendum grec, la BCE gèle le plafond ELA des banques grecques, déclenchant leur fermeture le 29 juin jusqu'à l'accord politique du 16 juillet.",
+        "Given the current circumstances, the Governing Council decided to maintain the ceiling to the provision of emergency liquidity assistance (ELA) to Greek banks at the level decided on Friday (26 June 2015).",
+      pieceContext:
+        "Quatre ans plus tôt (5 août 2011, MOD-022), Jean-Claude Trichet écrivait en « STRICTLY CONFIDENTIAL » à Madrid que des réformes du travail et des salaires étaient « essential » quarante-huit heures avant de réactiver les achats souverains. En contre-champ, le 9 avril 2020, HM Treasury et la Bank of England réactivaient explicitement leur découvert souverain « Ways and Means » (MOD-024).",
       conclusion:
         "À la différence de la Bank of England et de la Federal Reserve, l'Eurosystème exerce une conditionnalité politique directe sur les États membres en crise."
     },
     {
       contextBefore:
-        "À partir de 2022, le relèvement des taux directeurs à 4 % renverse l'équilibre comptable de l'Eurosystème : la rémunération des réserves bancaires dépasse le coupon des obligations acquises pendant le QE, plongeant la Banque de France dans des pertes ordinaires inédites.",
-      pieceHeading: "Comptes annuels de la Banque de France (2023–2025) et charge d'intérêts 2025",
+        "À partir de 2022, le relèvement des taux directeurs à 4 % renverse l'équilibre comptable : la rémunération des réserves bancaires dépasse les coupons acquis pendant le QE, plongeant la Banque de France dans des pertes ordinaires inédites.",
+      pieceHeading: "Rapport annuel 2024 et Comprendre les comptes 2025 de la Banque de France",
       sourceId: "MOD-017",
-      cote: "Rapport annuel BdF 2024 · Comprendre les comptes 2025 · Cour des comptes (avr. 2026)",
-      folio: "Présentation RA 2024 p. 2 ; Comprendre les comptes 2025",
+      cote: "Présentation RA 2024 p. 2 · Comprendre les comptes 2025 (mars 2026) · Cour des comptes",
+      folio: "RA 2024 p. 2 ; comptes 2025",
+      page: 2,
+      date: "Mars 2025 & Mars 2026",
+      quoteKind: "statute",
       pieceSays:
-        "Après 36,8 milliards versés à l'État sur 2015–2025, le revenu monétaire net tombe à -14,9 milliards (2023) puis -15,3 milliards (2024), creusant un résultat ordinaire de -12,4 milliards (2023, absorbé par le FRG) puis -17,9 milliards en 2024 (-7,7 milliards net, zéro dividende). En 2025, malgré un revenu monétaire encore négatif (-5,2 Mds€), la Banque affiche +8,1 milliards net en reprenant 9,7 milliards sur la réserve RRRODE adossée au stock d'or (257 Mds€ de plus-values latentes), tandis que la charge d'intérêts publique remonte à 64,7 milliards (2,2 % du PIB).",
+        "Les revenus monétaires nets sont restés fortement déficitaires en 2024 à un montant comparable à celui de 2023 : -15,3 G€ contre -14,9 G€ en 2023. […] Résultat ordinaire : -17,9 G€ après -12,4 G€ en 2023 […] couvert par une reprise du FRG à hauteur de 10,1 G€, soit un résultat net de -7,7 G€.",
+      pieceContext:
+        "En 2025, malgré un revenu monétaire encore négatif (-5,2 Mds€), la Banque affiche +8,1 milliards net en reprenant 9,7 milliards sur la réserve RRRODE adossée au stock d'or (257 Mds€ de plus-values latentes), tandis que la charge d'intérêts de la dette publique remonte à 64,7 milliards (2,2 % du PIB).",
       conclusion:
-        "Le retournement des taux transfère des dizaines de milliards vers la rémunération des réserves bancaires, privant l'État de dividendes et mobilisant les réserves d'or pour apurer le bilan."
+        "Le retournement des taux transfère des dizaines de milliards vers la rémunération des réserves bancaires, prive l'État de dividendes et mobilise la réserve d'or pour apurer le bilan."
     }
   ],
   chartTitle: "Bilan BdF, achats QE/PEPP et choc comptable (2021–2025)",

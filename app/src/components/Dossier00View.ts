@@ -7,6 +7,8 @@ import {
   D0_A3_WORKFILES,
   D0_COMPARATIVE_MATRIX,
   D0_CSV_SERIES,
+  D0_LAW_CALLOUT,
+  D0_LAW_SUBLINKS,
   D0_READING_ROOM_PLAN,
   D0_SECTION_1,
   D0_SECTION_2_BLOCKS,
@@ -19,9 +21,14 @@ import {
   D0_SECTION_6,
   DOSSIER00_ENTRY,
   DOSSIER00_NAV_ITEMS,
+  DOSSIER00_TIMELINE,
   type Dossier00PageId,
   type Dossier00SectionSpec
 } from "../data/dossier00Content.ts"
+import type {
+  EpisodeCalloutSpec,
+  EpisodeSubLink
+} from "../framework/dossierTemplate.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
 import {
   renderD0Section1Figure,
@@ -32,8 +39,10 @@ import {
 } from "./Dossier00Charts.ts"
 import {
   renderAnnexHeader,
-  renderDossierEntry,
   renderDossierShell,
+  renderDossierTimeline,
+  renderEpisodeCallout,
+  renderEpisodeSubLinks,
   renderGapLine,
   renderPieceEvidenceBlock,
   renderSectionHeader,
@@ -95,20 +104,43 @@ const DOSSIER00_BORDEREAU = BORDEREAU_ENTRIES.filter((e) =>
 const renderStandardSection = <M>(
   h: Html.H<M>,
   spec: Dossier00SectionSpec,
+  onNavigate: (id: string) => M,
   onOpenSource: (sourceId: string) => M,
-  figureNode?: View.Content<M, never>
+  options?: {
+    readonly figureNode?: View.Content<M, never>
+    readonly kindLabel?: string
+    readonly callout?: EpisodeCalloutSpec
+    readonly subLinks?: ReadonlyArray<EpisodeSubLink>
+  }
 ): View.Content<M, never> =>
   h.div.class("dossier-section-body").children(
     renderSectionHeader(h, {
       code: spec.code,
+      dateLabel: spec.dateLabel,
+      kindLabel: options?.kindLabel,
       title: spec.title,
       question: spec.question,
-      answer: spec.answer
+      answer: spec.answer,
+      contestedTargetId: spec.contestedTargetId,
+      contestedTag: spec.contestedTag,
+      onNavigate
     }),
+    ...(spec.introParagraphs ?? []).map((p) =>
+      h.p.class("annales-prose", "episode-intro").children(p)
+    ),
     ...spec.blocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
     ),
-    figureNode !== undefined && figureNode,
+    options?.callout !== undefined &&
+      renderEpisodeCallout(h, options.callout, onOpenSource),
+    options?.figureNode !== undefined && options.figureNode,
+    options?.subLinks !== undefined &&
+      renderEpisodeSubLinks(
+        h,
+        "Prolongements et comparaisons",
+        options.subLinks,
+        onNavigate
+      ),
     renderGapLine(h, spec.gap, onOpenSource),
     renderWorkfileLinks(h, spec.workfiles)
   )
@@ -145,34 +177,33 @@ export const Dossier00View = Dossier00Def.make({
     const body = ((): View.Content<typeof Dossier00Message.Type, never> => {
       switch (page) {
         case "d0_entree":
-          return renderDossierEntry(
-            h,
-            DOSSIER00_ENTRY,
+          return renderDossierTimeline(h, {
+            entry: DOSSIER00_ENTRY,
+            timeline: DOSSIER00_TIMELINE,
             onNavigate,
             onOpenSource
-          )
+          })
 
         case "d0_s1":
-          return renderStandardSection(
-            h,
-            D0_SECTION_1,
-            onOpenSource,
-            renderD0Section1Figure(h, {
+          return renderStandardSection(h, D0_SECTION_1, onNavigate, onOpenSource, {
+            figureNode: renderD0Section1Figure(h, {
               title: D0_SECTION_1.chartTitle!,
               caption:
                 "Panneau A : la Caisse d'Escompte fonctionne huit ans sur un escompte commercial couvert en espèces, hormis l'alerte d'août 1783 sur avance secrète de 6 millions. Panneau B : la Banque générale de Law contient son stock net de billets sous 45 millions de livres tout en maintenant le change Paris–Londres au-dessus du pair métallique (45,3 d.).",
               sourceIds: D0_SECTION_1.chartSourceIds ?? [],
               interaction: chartInteraction
             })
-          )
+          })
 
         case "d0_s2":
           return h.div.class("dossier-section-body").children(
             renderSectionHeader(h, {
               code: D0_SECTION_2_HEADER.code,
+              kindLabel: "Volet transversal · Banc de confrontation",
               title: D0_SECTION_2_HEADER.title,
               question: D0_SECTION_2_HEADER.question,
-              answer: D0_SECTION_2_HEADER.answer
+              answer: D0_SECTION_2_HEADER.answer,
+              onNavigate
             }),
             h.div.class("contested-section-stack").children(
               ...D0_SECTION_2_BLOCKS.map((b) =>
@@ -194,7 +225,7 @@ export const Dossier00View = Dossier00Def.make({
               )
             ),
             h.p.class("annales-note").children(
-              "Section sans courbe : la confrontation porte sur des séries et des statuts établis dans les sections 1, 3, 5 et 6. Le tableau détaillé des cinq écarts vérifiés figure en ",
+              "Volet transversal sans courbe : la confrontation porte sur les séries et statuts établis dans les épisodes de la frise. Le tableau détaillé des cinq écarts vérifiés figure en ",
               h.button
                 .class("inline-nav-link")
                 .attrs({ type: "button" })
@@ -207,56 +238,47 @@ export const Dossier00View = Dossier00Def.make({
           )
 
         case "d0_s3":
-          return renderStandardSection(
-            h,
-            D0_SECTION_3,
-            onOpenSource,
-            renderD0Section3Figure(h, {
+          return renderStandardSection(h, D0_SECTION_3, onNavigate, onOpenSource, {
+            figureNode: renderD0Section3Figure(h, {
               title: D0_SECTION_3.chartTitle!,
               caption: D0_SECTION_3.chartCaption!,
               sourceIds: D0_SECTION_3.chartSourceIds ?? [],
               interaction: chartInteraction
-            })
-          )
+            }),
+            callout: D0_LAW_CALLOUT,
+            subLinks: D0_LAW_SUBLINKS
+          })
 
         case "d0_s4":
-          return renderStandardSection(
-            h,
-            D0_SECTION_4,
-            onOpenSource,
-            renderD0Section4Figure(h, {
+          return renderStandardSection(h, D0_SECTION_4, onNavigate, onOpenSource, {
+            figureNode: renderD0Section4Figure(h, {
               title: D0_SECTION_4.chartTitle!,
               caption: D0_SECTION_4.chartCaption!,
               sourceIds: D0_SECTION_4.chartSourceIds ?? [],
               interaction: chartInteraction
             })
-          )
+          })
 
         case "d0_s5":
-          return renderStandardSection(
-            h,
-            D0_SECTION_5,
-            onOpenSource,
-            renderD0Section5Figure(h, {
+          return renderStandardSection(h, D0_SECTION_5, onNavigate, onOpenSource, {
+            figureNode: renderD0Section5Figure(h, {
               title: D0_SECTION_5.chartTitle!,
               caption: D0_SECTION_5.chartCaption!,
               sourceIds: D0_SECTION_5.chartSourceIds ?? [],
               interaction: chartInteraction
             })
-          )
+          })
 
         case "d0_s6":
-          return renderStandardSection(
-            h,
-            D0_SECTION_6,
-            onOpenSource,
-            renderD0Section6Figure(h, {
+          return renderStandardSection(h, D0_SECTION_6, onNavigate, onOpenSource, {
+            kindLabel: "Contre-champ transversal",
+            figureNode: renderD0Section6Figure(h, {
               title: D0_SECTION_6.chartTitle!,
               caption: D0_SECTION_6.chartCaption!,
               sourceIds: D0_SECTION_6.chartSourceIds ?? [],
               interaction: chartInteraction
             })
-          )
+          })
 
         case "d0_a1":
           return h.div.class("dossier-section-body").children(
