@@ -1,12 +1,12 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
-import { SOURCES } from "../data/banqueDeFrance.ts"
-import { MODERN_SOURCES } from "../data/banqueDeFranceModern.ts"
-import { PROLOGUE_SOURCES } from "../data/prologueData.ts"
+import { AVAILABLE_CYCLES, DOSSIERS_CATALOG } from "../data/dossiersCatalog.ts"
+import { PROOF_STATUS_LABELS } from "../framework/dossierTemplate.ts"
 
 export const DossiersMessage = UiSchema.TaggedEnum({
-  SelectedDossier: { dossierId: Schema.String }
+  ClickedOpenDossier: { dossierId: Schema.String },
+  ClickedCycleFilter: { cycle: Schema.String }
 })
 
 export const DossiersEvents = UiSchema.TaggedEnum({
@@ -15,165 +15,95 @@ export const DossiersEvents = UiSchema.TaggedEnum({
 
 const DossiersDef = Html.component({
   name: "DossiersView",
-  model: Schema.Struct({}),
+  props: Schema.Struct({}),
+  model: Schema.Struct({
+    cycleFilter: Schema.String
+  }),
   message: DossiersMessage,
   events: DossiersEvents
 })
 
 export const DossiersView = DossiersDef.make({
-  init: () => ({}),
+  init: () => ({ cycleFilter: "all" }),
   update: {
-    SelectedDossier: ($, { dossierId }) =>
-      $.emit(DossiersEvents.RequestedOpenDossier({ dossierId }))
+    ClickedOpenDossier: ($, { dossierId }) =>
+      $.emit(DossiersEvents.RequestedOpenDossier({ dossierId })),
+    ClickedCycleFilter: ($, { cycle }) => $.evolve({ cycleFilter: cycle })
   },
-  view: (h) =>
-    h.div.class("view-dossiers").children(
-      h.header.class("hero").children(
+  view: (h, model) => {
+    const visible =
+      model.cycleFilter === "all"
+        ? DOSSIERS_CATALOG
+        : DOSSIERS_CATALOG.filter((d) => d.cycle === model.cycleFilter)
+
+    return h.div.class("home-root").children(
+      h.header.class("home-header").children(
         h.div.class("wrap").children(
-          h.div.class("kicker").children("συκοφάντης · Bibliothèque d'enquêtes sur pièces"),
-          h.h1.class("hero-title").children("Les dossiers de sycophante"),
-          h.p.class("hero-sub").children(
-            "Chaque dossier suit la même discipline : une question falsifiable, des séries primaires, des fac-similés consultables, une séparation stricte entre traces primaires, interprétations et mémoire institutionnelle."
-          )
+          h.h1.class("home-title").children("Enquêtes sur pièces"),
+          h.div
+            .class("cycle-filter-bar")
+            .attrs({ role: "group", "aria-label": "Filtrer par cycle" })
+            .children(
+              h.span.class("cycle-filter-label").children("Cycle :"),
+              h.button
+                .class("cycle-pill", model.cycleFilter === "all" && "is-active")
+                .attrs({ type: "button" })
+                .on("click", DossiersMessage.ClickedCycleFilter({ cycle: "all" }))
+                .children("Tous"),
+              ...AVAILABLE_CYCLES.map((cycle) =>
+                h.button
+                  .class(
+                    "cycle-pill",
+                    model.cycleFilter === cycle && "is-active"
+                  )
+                  .attrs({ type: "button" })
+                  .on(
+                    "click",
+                    DossiersMessage.ClickedCycleFilter({ cycle })
+                  )
+                  .children(cycle)
+              )
+            )
         )
       ),
-      h.section.class("wrap", "section-block").children(
-        h.div.class("dossier-grid").children(
-          h.article.class("dossier-card", "dossier-card-active").children(
-            h.div.class("milestone-head").children(
-              h.span.class("milestone-date").children("Dossier 00 · Prologue"),
-              h.span.class("badge", "badge-verdict-confirme").children("1716–1797")
-            ),
-            h.h2.class("dossier-title").children("Law, Caisse d'Escompte & Assignats (1716–1797)"),
-            h.p.class("essay-p").children(
-              "Pourquoi les trois premières expériences françaises de papier-monnaie ont toutes failli — du succès initial de la Banque générale (1716–18) au piège du plancher à 9 000 L, à la capture fiscale de la Caisse d'Escompte (265 M) et à l'hyperinflation des assignats (45,58 Mds, -99,64 %)."
-            ),
-            h.div.class("kpi-grid").children(
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Analyses primaires"),
-                h.span.class("kpi-val").children("3")
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Pièces & séries CSV"),
-                h.span.class("kpi-val").children(`${PROLOGUE_SOURCES.length} (3 CSV)`)
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Graphiques SVG"),
-                h.span.class("kpi-val").children("2")
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Épilogue"),
-                h.span.class("kpi-val").children("Matrice 1800")
-              )
-            ),
-            h.div.class("cta-strip").children(
-              h.button
-                .class("btn-primary")
-                .attrs({ type: "button" })
-                .on("click", DossiersMessage.SelectedDossier({ dossierId: "prologue-1716-1797" }))
-                .children("Ouvrir le prologue « Law & Assignats 1716–1797 » →")
-            )
-          ),
-          h.article.class("dossier-card", "dossier-card-active").children(
-            h.div.class("milestone-head").children(
-              h.span.class("milestone-date").children("Dossier 01 · Instruit — verdict provisoire"),
-              h.span.class("badge", "badge-verdict-confirme").children("1796–1945")
-            ),
-            h.h2.class("dossier-title").children("Banque de France (1796–1945)"),
-            h.p.class("essay-p").children(
-              "Du comptoir privé de la Caisse des comptes courants à la nationalisation du 2 décembre 1945 : le balancier du pouvoir entre État, régents et contraintes de marché sur trois pôles (1800–1815, 1815–1914, 1911–1936)."
-            ),
-            h.div.class("kpi-grid").children(
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Dossiers d'analyse"),
-                h.span.class("kpi-val").children("19")
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Pièces & fac-similés"),
-                h.span.class("kpi-val").children(`${SOURCES.length} (7 scans)`)
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Graphiques SVG"),
-                h.span.class("kpi-val").children("16")
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Écoles confrontées"),
-                h.span.class("kpi-val").children("7")
-              )
-            ),
-            h.div.class("cta-strip").children(
-              h.button
-                .class("btn-primary")
-                .attrs({ type: "button" })
-                .on("click", DossiersMessage.SelectedDossier({ dossierId: "banque-de-france-1796-1945" }))
-                .children("Ouvrir le dossier « Banque de France 1796–1945 » →")
-            )
-          ),
-          h.article.class("dossier-card", "dossier-card-active").children(
-            h.div.class("milestone-head").children(
-              h.span.class("milestone-date").children("Dossier 02 · Instruit"),
-              h.span.class("badge", "badge-verdict-confirme").children("1945–2025")
-            ),
-            h.h2.class("dossier-title").children("Banque de France (1945–2025)"),
-            h.p.class("essay-p").children(
-              "Du Circuit du Trésor (planchers 1948, crédit dirigé) au procès verbatim de la « loi de 1973 », au Big Bang Bérégovoy (1984–87), à la censure constitutionnelle du 3 août 1993 et au paradoxe de l'Eurosystème (QE ~830 Md€ et pertes 2023–2025)."
-            ),
-            h.div.class("kpi-grid").children(
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Analyses sourcées"),
-                h.span.class("kpi-val").children("7")
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Pièces primaires"),
-                h.span.class("kpi-val").children(`${MODERN_SOURCES.length} (lois, DC, BCE, BoE, Fed)`)
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Graphiques SVG"),
-                h.span.class("kpi-val").children("7")
-              ),
-              h.div.class("kpi").children(
-                h.span.class("kpi-label").children("Écoles confrontées"),
-                h.span.class("kpi-val").children("5")
-              )
-            ),
-            h.div.class("cta-strip").children(
-              h.button
-                .class("btn-primary")
-                .attrs({ type: "button" })
-                .on("click", DossiersMessage.SelectedDossier({ dossierId: "banque-de-france-1945-2025" }))
-                .children("Ouvrir le dossier « Banque de France 1945–2025 » →")
-            )
-          )
-        )
-      ),
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("Méthodologie · sycophante"),
-          h.h2.children("Une histoire totale assistée par l'IA et la data science — promesses et garde-fous"),
-          h.p.class("section-sub").children(
-            "Ce site expérimente une manière de faire de l'histoire à l'ère des agents IA et de la donnée structurée : croiser en quelques heures des silos d'archives qui ne se parlaient presque jamais, sans jamais confondre vitesse d'exécution et certitude historique."
-          )
-        ),
-        h.div.class("two-col").children(
-          h.article.class("card", "card-state-power").children(
-            h.div.class("milestone-date").children("Ce que l'IA + la data science rendent possible"),
-            h.h3.children("Croiser les mondes et ouvrir chaque preuve"),
-            h.ul.class("fact-list").children(
-              h.li.children("Histoire totale multi-sources : croiser sur un même sujet textes de loi, PV manuscrits, bulletins de police (AN F/7), séries comptables longues (FRASER, Webstat, DFIH, INSEE) et archives étrangères déclassifiées (FRUS, CIA CREST, FOMC, Bundesbank)."),
-              h.li.children("Reproductibilité et transparence : au lieu d'un livre fermé où personne ne vérifie les notes, chaque chiffre et chaque citation renvoie vers sa cote, son statut de preuve et son fac-similé."),
-              h.li.children("Pont vers la salle de lecture : préparer un plan de tir chirurgical avec les cotes exactes à commander (SPAHI, ANMT 57 AQ, Minutier central, CAEF) au lieu d'y errer des mois.")
-            )
-          ),
-          h.article.class("card", "card-banque-power").children(
-            h.div.class("milestone-date").children("Les deux pièges à verrouiller en permanence"),
-            h.h3.children("L'hallucination polie & le biais du réverbère numérique"),
-            h.ul.class("fact-list").children(
-              h.li.children("Le sur-verdict : sans discipline humaine impitoyable, un modèle lisse les trous, invente une cote ou généralise trop vite à partir d'un extrait. C'est l'humain qui tient le rasoir critique, la question falsifiable et le doute."),
-              h.li.children("Le biais du réverbère : l'IA ne lit que ce qui est numérisé (e-rara, FRASER, FRUS, Persée, HAL). Les cartons papier non scannés restent invisibles — d'où l'obligation stricte des statuts « localisé » et « secondaire à vérifier »."),
-              h.li.children("Règle d'or : l'IA accélère le dépouillement, structure les séries et expose les contradictions ; elle ne remplace jamais l'ouverture physique de la pièce originale.")
+      h.section.class("home-list-section").children(
+        h.div.class("wrap").children(
+          h.div.class("home-dossier-list").children(
+            ...visible.map((dossier) =>
+              h.article
+                .class("home-dossier-card")
+                .children(
+                  h.div.class("home-card-top").children(
+                    h.span.class("home-card-cycle").children(dossier.cycle),
+                    h.span.class("mono", "muted-text").children(
+                      `Dossier ${dossier.code}`
+                    )
+                  ),
+                  h.h2.class("home-card-title").children(
+                    h.button
+                      .class("home-card-title-btn")
+                      .attrs({ type: "button" })
+                      .on(
+                        "click",
+                        DossiersMessage.ClickedOpenDossier({
+                          dossierId: dossier.id
+                        })
+                      )
+                      .children(dossier.title)
+                  ),
+                  h.p.class("home-card-question").children(dossier.question),
+                  h.p.class("home-card-result").children(dossier.result),
+                  h.p.class("home-card-proof").children(
+                    h.span
+                      .class("proof-pill", `proof-pill-${dossier.proofStatus}`)
+                      .children(PROOF_STATUS_LABELS[dossier.proofStatus]),
+                    h.span.class("home-card-gap").children(dossier.proofGap)
+                  )
+                )
             )
           )
         )
       )
     )
+  }
 })

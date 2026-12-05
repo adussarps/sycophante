@@ -1,9 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
-import { getSourceById } from "../data/banqueDeFrance.ts"
-import { getModernSourceById } from "../data/banqueDeFranceModern.ts"
-import { getPrologueSourceById } from "../data/prologueData.ts"
+import { resolveSourceById } from "../framework/sourceResolver.ts"
 import { ARCHIVE_MIRRORS } from "../generated/archiveMirrors.ts"
 import { LayerBadge, StatusBadge } from "./SourceChips.ts"
 
@@ -27,6 +25,9 @@ const SourceDrawerDef = Html.component({
   events: SourceDrawerEvents
 })
 
+const isHttpUrl = (url: string | undefined): url is string =>
+  url !== undefined && (url.startsWith("https://") || url.startsWith("http://"))
+
 export const SourceDrawer = SourceDrawerDef.make({
   init: () => ({}),
   update: {
@@ -35,13 +36,18 @@ export const SourceDrawer = SourceDrawerDef.make({
       $.emit(SourceDrawerEvents.RequestedSelect({ sourceId }))
   },
   view: (h) => {
-    const piece =
-      getSourceById(h.props.sourceId) ??
-      getModernSourceById(h.props.sourceId) ??
-      getPrologueSourceById(h.props.sourceId)
+    const piece = resolveSourceById(h.props.sourceId)
     if (piece === undefined) {
-      return h.div.class("drawer-backdrop").on("click", SourceDrawerMessage.ClickedClose()).children()
+      return h.div
+        .class("drawer-backdrop")
+        .on("click", SourceDrawerMessage.ClickedClose())
+        .children()
     }
+
+    const isOpenedPiece = piece.status === "lu" || piece.status === "confronte"
+    const isCitedOnly = piece.status === "cite"
+    const mirror = ARCHIVE_MIRRORS[piece.id]
+
     return h.div.class("drawer-root").children(
       h.div
         .class("drawer-backdrop")
@@ -52,7 +58,7 @@ export const SourceDrawer = SourceDrawerDef.make({
         .attrs({
           role: "dialog",
           "aria-modal": "true",
-          "aria-label": `Pièce brute ${piece.id}`
+          "aria-label": `Pièce ${piece.id}`
         })
         .children(
           h.header.class("drawer-head").children(
@@ -79,9 +85,10 @@ export const SourceDrawer = SourceDrawerDef.make({
               h.dt.children("Nature"),
               h.dd.children(piece.nature)
             ),
-            (() => {
-              const mirror = ARCHIVE_MIRRORS[piece.id]
-              return h.div.class("drawer-actions").children(
+            (mirror !== undefined ||
+              isHttpUrl(piece.url) ||
+              isHttpUrl(piece.secondaryUrl)) &&
+              h.div.class("drawer-actions").children(
                 mirror !== undefined &&
                   h.a
                     .class("btn-primary")
@@ -101,15 +108,16 @@ export const SourceDrawer = SourceDrawerDef.make({
                     })
                     .children(`PDF miroir local (${pdf.kb} Ko) ↗`)
                 ),
-                h.a
-                  .class("btn-secondary")
-                  .attrs({
-                    href: piece.url,
-                    target: "_blank",
-                    rel: "noopener noreferrer"
-                  })
-                  .children("Lien d'origine externe ↗"),
-                piece.secondaryUrl !== undefined &&
+                isHttpUrl(piece.url) &&
+                  h.a
+                    .class("btn-secondary")
+                    .attrs({
+                      href: piece.url,
+                      target: "_blank",
+                      rel: "noopener noreferrer"
+                    })
+                    .children("Lien d'origine externe ↗"),
+                isHttpUrl(piece.secondaryUrl) &&
                   h.a
                     .class("btn-secondary")
                     .attrs({
@@ -117,12 +125,11 @@ export const SourceDrawer = SourceDrawerDef.make({
                       target: "_blank",
                       rel: "noopener noreferrer"
                     })
-                    .children("Copie / miroir externe ↗")
-              )
-            })(),
+                    .children("Copie ou miroir externe ↗")
+              ),
             piece.facsimile !== undefined &&
               h.section.class("drawer-section").children(
-                h.h3.children("Fac-similé de la pièce originale (cliquer pour agrandir)"),
+                h.h3.children("Fac-similé de la pièce originale"),
                 h.figure.class("facsimile-fig").children(
                   h.a
                     .attrs({
@@ -132,21 +139,25 @@ export const SourceDrawer = SourceDrawerDef.make({
                       title: "Ouvrir l'image en pleine taille"
                     })
                     .children(
-                      h.img
-                        .class("facsimile-img")
-                        .attrs({
-                          src: piece.facsimile.src,
-                          alt: piece.facsimile.caption,
-                          loading: "lazy"
-                        })
+                      h.img.class("facsimile-img").attrs({
+                        src: piece.facsimile.src,
+                        alt: piece.facsimile.caption,
+                        loading: "lazy"
+                      })
                     ),
-                  h.figcaption.class("facsimile-cap").children(
-                    piece.facsimile.caption
-                  )
+                  h.figcaption
+                    .class("facsimile-cap")
+                    .children(piece.facsimile.caption)
                 )
               ),
             h.section.class("drawer-section").children(
-              h.h3.children("Ce que la pièce établit"),
+              h.h3.children(
+                isOpenedPiece
+                  ? "Ce que la pièce établit"
+                  : isCitedOnly
+                    ? "Mention relevée chez l'auteur"
+                    : "Objet recherché sur cette cote"
+              ),
               h.p.children(piece.summary)
             ),
             piece.gap !== undefined &&
@@ -154,7 +165,8 @@ export const SourceDrawer = SourceDrawerDef.make({
                 h.h3.children("Écart constaté avec les récits"),
                 h.p.children(piece.gap)
               ),
-            piece.excerpts.length > 0 &&
+            isOpenedPiece &&
+              piece.excerpts.length > 0 &&
               h.section.class("drawer-section").children(
                 h.h3.children("Extraits bruts lus sur pièce (verbatim)"),
                 ...piece.excerpts.map((ex) =>
@@ -163,15 +175,44 @@ export const SourceDrawer = SourceDrawerDef.make({
                       h.span.class("raw-excerpt-label").children(ex.label),
                       h.span.class("raw-excerpt-loc").children(ex.locator)
                     ),
-                    h.blockquote.class("raw-excerpt-text").children(ex.text)
+                    h.blockquote
+                      .class("raw-excerpt-text")
+                      .children(ex.text)
                   )
                 )
               ),
-            piece.excerpts.length === 0 &&
+            isOpenedPiece &&
+              piece.excerpts.length === 0 &&
               h.section.class("drawer-section", "drawer-empty").children(
-                h.h3.children("Texte brut"),
+                h.h3.children("Extraits bruts lus sur pièce (verbatim)"),
                 h.p.children(
-                  "Aucun extrait verbatim n'est encore transcrit dans le dépôt : cette pièce est au palier « localisé » et reste à ouvrir via le lien ci-dessus ou en salle de lecture."
+                  "La pièce a été lue sur l'original ou le miroir archivé ; consulter le miroir local (.md) ou le PDF ci-dessus pour le texte intégral."
+                )
+              ),
+            !isOpenedPiece &&
+              !isCitedOnly &&
+              h.section.class("drawer-section", "drawer-empty").children(
+                h.h3.children("Notice de localisation — pièce non ouverte"),
+                h.p.children(
+                  "Cette pièce est au palier « localisé » : la cote existe dans l'instrument de recherche, mais le document original n'a pas encore été ouvert. Aucune citation verbatim n'est produite à ce stade."
+                ),
+                ...piece.excerpts.map((ex) =>
+                  h.figure.class("raw-excerpt", "raw-excerpt-notice").children(
+                    h.figcaption.class("raw-excerpt-cap").children(
+                      h.span.class("raw-excerpt-label").children(ex.label),
+                      h.span.class("raw-excerpt-loc").children(ex.locator)
+                    ),
+                    h.blockquote
+                      .class("raw-excerpt-text")
+                      .children(ex.text)
+                  )
+                )
+              ),
+            isCitedOnly &&
+              h.section.class("drawer-section", "drawer-empty").children(
+                h.h3.children("Mention chez l'auteur — pièce non ouverte"),
+                h.p.children(
+                  "Cette cote provient de l'appareil de notes d'un auteur et n'a été ni localisée au catalogue ni ouverte. Une cote citée prouve qu'un auteur l'a mentionnée ; elle ne prouve rien du document."
                 )
               ),
             h.section.class("drawer-section", "drawer-limits").children(
