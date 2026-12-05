@@ -107,7 +107,7 @@ export const DOSSIER01_ENTRY: DossierEntrySpec = {
   title: "Banque de France, 1796–1945",
   question: "Qui, de l'État ou de la Banque, a obtenu le dernier mot ?",
   answer:
-    "L'État, trois fois : la loi du 22 avril 1806 retire la direction à un gouverneur nommé par l'Empereur, la loi du 24 juillet 1936 retire les banquiers du Conseil général, la loi du 2 décembre 1945 retire le capital aux actionnaires. La Banque ne renverse qu'un ministère, le 10 avril 1925, et elle le fait en publiant un chiffre, non en fermant ses guichets.",
+    "L'État, trois fois : la loi du 22 avril 1806 retire la direction aux régents pour la confier à un gouverneur nommé par l'Empereur, la loi du 24 juillet 1936 retire les banquiers du Conseil général, la loi du 2 décembre 1945 retire le capital aux actionnaires. En avril 1925, la Banque exerce une pression documentée en publiant un chiffre jusque-là masqué, sans fermer ses guichets, suivie de la chute d'Herriot au Sénat le 10 avril.",
   contested: [
     {
       label: "Mémoire de la Banque",
@@ -306,14 +306,14 @@ export const SECTION_3: Dossier01SectionSpec = {
   ],
   evidenceBlocks: [
     {
-      pieceHeading: "Procès-verbal du Conseil général du 24 septembre 1805 (2 vendémiaire an XIV)",
+      pieceHeading: "Procès-verbal du Conseil général, séances des 21 et 24 septembre 1805",
       sourceId: "BF-017",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 2",
       folio: "Registre 3, f° 276–279",
       pieceSays:
-        "Le Conseil général se réunit le 24 septembre 1805 (2 vendémiaire an XIV). Les régents constatent que le métal manque. Ils décident de limiter les remboursements à 500 000 francs par jour, et un billet par porteur. Puis, dans le même procès-verbal, ils votent une démarche auprès du préfet de police pour lui demander d'empêcher les huissiers de dresser protêt contre les billets présentés au guichet qui ne seront pas payés le jour même.",
+        "Le 21 septembre 1805, le Conseil admet encore à l'escompte 477 000 francs pour compléter le crédit de douze millions accordé au Trésor ; le 23 septembre, Perregaux écrit à l'Empereur qu'il ne reste qu'environ douze cent mille francs en numéraire. Le 24 septembre (2 vendémiaire an XIV), les régents décident que les deux Caisses de Dépense ne paieront en espèces que « les appoints audessous de cinq cents francs » et qu'il ne sera payé « qu'un Billet à chacune des parties prenantes », puis demandent aux ministres une « défense confidentielle à tous les agents de l'administration des Domaines à Paris et aux environs d'enregistrer les protêts faute de payement » lorsque le débiteur offre des billets de Banque.",
       conclusion:
-        "Pour éviter le dépôt de bilan formel, la banque privée demande à la police consulaire de suspendre de fait l'application du droit commercial."
+        "Pour éviter le dépôt de bilan formel après avoir absorbé le papier du Trésor, la banque privée rationne le remboursement en espèces dès le 24 septembre et sollicite de l'administration des Domaines la suspension confidentielle de l'enregistrement des protêts."
     },
     {
       pieceHeading: "Bulletins du ministère de la Police générale, octobre–novembre 1805",
@@ -326,14 +326,14 @@ export const SECTION_3: Dossier01SectionSpec = {
         "La perte sur le billet et la faillite d'un régent traduisent la rupture de confiance dès que la convertibilité à vue cesse d'être assurée."
     },
     {
-      pieceHeading: "Procès-verbal du Conseil général du 27 janvier 1806",
+      pieceHeading: "Procès-verbaux du Conseil général des 25 et 29 janvier 1806",
       sourceId: "BF-018",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 2",
-      folio: "Registre 4, f° 23–25",
+      folio: "Registre 4, f° 16–20",
       pieceSays:
-        "Le 27 janvier 1806, de retour d'Austerlitz, l'Empereur convoque les régents aux Tuileries. Il accuse le conseil de faiblesse, écarte Barbé-Marbois, nomme Mollien au Trésor, et prononce une phrase que les régents ne consignent pas mais que le procès-verbal du lendemain reflète dans sa soumission : la Banque n'appartient pas aux seuls actionnaires, elle appartient aussi à l'État.",
+        "Le 25 janvier 1806, la Régence vote de ne pas envoyer de lettre justificative à l'Empereur et abroge tous les arrêtés d'exception pris entre le 24 septembre et le 8 novembre 1805 (rationnement des espèces, distribution des bulletins de remboursement par les maires des douze arrondissements de Paris, et acheminement de monnaie de cuivre dans un rayon de soixante lieues). Le 29 janvier 1806, deux jours après le renvoi de Barbé-Marbois aux Tuileries, le régent Médard Desprez siège encore au Comité d'escompte.",
       conclusion:
-        "Le règlement de la crise ouvre directement la reprise en main politique qui aboutit trois mois plus tard à la loi du 22 avril 1806."
+        "Le rationnement court effectivement du 24 septembre 1805 au 25 janvier 1806 ; l'abrogation des mesures d'urgence précède de trois mois la reprise en main statutaire par la loi du 22 avril 1806."
     }
   ],
   closingParagraphs: [
@@ -540,8 +540,8 @@ export const SECTION_7: Dossier01SectionSpec = {
     {
       pieceHeading: "Procès-verbaux du Conseil général des 2, 7 et 8 avril 1925",
       sourceId: "P2-001",
-      cote: "Archives historiques de la Banque de France, 1069201116 AR 53",
-      folio: "Registre 113, séances des 2, 7 et 8 avril 1925",
+      cote: "Archives historiques de la Banque de France, 1069201116 AR 57",
+      folio: "Registre 113, f° 208, 217–224 (séances des 2, 7 et 8 avril 1925)",
       pieceSays:
         "Le 2 avril 1925, le gouverneur Georges Robineau lit au Conseil général l'état réel de la circulation : elle dépasse de 2 milliards le plafond légal de 41 milliards fixé par la loi. Depuis le 13 mars 1924, les bilans hebdomadaires étaient présentés de manière à masquer le dépassement. Le 6 avril, une délégation de la Banque va à l'Élysée en informer le président Doumergue. Le 7, le Conseil adresse une lettre aux commissions des finances de la Chambre et du Sénat. Le 8, il vote la publication du bilan réel le lendemain : 43 milliards au lieu de 41.",
       conclusion:

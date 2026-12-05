@@ -115,7 +115,7 @@ export const DOSSIER00_ENTRY: DossierEntrySpec = {
       sourceIds: ["BF-027"]
     }
   ],
-  proofStatus: "etabli",
+  proofStatus: "provisoire",
   proofDetail:
     "Dix pièces primaires lues, trois séries chiffrées vérifiées (Law, Assignats, Biens nationaux) et les grands livres de la Banque d'Angleterre (1793–1821) établissent le mécanisme commun. Les brouillons autographes de Law (AN G/7/1628–1629), les dossiers originaux de la série Q/2 et l'annexe C.1 des Lords (1819) restent à ouvrir en salle.",
   firstSectionId: "d0_s1",

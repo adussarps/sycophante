@@ -1,7 +1,7 @@
 # Question de recherche — Dossier 00 (`1716–1797`)
 
 **Cycle :** Monnaie et État  
-**Statut :** Établi sur pièces
+**Statut :** Instruit, verdict provisoire
 
 > **Pourquoi la première banque d'émission française (John Law, `1716–1720`), puis la Caisse d'Escompte (`1776–1793`) et les Assignats (`1789–1797`), se sont-elles toutes effondrées — alors que la Banque d'Angleterre fondée en 1694 a traversé le même siècle sans faillite ?**
 
