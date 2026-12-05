@@ -30,15 +30,14 @@ import {
 } from "../data/dossier02Content.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
 import {
-  BdfResultsAndQeSvg,
-  CircuitBalanceAndDebtSvg,
-  DebtAndInterest1970_1996Svg,
-  DevaluationsAndReservesSvg,
-  MarketDebtHoldersSvg
+  renderD2Section1Figure,
+  renderD2Section3Figure,
+  renderD2Section4Figure,
+  renderD2Section5Figure,
+  renderD2Section7Figure
 } from "./Dossier02Charts.ts"
 import {
   renderAnnexHeader,
-  renderChartFigure,
   renderDossierEntry,
   renderDossierShell,
   renderGapLine,
@@ -72,7 +71,8 @@ export const Dossier02Message = UiSchema.TaggedEnum({
   ClickedBackHome: {},
   ClickedOpenSource: { sourceId: Schema.String },
   SelectedBordereauStatus: { status: Schema.String },
-  SelectedActorEra: { era: Schema.String }
+  SelectedActorEra: { era: Schema.String },
+  InspectedChartPoint: { key: Schema.String }
 })
 
 export const Dossier02Events = UiSchema.TaggedEnum({
@@ -88,7 +88,8 @@ const Dossier02Def = Html.component({
   }),
   model: Schema.Struct({
     bordereauStatus: Schema.String,
-    actorEra: Schema.String
+    actorEra: Schema.String,
+    inspectedKey: Schema.String
   }),
   message: Dossier02Message,
   events: Dossier02Events
@@ -102,7 +103,7 @@ const renderStandardSection = <M>(
   h: Html.H<M>,
   spec: Dossier02SectionSpec,
   onOpenSource: (sourceId: string) => M,
-  chartNode?: View.Content<M, never>
+  figureNode?: View.Content<M, never>
 ): View.Content<M, never> =>
   h.div.class("dossier-section-body").children(
     renderSectionHeader(h, {
@@ -114,19 +115,7 @@ const renderStandardSection = <M>(
     ...spec.blocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
     ),
-    chartNode !== undefined &&
-      spec.chartTitle !== undefined &&
-      spec.chartCaption !== undefined &&
-      renderChartFigure(
-        h,
-        {
-          title: spec.chartTitle,
-          caption: spec.chartCaption,
-          chart: chartNode,
-          sourceIds: spec.chartSourceIds ?? []
-        },
-        onOpenSource
-      ),
+    figureNode !== undefined && figureNode,
     spec.noChartNote !== undefined &&
       h.p.class("annales-note").children(spec.noChartNote),
     renderGapLine(h, spec.gap, onOpenSource),
@@ -136,7 +125,8 @@ const renderStandardSection = <M>(
 export const Dossier02View = Dossier02Def.make({
   init: () => ({
     bordereauStatus: "all",
-    actorEra: "all"
+    actorEra: "all",
+    inspectedKey: ""
   }),
   update: {
     ClickedNavigate: ($, { page }) =>
@@ -146,7 +136,8 @@ export const Dossier02View = Dossier02Def.make({
       $.emit(Dossier02Events.RequestedOpenSource({ sourceId })),
     SelectedBordereauStatus: ($, { status }) =>
       $.evolve({ bordereauStatus: status }),
-    SelectedActorEra: ($, { era }) => $.evolve({ actorEra: era })
+    SelectedActorEra: ($, { era }) => $.evolve({ actorEra: era }),
+    InspectedChartPoint: ($, { key }) => $.evolve({ inspectedKey: key })
   },
   view: (h, model) => {
     const page: Dossier02PageId = h.props.page
@@ -154,6 +145,11 @@ export const Dossier02View = Dossier02Def.make({
       Dossier02Message.ClickedNavigate({ page: id })
     const onOpenSource = (sourceId: string): typeof Dossier02Message.Type =>
       Dossier02Message.ClickedOpenSource({ sourceId })
+    const chartInteraction = {
+      activeKey: model.inspectedKey,
+      onInspect: (key: string) => Dossier02Message.InspectedChartPoint({ key }),
+      onOpenSource
+    }
 
     const body = ((): View.Content<typeof Dossier02Message.Type, never> => {
       switch (page) {
@@ -170,7 +166,12 @@ export const Dossier02View = Dossier02Def.make({
             h,
             D2_SECTION_1,
             onOpenSource,
-            CircuitBalanceAndDebtSvg(h, onOpenSource)
+            renderD2Section1Figure(h, {
+              title: D2_SECTION_1.chartTitle!,
+              caption: D2_SECTION_1.chartCaption!,
+              sourceIds: D2_SECTION_1.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d2_s2":
@@ -218,7 +219,12 @@ export const Dossier02View = Dossier02Def.make({
             h,
             D2_SECTION_3,
             onOpenSource,
-            DevaluationsAndReservesSvg(h, onOpenSource)
+            renderD2Section3Figure(h, {
+              title: D2_SECTION_3.chartTitle!,
+              caption: D2_SECTION_3.chartCaption!,
+              sourceIds: D2_SECTION_3.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d2_s4":
@@ -226,7 +232,13 @@ export const Dossier02View = Dossier02Def.make({
             h,
             D2_SECTION_4,
             onOpenSource,
-            DebtAndInterest1970_1996Svg(h, onOpenSource)
+            renderD2Section4Figure(h, {
+              title: "Dette publique et charge d'intérêts sur axe temps linéaire, 1950–2025",
+              caption:
+                "Panneau A : dette publique (% PIB, série reconstruite en tireté 1950–1975 puis série homogène INSEE Maastricht en trait plein dès 1978, repère 1973 sans rupture immédiate). Panneau B : charge d'intérêts (% PIB à partir de 1975), pic à 3,6 % en 1996 puis reflux jusqu'en 2020 avant remontée en 2025.",
+              sourceIds: D2_SECTION_4.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d2_s5":
@@ -234,7 +246,13 @@ export const Dossier02View = Dossier02Def.make({
             h,
             D2_SECTION_5,
             onOpenSource,
-            MarketDebtHoldersSvg(h, onOpenSource)
+            renderD2Section5Figure(h, {
+              title: "Détenteurs de la dette (T2 2025) et apurement des concours BdF (1983–1993)",
+              caption:
+                "Panneau A : détenteurs au T2 2025 en barres horizontales triées sans troncature (55,4 % Investisseurs non-résidents, 80,8 % sur BTF ; total AFT arrondi à 100,3 % ; lacune d'archive 1985–1995 non extrapolée). Panneau B : concours directs en ordre chronologique (0 → 5,76 → 36,03 Md F fin 1992) face à la ligne de référence du plafond initial de 1973 (20,5 Md F).",
+              sourceIds: D2_SECTION_5.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d2_s6":
@@ -245,7 +263,13 @@ export const Dossier02View = Dossier02Def.make({
             h,
             D2_SECTION_7,
             onOpenSource,
-            BdfResultsAndQeSvg(h, onOpenSource)
+            renderD2Section7Figure(h, {
+              title: "Compte de résultat (2021–2025) et bilan de la Banque de France par régime",
+              caption:
+                "Panneau A : compte de résultat 2021–2025 (2019–2020 non inventés) avec couleur fixe par série quel que soit le signe et marque propre sur zéro exact (perte nette −7,7 Md€ en 2024, redressement +8,1 Md€ en 2025). Panneaux B1 et B2 : paliers de bilan en % du PIB (13,2 % / 27,6 % / 68,2 %) et contraction du bilan de 2 042,8 à 1 521 Md€.",
+              sourceIds: D2_SECTION_7.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d2_a1":

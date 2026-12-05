@@ -1,0 +1,14 @@
+date,discounts_m,notes_m,specie_m,cum_treasury_claims_m,phase,event,grade,source_ids
+1777-12,20.0,0.3,0.5,0,Commercial,Demarrage de la Caisse d'Escompte apres dispense du depot royal,secondaire_a_verifier,PRE-005
+1778-12,38.0,3.8,2.4,0,Commercial,Prise en main par la haute banque parisienne (escompte plafonne a 4 pct),secondaire_a_verifier,PRE-005
+1779-12,81.1,5.3,1.6,0,Commercial,Essor de l'escompte commercial a Paris,secondaire_a_verifier,PRE-005
+1780-12,94.0,13.4,5.3,0,Commercial,Circulation convertible a vue sans appel du Tresor,secondaire_a_verifier,PRE-005
+1781-12,151.5,20.6,6.9,0,Commercial,Croissance reguliere des effets de commerce,secondaire_a_verifier,PRE-005
+1782-12,204.1,27.0,10.6,0,Commercial,Dividende commercial de 8 pct sans tension de caisse,secondaire_a_verifier,PRE-005
+1783-08,259.9,42.0,0.138,6,Capture,Avance secrete de 6 M a d'Ormesson ; ruee et encaisse a 138 000 l.,secondaire_a_verifier,PRE-005
+1784-12,242.1,69.4,37.6,,Reorganisation,Remboursement des 6 M et regle statutaire de couverture a 25 pct,secondaire_a_verifier,PRE-005
+1785-12,341.2,73.3,28.2,,Reorganisation,Apogee de la circulation commerciale avant capture du capital,secondaire_a_verifier,PRE-005
+1787-02,,,,70,Capture,Arret Calonne : capital porte a 100 M dont 70 M deposes au Tresor,primaire_lu,PRE-005
+1788-08,,,,95,Capture,Cours force impose par Brienne (18 aout 1788) ; +25 M pretes au Tresor,primaire_lu,PRE-005
+1789-04,,,,185,Capture,Avances d'urgence en billets de sept. 1788 a 1789 (+90 M),primaire_lu,PRE-005
+1789-12,,,,265,Capture,Decret 19 dec. 1789 (+80 M) : 265 M d'engagements cumules (rapport d'Allarde),primaire_lu,PRE-005

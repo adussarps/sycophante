@@ -1,0 +1,10 @@
+date,label,devaluation_pct,phase,event,grade,source_ids
+1945-12-26,Déc. 1945,59.0,circuit,Franc Pleven (parite Bretton Woods a 119.11 F/$),primaire_lu,MOD-001
+1948-01-26,Janv. 1948,44.4,circuit,Plan Mayer (214.39 F/$),primaire_lu,MOD-003
+1949-09-20,Sept. 1949,22.2,circuit,Alignement sur la livre sterling (350 F/$),primaire_lu,MOD-003
+1957-08-10,Août 1957,16.7,circuit,Operation 20 pct Felix Gaillard (420 F/$),primaire_lu,MOD-003
+1958-12-27,Déc. 1958,17.5,circuit,Plan Pinay-Rueff et creation du Nouveau Franc,primaire_lu,MOD-003
+1969-08-09,Août 1969,11.1,circuit,Devaluation Pompidou-Giscard apres Mai 1968,primaire_lu,MOD-027
+1981-10-04,Oct. 1981,3.0,sme,1er reajustement SME face au DM (-3 pct franc / +5.5 pct DM),primaire_lu,MOD-028
+1982-06-12,Juin 1982,5.75,sme,2e reajustement SME (-5.75 pct franc / +4.25 pct DM),primaire_lu,MOD-028
+1983-03-21,Mars 1983,8.0,sme,3e reajustement SME (-2.5 pct franc / +5.5 pct DM ; tournant rigueur),primaire_lu,MOD-028

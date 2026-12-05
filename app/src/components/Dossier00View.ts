@@ -24,15 +24,14 @@ import {
 } from "../data/dossier00Content.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
 import {
-  AssignatsDepreciationChartSvg,
-  BoeRestrictionChartSvg,
-  CaisseEscompteCaptureSvg,
-  LawPlancherChartSvg,
-  TwoBanksBeforeCaptureSvg
+  renderD0Section1Figure,
+  renderD0Section3Figure,
+  renderD0Section4Figure,
+  renderD0Section5Figure,
+  renderD0Section6Figure
 } from "./Dossier00Charts.ts"
 import {
   renderAnnexHeader,
-  renderChartFigure,
   renderDossierEntry,
   renderDossierShell,
   renderGapLine,
@@ -65,7 +64,8 @@ export const Dossier00Message = UiSchema.TaggedEnum({
   ClickedBackHome: {},
   ClickedOpenSource: { sourceId: Schema.String },
   SelectedBordereauStatus: { status: Schema.String },
-  SelectedBiensFilter: { status: Schema.String }
+  SelectedBiensFilter: { status: Schema.String },
+  InspectedChartPoint: { key: Schema.String }
 })
 
 export const Dossier00Events = UiSchema.TaggedEnum({
@@ -81,7 +81,8 @@ const Dossier00Def = Html.component({
   }),
   model: Schema.Struct({
     bordereauStatus: Schema.String,
-    biensFilter: Schema.String
+    biensFilter: Schema.String,
+    inspectedKey: Schema.String
   }),
   message: Dossier00Message,
   events: Dossier00Events
@@ -95,7 +96,7 @@ const renderStandardSection = <M>(
   h: Html.H<M>,
   spec: Dossier00SectionSpec,
   onOpenSource: (sourceId: string) => M,
-  chartNode?: View.Content<M, never>
+  figureNode?: View.Content<M, never>
 ): View.Content<M, never> =>
   h.div.class("dossier-section-body").children(
     renderSectionHeader(h, {
@@ -107,19 +108,7 @@ const renderStandardSection = <M>(
     ...spec.blocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
     ),
-    chartNode !== undefined &&
-      spec.chartTitle !== undefined &&
-      spec.chartCaption !== undefined &&
-      renderChartFigure(
-        h,
-        {
-          title: spec.chartTitle,
-          caption: spec.chartCaption,
-          chart: chartNode,
-          sourceIds: spec.chartSourceIds ?? []
-        },
-        onOpenSource
-      ),
+    figureNode !== undefined && figureNode,
     renderGapLine(h, spec.gap, onOpenSource),
     renderWorkfileLinks(h, spec.workfiles)
   )
@@ -127,7 +116,8 @@ const renderStandardSection = <M>(
 export const Dossier00View = Dossier00Def.make({
   init: () => ({
     bordereauStatus: "all",
-    biensFilter: "all"
+    biensFilter: "all",
+    inspectedKey: ""
   }),
   update: {
     ClickedNavigate: ($, { page }) =>
@@ -137,7 +127,8 @@ export const Dossier00View = Dossier00Def.make({
       $.emit(Dossier00Events.RequestedOpenSource({ sourceId })),
     SelectedBordereauStatus: ($, { status }) =>
       $.evolve({ bordereauStatus: status }),
-    SelectedBiensFilter: ($, { status }) => $.evolve({ biensFilter: status })
+    SelectedBiensFilter: ($, { status }) => $.evolve({ biensFilter: status }),
+    InspectedChartPoint: ($, { key }) => $.evolve({ inspectedKey: key })
   },
   view: (h, model) => {
     const page: Dossier00PageId = h.props.page
@@ -145,6 +136,11 @@ export const Dossier00View = Dossier00Def.make({
       Dossier00Message.ClickedNavigate({ page: id })
     const onOpenSource = (sourceId: string): typeof Dossier00Message.Type =>
       Dossier00Message.ClickedOpenSource({ sourceId })
+    const chartInteraction = {
+      activeKey: model.inspectedKey,
+      onInspect: (key: string) => Dossier00Message.InspectedChartPoint({ key }),
+      onOpenSource
+    }
 
     const body = ((): View.Content<typeof Dossier00Message.Type, never> => {
       switch (page) {
@@ -161,7 +157,13 @@ export const Dossier00View = Dossier00Def.make({
             h,
             D0_SECTION_1,
             onOpenSource,
-            TwoBanksBeforeCaptureSvg(h, onOpenSource)
+            renderD0Section1Figure(h, {
+              title: D0_SECTION_1.chartTitle!,
+              caption:
+                "Panneau A : la Caisse d'Escompte fonctionne huit ans sur un escompte commercial couvert en espèces, hormis l'alerte d'août 1783 sur avance secrète de 6 millions. Panneau B : la Banque générale de Law contient son stock net de billets sous 45 millions de livres tout en maintenant le change Paris–Londres au-dessus du pair métallique (45,3 d.).",
+              sourceIds: D0_SECTION_1.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d0_s2":
@@ -209,7 +211,12 @@ export const Dossier00View = Dossier00Def.make({
             h,
             D0_SECTION_3,
             onOpenSource,
-            LawPlancherChartSvg(h, onOpenSource)
+            renderD0Section3Figure(h, {
+              title: D0_SECTION_3.chartTitle!,
+              caption: D0_SECTION_3.chartCaption!,
+              sourceIds: D0_SECTION_3.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d0_s4":
@@ -217,7 +224,12 @@ export const Dossier00View = Dossier00Def.make({
             h,
             D0_SECTION_4,
             onOpenSource,
-            CaisseEscompteCaptureSvg(h, onOpenSource)
+            renderD0Section4Figure(h, {
+              title: D0_SECTION_4.chartTitle!,
+              caption: D0_SECTION_4.chartCaption!,
+              sourceIds: D0_SECTION_4.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d0_s5":
@@ -225,7 +237,12 @@ export const Dossier00View = Dossier00Def.make({
             h,
             D0_SECTION_5,
             onOpenSource,
-            AssignatsDepreciationChartSvg(h, onOpenSource)
+            renderD0Section5Figure(h, {
+              title: D0_SECTION_5.chartTitle!,
+              caption: D0_SECTION_5.chartCaption!,
+              sourceIds: D0_SECTION_5.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d0_s6":
@@ -233,7 +250,12 @@ export const Dossier00View = Dossier00Def.make({
             h,
             D0_SECTION_6,
             onOpenSource,
-            BoeRestrictionChartSvg(h, onOpenSource)
+            renderD0Section6Figure(h, {
+              title: D0_SECTION_6.chartTitle!,
+              caption: D0_SECTION_6.chartCaption!,
+              sourceIds: D0_SECTION_6.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
           )
 
         case "d0_a1":
