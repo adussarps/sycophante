@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-12-05T21:10:06.761Z",
+  "generatedAt": "2026-12-05T21:54:16.034Z",
   "counts": {
     "dossiers": 3,
     "analyses": 29,
     "bordereauEntries": 81,
-    "pieces": 75,
+    "pieces": 81,
     "series": 10,
     "facsimiles": 10,
+    "thumbs": 10,
     "pdfs": 27
   },
   "dossiers": {
@@ -34,7 +35,7 @@
       "slug": "01-banque-de-france-1796-1945",
       "analyses": 18,
       "bordereauEntries": 43,
-      "piecesMd": 37,
+      "piecesMd": 43,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
@@ -45,7 +46,7 @@
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
-        "localise": 9,
+        "localise": 15,
         "lu": 13,
         "confronte": 15
       }
@@ -75,7 +76,7 @@
     "dossiers": 3,
     "analyses": 29,
     "bordereauEntries": 81,
-    "piecesMd": 75,
+    "piecesMd": 81,
     "series": 10,
     "facsimiles": 10,
     "pdfs": 27,
@@ -89,7 +90,7 @@
     "mdByStatus": {
       "cite": 0,
       "a_localiser": 0,
-      "localise": 10,
+      "localise": 16,
       "lu": 34,
       "confronte": 31
     }
@@ -285,54 +286,54 @@
   ],
   "facsimiles": [
     {
-      "file": "ag-banque-1852.jpg",
-      "kb": 1043,
-      "sha256": "26cf19b8c3f07b86"
+      "file": "ag-banque-1852.webp",
+      "kb": 392,
+      "sha256": "dc93977ff546909e"
     },
     {
-      "file": "arrete-28-nivose-1800.jpg",
-      "kb": 621,
-      "sha256": "463c2df2849013ee"
+      "file": "arrete-28-nivose-1800.webp",
+      "kb": 113,
+      "sha256": "a015becdc0aeb740"
     },
     {
-      "file": "assignat-original.jpg",
+      "file": "assignat-original.webp",
+      "kb": 90,
+      "sha256": "c450ce1e34eccbe1"
+    },
+    {
+      "file": "billet-1000f-germinal.webp",
       "kb": 65,
-      "sha256": "ba242e61210112e2"
+      "sha256": "47f06f356753efea"
     },
     {
-      "file": "billet-1000f-germinal.jpg",
-      "kb": 63,
-      "sha256": "075476beb7833dc6"
+      "file": "courtois-1881-annexe-m.webp",
+      "kb": 232,
+      "sha256": "cc480f09ee4ccee0"
     },
     {
-      "file": "courtois-1881-annexe-m.jpg",
-      "kb": 317,
-      "sha256": "722ae6198d5cdebe"
+      "file": "fouche-bulletin-309-1805.webp",
+      "kb": 132,
+      "sha256": "8fb014f8b3d4c06a"
     },
     {
-      "file": "fouche-bulletin-309-1805.jpg",
-      "kb": 206,
-      "sha256": "6370c1ba97ac5149"
+      "file": "hotel-toulouse-entree.webp",
+      "kb": 313,
+      "sha256": "0cc3faf9bee0fd86"
     },
     {
-      "file": "hotel-toulouse-entree.jpg",
-      "kb": 407,
-      "sha256": "8ce9b63dda446999"
+      "file": "loi-22-avril-1806-art19.webp",
+      "kb": 179,
+      "sha256": "462e1ac8c75f1940"
     },
     {
-      "file": "loi-22-avril-1806-art19.jpg",
-      "kb": 915,
-      "sha256": "1b10bbad1212dfa5"
+      "file": "loi-24-juillet-1936.webp",
+      "kb": 118,
+      "sha256": "648bbd012eb3632b"
     },
     {
-      "file": "loi-24-juillet-1936.jpg",
-      "kb": 624,
-      "sha256": "4b79c639a26e6ffc"
-    },
-    {
-      "file": "plan-turgot-toulouse.png",
-      "kb": 517,
-      "sha256": "a84cbdd615fd270e"
+      "file": "plan-turgot-toulouse.webp",
+      "kb": 155,
+      "sha256": "8460b8eab577cb63"
     }
   ]
 }

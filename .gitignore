@@ -7,7 +7,7 @@ app/src/generated/
 *.pdf
 *.jpg
 *.png
+*.webp
 !archives/facsimiles/*
+!archives/facsimiles/thumbs/*
 !archives/pdf/*
-!app/public/images/*
-!app/public/images/facsimiles/*

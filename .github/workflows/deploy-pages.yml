@@ -18,10 +18,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (with Git LFS archives)
+      - name: Checkout repository (Git LFS restored via cache below)
         uses: actions/checkout@v4
         with:
-          lfs: true
+          lfs: false
+
+      - name: Restore Git LFS objects cache
+        uses: actions/cache@v4
+        with:
+          path: .git/lfs/objects
+          key: lfs-${{ runner.os }}-${{ hashFiles('.gitattributes', 'archives/manifest.json') }}
+          restore-keys: |
+            lfs-${{ runner.os }}-
+
+      - name: Pull Git LFS objects
+        run: git lfs pull
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -30,13 +41,13 @@ jobs:
         working-directory: app
         run: bun install --frozen-lockfile
 
-      - name: Validate archives & typecheck
+      - name: Validate archives, editorial gate & typecheck
         working-directory: app
-        run: bun run typecheck
+        run: bun run build:corpus -- --strict-lfs && bun run check:editorial && bun run typecheck
 
       - name: Build static site
         working-directory: app
-        run: bun run build
+        run: STRICT_LFS=1 bun run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

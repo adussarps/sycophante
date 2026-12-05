@@ -14,7 +14,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://www.bourseducollectionneur.com/app/uploads/2019/10/L%C3%89GISLATION-de-la-BANQUE-de-FRANCE.pdf",
     secondaryUrl: "https://elischolar.library.yale.edu/cgi/viewcontent.cgi?article=1986&context=ypfs-documents2",
     facsimile: {
-      src: "./images/facsimiles/arrete-28-nivose-1800.jpg",
+      src: "./archives/facsimiles/arrete-28-nivose-1800.webp",
       caption: "Fac-similé p. 1 du recueil Législation de la Banque de France : texte intégral en 5 articles de l'arrêté du 28 nivôse an VIII (18 janvier 1800) — aucun article ne crée la Banque."
     },
     summary:
@@ -47,7 +47,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://gallica.bnf.fr/ark:/12148/bpt6k9600392j",
     secondaryUrl: "https://www.bourseducollectionneur.com/app/uploads/2019/10/L%C3%89GISLATION-de-la-BANQUE-de-FRANCE.pdf",
     facsimile: {
-      src: "./images/facsimiles/billet-1000f-germinal.jpg",
+      src: "./archives/facsimiles/billet-1000f-germinal.webp",
       caption: "Spécimen d'époque : billet de 1 000 francs Germinal (1803), coupure réservée au grand négoce (art. 4 : coupure minimale de 500 F). Domaine public."
     },
     summary:
@@ -80,7 +80,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://gallica.bnf.fr/ark:/12148/bpt6k9600392j",
     secondaryUrl: "https://elischolar.library.yale.edu/ypfs-documents2/994/",
     facsimile: {
-      src: "./images/facsimiles/loi-22-avril-1806-art19.jpg",
+      src: "./archives/facsimiles/loi-22-avril-1806-art19.webp",
       caption: "Fac-similé p. 16 de la loi du 22 avril 1806 : art. 19 (droit de veto absolu du Gouverneur) et art. 21 (juridiction sans recours du Conseil d'État)."
     },
     summary:
@@ -215,7 +215,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "lu",
     url: "https://archive.org/details/histoiredesbanqu00couruoft",
     facsimile: {
-      src: "./images/facsimiles/courtois-1881-annexe-m.jpg",
+      src: "./archives/facsimiles/courtois-1881-annexe-m.webp",
       caption: "Scan original d'Alphonse Courtois, Histoire des banques en France (1881, Annexe M, p. 344) : série complète An VIII–1847 et avertissement N.B. sur les années antérieures à 1820. Internet Archive."
     },
     summary:
@@ -285,7 +285,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "confronte",
     url: "https://archive.org/details/lapolicesecrte02hautuoft",
     facsimile: {
-      src: "./images/facsimiles/fouche-bulletin-309-1805.jpg",
+      src: "./archives/facsimiles/fouche-bulletin-309-1805.webp",
       caption: "Scan original d'Ernest d'Hauterive, La Police secrète du Premier Empire (t. 2, 1913, p. 103) : bulletin de Fouché n° 309 du 28 sept. 1805 (arrestation de 2 commissionnaires de Perregaux, intervention de Laffitte, avec en note 1 la correction marginale de la main de Fouché). Internet Archive."
     },
     summary:
@@ -396,7 +396,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "confronte",
     url: "https://www.bourseducollectionneur.com/app/uploads/2019/10/L%C3%89GISLATION-de-la-BANQUE-de-FRANCE.pdf",
     facsimile: {
-      src: "./images/facsimiles/loi-24-juillet-1936.jpg",
+      src: "./archives/facsimiles/loi-24-juillet-1936.webp",
       caption: "Fac-similé p. 207 de la loi du 24 juillet 1936 (Front populaire) : ouverture de l'Assemblée générale à tous les actionnaires français (fin des « 200 familles ») et statut du Gouverneur."
     },
     summary:
@@ -650,7 +650,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     status: "lu",
     url: "https://www.numdam.org/item/JSFS_1898__39__97_0.pdf",
     facsimile: {
-      src: "./images/facsimiles/assignat-original.jpg",
+      src: "./archives/facsimiles/assignat-original.webp",
       caption: "Spécimen original : assignat de 400 livres (21 septembre 1792), émis en plein emballement vers 45,58 milliards. Domaine public."
     },
     summary:

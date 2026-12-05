@@ -11,6 +11,8 @@ import { DossiersView } from "./DossiersView.ts"
 import { MethodeView } from "./MethodeView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesIndexView } from "./SourcesIndexView.ts"
+import { buildPieceHash } from "../framework/supportBadge.ts"
+import { PieceReaderView } from "../views/PieceReaderView.ts"
 
 export const TabId = Schema.Literals([
   // Étage site transversal
@@ -105,6 +107,23 @@ const D2_SLUG_BY_TAB: Readonly<Record<Dossier02PageId, string>> = {
   d2_a1: "a1",
   d2_a2: "a2",
   d2_a3: "a3"
+}
+
+export interface PieceRoute {
+  readonly pieceId: string
+  readonly page: number | null
+}
+
+export const parseHashToPieceRoute = (rawHash: string): PieceRoute | null => {
+  const clean = rawHash.replace(/^#/, "").trim()
+  const match = clean.match(/^piece\/([A-Za-z0-9_-]+)(?:\/p\/(\d+))?$/i)
+  if (!match) return null
+  const pieceId = match[1]!.toUpperCase()
+  const page = match[2] ? Number.parseInt(match[2], 10) : null
+  return {
+    pieceId,
+    page: page !== null && Number.isFinite(page) && page > 0 ? page : null
+  }
 }
 
 export const parseHashToTab = (rawHash: string): TabId => {
@@ -285,6 +304,28 @@ const SyncHash = Command.make(
     })
 )
 
+const SyncPieceHash = Command.make(
+  "SyncPieceHash",
+  {
+    args: {
+      pieceId: Schema.String,
+      page: Schema.NullOr(Schema.Number),
+      scrollTop: Schema.Boolean
+    }
+  },
+  ({ pieceId, page, scrollTop }) =>
+    Effect.sync(() => {
+      if (typeof window === "undefined") return
+      const target = buildPieceHash(pieceId, page)
+      if (window.location.hash !== target) {
+        window.history.pushState(null, "", target)
+      }
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: "instant" })
+      }
+    })
+)
+
 const LockBodyScroll = Command.make(
   "LockBodyScroll",
   { args: { locked: Schema.Boolean } },
@@ -297,19 +338,33 @@ const LockBodyScroll = Command.make(
 
 export const AppMessage = UiSchema.TaggedEnum({
   ClickedTab: { tab: TabId },
-  ChangedHash: { tab: TabId },
+  ChangedHash: {
+    tab: TabId,
+    pieceId: Schema.NullOr(Schema.String),
+    piecePage: Schema.NullOr(Schema.Number)
+  },
   OpenedSource: { sourceId: Schema.String },
-  ClosedSource: {}
+  ClosedSource: {},
+  OpenedReader: {
+    pieceId: Schema.String,
+    page: Schema.NullOr(Schema.Number)
+  },
+  ClosedReader: {},
+  PressedEscape: {}
 })
 
 const AppDef = Html.component({
   name: "App",
   props: Schema.Struct({
-    initialTab: TabId
+    initialTab: TabId,
+    initialPieceId: Schema.NullOr(Schema.String),
+    initialPiecePage: Schema.NullOr(Schema.Number)
   }),
   model: Schema.Struct({
     tab: TabId,
-    activeSourceId: Schema.NullOr(Schema.String)
+    activeSourceId: Schema.NullOr(Schema.String),
+    pieceId: Schema.NullOr(Schema.String),
+    piecePage: Schema.NullOr(Schema.Number)
   }),
   message: AppMessage
 })
@@ -317,15 +372,35 @@ const AppDef = Html.component({
 export const App = AppDef.make({
   init: ($) => ({
     tab: $.props.initialTab,
-    activeSourceId: null
+    activeSourceId: null,
+    pieceId: $.props.initialPieceId,
+    piecePage: $.props.initialPiecePage
   }),
   update: {
     ClickedTab: ($, { tab }) =>
-      $.evolve({ tab }).run(
-        SyncHash.make({ tab, scrollTop: true }).pipe(Command.asNoop)
+      $.evolve({
+        tab,
+        pieceId: null,
+        piecePage: null,
+        activeSourceId: null
+      }).run(
+        SyncHash.make({ tab, scrollTop: true }).pipe(Command.asNoop),
+        LockBodyScroll.make({ locked: false }).pipe(Command.asNoop)
       ),
-    ChangedHash: ($, { tab }) =>
-      tab === $.model.tab ? $.model : $.evolve({ tab }),
+    ChangedHash: ($, { tab, pieceId, piecePage }) => {
+      if (pieceId !== null) {
+        return $.evolve({
+          pieceId,
+          piecePage,
+          activeSourceId: null
+        }).run(LockBodyScroll.make({ locked: false }).pipe(Command.asNoop))
+      }
+      return $.evolve({
+        tab,
+        pieceId: null,
+        piecePage: null
+      })
+    },
     OpenedSource: ($, { sourceId }) =>
       $.evolve({ activeSourceId: sourceId }).run(
         LockBodyScroll.make({ locked: true }).pipe(Command.asNoop)
@@ -333,7 +408,42 @@ export const App = AppDef.make({
     ClosedSource: ($) =>
       $.evolve({ activeSourceId: null }).run(
         LockBodyScroll.make({ locked: false }).pipe(Command.asNoop)
-      )
+      ),
+    OpenedReader: ($, { pieceId, page }) =>
+      $.evolve({
+        pieceId,
+        piecePage: page,
+        activeSourceId: null
+      }).run(
+        LockBodyScroll.make({ locked: false }).pipe(Command.asNoop),
+        SyncPieceHash.make({ pieceId, page, scrollTop: true }).pipe(
+          Command.asNoop
+        )
+      ),
+    ClosedReader: ($) =>
+      $.evolve({
+        pieceId: null,
+        piecePage: null
+      }).run(
+        SyncHash.make({ tab: $.model.tab, scrollTop: true }).pipe(
+          Command.asNoop
+        )
+      ),
+    PressedEscape: ($) => {
+      if ($.model.activeSourceId !== null) {
+        return $.evolve({ activeSourceId: null }).run(
+          LockBodyScroll.make({ locked: false }).pipe(Command.asNoop)
+        )
+      }
+      if ($.model.pieceId !== null) {
+        return $.evolve({ pieceId: null, piecePage: null }).run(
+          SyncHash.make({ tab: $.model.tab, scrollTop: true }).pipe(
+            Command.asNoop
+          )
+        )
+      }
+      return $.model
+    }
   },
   subscriptions: () => [
     Subscription.direct<undefined, typeof AppMessage.Type>(
@@ -343,13 +453,28 @@ export const App = AppDef.make({
       (_ctx, controls) => {
         if (typeof window === "undefined") return () => {}
         const onHash = () => {
+          const pieceRoute = parseHashToPieceRoute(window.location.hash)
+          if (pieceRoute !== null) {
+            controls.emit(
+              AppMessage.ChangedHash({
+                tab: "dossiers",
+                pieceId: pieceRoute.pieceId,
+                piecePage: pieceRoute.page
+              })
+            )
+            return
+          }
           controls.emit(
-            AppMessage.ChangedHash({ tab: parseHashToTab(window.location.hash) })
+            AppMessage.ChangedHash({
+              tab: parseHashToTab(window.location.hash),
+              pieceId: null,
+              piecePage: null
+            })
           )
         }
         const onKey = (ev: KeyboardEvent) => {
           if (ev.key === "Escape") {
-            controls.emit(AppMessage.ClosedSource())
+            controls.emit(AppMessage.PressedEscape())
           }
         }
         window.addEventListener("hashchange", onHash)
@@ -423,8 +548,31 @@ export const App = AppDef.make({
         ),
 
       h.main.attrs({ id: "contenu" }).children(
+        // Vue Liseuse plein écran (#piece/<id> et #piece/<id>/p/<page>)
+        model.pieceId !== null &&
+          PieceReaderView(h, {
+            props: {
+              pieceId: model.pieceId,
+              initialPage: model.piecePage,
+              returnLabel:
+                model.tab === "sources"
+                  ? "Retour à l'index"
+                  : model.tab === "dossiers"
+                    ? "Retour aux dossiers"
+                    : model.tab === "methode"
+                      ? "Retour à la méthode"
+                      : "Retour au dossier"
+            },
+            onEmit: {
+              RequestedBack: () => AppMessage.ClosedReader(),
+              RequestedNavigateSection: ({ sectionId }) =>
+                AppMessage.ClickedTab({ tab: parseHashToTab(sectionId) })
+            }
+          }),
+
         // Accueil
-        model.tab === "dossiers" &&
+        model.pieceId === null &&
+          model.tab === "dossiers" &&
           DossiersView(h, {
             onEmit: {
               RequestedOpenDossier: ({ dossierId }) =>
@@ -440,7 +588,8 @@ export const App = AppDef.make({
           }),
 
         // Page transversale Méthode
-        model.tab === "methode" &&
+        model.pieceId === null &&
+          model.tab === "methode" &&
           MethodeView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
@@ -449,16 +598,20 @@ export const App = AppDef.make({
           }),
 
         // Page transversale Index des sources
-        model.tab === "sources" &&
+        model.pieceId === null &&
+          model.tab === "sources" &&
           SourcesIndexView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
-                AppMessage.OpenedSource({ sourceId })
+                AppMessage.OpenedSource({ sourceId }),
+              RequestedOpenReader: ({ pieceId, page }) =>
+                AppMessage.OpenedReader({ pieceId, page })
             }
           }),
 
         // Dossier 00 (gabarit commun Annales, 6 sections + 3 annexes)
-        inD0 &&
+        model.pieceId === null &&
+          inD0 &&
           Dossier00View(h, {
             props: { page: model.tab },
             onEmit: {
@@ -472,7 +625,8 @@ export const App = AppDef.make({
           }),
 
         // Dossier 01 (gabarit commun Annales, 8 sections + 3 annexes)
-        inD1 &&
+        model.pieceId === null &&
+          inD1 &&
           Dossier01View(h, {
             props: { page: model.tab },
             onEmit: {
@@ -486,7 +640,8 @@ export const App = AppDef.make({
           }),
 
         // Dossier 02 (gabarit commun Annales, 7 sections + 3 annexes)
-        inD2 &&
+        model.pieceId === null &&
+          inD2 &&
           Dossier02View(h, {
             props: { page: model.tab },
             onEmit: {
@@ -529,7 +684,11 @@ export const App = AppDef.make({
           onEmit: {
             RequestedClose: () => AppMessage.ClosedSource(),
             RequestedSelect: ({ sourceId }) =>
-              AppMessage.OpenedSource({ sourceId })
+              AppMessage.OpenedSource({ sourceId }),
+            RequestedOpenReader: ({ pieceId, page }) =>
+              AppMessage.OpenedReader({ pieceId, page }),
+            RequestedNavigateSection: ({ sectionId }) =>
+              AppMessage.ClickedTab({ tab: parseHashToTab(sectionId) })
           }
         })
     )

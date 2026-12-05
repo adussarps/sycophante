@@ -2,17 +2,34 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { resolveSourceById } from "../framework/sourceResolver.ts"
+import {
+  buildPieceHash,
+  supportKindClass,
+  supportKindShortLabel,
+  supportKindTooltip
+} from "../framework/supportBadge.ts"
 import { ARCHIVE_MIRRORS } from "../generated/archiveMirrors.ts"
+import { PIECES_INDEX } from "../generated/piecesIndex.ts"
 import { LayerBadge, StatusBadge } from "./SourceChips.ts"
 
 export const SourceDrawerMessage = UiSchema.TaggedEnum({
   ClickedClose: {},
-  ClickedSelect: { sourceId: Schema.String }
+  ClickedSelect: { sourceId: Schema.String },
+  ClickedOpenReader: {
+    pieceId: Schema.String,
+    page: Schema.NullOr(Schema.Number)
+  },
+  ClickedCitedSection: { sectionId: Schema.String }
 })
 
 export const SourceDrawerEvents = UiSchema.TaggedEnum({
   RequestedClose: {},
-  RequestedSelect: { sourceId: Schema.String }
+  RequestedSelect: { sourceId: Schema.String },
+  RequestedOpenReader: {
+    pieceId: Schema.String,
+    page: Schema.NullOr(Schema.Number)
+  },
+  RequestedNavigateSection: { sectionId: Schema.String }
 })
 
 const SourceDrawerDef = Html.component({
@@ -33,20 +50,60 @@ export const SourceDrawer = SourceDrawerDef.make({
   update: {
     ClickedClose: ($) => $.emit(SourceDrawerEvents.RequestedClose()),
     ClickedSelect: ($, { sourceId }) =>
-      $.emit(SourceDrawerEvents.RequestedSelect({ sourceId }))
+      $.emit(SourceDrawerEvents.RequestedSelect({ sourceId })),
+    ClickedOpenReader: ($, { pieceId, page }) =>
+      $.emit(SourceDrawerEvents.RequestedOpenReader({ pieceId, page })),
+    ClickedCitedSection: ($, { sectionId }) =>
+      $.emit(SourceDrawerEvents.RequestedNavigateSection({ sectionId }))
   },
   view: (h) => {
     const piece = resolveSourceById(h.props.sourceId)
-    if (piece === undefined) {
+    const indexed = PIECES_INDEX[h.props.sourceId]
+    if (piece === undefined && indexed === undefined) {
       return h.div
         .class("drawer-backdrop")
         .on("click", SourceDrawerMessage.ClickedClose())
         .children()
     }
 
-    const isOpenedPiece = piece.status === "lu" || piece.status === "confronte"
-    const isCitedOnly = piece.status === "cite"
-    const mirror = ARCHIVE_MIRRORS[piece.id]
+    const id = indexed?.id ?? piece!.id
+    const title = indexed?.title ?? piece!.title
+    const layer = indexed?.layer ?? piece!.layer
+    const status = indexed?.status ?? piece!.status
+    const cote = indexed?.cote ?? piece!.cote
+    const depot = indexed?.depot ?? piece!.depot
+    const date = indexed?.date ?? piece!.date
+    const nature = indexed?.nature ?? piece!.nature
+    const url = indexed?.url ?? piece?.url
+    const secondaryUrl = indexed?.secondaryUrl ?? piece?.secondaryUrl
+    const synthesis = indexed?.synthesis || piece?.summary || ""
+    const gap = indexed?.ecart || piece?.gap
+    const limits = indexed?.limits || piece?.limits || ""
+
+    const isOpenedPiece = status === "lu" || status === "confronte"
+    const isCitedOnly = status === "cite"
+    const mirror = ARCHIVE_MIRRORS[id]
+    const supportKind = indexed?.supportKind ?? "note"
+    const defaultPage = indexed?.defaultPage ?? null
+    const readerPage =
+      indexed?.supportKind === "pdf" || indexed?.supportKind === "iiif"
+        ? defaultPage
+        : null
+    const thumbSrc = indexed?.thumbUrl ?? piece?.facsimile?.src
+    const firstExcerpt = indexed?.firstExcerpt
+    const fallbackExcerpts = piece?.excerpts ?? []
+    const citedIn = indexed?.citedIn ?? []
+
+    const readerCtaLabel =
+      indexed?.supportKind === "facsimile"
+        ? "Ouvrir le fac-similé dans la liseuse →"
+        : indexed?.supportKind === "pdf" && defaultPage
+          ? `Ouvrir le PDF dans la liseuse (p. ${defaultPage}) →`
+          : indexed?.supportKind === "iiif"
+            ? "Ouvrir l'original IIIF dans la liseuse →"
+            : indexed?.supportKind === "salle"
+              ? "Ouvrir la notice en salle dans la liseuse →"
+              : "Ouvrir dans la liseuse →"
 
     return h.div.class("drawer-root").children(
       h.div
@@ -58,14 +115,18 @@ export const SourceDrawer = SourceDrawerDef.make({
         .attrs({
           role: "dialog",
           "aria-modal": "true",
-          "aria-label": `Pièce ${piece.id}`
+          "aria-label": `Pièce ${id}`
         })
         .children(
           h.header.class("drawer-head").children(
             h.div.class("drawer-head-meta").children(
-              h.span.class("drawer-id").children(piece.id),
-              LayerBadge(h, piece.layer),
-              StatusBadge(h, piece.status)
+              h.span.class("drawer-id").children(id),
+              LayerBadge(h, layer),
+              StatusBadge(h, status),
+              h.span
+                .class(supportKindClass(supportKind))
+                .attrs({ title: supportKindTooltip(supportKind) })
+                .children(supportKindShortLabel(supportKind))
             ),
             h.button
               .class("drawer-close")
@@ -74,102 +135,95 @@ export const SourceDrawer = SourceDrawerDef.make({
               .children("Fermer ×")
           ),
           h.div.class("drawer-body").children(
-            h.h2.class("drawer-title").children(piece.title),
-            h.dl.class("drawer-meta-grid").children(
-              h.dt.children("Cote / Référence"),
-              h.dd.class("mono").children(piece.cote),
-              h.dt.children("Dépôt"),
-              h.dd.children(piece.depot),
-              h.dt.children("Date"),
-              h.dd.children(piece.date),
-              h.dt.children("Nature"),
-              h.dd.children(piece.nature)
-            ),
-            (mirror !== undefined ||
-              isHttpUrl(piece.url) ||
-              isHttpUrl(piece.secondaryUrl)) &&
+            h.h2.class("drawer-title").children(title),
+
+            // 1. Action primaire : ouvrir dans la liseuse (pour toutes les 81 pièces du bordereau)
+            indexed !== undefined &&
               h.div.class("drawer-actions").children(
-                mirror !== undefined &&
-                  h.a
-                    .class("btn-primary")
-                    .attrs({
-                      href: mirror.mdUrl,
-                      target: "_blank",
-                      rel: "noopener noreferrer"
+                h.button
+                  .class("btn-primary", "drawer-reader-cta")
+                  .attrs({ type: "button" })
+                  .on(
+                    "click",
+                    SourceDrawerMessage.ClickedOpenReader({
+                      pieceId: id,
+                      page: readerPage
                     })
-                    .children("Miroir archivé local (.md) ↗"),
-                ...(mirror?.pdfs ?? []).map((pdf) =>
-                  h.a
-                    .class("btn-primary")
-                    .attrs({
-                      href: pdf.url,
-                      target: "_blank",
-                      rel: "noopener noreferrer"
-                    })
-                    .children(`PDF miroir local (${pdf.kb} Ko) ↗`)
-                ),
-                isHttpUrl(piece.url) &&
-                  h.a
-                    .class("btn-secondary")
-                    .attrs({
-                      href: piece.url,
-                      target: "_blank",
-                      rel: "noopener noreferrer"
-                    })
-                    .children("Lien d'origine externe ↗"),
-                isHttpUrl(piece.secondaryUrl) &&
-                  h.a
-                    .class("btn-secondary")
-                    .attrs({
-                      href: piece.secondaryUrl,
-                      target: "_blank",
-                      rel: "noopener noreferrer"
-                    })
-                    .children("Copie ou miroir externe ↗")
+                  )
+                  .children(readerCtaLabel)
               ),
-            piece.facsimile !== undefined &&
-              h.section.class("drawer-section").children(
-                h.h3.children("Fac-similé de la pièce originale"),
-                h.figure.class("facsimile-fig").children(
-                  h.a
-                    .attrs({
-                      href: piece.facsimile.src,
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                      title: "Ouvrir l'image en pleine taille"
-                    })
-                    .children(
-                      h.img.class("facsimile-img").attrs({
-                        src: piece.facsimile.src,
-                        alt: piece.facsimile.caption,
-                        loading: "lazy"
-                      })
-                    ),
-                  h.figcaption
-                    .class("facsimile-cap")
-                    .children(piece.facsimile.caption)
+
+            // 2. Vignette cliquable vers la liseuse si un fac-similé local existe
+            thumbSrc !== undefined &&
+              indexed !== undefined &&
+              h.button
+                .class("drawer-thumb-card")
+                .attrs({
+                  type: "button",
+                  title: "Ouvrir le fac-similé en haute définition dans la liseuse"
+                })
+                .on(
+                  "click",
+                  SourceDrawerMessage.ClickedOpenReader({
+                    pieceId: id,
+                    page: null
+                  })
                 )
-              ),
-            h.section.class("drawer-section").children(
-              h.h3.children(
-                isOpenedPiece
-                  ? "Ce que la pièce établit"
-                  : isCitedOnly
-                    ? "Mention relevée chez l'auteur"
-                    : "Objet recherché sur cette cote"
-              ),
-              h.p.children(piece.summary)
-            ),
-            piece.gap !== undefined &&
-              h.section.class("drawer-section", "drawer-gap").children(
-                h.h3.children("Écart constaté avec les récits"),
-                h.p.children(piece.gap)
-              ),
+                .children(
+                  h.img.class("drawer-thumb-img").attrs({
+                    src: thumbSrc,
+                    alt: `Aperçu de la pièce ${id} — ${title}`,
+                    loading: "lazy"
+                  }),
+                  h.div.class("drawer-thumb-bar").children(
+                    h.span.children("Fac-similé original archivé"),
+                    h.span.children("Inspecter dans la liseuse →")
+                  )
+                ),
+
+            // 3. Extrait verbatim EN PREMIER (pièces lues ou confrontées)
             isOpenedPiece &&
-              piece.excerpts.length > 0 &&
+              firstExcerpt !== undefined &&
+              h.section.class("drawer-section").children(
+                h.h3.children(
+                  indexed && indexed.excerptCount > 1
+                    ? `Extrait verbatim lu sur pièce (1 / ${indexed.excerptCount})`
+                    : "Extrait verbatim lu sur pièce"
+                ),
+                h.figure.class("raw-excerpt").children(
+                  h.figcaption.class("raw-excerpt-cap").children(
+                    h.span
+                      .class("raw-excerpt-label")
+                      .children(firstExcerpt.heading),
+                    firstExcerpt.locator &&
+                      h.span
+                        .class("raw-excerpt-loc")
+                        .children(firstExcerpt.locator)
+                  ),
+                  h.blockquote
+                    .class("raw-excerpt-text")
+                    .children(firstExcerpt.quote)
+                ),
+                indexed !== undefined &&
+                  indexed.excerptCount > 1 &&
+                  h.a
+                    .class("reader-secondary-link")
+                    .attrs({ href: buildPieceHash(id, firstExcerpt.page ?? readerPage) })
+                    .on("click", SourceDrawerMessage.ClickedOpenReader({
+                      pieceId: id,
+                      page: firstExcerpt.page ?? readerPage
+                    }))
+                    .children(
+                      `Lire les ${indexed.excerptCount} extraits verbatim dans la liseuse →`
+                    )
+              ),
+
+            isOpenedPiece &&
+              firstExcerpt === undefined &&
+              fallbackExcerpts.length > 0 &&
               h.section.class("drawer-section").children(
                 h.h3.children("Extraits bruts lus sur pièce (verbatim)"),
-                ...piece.excerpts.map((ex) =>
+                ...fallbackExcerpts.map((ex) =>
                   h.figure.class("raw-excerpt").children(
                     h.figcaption.class("raw-excerpt-cap").children(
                       h.span.class("raw-excerpt-label").children(ex.label),
@@ -181,33 +235,16 @@ export const SourceDrawer = SourceDrawerDef.make({
                   )
                 )
               ),
-            isOpenedPiece &&
-              piece.excerpts.length === 0 &&
-              h.section.class("drawer-section", "drawer-empty").children(
-                h.h3.children("Extraits bruts lus sur pièce (verbatim)"),
-                h.p.children(
-                  "La pièce a été lue sur l'original ou le miroir archivé ; consulter le miroir local (.md) ou le PDF ci-dessus pour le texte intégral."
-                )
-              ),
+
             !isOpenedPiece &&
               !isCitedOnly &&
               h.section.class("drawer-section", "drawer-empty").children(
                 h.h3.children("Notice de localisation — pièce non ouverte"),
                 h.p.children(
                   "Cette pièce est au palier « localisé » : la cote existe dans l'instrument de recherche, mais le document original n'a pas encore été ouvert. Aucune citation verbatim n'est produite à ce stade."
-                ),
-                ...piece.excerpts.map((ex) =>
-                  h.figure.class("raw-excerpt", "raw-excerpt-notice").children(
-                    h.figcaption.class("raw-excerpt-cap").children(
-                      h.span.class("raw-excerpt-label").children(ex.label),
-                      h.span.class("raw-excerpt-loc").children(ex.locator)
-                    ),
-                    h.blockquote
-                      .class("raw-excerpt-text")
-                      .children(ex.text)
-                  )
                 )
               ),
+
             isCitedOnly &&
               h.section.class("drawer-section", "drawer-empty").children(
                 h.h3.children("Mention chez l'auteur — pièce non ouverte"),
@@ -215,9 +252,94 @@ export const SourceDrawer = SourceDrawerDef.make({
                   "Cette cote provient de l'appareil de notes d'un auteur et n'a été ni localisée au catalogue ni ouverte. Une cote citée prouve qu'un auteur l'a mentionnée ; elle ne prouve rien du document."
                 )
               ),
-            h.section.class("drawer-section", "drawer-limits").children(
-              h.h3.children("Limites : ce que cette pièce ne prouve pas"),
-              h.p.children(piece.limits)
+
+            // 4. Synthèse & écart
+            synthesis.length > 0 &&
+              h.section.class("drawer-section").children(
+                h.h3.children(
+                  isOpenedPiece
+                    ? "Synthèse analytique"
+                    : isCitedOnly
+                      ? "Mention relevée chez l'auteur"
+                      : "Objet recherché sur cette cote"
+                ),
+                h.p.children(synthesis)
+              ),
+
+            gap !== undefined &&
+              gap.length > 0 &&
+              h.section.class("drawer-section", "drawer-gap").children(
+                h.h3.children("Écart constaté avec les récits"),
+                h.p.children(gap)
+              ),
+
+            limits.length > 0 &&
+              h.section.class("drawer-section", "drawer-limits").children(
+                h.h3.children("Limites : ce que cette pièce ne prouve pas"),
+                h.p.children(limits)
+              ),
+
+            // 5. Renvois inverses « Citée dans »
+            citedIn.length > 0 &&
+              h.section.class("drawer-section").children(
+                h.h3.children("Citée dans"),
+                h.div.class("reader-cited-list").children(
+                  ...citedIn.map((ref) =>
+                    h.button
+                      .class("reader-cited-chip")
+                      .attrs({ type: "button" })
+                      .on(
+                        "click",
+                        SourceDrawerMessage.ClickedCitedSection({
+                          sectionId: ref.route
+                        })
+                      )
+                      .children(`${ref.label} →`)
+                  )
+                )
+              ),
+
+            // 6. Notice archivistique compacte
+            h.dl.class("drawer-meta-grid").children(
+              h.dt.children("Cote / Référence"),
+              h.dd.class("mono").children(cote),
+              h.dt.children("Dépôt"),
+              h.dd.children(depot),
+              h.dt.children("Date"),
+              h.dd.children(date),
+              h.dt.children("Nature"),
+              h.dd.children(nature)
+            ),
+
+            // 7. Liens secondaires discrets (source externe & fiche brute .md)
+            h.div.class("drawer-footer-meta").children(
+              isHttpUrl(url) &&
+                h.a
+                  .class("reader-secondary-link")
+                  .attrs({
+                    href: url,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Lien d'origine externe ↗"),
+              isHttpUrl(secondaryUrl) &&
+                h.a
+                  .class("reader-secondary-link")
+                  .attrs({
+                    href: secondaryUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Miroir externe ↗"),
+              (indexed?.mdUrl ?? mirror?.mdUrl) &&
+                h.a
+                  .class("reader-secondary-link")
+                  .attrs({
+                    href: indexed?.mdUrl ?? mirror?.mdUrl ?? "",
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Fiche brute (.md) ↗")
             )
           )
         )
