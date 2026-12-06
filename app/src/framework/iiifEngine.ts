@@ -64,7 +64,7 @@ export const resolveIiifPage = async (
   if (media.provider === "gallica" && media.ark) {
     const cleanArk = media.ark.replace(/^\/+/, "")
     return {
-      imageUrl: `https://gallica.bnf.fr/iiif/${cleanArk}/f${page}/full/1400,/0/native.jpg`,
+      imageUrl: `https://openapi.bnf.fr/iiif/image/v3/${cleanArk}/f${page}/full/1400,/0/default.jpg`,
       pageUrl: `https://gallica.bnf.fr/${cleanArk}/f${page}.item`,
       providerLabel: "Gallica (BnF)"
     }

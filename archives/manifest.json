@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T16:34:59.217Z",
+  "generatedAt": "2026-12-06T17:38:50.239Z",
   "counts": {
     "dossiers": 3,
     "analyses": 29,
     "bordereauEntries": 81,
     "pieces": 81,
     "series": 19,
-    "facsimiles": 21,
-    "thumbs": 21,
+    "facsimiles": 27,
+    "thumbs": 27,
     "pdfs": 27
   },
   "dossiers": {
@@ -78,7 +78,7 @@
     "bordereauEntries": 81,
     "piecesMd": 81,
     "series": 19,
-    "facsimiles": 21,
+    "facsimiles": 27,
     "pdfs": 27,
     "byStatus": {
       "cite": 0,
@@ -354,6 +354,36 @@
       "file": "bf-008-mollien-t1-titre.webp",
       "kb": 74,
       "sha256": "f9bb8dc7ac6bbc60"
+    },
+    {
+      "file": "bf-010-ramon-1929-titre.webp",
+      "kb": 157,
+      "sha256": "8170e9067d997916"
+    },
+    {
+      "file": "bf-011-moreau-1954-p1.webp",
+      "kb": 102,
+      "sha256": "6539925c8b4b45e6"
+    },
+    {
+      "file": "bf-011-moreau-1954-titre.webp",
+      "kb": 51,
+      "sha256": "2913179d35082969"
+    },
+    {
+      "file": "bf-024-ramon-1929-p10.webp",
+      "kb": 271,
+      "sha256": "46299fabbb606e19"
+    },
+    {
+      "file": "bf-024-ramon-1929-p11.webp",
+      "kb": 265,
+      "sha256": "304c898772ceadcf"
+    },
+    {
+      "file": "bf-024-ramon-1929-p9.webp",
+      "kb": 189,
+      "sha256": "278acbac3ed757ca"
     },
     {
       "file": "billet-1000f-germinal.webp",

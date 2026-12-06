@@ -38,8 +38,8 @@ const FULL_MAX_WIDTH = 1400
 const THUMB_MAX_WIDTH = 480
 const MIN_IMAGE_BYTES = 8 * 1024
 const MAX_IMAGE_BYTES = 25 * 1024 * 1024
-const REQUEST_TIMEOUT_MS = 20_000
-const POLITE_DELAY_MS = 650
+const REQUEST_TIMEOUT_MS = 25_000
+const POLITE_DELAY_MS = 750
 
 export interface GallicaTarget {
   readonly ark: string
@@ -68,13 +68,10 @@ export interface MirrorPlateSpec {
 /**
  * Manifeste exhaustif des planches Gallica du corpus.
  *
- * - Les pièces PRE-001, PRE-003, PRE-005 et BF-008 disposent en plus d'un miroir
- *   public vérifié (édition exacte et page vérifiée sur Internet Archive ou Persée)
- *   permettant le téléchargement même lorsque Cloudflare bloque les IP cloud sur
- *   `gallica.bnf.fr`.
- * - Les pièces BF-010, BF-011 et BF-024 (ouvrages XXe siècle numérisés uniquement
- *   sur Gallica BnF) nécessitent une exécution depuis une IP résidentielle non
- *   filtrée par le pare-feu Cloudflare de la BnF (`bun run mirror:gallica --only=BF-010,BF-011,BF-024 --update-pieces`).
+ * - L'endpoint prioritaire est l'API officielle IIIF v3 de la BnF (`openapi.bnf.fr`,
+ *   sans filtrage Cloudflare), suivi en repli de `gallica.bnf.fr/iiif/` puis, pour
+ *   les éditions domaine public disponibles hors BnF, d'un miroir public vérifié
+ *   (Internet Archive ou Persée).
  */
 export const GALLICA_MIRROR_MANIFEST: ReadonlyArray<MirrorPlateSpec> = [
   // PRE-001 — Lettres patentes du 2 mai 1716 (Banque générale de John Law)
@@ -307,79 +304,93 @@ export const GALLICA_MIRROR_MANIFEST: ReadonlyArray<MirrorPlateSpec> = [
     }
   },
 
-  // BF-010 — Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929) [Gallica-only]
+  // BF-010 — Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929)
   {
     pieceId: "BF-010",
     mediaId: "scan-ramon-titre",
-    slug: "bf-010-ramon-1929-f7",
-    label: "Gabriel Ramon (1929) — page de titre (Gallica f° 7)",
+    slug: "bf-010-ramon-1929-titre",
+    label: "Gabriel Ramon (1929) — page de titre (Gallica f° 25)",
     caption:
-      "Gabriel Ramon, Histoire de la Banque de France d'après les sources originales, Paris, Grasset, 1929, page de titre (Gallica ark:/12148/bpt6k10021998, f° 7).",
-    page: 7,
+      "Gabriel Ramon, Histoire de la Banque de France d'après les sources originales, Paris, Bernard Grasset, 1929, page de titre (BnF Gallica ark:/12148/bpt6k10021998, f° 25).",
+    page: 1,
     gallica: {
       ark: "ark:/12148/bpt6k10021998",
-      folio: 7,
-      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f7.item"
+      folio: 25,
+      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f25.item"
     }
   },
 
-  // BF-011 — Émile Moreau, Souvenirs d'un gouverneur (1954) [Gallica-only]
+  // BF-011 — Émile Moreau, Souvenirs d'un gouverneur (1954)
   {
     pieceId: "BF-011",
     mediaId: "scan-moreau-titre",
-    slug: "bf-011-moreau-1954-f5",
+    slug: "bf-011-moreau-1954-titre",
     label: "Émile Moreau (1954) — page de titre (Gallica f° 5)",
     caption:
-      "Émile Moreau, Souvenirs d'un gouverneur de la Banque de France : histoire de la stabilisation du franc, 1926–1928, Paris, M.-Th. Génin, 1954, page de titre (Gallica ark:/12148/bpt6k922465, f° 5).",
-    page: 5,
+      "Émile Moreau, Souvenirs d'un gouverneur de la Banque de France : histoire de la stabilisation du franc (1926–1928), préface de Jacques Rueff, Paris, M.-Th. Génin, 1954, page de titre (BnF Gallica ark:/12148/bpt6k922465, f° 5).",
+    page: 1,
     gallica: {
       ark: "ark:/12148/bpt6k922465",
       folio: 5,
       pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k922465/f5.item"
     }
   },
+  {
+    pieceId: "BF-011",
+    mediaId: "scan-moreau-p1",
+    slug: "bf-011-moreau-1954-p1",
+    label: "Émile Moreau (1954) — p. 1 (Chapitre I, 24 juin 1926)",
+    caption:
+      "Émile Moreau, Souvenirs d'un gouverneur de la Banque de France (1954), Chapitre premier « Prise de contact (24 juin au 22 juillet 1926) », p. 1 (BnF Gallica ark:/12148/bpt6k922465, f° 21).",
+    page: 1,
+    gallica: {
+      ark: "ark:/12148/bpt6k922465",
+      folio: 21,
+      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k922465/f21.item"
+    }
+  },
 
-  // BF-024 — Gabriel Ramon (1929), chap. I, f° 35–37 [Gallica-only]
+  // BF-024 — Gabriel Ramon (1929), chap. I, pp. 9–11 (f° 29–31)
   {
     pieceId: "BF-024",
-    mediaId: "scan-ramon-f35",
-    slug: "bf-024-ramon-1929-f35",
-    label: "Gabriel Ramon (1929), chap. I — f° 35 (contexte amont)",
+    mediaId: "scan-ramon-p9",
+    slug: "bf-024-ramon-1929-p9",
+    label: "Gabriel Ramon (1929), chap. I — p. 9 (Law, f° 29)",
     caption:
-      "Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929), chap. I, feuillet 35 (Gallica ark:/12148/bpt6k10021998/f35).",
-    page: 35,
+      "Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929), Chapitre premier « Établissements ayant précédé la Banque de France — Le Système de Law », p. 9 (BnF Gallica ark:/12148/bpt6k10021998/f29).",
+    page: 9,
     gallica: {
       ark: "ark:/12148/bpt6k10021998",
-      folio: 35,
-      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f35.item"
+      folio: 29,
+      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f29.item"
     }
   },
   {
     pieceId: "BF-024",
-    mediaId: "scan-ramon-f36",
-    slug: "bf-024-ramon-1929-f36",
-    label: "Gabriel Ramon (1929), chap. I — f° 36 (Caisse d'Escompte)",
+    mediaId: "scan-ramon-p10",
+    slug: "bf-024-ramon-1929-p10",
+    label: "Gabriel Ramon (1929), chap. I — p. 10 (Caisse d'Escompte 1776–1783, f° 30)",
     caption:
-      "Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929), chap. I, feuillet 36 : circulation de la Caisse d'Escompte (1778–1783) et panique d'août 1783 (Gallica ark:/12148/bpt6k10021998/f36).",
-    page: 36,
+      "Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929), chap. I, p. 10 : circulation de la Caisse d'Escompte (1 M en janv. 1778 à >40 M en 1783) et panique d'août 1783 (BnF Gallica ark:/12148/bpt6k10021998/f30).",
+    page: 10,
     gallica: {
       ark: "ark:/12148/bpt6k10021998",
-      folio: 36,
-      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f36.item"
+      folio: 30,
+      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f30.item"
     }
   },
   {
     pieceId: "BF-024",
-    mediaId: "scan-ramon-f37",
-    slug: "bf-024-ramon-1929-f37",
-    label: "Gabriel Ramon (1929), chap. I — f° 37 (contexte aval)",
+    mediaId: "scan-ramon-p11",
+    slug: "bf-024-ramon-1929-p11",
+    label: "Gabriel Ramon (1929), chap. I — p. 11 (bilan 265 M prêtés, f° 31)",
     caption:
-      "Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929), chap. I, feuillet 37 (Gallica ark:/12148/bpt6k10021998/f37).",
-    page: 37,
+      "Gabriel Ramon, Histoire de la Banque de France (Grasset, 1929), chap. I, p. 11 : liquidation sous la Révolution et bilan de 265 M prêtés au Gouvernement (BnF Gallica ark:/12148/bpt6k10021998/f31).",
+    page: 11,
     gallica: {
       ark: "ark:/12148/bpt6k10021998",
-      folio: 37,
-      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f37.item"
+      folio: 31,
+      pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f31.item"
     }
   }
 ]
@@ -496,7 +507,7 @@ interface FetchImageResult {
   readonly cloudflareBlocked?: boolean
 }
 
-const fetchImageWithRetry = async (url: string, maxAttempts = 3): Promise<FetchImageResult> => {
+const fetchImageWithRetry = async (url: string, maxAttempts = 5): Promise<FetchImageResult> => {
   let lastReason = "erreur inconnue"
   let lastStatus: number | undefined
 
@@ -535,7 +546,7 @@ const fetchImageWithRetry = async (url: string, maxAttempts = 3): Promise<FetchI
       if (res.status === 429 || res.status >= 500) {
         lastReason = `HTTP ${res.status} (${ct || "sans content-type"})`
         if (attempt < maxAttempts) {
-          await sleep(1500 * Math.pow(2, attempt - 1))
+          await sleep(2500 * attempt)
           continue
         }
         return { ok: false, status: res.status, reason: lastReason }
@@ -792,28 +803,34 @@ const main = async () => {
       continue
     }
 
-    const gallicaUrl = `https://gallica.bnf.fr/iiif/${spec.gallica.ark.replace(/^\/+/, "")}/f${spec.gallica.folio}/full/${FULL_MAX_WIDTH},/0/native.jpg`
-    const candidates: Array<{ label: string; url: string; isGallica: boolean }> = []
+    const cleanArk = spec.gallica.ark.replace(/^\/+/, "")
+    const bnfOpenApiUrl = `https://openapi.bnf.fr/iiif/image/v3/${cleanArk}/f${spec.gallica.folio}/full/${FULL_MAX_WIDTH},/0/default.jpg`
+    const gallicaUrl = `https://gallica.bnf.fr/iiif/${cleanArk}/f${spec.gallica.folio}/full/${FULL_MAX_WIDTH},/0/native.jpg`
+    const candidates: Array<{ label: string; url: string; isGallicaLegacy: boolean }> = []
 
     if (opts.source === "gallica") {
-      candidates.push({ label: "Gallica IIIF", url: gallicaUrl, isGallica: true })
+      candidates.push({ label: "BnF OpenAPI IIIF v3", url: bnfOpenApiUrl, isGallicaLegacy: false })
+      if (!gallicaCloudflareBlocked) {
+        candidates.push({ label: "Gallica IIIF", url: gallicaUrl, isGallicaLegacy: true })
+      }
     } else if (opts.source === "mirror") {
       if (spec.fallbackMirror) {
         candidates.push({
           label: spec.fallbackMirror.label,
           url: spec.fallbackMirror.imageUrl,
-          isGallica: false
+          isGallicaLegacy: false
         })
       }
     } else {
+      candidates.push({ label: "BnF OpenAPI IIIF v3", url: bnfOpenApiUrl, isGallicaLegacy: false })
       if (!gallicaCloudflareBlocked) {
-        candidates.push({ label: "Gallica IIIF", url: gallicaUrl, isGallica: true })
+        candidates.push({ label: "Gallica IIIF", url: gallicaUrl, isGallicaLegacy: true })
       }
       if (spec.fallbackMirror) {
         candidates.push({
           label: spec.fallbackMirror.label,
           url: spec.fallbackMirror.imageUrl,
-          isGallica: false
+          isGallicaLegacy: false
         })
       }
     }
@@ -831,7 +848,7 @@ const main = async () => {
         break
       }
       lastErr = `${cand.label}: ${res.reason ?? "échec"}`
-      if (cand.isGallica && res.cloudflareBlocked) {
+      if (cand.isGallicaLegacy && res.cloudflareBlocked) {
         gallicaCloudflareBlocked = true
         wasBlocked = true
       }
