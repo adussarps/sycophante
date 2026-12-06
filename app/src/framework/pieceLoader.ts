@@ -22,6 +22,8 @@ const fallbackFromIndex = (entry: PieceIndexEntry): CompiledPieceDocument => ({
   status: entry.status,
   url: entry.url,
   ...(entry.secondaryUrl ? { secondaryUrl: entry.secondaryUrl } : {}),
+  ...(entry.gallicaUrl ? { gallicaUrl: entry.gallicaUrl } : {}),
+  hasLocalCopy: entry.hasLocalCopy,
   supportKind: entry.supportKind,
   supportLabel: entry.supportLabel,
   defaultPage: entry.defaultPage,

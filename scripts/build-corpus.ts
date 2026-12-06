@@ -166,6 +166,7 @@ interface RawMediaItem {
   ark?: string
   ia_id?: string
   erara_id?: string
+  source_url?: string
   external_url?: string
 }
 
@@ -203,6 +204,7 @@ const parseFrontmatter = (raw: string): ParsedFrontmatter => {
     if (current.ark) item.ark = current.ark
     if (current.ia_id) item.ia_id = current.ia_id
     if (current.erara_id) item.erara_id = current.erara_id
+    if (current.source_url) item.source_url = current.source_url
     if (current.external_url) item.external_url = current.external_url
     media.push(item)
     current = null
@@ -513,6 +515,8 @@ interface ParsedPieceFull {
   readonly status: VerificationStatus
   readonly url: string
   readonly secondaryUrl?: string
+  readonly gallicaUrl?: string
+  readonly defaultPage?: number
   readonly media: Array<RawMediaItem>
   readonly synthesis: string
   readonly verbatimExcerpts: Array<CompiledExcerpt>
@@ -580,6 +584,10 @@ for (const file of pieceFiles) {
       status: status as VerificationStatus,
       url: fm.url ?? "",
       ...(fm.secondary_url ? { secondaryUrl: fm.secondary_url } : {}),
+      ...(fm.gallica_url ? { gallicaUrl: fm.gallica_url } : {}),
+      ...(fm.default_page && !Number.isNaN(Number(fm.default_page))
+        ? { defaultPage: Number(fm.default_page) }
+        : {}),
       media,
       synthesis: body.synthesis,
       verbatimExcerpts: body.verbatimExcerpts,
@@ -915,6 +923,7 @@ interface CompiledMedia {
   readonly ark?: string
   readonly iaId?: string
   readonly eraraId?: string
+  readonly sourceUrl?: string
   readonly externalUrl?: string
 }
 
@@ -931,6 +940,8 @@ interface PieceIndexEntry {
   readonly status: VerificationStatus
   readonly url: string
   readonly secondaryUrl?: string
+  readonly gallicaUrl?: string
+  readonly hasLocalCopy: boolean
   readonly supportKind: SupportKind
   readonly supportLabel: string
   readonly mediaCount: number
@@ -993,7 +1004,9 @@ for (const row of bordereauEntries) {
         ...(m.caption ? { caption: m.caption } : {}),
         ...(m.page !== undefined ? { page: m.page } : {}),
         ...(fMeta ? { kb: fMeta.kb } : {}),
-        ...(isMissing ? { lfsMissing: true } : {})
+        ...(isMissing ? { lfsMissing: true } : {}),
+        ...(m.source_url ? { sourceUrl: m.source_url } : {}),
+        ...(m.external_url ? { externalUrl: m.external_url } : {})
       }
     }
     if (m.kind === "pdf" && m.file) {
@@ -1006,7 +1019,9 @@ for (const row of bordereauEntries) {
         url: `./archives/pdf/${m.file}`,
         defaultPage: m.default_page ?? 1,
         ...(pMeta ? { kb: pMeta.kb } : {}),
-        ...(isMissing ? { lfsMissing: true } : {})
+        ...(isMissing ? { lfsMissing: true } : {}),
+        ...(m.source_url ? { sourceUrl: m.source_url } : {}),
+        ...(m.external_url ? { externalUrl: m.external_url } : {})
       }
     }
     if (m.kind === "iiif") {
@@ -1019,6 +1034,7 @@ for (const row of bordereauEntries) {
         ...(m.ia_id ? { iaId: m.ia_id } : {}),
         ...(m.erara_id ? { eraraId: m.erara_id } : {}),
         defaultPage: m.default_page ?? 1,
+        ...(m.source_url ? { sourceUrl: m.source_url } : {}),
         ...(m.external_url ? { externalUrl: m.external_url } : {})
       }
     }
@@ -1026,11 +1042,12 @@ for (const row of bordereauEntries) {
       id: m.id,
       kind: m.kind,
       label: m.label,
+      ...(m.source_url ? { sourceUrl: m.source_url } : {}),
       ...(m.external_url ? { externalUrl: m.external_url } : {})
     }
   })
 
-  // Determine primary support kind in priority order
+  // Determine primary support kind in priority order (local-first)
   let supportKind: SupportKind = "salle"
   if (compiledMedia.some((m) => m.kind === "facsimile")) {
     supportKind = "facsimile"
@@ -1049,10 +1066,27 @@ for (const row of bordereauEntries) {
   const firstFac = compiledMedia.find((m) => m.kind === "facsimile")
   const firstPdf = compiledMedia.find((m) => m.kind === "pdf")
   const firstIiif = compiledMedia.find((m) => m.kind === "iiif")
-  const defaultPage = firstPdf?.defaultPage ?? firstIiif?.defaultPage ?? firstFac?.page ?? 1
+  const defaultPage =
+    piece.defaultPage ?? firstPdf?.defaultPage ?? firstIiif?.defaultPage ?? firstFac?.page ?? 1
 
-  const thumbUrl = firstFac?.thumbUrl ?? firstFac?.url
+  const preferredFac =
+    compiledMedia.find((m) => m.kind === "facsimile" && m.page === defaultPage) ?? firstFac
+  const thumbUrl = preferredFac?.thumbUrl ?? preferredFac?.url
   const anyLfsMissing = compiledMedia.some((m) => m.lfsMissing === true)
+  const hasLocalCopy = compiledMedia.some(
+    (m) => (m.kind === "facsimile" || m.kind === "pdf") && !m.lfsMissing
+  )
+
+  const resolvedUrl = piece.url || row.url
+  const gallicaCandidate =
+    piece.gallicaUrl ??
+    (resolvedUrl.includes("gallica.bnf.fr") ? resolvedUrl : undefined) ??
+    (piece.secondaryUrl?.includes("gallica.bnf.fr") ? piece.secondaryUrl : undefined) ??
+    compiledMedia.find((m) => m.externalUrl?.includes("gallica.bnf.fr"))?.externalUrl ??
+    (() => {
+      const g = compiledMedia.find((m) => m.provider === "gallica" && m.ark)
+      return g?.ark ? `https://gallica.bnf.fr/${g.ark.replace(/^\/+/, "")}` : undefined
+    })()
 
   const compiledDoc = {
     id: piece.id,
@@ -1065,8 +1099,10 @@ for (const row of bordereauEntries) {
     nature: piece.nature || row.nature,
     layer: piece.layer,
     status: piece.status,
-    url: piece.url || row.url,
+    url: resolvedUrl,
     ...(piece.secondaryUrl ? { secondaryUrl: piece.secondaryUrl } : {}),
+    ...(gallicaCandidate ? { gallicaUrl: gallicaCandidate } : {}),
+    hasLocalCopy,
     supportKind,
     supportLabel: supportLabelFor(supportKind),
     defaultPage,
@@ -1098,14 +1134,16 @@ for (const row of bordereauEntries) {
     nature: piece.nature || row.nature,
     layer: piece.layer,
     status: piece.status,
-    url: piece.url || row.url,
+    url: resolvedUrl,
     ...(piece.secondaryUrl ? { secondaryUrl: piece.secondaryUrl } : {}),
+    ...(gallicaCandidate ? { gallicaUrl: gallicaCandidate } : {}),
+    hasLocalCopy,
     supportKind,
     supportLabel: supportLabelFor(supportKind),
     mediaCount: compiledMedia.length,
     defaultPage,
     ...(thumbUrl ? { thumbUrl } : {}),
-    ...(firstFac?.caption ? { facsimileCaption: firstFac.caption } : {}),
+    ...(preferredFac?.caption ? { facsimileCaption: preferredFac.caption } : {}),
     excerptCount: piece.verbatimExcerpts.length,
     numericNoteCount: piece.numericNotes.length,
     ...(firstEx
@@ -1343,6 +1381,8 @@ export interface PieceIndexEntry {
   readonly status: PieceStatus
   readonly url: string
   readonly secondaryUrl?: string
+  readonly gallicaUrl?: string
+  readonly hasLocalCopy: boolean
   readonly supportKind: PieceSupportKind
   readonly supportLabel: string
   readonly mediaCount: number
@@ -1376,6 +1416,7 @@ export interface CompiledPieceMedia {
   readonly ark?: string
   readonly iaId?: string
   readonly eraraId?: string
+  readonly sourceUrl?: string
   readonly externalUrl?: string
 }
 
@@ -1407,6 +1448,8 @@ export interface CompiledPieceDocument {
   readonly status: PieceStatus
   readonly url: string
   readonly secondaryUrl?: string
+  readonly gallicaUrl?: string
+  readonly hasLocalCopy: boolean
   readonly supportKind: PieceSupportKind
   readonly supportLabel: string
   readonly defaultPage: number

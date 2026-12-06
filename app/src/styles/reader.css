@@ -473,6 +473,74 @@
   gap: 8px;
 }
 
+.reader-caption-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.reader-plate-counter {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  padding: 0 6px;
+}
+
+.reader-plate-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.reader-plate-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 4px 8px 4px 4px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.reader-plate-thumb:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.reader-plate-thumb--active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--ink);
+}
+
+.reader-plate-thumb-img {
+  width: 30px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.reader-plate-thumb-label {
+  white-space: nowrap;
+}
+
+.reader-iiif-fallback {
+  min-height: 440px;
+}
+
 /* IIIF fallback / BookReader iframe */
 .reader-iiif-iframe {
   width: 100%;
