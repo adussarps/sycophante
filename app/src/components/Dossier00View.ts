@@ -30,7 +30,9 @@ import type {
   EpisodeSubLink
 } from "../framework/dossierTemplate.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
+import { annotatePedagogicText } from "../framework/glossaire.ts"
 import {
+  renderD0BiensNationauxFigure,
   renderD0Section1Figure,
   renderD0Section3Figure,
   renderD0Section4Figure,
@@ -126,7 +128,7 @@ const renderStandardSection = <M>(
       onNavigate
     }),
     ...(spec.introParagraphs ?? []).map((p) =>
-      h.p.class("annales-prose", "episode-intro").children(p)
+      h.p.class("annales-prose", "episode-intro").children(...annotatePedagogicText(h, p))
     ),
     ...spec.blocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
@@ -189,7 +191,7 @@ export const Dossier00View = Dossier00Def.make({
             figureNode: renderD0Section1Figure(h, {
               title: D0_SECTION_1.chartTitle!,
               caption:
-                "Panneau A : la Caisse d'Escompte fonctionne huit ans sur un escompte commercial couvert en espèces, hormis l'alerte d'août 1783 sur avance secrète de 6 millions. Panneau B : la Banque générale de Law contient son stock net de billets sous 45 millions de livres tout en maintenant le change Paris–Londres au-dessus du pair métallique (45,3 d.).",
+                "Panneau A : la Caisse d'Escompte fonctionne huit ans sur un escompte commercial couvert en espèces, hormis l'alerte d'août 1783 sur avance secrète de 6 millions de livres tournois. Panneau B : la Banque générale de Law contient son stock net de billets sous 45 millions de livres tournois tout en maintenant le change Paris–Londres au-dessus du pair métallique (45,3 pence sterling pour 1 écu de 3 livres).",
               sourceIds: D0_SECTION_1.chartSourceIds ?? [],
               interaction: chartInteraction
             })
@@ -214,11 +216,11 @@ export const Dossier00View = Dossier00Def.make({
                   ),
                   h.p.class("annales-prose").children(
                     h.strong.children("Ce qui tient : "),
-                    b.holds
+                    ...annotatePedagogicText(h, b.holds)
                   ),
                   h.p.class("annales-prose").children(
                     h.strong.children("Ce qui cède devant les pièces : "),
-                    b.breaks
+                    ...annotatePedagogicText(h, b.breaks)
                   ),
                   SourceChipRow(h, b.sourceIds, onOpenSource)
                 )
@@ -308,9 +310,9 @@ export const Dossier00View = Dossier00Def.make({
                           h.div.class("cell-title").children(c.narrative),
                           LayerBadge(h, c.layer)
                         ),
-                        h.td.children(c.claim),
+                        h.td.children(...annotatePedagogicText(h, c.claim)),
                         h.td.children(VerdictBadge(h, c.verdict, c.verdictLabel)),
-                        h.td.children(c.evidenceGap),
+                        h.td.children(...annotatePedagogicText(h, c.evidenceGap)),
                         h.td.children(SourceChipRow(h, c.sourceIds, onOpenSource))
                       )
                     )
@@ -338,9 +340,9 @@ export const Dossier00View = Dossier00Def.make({
                           h.div.class("cell-title").children(row.institution),
                           h.div.class("mono", "cell-cote").children(row.dates)
                         ),
-                        h.td.children(row.whyItWorked),
-                        h.td.children(row.trigger),
-                        h.td.children(row.outcome),
+                        h.td.children(...annotatePedagogicText(h, row.whyItWorked)),
+                        h.td.children(...annotatePedagogicText(h, row.trigger)),
+                        h.td.children(...annotatePedagogicText(h, row.outcome)),
                         h.td.children(SourceChipRow(h, row.sourceIds, onOpenSource))
                       )
                     )
@@ -470,17 +472,27 @@ export const Dossier00View = Dossier00Def.make({
               code: "A3",
               title: "Archives et chantiers ouverts",
               summary:
-                "Ventes nominatives de biens nationaux (1791–1798) distinguant quittances vérifiées et bornes hautes, ainsi que les cotes prioritaires à consulter en salle de lecture."
+                "Ventes nominatives de biens nationaux (1791–1798) mesurant la part réellement payée en métal et le gain réel de l'acheteur (% du prix économisé grâce à la chute du papier), ainsi que les cotes prioritaires à consulter en salle de lecture."
             }),
             h.section.class("annex-block").children(
               h.h2
                 .class("annales-h2")
                 .children(
-                  `Biens nationaux : ${BIENS_NATIONAUX.length} ventes nominatives (1791–1798)`
+                  `Biens nationaux : ${BIENS_NATIONAUX.length} ventes nominatives et gain réel de l'acheteur (1791–1798)`
                 ),
               h.p.class("annales-prose").children(
-                "Sur environ 4,725 millions d'hectares vendus entre 1790 et 1799 (Bodinier et Teyssier 2000), la bourgeoisie acquiert environ la moitié des surfaces et la paysannerie 35 à 40 %. Les quittances vérifiées sur sommiers (Cher, Haute-Garonne, Vosges) attestent des prix réels tombant entre 3 % et 20 % du nominal lorsque les paiements s'étalent en 1795–1796."
+                ...annotatePedagogicText(
+                  h,
+                  "Sur environ 4,725 millions d'hectares vendus entre 1790 et 1799 (près de 9 % du territoire français, Bodinier et Teyssier 2000), la bourgeoisie acquiert environ la moitié des surfaces et la paysannerie 35 à 40 %. La colonne « Gain réel » mesure la part du prix initial économisée par l'acheteur grâce au paiement en assignats ou en mandats territoriaux dépréciés : par exemple, sur le domaine du Cher adjugé 30 000 francs et soldé pour 5 903,80 francs en valeur métal (19,7 %), le gain réel de l'acheteur atteint 80,3 % du prix initial (bien payé 5 fois moins cher) ; sur le domaine de Las Brugues (2,97 % payés), le gain réel monte à 97,0 % (payé 34 fois moins cher) ; sous les mandats de 1796 (5 à 17 % payés), le gain réel se situe entre 83 % et 95 %."
+                )
               ),
+              renderD0BiensNationauxFigure(h, {
+                title: "Biens nationaux : part payée en métal et gain réel de l'acheteur (1791–1798)",
+                caption:
+                  "Pour chaque vente, la barre additionne la part effectivement payée en valeur métal (bleu) et le gain réel économisé par l'acheteur (vert), soit 100 % du prix initial. Les quatre ventes étoilées proviennent d'un calcul direct sur quittances dans les sommiers des Domaines ; les autres sont calculées au cours officiel de la Seine à la date d'adjudication (gain minimal si l'acheteur a étalé ses annuités jusqu'en 1795).",
+                sourceIds: ["PRE-009"],
+                interaction: chartInteraction
+              }),
               h.div.class("filter-bar").children(
                 ...[
                   { id: "all", label: `Toutes (${BIENS_NATIONAUX.length})` },
@@ -505,8 +517,9 @@ export const Dossier00View = Dossier00Def.make({
                       h.th.children("Date"),
                       h.th.children("Bien et acquéreur"),
                       h.th.children("Régime"),
-                      h.th.children("Nominal"),
-                      h.th.children("Valeur métal"),
+                      h.th.children("Prix nominal"),
+                      h.th.children("Valeur métal payée"),
+                      h.th.children("Gain réel (% du prix)"),
                       h.th.children("Contrôle")
                     )
                   ),
@@ -518,10 +531,14 @@ export const Dossier00View = Dossier00Def.make({
                           h.div.class("cell-title").children(b.bien),
                           h.div.class("cell-cote").children(`${b.acquereur} (${b.dept})`)
                         ),
-                        h.td.children(b.regime),
-                        h.td.class("mono").children(b.prixNominal),
+                        h.td.children(...annotatePedagogicText(h, b.regime)),
+                        h.td.class("mono").children(...annotatePedagogicText(h, b.prixNominal)),
                         h.td.class("mono").children(b.valeurReelle),
-                        h.td.children(b.note)
+                        h.td.children(
+                          h.div.class("mono", "cell-title").children(b.gainReelLabel),
+                          h.div.class("cell-cote").children(b.multipleLabel)
+                        ),
+                        h.td.children(...annotatePedagogicText(h, b.note))
                       )
                     )
                   )

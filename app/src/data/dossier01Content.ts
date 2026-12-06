@@ -387,7 +387,7 @@ export const SECTION_1: Dossier01SectionSpec = {
   evidenceBlocks: [
     {
       contextBefore:
-        "La mémoire institutionnelle retient la date du 18 janvier 1800 (28 nivôse an VIII) comme acte de naissance par décret. Sur le plan juridique, l'arrêté consulaire ordonne seulement à la Caisse d'amortissement de verser ses fonds dans la banque à venir et d'y acheter 5 000 actions. Vingt-six jours plus tard, sept négociants et banquiers — Perregaux, Le Couteulx-Canteleu, Mallet, Demautort, Périer, Perrée et Robillard — signent des statuts de société particulière enregistrés au Tribunal de commerce, sans aucun représentant de l'État.",
+        "La mémoire institutionnelle retient la date du 18 janvier 1800 (28 nivôse an VIII) comme acte de naissance par décret. Sur le plan juridique, l'arrêté consulaire ordonne seulement à la Caisse d'amortissement (la caisse publique qui reçoit les dépôts de garantie des percepteurs) de verser ses fonds dans la banque à venir et d'y acheter 5 000 actions de 1 000 francs chacune (soit 5 millions de francs). Vingt-six jours plus tard, sept négociants et banquiers — Perregaux, Le Couteulx-Canteleu, Mallet, Demautort, Périer, Perrée et Robillard — signent des statuts de société particulière enregistrés au Tribunal de commerce, sans aucun représentant de l'État.",
       pieceHeading: "Statuts primitifs du 24 pluviôse an VIII (13 février 1800), art. 15 et 26",
       sourceId: "BF-001",
       cote: "Législation relative à la Banque de France, 1800–1936",
@@ -398,7 +398,7 @@ export const SECTION_1: Dossier01SectionSpec = {
       pieceSays:
         "ART. 15. Le Conseil général élit un Comité central composé de trois de ses membres. Ce Comité est spécialement et privativement chargé de l'ensemble des opérations de la Banque. […] ART. 26. Les présents Statuts serviront d'acte d'union entre les actionnaires […] ils seront enregistrés au Tribunal de commerce de Paris.",
       pieceContext:
-        "Huit des quinze premiers régents proviennent directement de la Caisse des comptes courants fondée en 1796, qui apporte ses locaux de l'hôtel Massiac et 24,56 millions d'actifs (CAP-001). Sur les 7 590 actions rémunérées en An VIII, l'État en détient 5 000 via la Caisse d'amortissement, mais ne siège ni au Comité central ni au Conseil de régence.",
+        "Huit des quinze premiers régents proviennent directement de la Caisse des comptes courants fondée en 1796, qui apporte ses locaux de l'hôtel Massiac et 24,56 millions de francs d'actifs (CAP-001). Sur les 7 590 actions effectivement payées et rémunérées en An VIII, l'État en détient 5 000 via la Caisse d'amortissement (alimentée par les cautionnements obligatoires des receveurs d'impôts), mais ne siège ni au Comité central ni au Conseil de régence.",
       conclusion:
         "L'État fournit la trésorerie d'amorçage, mais la société est fondée et gouvernée par un contrat privé enregistré au Tribunal de commerce."
     },
@@ -434,7 +434,7 @@ export const SECTION_1: Dossier01SectionSpec = {
       pieceSays:
         "ARTICLE PREMIER. L'association formée à Paris sous le nom de BANQUE DE FRANCE aura le privilège exclusif d'émettre des billets de Banque aux conditions énoncées par la présente Loi. […] ART. 8. Le dividende annuel, à compter du 1er vendémiaire an XIII, ne pourra excéder six pour cent pour chaque action de mille francs […] Le fonds de réserve sera converti en cinq pour cent consolidés.",
       pieceContext:
-        "Le capital statutaire est porté de 30 à 45 millions et l'article 30 impose aux caisses concurrentes de retirer leurs billets avant le 1er vendémiaire an XII, mais la direction reste intégralement aux mains des quinze régents.",
+        "Le capital statutaire est porté de 30 à 45 millions de francs germinal (défini la même année par un poids fixe d'argent et d'or, alors qu'un ouvrier qualifié gagne environ 2 à 3 francs par jour) et l'article 30 impose aux caisses concurrentes de retirer leurs billets avant le 1er vendémiaire an XII, mais la direction reste intégralement aux mains des quinze régents.",
       conclusion:
         "En 1803, l'État vend le monopole parisien et capture le surplus de bénéfice en dette publique, sans encore prendre la direction exécutive."
     }
@@ -527,7 +527,7 @@ export const SECTION_3: Dossier01SectionSpec = {
   answer:
     "Ils rationnent les paiements en espèces à un billet par porteur dès le 24 septembre 1805, demandent aux Domaines une défense confidentielle d'enregistrer les protêts, et tiennent quatre mois jusqu'aux contributions d'Austerlitz.",
   introParagraphs: [
-    "En septembre 1805, Napoléon quitte Boulogne pour l'Allemagne. Le Trésor est à court d'espèces. Ses fournisseurs, les Négociants réunis, ont payé la Grande Armée avec des traites sur les recettes futures de l'Empire et les ont fait escompter par la Banque de France contre des billets convertibles en or et en argent. Le 23 septembre 1805, le papier du Trésor occupe l'essentiel du portefeuille ; les caves ne tiennent plus qu'environ 1 200 000 francs en espèces face à des billets montant jusqu'à 79 millions dans l'exercice."
+    "En septembre 1805, Napoléon quitte Boulogne pour l'Allemagne. Le Trésor est à court d'espèces. Ses fournisseurs, les Négociants réunis, ont payé la Grande Armée avec des promesses de paiement sur les impôts futurs de l'Empire et les ont fait escompter par la Banque de France (la Banque leur avance des billets neufs contre ces titres, en retenant un intérêt). Le 23 septembre 1805, le papier du Trésor occupe l'essentiel du portefeuille ; les caves ne contiennent plus qu'environ 1 200 000 francs en pièces d'or et d'argent (l'encaisse métallique) face à des billets montant jusqu'à 79 millions de francs — soit moins de 2 % de couverture en métal."
   ],
   evidenceBlocks: [
     {
@@ -655,7 +655,7 @@ export const SECTION_4: Dossier01SectionSpec = {
       pieceSays:
         "ART. 21. En cas d'insuffisance des bénéfices pour ouvrir un dividende dans la proportion de six pour cent sur le capital de mille francs, il est pourvu en prenant sur les fonds de réserve. […] ART. 38. Toute délibération ayant pour objet la création ou l'émission des billets de Banque doit être approuvée par les Censeurs. Le refus unanime des Censeurs suspend l'effet.",
       pieceContext:
-        "Le décret autorise également les avances sur effets publics à échéance fixe (art. 16) et l'immobilisation des actions en majorats héréditaires (art. 5). En 1808, le bénéfice net contrôlé atteint 5,40 millions de francs (BF-019) ; dès 1811–1814, les avances au Trésor remontent à 161,4 M (1811), 273,4 M (1812) et 343,3 M (1813), jusqu'à représenter 317,2 % des escomptes commerciaux en 1814.",
+        "Le décret autorise également les avances sur effets publics à échéance fixe (art. 16) et l'immobilisation des actions en majorats héréditaires (art. 5). En 1808, le bénéfice net contrôlé atteint 5,40 millions de francs (BF-019) ; dès 1811–1814, les avances au Trésor remontent à 161,4 millions de francs (1811), 273,4 millions (1812) et 343,3 millions (1813), jusqu'à dépasser trois fois le volume des escomptes commerciaux (317,2 %) en 1814.",
       conclusion:
         "L'Empire offre aux actionnaires un titre garanti à 6 % et anobli par le majorat en échange de leur docilité, puis mobilise massivement le bilan dans les campagnes de 1811–1814."
     },
@@ -717,7 +717,7 @@ export const SECTION_5: Dossier01SectionSpec = {
       pieceSays:
         "La Caisse d'Escompte du Commerce, le Comptoir Commercial, la Factorerie et autres associations qui ont émis des billets à Paris ne pourront, à dater de la publication de la présente, en créer de nouveaux, et seront tenus de retirer ceux qu'ils ont en circulation d'ici au 1er vendémiaire prochain.",
       pieceContext:
-        "Quarante-cinq ans plus tard, la crise de février–mars 1848 fait sauter la limite parisienne en six semaines (DFIH, Annuaire CAC 1880 & 1888, BF-031) : le 15 mars 1848, le cours forcé est établi avec un plafond de 350 M et une coupure abaissée à 100 F ; le 25 mars, les 9 banques départementales sont cantonnées à leur département (102 M de plafonds) ; les 27 avril et 2 mai 1848, elles sont absorbées titre pour titre (+23 350 actions, capital porté de 67,90 M à 91,25 M, plafond unifié à 452 M puis 525 M, circulation moyenne de 356 M en 1848) contre 150 M de prêts à la République (ramenés à 75 M en août 1850).",
+        "Quarante-cinq ans plus tard, la crise de février–mars 1848 fait sauter la limite parisienne en six semaines (DFIH, Annuaire CAC 1880 & 1888, BF-031) : le 15 mars 1848, le cours forcé (dispense de rembourser les billets en or) est établi avec un plafond d'émission de 350 millions de francs et une coupure abaissée à 100 francs ; le 25 mars, les 9 banques départementales sont cantonnées à leur département (102 millions de plafonds) ; les 27 avril et 2 mai 1848, elles sont absorbées titre pour titre (+23 350 actions, capital porté de 67,90 millions à 91,25 millions de francs, plafond unifié à 452 puis 525 millions, circulation moyenne de 356 millions en 1848) contre 150 millions de francs de prêts à la République (ramenés à 75 millions en août 1850).",
       conclusion:
         "La IIe République achète sa trésorerie d'urgence en supprimant d'un trait de plume la concurrence bancaire provinciale laissée ouverte depuis 1803."
     },
@@ -735,7 +735,7 @@ export const SECTION_5: Dossier01SectionSpec = {
       quoteTierNote:
         "Citation de 1845 au palier secondaire à vérifier sur pièce originale (cité via Archives historiques BdF) ; chiffres 1848–1865 lus sur DFIH / Annuaire CAC 1880–1888 (BF-031).",
       pieceContext:
-        "Par la loi du 9 juin 1857 et la convention du 10 juin 1857, le Second Empire proroge le privilège jusqu'en 1897 et libère l'escompte au-delà de 6 % ; en contrepartie, le capital double à 182,5 M (actions souscrites à 1 100 F), dont 100 M versés au Trésor en rentes 3 % à 75 F, assortis d'une avance permanente de 60 M à 3 %. Le 8 avril 1865, le rachat de la Banque de Savoie met fin à la tentative concurrente des frères Pereire.",
+        "Par la loi du 9 juin 1857 et la convention du 10 juin 1857, le Second Empire proroge le privilège jusqu'en 1897 et autorise le taux d'escompte à dépasser 6 % ; en contrepartie, le capital double à 182,5 millions de francs (actions souscrites à 1 100 francs), dont 100 millions versés au Trésor en rentes 3 % à 75 francs, assortis d'une avance permanente de 60 millions à 3 %. Le 8 avril 1865, le rachat de la Banque de Savoie met fin à la tentative concurrente des frères Pereire.",
       conclusion:
         "À partir de 1865, la Banque détient le monopole national complet d'émission, consolidé par un double pacte financier avec l'État."
     }
@@ -773,7 +773,7 @@ export const SECTION_6: Dossier01SectionSpec = {
       pieceSays:
         "Enlevez la confiance, et le billet de banque n'est plus qu'un assignat.",
       pieceContext:
-        "Sur 2,98 milliards conservés rue de La Vrillière, la Banque remet 16,69 millions à la Commune (dont 9,4 M appartenant déjà à la Ville de Paris) et mobilise 257 à 315 millions pour Versailles, avant de prêter 1 470 à 1 530 millions à 1 % pour régler l'indemnité de cinq milliards. Les volumes portent le dividende net à 270 F (1871), 320 F (1872), 350 F net (360,81 F brut en 1873) et 285 F net (1874), soit 227,1 millions versés aux actionnaires en quatre ans.",
+        "Sur 2,98 milliards de francs conservés rue de La Vrillière, la Banque remet 16,69 millions de francs à la Commune (dont 9,4 millions appartenant déjà à la Ville de Paris) et mobilise 257 à 315 millions pour Versailles, avant de prêter 1 470 à 1 530 millions à 1 % pour régler l'indemnité de guerre de cinq milliards. Les volumes portent le dividende par action à 270 francs net (1871), 320 francs (1872), 350 francs net (360,81 francs brut en 1873) et 285 francs net (1874), soit 227,1 millions de francs versés aux actionnaires en quatre ans.",
       conclusion:
         "L'État obtient une liquidité d'urgence à 1 % que le marché facturait 5 à 6 %, tandis que l'expansion du bilan assure aux actionnaires les quatre exercices les plus rémunérateurs du siècle."
     },
@@ -792,7 +792,7 @@ export const SECTION_6: Dossier01SectionSpec = {
       quoteTierNote:
         "Analyse historiographique (Jean Bouvier, Annales ESC 1988, p. 951) ; séries dividendes et prélèvements 1815–1913 lues sur pièces primaires DFIH et JSFS (BF-031).",
       pieceContext:
-        "En franc-or constant, un porteur achetant une action en 1815 et souscrivant la seconde en 1857 (2 328 F engagés) perçoit 4 874,8 F de dividendes bruts sur 1815–1857 puis 18 219,84 F sur 1858–1913 (162,7 F par an et par action). À partir de la loi du 17 novembre 1897 (durcie en 1911), la République rend gratuites les avances permanentes (180 M puis 200 M), dote le Crédit agricole et prélève 18,13 M d'impôts et redevance en 1913 contre 36,50 M de dividendes nets (49,7 % des dividendes nets, un tiers du surplus partagé).",
+        "En franc-or constant, un porteur achetant une action en 1815 et souscrivant la seconde en 1857 (2 328 francs engagés) perçoit 4 874,8 francs de dividendes bruts sur 1815–1857 puis 18 219,84 francs sur 1858–1913 (162,7 francs par an et par action). À partir de la loi du 17 novembre 1897 (durcie en 1911), la République rend gratuites les avances permanentes (180 puis 200 millions de francs), dote le Crédit agricole et prélève 18,13 millions d'impôts et de redevance sur la circulation productive en 1913 contre 36,50 millions de dividendes nets (49,7 % des dividendes nets, un tiers du surplus partagé).",
       conclusion:
         "À la veille de 1914, la diffusion du titre parmi 32 251 rentiers coexiste avec le suffrage censitaire des 200 et une reprise fiscale d'un tiers du surplus par l'État républicain."
     }
@@ -821,7 +821,7 @@ export const SECTION_7: Dossier01SectionSpec = {
   contestedTargetId: "d1_s2",
   contestedTag: "Récit confronté",
   introParagraphs: [
-    "La Première Guerre mondiale brise le franc germinal. Dès le 5 août 1914, le cours forcé est décrété et la convention secrète du 11 novembre 1911 active 2,9 milliards d'avances à 1 %. De 1913 à 1924, la circulation de billets passe de 5,71 à 40,60 milliards. La convention François-Marsal du 29 décembre 1920 fixe un plafond légal à 41 milliards. Dès le 13 mars 1924, sous le ministère Poincaré, la Banque ajuste ses bilans hebdomadaires pour ne pas afficher le dépassement.",
+    "La Première Guerre mondiale brise le franc germinal (la parité fixe en or tenue depuis 1803). Dès le 5 août 1914, le cours forcé est décrété et la convention secrète du 11 novembre 1911 active 2,9 milliards de francs d'avances à 1 %. De 1913 à 1924, la circulation de billets passe de 5,71 à 40,60 milliards de francs. La convention François-Marsal du 29 décembre 1920 fixe un plafond d'émission légal à 41 milliards de francs. Dès le 13 mars 1924, sous le ministère Poincaré, la Banque ajuste ses bilans hebdomadaires pour ne pas afficher le dépassement.",
     "La scène qui suit se joue un an plus tard, face au gouvernement du Cartel des gauches présidé par Édouard Herriot."
   ],
   evidenceBlocks: [
@@ -837,7 +837,7 @@ export const SECTION_7: Dossier01SectionSpec = {
       pieceSays:
         "d'éviter toute mesure susceptible de porter atteinte au renouvellement régulier des bons […] la présente lettre doit être portée à la connaissance des Commissions financières du Parlement, en même temps que le texte de cette convention",
       pieceContext:
-        "Dans la même lettre (f° 220), le Conseil rappelle qu'il a évité « la suspension immédiate des paiements du Trésor » par des escomptes aux établissements privés tout en adressant quatre mises en garde écrites depuis décembre 1924. Le 8 avril (f° 222–224), il refuse de relever le taux d'escompte mais vote la publication du bilan réel le lendemain : 43 004 762 000 F au lieu de 41 milliards.",
+        "Dans la même lettre (f° 220), le Conseil rappelle qu'il a évité « la suspension immédiate des paiements du Trésor » par des escomptes aux établissements privés tout en adressant quatre mises en garde écrites depuis décembre 1924. Le 8 avril (f° 222–224), il refuse de relever le taux d'escompte mais vote la publication du bilan réel le lendemain : 43 004 762 000 francs au lieu du plafond légal de 41 milliards.",
       conclusion:
         "La Banque ne ferme aucun guichet et ne relève pas son taux : elle porte le conflit devant l'Élysée et les commissions parlementaires puis rend public le dépassement comptable qu'elle couvrait depuis treize mois."
     },
@@ -937,7 +937,7 @@ export const SECTION_8: Dossier01SectionSpec = {
       pieceSays:
         "au courant des concours que la Banque a fournis au Trésor et de celui qu'elle va lui apporter encore",
       pieceContext:
-        "Le 22 mai 1936 (séance datée à tort du 28 mai en note 41 de Lacroix-Riz), Tannery rencontre le ministre sortant Marcel Régnier (il précise n'avoir pas encore vu Vincent Auriol, absent de Paris), Rothschild et Wendel ne posent aucune « condition », et le Conseil vote à l'unanimité +1,5 milliard de réescompte. Le 15 juin, Duchemin et Rothschild votent encore +750 millions ; le 18 juin, l'ancienne Régence adopte à l'unanimité les 24 milliards d'avances à deux pour mille, tandis que le taux revient de 6 % à 3 % le 9 juillet.",
+        "Le 22 mai 1936 (séance datée à tort du 28 mai en note 41 de Lacroix-Riz), Tannery rencontre le ministre sortant Marcel Régnier (il précise n'avoir pas encore vu Vincent Auriol, absent de Paris), Rothschild et Wendel ne posent aucune « condition », et le Conseil vote à l'unanimité +1,5 milliard de francs de réescompte. Le 15 juin, Duchemin et Rothschild votent encore +750 millions ; le 18 juin, l'ancienne Régence adopte à l'unanimité les 24 milliards de francs d'avances à 2 ‰ (soit 0,2 % d'intérêt annuel), tandis que le taux d'escompte revient de 6 % à 3 % le 9 juillet.",
       conclusion:
         "En mai–juin 1936, l'ancienne Régence ne refuse pas les avances au gouvernement Blum ; elle accompagne la transition en attendant la loi annoncée."
     },
@@ -960,7 +960,7 @@ export const SECTION_8: Dossier01SectionSpec = {
     }
   ],
   closingParagraphs: [
-    "L'accord tripartite signé le 25 septembre 1936 entre Paris, Londres et Washington (P2-006) clôt le cycle du franc Poincaré et abaisse le taux d'escompte à 2 % dès le 15 octobre. Neuf ans plus tard, la loi du 2 décembre 1945 retire à son tour le capital aux actionnaires privés, ouvrant le régime étudié au Dossier 02."
+    "L'accord tripartite signé le 25 septembre 1936 entre Paris, Londres et Washington (P2-006) clôt le cycle du franc Poincaré (qui avait déjà divisé par cinq le poids d'or du franc germinal en 1928) et abaisse le taux d'escompte à 2 % dès le 15 octobre. Neuf ans plus tard, la loi du 2 décembre 1945 retire à son tour le capital aux actionnaires privés, ouvrant le régime étudié au Dossier 02."
   ],
   gap: {
     text: "Les papiers du gouverneur Jean Tannery pour mai 1935 (1069199612 AR 7) et les fonds du Mouvement général des Fonds au CAEF (F/30) restent localisés mais non ouverts ; quarante-six notes du bordereau Lacroix-Riz demeurent au palier cité.",
