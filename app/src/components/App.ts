@@ -4,6 +4,9 @@ import { Effect, Schema } from "effect"
 import type { Dossier00PageId } from "../data/dossier00Content.ts"
 import type { Dossier01PageId } from "../data/dossier01Content.ts"
 import type { Dossier02PageId } from "../data/dossier02Content.ts"
+import { resolveSourceById } from "../framework/sourceResolver.ts"
+import { buildPieceHash } from "../framework/supportBadge.ts"
+import { PieceReaderView } from "../views/PieceReaderView.ts"
 import { Dossier00View } from "./Dossier00View.ts"
 import { Dossier01View } from "./Dossier01View.ts"
 import { Dossier02View } from "./Dossier02View.ts"
@@ -11,8 +14,20 @@ import { DossiersView } from "./DossiersView.ts"
 import { MethodeView } from "./MethodeView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesIndexView } from "./SourcesIndexView.ts"
-import { buildPieceHash } from "../framework/supportBadge.ts"
-import { PieceReaderView } from "../views/PieceReaderView.ts"
+
+export const ThemeMode = Schema.Literals(["paper", "night"])
+export type ThemeMode = typeof ThemeMode.Type
+
+export const readInitialTheme = (): ThemeMode => {
+  if (typeof window === "undefined") return "paper"
+  try {
+    return window.localStorage.getItem("sycophante-theme") === "night"
+      ? "night"
+      : "paper"
+  } catch {
+    return "paper"
+  }
+}
 
 export const TabId = Schema.Literals([
   // Étage site transversal
@@ -69,12 +84,12 @@ const isSiteTab = (tab: TabId): boolean =>
 
 const D0_SLUG_BY_TAB: Readonly<Record<Dossier00PageId, string>> = {
   d0_entree: "",
-  d0_s1: "deux-banques",
-  d0_s2: "conteste",
-  d0_s3: "plancher",
-  d0_s4: "saignee",
-  d0_s5: "assignats",
-  d0_s6: "londres",
+  d0_s1: "episode/deux-banques",
+  d0_s2: "transversal/conteste",
+  d0_s3: "episode/plancher",
+  d0_s4: "episode/saignee",
+  d0_s5: "episode/assignats",
+  d0_s6: "transversal/londres",
   d0_a1: "a1",
   d0_a2: "a2",
   d0_a3: "a3"
@@ -82,14 +97,14 @@ const D0_SLUG_BY_TAB: Readonly<Record<Dossier00PageId, string>> = {
 
 const D1_SLUG_BY_TAB: Readonly<Record<Dossier01PageId, string>> = {
   d1_entree: "",
-  d1_s1: "contrat-prive",
-  d1_s2: "conteste",
-  d1_s3: "caisse-vide",
-  d1_s4: "tutelle",
-  d1_s5: "monopole-national",
-  d1_s6: "commune-redevance",
-  d1_s7: "chiffre",
-  d1_s8: "reforme",
+  d1_s1: "episode/contrat-prive",
+  d1_s2: "transversal/conteste",
+  d1_s3: "episode/caisse-vide",
+  d1_s4: "episode/tutelle",
+  d1_s5: "episode/monopole-national",
+  d1_s6: "episode/commune-redevance",
+  d1_s7: "episode/chiffre",
+  d1_s8: "episode/reforme",
   d1_a1: "a1",
   d1_a2: "a2",
   d1_a3: "a3"
@@ -97,13 +112,13 @@ const D1_SLUG_BY_TAB: Readonly<Record<Dossier01PageId, string>> = {
 
 const D2_SLUG_BY_TAB: Readonly<Record<Dossier02PageId, string>> = {
   d2_entree: "",
-  d2_s1: "circuit",
-  d2_s2: "conteste",
-  d2_s3: "contrainte-exterieure",
-  d2_s4: "mythe-1973",
-  d2_s5: "mise-en-marche",
-  d2_s6: "censure",
-  d2_s7: "bilan-central",
+  d2_s1: "episode/circuit",
+  d2_s2: "transversal/conteste",
+  d2_s3: "episode/contrainte-exterieure",
+  d2_s4: "episode/mythe-1973",
+  d2_s5: "episode/mise-en-marche",
+  d2_s6: "episode/censure",
+  d2_s7: "episode/bilan-central",
   d2_a1: "a1",
   d2_a2: "a2",
   d2_a3: "a3"
@@ -115,10 +130,14 @@ export interface PieceRoute {
 }
 
 export const parseHashToPieceRoute = (rawHash: string): PieceRoute | null => {
-  const clean = rawHash.replace(/^#/, "").trim()
+  const clean = rawHash.replace(/^#\/?/, "").trim()
   const match = clean.match(/^piece\/([A-Za-z0-9_-]+)(?:\/p\/(\d+))?$/i)
   if (!match) return null
-  const pieceId = match[1]!.toUpperCase()
+  const rawId = match[1]!.toUpperCase()
+  const pieceId =
+    resolveSourceById(rawId)?.id ??
+    resolveSourceById(match[1]!)?.id ??
+    rawId
   const page = match[2] ? Number.parseInt(match[2], 10) : null
   return {
     pieceId,
@@ -126,8 +145,16 @@ export const parseHashToPieceRoute = (rawHash: string): PieceRoute | null => {
   }
 }
 
+const stripSubPrefix = (sub: string): string =>
+  sub.replace(/^(episode|transversal)\//, "")
+
 export const parseHashToTab = (rawHash: string): TabId => {
-  const clean = rawHash.replace(/^#/, "").toLowerCase().trim()
+  const clean = rawHash
+    .replace(/^#\/?/, "")
+    .replace(/\/piece\/[^/]+(\/p\/\d+)?$/i, "")
+    .toLowerCase()
+    .trim()
+
   if (
     clean === "" ||
     clean === "dossiers" ||
@@ -153,27 +180,31 @@ export const parseHashToTab = (rawHash: string): TabId => {
   if (clean === "d0_a2") return "d0_a2"
   if (clean === "d0_a3") return "d0_a3"
 
-  // Routes propres et redirections d'anciens liens pour le Dossier 00
+  // Routes propres, deep links #dossier/00/... et redirections Dossier 00
   if (
     clean.startsWith("law-escompte-assignats-1716-1797") ||
+    clean.startsWith("dossier/00") ||
     clean.startsWith("prologue") ||
     clean === "p_prologue" ||
     clean === "assignats"
   ) {
-    const sub = clean
-      .replace(/^law-escompte-assignats-1716-1797\/?/, "")
-      .replace(/^prologue-1716-1797\/?/, "")
-      .replace(/^prologue\/?/, "")
-    if (sub === "" || sub === "entree" || sub === "p_prologue") return "d0_entree"
-    if (sub === "deux-banques" || sub === "banques") return "d0_s1"
-    if (sub === "conteste") return "d0_s2"
-    if (sub === "plancher" || sub === "law") return "d0_s3"
-    if (sub === "saignee" || sub === "escompte") return "d0_s4"
-    if (sub === "assignats") return "d0_s5"
-    if (sub === "londres" || sub === "boe") return "d0_s6"
-    if (sub === "a1") return "d0_a1"
-    if (sub === "a2") return "d0_a2"
-    if (sub === "a3" || sub === "biens-nationaux") return "d0_a3"
+    const sub = stripSubPrefix(
+      clean
+        .replace(/^law-escompte-assignats-1716-1797\/?/, "")
+        .replace(/^dossier\/00\/?/, "")
+        .replace(/^prologue-1716-1797\/?/, "")
+        .replace(/^prologue\/?/, "")
+    )
+    if (sub === "" || sub === "entree" || sub === "d0_entree" || sub === "p_prologue") return "d0_entree"
+    if (sub === "d0_s1" || sub === "deux-banques" || sub === "banques") return "d0_s1"
+    if (sub === "d0_s2" || sub === "conteste") return "d0_s2"
+    if (sub === "d0_s3" || sub === "plancher" || sub === "law" || sub === "law-1716-1720") return "d0_s3"
+    if (sub === "d0_s4" || sub === "saignee" || sub === "escompte") return "d0_s4"
+    if (sub === "d0_s5" || sub === "assignats") return "d0_s5"
+    if (sub === "d0_s6" || sub === "londres" || sub === "londres-1797" || sub === "boe") return "d0_s6"
+    if (sub === "d0_a1" || sub === "a1") return "d0_a1"
+    if (sub === "d0_a2" || sub === "a2") return "d0_a2"
+    if (sub === "d0_a3" || sub === "a3" || sub === "biens-nationaux") return "d0_a3"
     return "d0_entree"
   }
 
@@ -190,35 +221,40 @@ export const parseHashToTab = (rawHash: string): TabId => {
   if (clean === "d2_a2") return "d2_a2"
   if (clean === "d2_a3") return "d2_a3"
 
-  // Routes propres et compatibilité des anciens hashes Dossier 02
+  // Routes propres, deep links #dossier/02/... et anciens hashes Dossier 02
   if (
     clean.startsWith("banque-de-france-1945-2025") ||
+    clean.startsWith("dossier/02") ||
     clean.startsWith("m_")
   ) {
-    const sub = clean
-      .replace(/^banque-de-france-1945-2025\/?/, "")
-      .replace(/^m_/, "")
-    if (sub === "" || sub === "entree" || sub === "synthese") return "d2_entree"
-    if (sub === "circuit" || sub === "1945" || sub === "tresor") return "d2_s1"
-    if (sub === "conteste") return "d2_s2"
-    if (sub === "contrainte-exterieure" || sub === "devaluations" || sub === "1983") {
+    const sub = stripSubPrefix(
+      clean
+        .replace(/^banque-de-france-1945-2025\/?/, "")
+        .replace(/^dossier\/02\/?/, "")
+        .replace(/^m_/, "")
+    )
+    if (sub === "" || sub === "entree" || sub === "d2_entree" || sub === "synthese") return "d2_entree"
+    if (sub === "d2_s1" || sub === "circuit" || sub === "1945" || sub === "tresor") return "d2_s1"
+    if (sub === "d2_s2" || sub === "conteste") return "d2_s2"
+    if (sub === "d2_s3" || sub === "contrainte-exterieure" || sub === "devaluations" || sub === "1983") {
       return "d2_s3"
     }
-    if (sub === "mythe-1973" || sub === "1973") return "d2_s4"
-    if (sub === "mise-en-marche" || sub === "beregovoy" || sub === "dette") {
+    if (sub === "d2_s4" || sub === "mythe-1973" || sub === "1973") return "d2_s4"
+    if (sub === "d2_s5" || sub === "mise-en-marche" || sub === "beregovoy" || sub === "dette") {
       return "d2_s5"
     }
-    if (sub === "censure" || sub === "1993" || sub === "maastricht") {
+    if (sub === "d2_s6" || sub === "censure" || sub === "1993" || sub === "maastricht") {
       return "d2_s6"
     }
-    if (sub === "bilan-central" || sub === "euro" || sub === "qe" || sub === "pertes") {
+    if (sub === "d2_s7" || sub === "bilan-central" || sub === "euro" || sub === "qe" || sub === "pertes") {
       return "d2_s7"
     }
-    if (sub === "a1" || sub === "theses" || sub === "ecoles" || sub === "dissection") {
+    if (sub === "d2_a1" || sub === "a1" || sub === "theses" || sub === "ecoles" || sub === "dissection") {
       return "d2_a1"
     }
-    if (sub === "a2" || sub === "sources" || sub === "bordereau") return "d2_a2"
+    if (sub === "d2_a2" || sub === "a2" || sub === "sources" || sub === "bordereau") return "d2_a2"
     if (
+      sub === "d2_a3" ||
       sub === "a3" ||
       sub === "acteurs" ||
       sub === "hommes" ||
@@ -246,20 +282,24 @@ export const parseHashToTab = (rawHash: string): TabId => {
   if (clean === "d1_a2") return "d1_a2"
   if (clean === "d1_a3") return "d1_a3"
 
-  // Routes propres et compatibilité des anciens hashes Dossier 01
-  const h = clean.replace(/^banque-de-france-1796-1945\/?/, "")
-  if (h === "" || h === "entree" || h === "synthese") return "d1_entree"
-  if (h === "contrat-prive" || h === "principe" || h === "1800") return "d1_s1"
-  if (h === "conteste" || h === "dissection") return "d1_s2"
-  if (h === "caisse-vide" || h === "1805" || h === "police") return "d1_s3"
-  if (h === "tutelle" || h === "1806" || h === "chiffres") return "d1_s4"
-  if (h === "monopole-national" || h === "1848" || h === "siecle19") return "d1_s5"
-  if (h === "commune-redevance" || h === "commune" || h === "1871") return "d1_s6"
-  if (h === "chiffre" || h === "1925") return "d1_s7"
-  if (h === "reforme" || h === "1936" || h === "pole2") return "d1_s8"
-  if (h === "a1" || h === "recits" || h === "confrontation") return "d1_a1"
-  if (h === "a2" || h === "inventaire" || h === "sources") return "d1_a2"
-  if (h === "a3" || h === "archives" || h === "capital") return "d1_a3"
+  // Routes propres, deep links #dossier/01/... et anciens hashes Dossier 01
+  const h = stripSubPrefix(
+    clean
+      .replace(/^banque-de-france-1796-1945\/?/, "")
+      .replace(/^dossier\/01\/?/, "")
+  )
+  if (h === "" || h === "entree" || h === "d1_entree" || h === "synthese") return "d1_entree"
+  if (h === "d1_s1" || h === "contrat-prive" || h === "principe" || h === "1800") return "d1_s1"
+  if (h === "d1_s2" || h === "conteste" || h === "dissection") return "d1_s2"
+  if (h === "d1_s3" || h === "caisse-vide" || h === "1805" || h === "police") return "d1_s3"
+  if (h === "d1_s4" || h === "tutelle" || h === "1806" || h === "chiffres") return "d1_s4"
+  if (h === "d1_s5" || h === "monopole-national" || h === "1848" || h === "siecle19") return "d1_s5"
+  if (h === "d1_s6" || h === "commune-redevance" || h === "commune" || h === "1871") return "d1_s6"
+  if (h === "d1_s7" || h === "chiffre" || h === "1925") return "d1_s7"
+  if (h === "d1_s8" || h === "reforme" || h === "1936" || h === "pole2") return "d1_s8"
+  if (h === "d1_a1" || h === "a1" || h === "recits" || h === "confrontation") return "d1_a1"
+  if (h === "d1_a2" || h === "a2" || h === "inventaire" || h === "sources") return "d1_a2"
+  if (h === "d1_a3" || h === "a3" || h === "archives" || h === "capital") return "d1_a3"
   return "d1_entree"
 }
 
@@ -336,10 +376,28 @@ const LockBodyScroll = Command.make(
     })
 )
 
+const SyncTheme = Command.make(
+  "SyncTheme",
+  { args: { theme: ThemeMode } },
+  ({ theme }) =>
+    Effect.sync(() => {
+      if (typeof document !== "undefined") {
+        document.documentElement.dataset.theme = theme
+      }
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem("sycophante-theme", theme)
+        } catch {
+          // stockage indisponible en mode navigation privée
+        }
+      }
+    })
+)
+
 export const AppMessage = UiSchema.TaggedEnum({
   ClickedTab: { tab: TabId },
   ChangedHash: {
-    tab: TabId,
+    tab: Schema.NullOr(TabId),
     pieceId: Schema.NullOr(Schema.String),
     piecePage: Schema.NullOr(Schema.Number)
   },
@@ -350,7 +408,8 @@ export const AppMessage = UiSchema.TaggedEnum({
     page: Schema.NullOr(Schema.Number)
   },
   ClosedReader: {},
-  PressedEscape: {}
+  PressedEscape: {},
+  ToggledTheme: {}
 })
 
 const AppDef = Html.component({
@@ -358,13 +417,15 @@ const AppDef = Html.component({
   props: Schema.Struct({
     initialTab: TabId,
     initialPieceId: Schema.NullOr(Schema.String),
-    initialPiecePage: Schema.NullOr(Schema.Number)
+    initialPiecePage: Schema.NullOr(Schema.Number),
+    initialTheme: ThemeMode
   }),
   model: Schema.Struct({
     tab: TabId,
     activeSourceId: Schema.NullOr(Schema.String),
     pieceId: Schema.NullOr(Schema.String),
-    piecePage: Schema.NullOr(Schema.Number)
+    piecePage: Schema.NullOr(Schema.Number),
+    theme: ThemeMode
   }),
   message: AppMessage
 })
@@ -374,7 +435,8 @@ export const App = AppDef.make({
     tab: $.props.initialTab,
     activeSourceId: null,
     pieceId: $.props.initialPieceId,
-    piecePage: $.props.initialPiecePage
+    piecePage: $.props.initialPiecePage,
+    theme: $.props.initialTheme
   }),
   update: {
     ClickedTab: ($, { tab }) =>
@@ -396,7 +458,7 @@ export const App = AppDef.make({
         }).run(LockBodyScroll.make({ locked: false }).pipe(Command.asNoop))
       }
       return $.evolve({
-        tab,
+        tab: tab ?? $.model.tab,
         pieceId: null,
         piecePage: null
       })
@@ -443,6 +505,12 @@ export const App = AppDef.make({
         )
       }
       return $.model
+    },
+    ToggledTheme: ($) => {
+      const nextTheme: ThemeMode = $.model.theme === "paper" ? "night" : "paper"
+      return $.evolve({ theme: nextTheme }).run(
+        SyncTheme.make({ theme: nextTheme }).pipe(Command.asNoop)
+      )
     }
   },
   subscriptions: () => [
@@ -457,7 +525,7 @@ export const App = AppDef.make({
           if (pieceRoute !== null) {
             controls.emit(
               AppMessage.ChangedHash({
-                tab: "dossiers",
+                tab: null,
                 pieceId: pieceRoute.pieceId,
                 piecePage: pieceRoute.page
               })
@@ -490,7 +558,7 @@ export const App = AppDef.make({
     const inD0 = isDossier00Tab(model.tab)
     const inD1 = isDossier01Tab(model.tab)
     const inD2 = isDossier02Tab(model.tab)
-    const inAnyDossier = !isSiteTab(model.tab)
+    const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
 
     const activeDossierTitle = inD0
       ? "Law, Escompte et Assignats, 1716–1797"
@@ -503,6 +571,14 @@ export const App = AppDef.make({
       : inD2
         ? "d2_entree"
         : "d1_entree"
+
+    const drawerContextLabel = inD0
+      ? "Dossier 00"
+      : inD1
+        ? "Dossier 01"
+        : inD2
+          ? "Dossier 02"
+          : "Retour"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -534,15 +610,39 @@ export const App = AppDef.make({
               .attrs({ role: "navigation", "aria-label": "Pages transversales" })
               .children(
                 h.button
-                  .class("site-nav-link", model.tab === "methode" && "is-active")
+                  .class(
+                    "site-nav-link",
+                    model.pieceId === null && model.tab === "methode" && "is-active"
+                  )
                   .attrs({ type: "button" })
                   .on("click", AppMessage.ClickedTab({ tab: "methode" }))
                   .children("Méthode"),
                 h.button
-                  .class("site-nav-link", model.tab === "sources" && "is-active")
+                  .class(
+                    "site-nav-link",
+                    model.pieceId === null && model.tab === "sources" && "is-active"
+                  )
                   .attrs({ type: "button" })
                   .on("click", AppMessage.ClickedTab({ tab: "sources" }))
-                  .children("Index des sources")
+                  .children("Index des sources"),
+                h.button
+                  .class("theme-toggle-btn")
+                  .attrs({
+                    type: "button",
+                    "aria-pressed": model.theme === "night" ? "true" : "false",
+                    title:
+                      model.theme === "paper"
+                        ? "Passer en cabinet de lecture nocturne"
+                        : "Revenir au cahier d'archives clair"
+                  })
+                  .on("click", AppMessage.ToggledTheme())
+                  .children(
+                    h.span
+                      .class("theme-toggle-glyph")
+                      .attrs({ "aria-hidden": "true" })
+                      .children(model.theme === "paper" ? "◐" : "○"),
+                    h.span.children(model.theme === "paper" ? "Nuit" : "Papier")
+                  )
               )
           )
         ),
@@ -609,7 +709,7 @@ export const App = AppDef.make({
             }
           }),
 
-        // Dossier 00 (gabarit commun Annales, 6 sections + 3 annexes)
+        // Dossier 00 (Grande frise + 3 niveaux, 6 sections + 3 annexes)
         model.pieceId === null &&
           inD0 &&
           Dossier00View(h, {
@@ -624,7 +724,7 @@ export const App = AppDef.make({
             }
           }),
 
-        // Dossier 01 (gabarit commun Annales, 8 sections + 3 annexes)
+        // Dossier 01 (Grande frise + 3 niveaux, 8 sections + 3 annexes)
         model.pieceId === null &&
           inD1 &&
           Dossier01View(h, {
@@ -639,7 +739,7 @@ export const App = AppDef.make({
             }
           }),
 
-        // Dossier 02 (gabarit commun Annales, 7 sections + 3 annexes)
+        // Dossier 02 (Grande frise + 3 niveaux, 7 sections + 3 annexes)
         model.pieceId === null &&
           inD2 &&
           Dossier02View(h, {
@@ -680,7 +780,10 @@ export const App = AppDef.make({
 
       model.activeSourceId !== null &&
         SourceDrawer(h, {
-          props: { sourceId: model.activeSourceId },
+          props: {
+            sourceId: model.activeSourceId,
+            contextLabel: drawerContextLabel
+          },
           onEmit: {
             RequestedClose: () => AppMessage.ClosedSource(),
             RequestedSelect: ({ sourceId }) =>

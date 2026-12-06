@@ -10,7 +10,7 @@ import {
 } from "../framework/supportBadge.ts"
 import { ARCHIVE_MIRRORS } from "../generated/archiveMirrors.ts"
 import { PIECES_INDEX } from "../generated/piecesIndex.ts"
-import { LayerBadge, StatusBadge } from "./SourceChips.ts"
+import { LayerBadge, TierMark } from "./SourceChips.ts"
 
 export const SourceDrawerMessage = UiSchema.TaggedEnum({
   ClickedClose: {},
@@ -35,7 +35,8 @@ export const SourceDrawerEvents = UiSchema.TaggedEnum({
 const SourceDrawerDef = Html.component({
   name: "SourceDrawer",
   props: Schema.Struct({
-    sourceId: Schema.String
+    sourceId: Schema.String,
+    contextLabel: Schema.optional(Schema.String)
   }),
   model: Schema.Struct({}),
   message: SourceDrawerMessage,
@@ -83,6 +84,7 @@ export const SourceDrawer = SourceDrawerDef.make({
     const isOpenedPiece = status === "lu" || status === "confronte"
     const isCitedOnly = status === "cite"
     const mirror = ARCHIVE_MIRRORS[id]
+    const contextLabel = h.props.contextLabel ?? "Retour à l'enquête"
     const supportKind = indexed?.supportKind ?? "note"
     const defaultPage = indexed?.defaultPage ?? null
     const readerPage =
@@ -93,6 +95,7 @@ export const SourceDrawer = SourceDrawerDef.make({
     const firstExcerpt = indexed?.firstExcerpt
     const fallbackExcerpts = piece?.excerpts ?? []
     const citedIn = indexed?.citedIn ?? []
+    const pieceHash = buildPieceHash(id, readerPage)
 
     const readerCtaLabel =
       indexed?.supportKind === "facsimile"
@@ -115,24 +118,40 @@ export const SourceDrawer = SourceDrawerDef.make({
         .attrs({
           role: "dialog",
           "aria-modal": "true",
-          "aria-label": `Pièce ${id}`
+          "aria-label": `Pièce d'archive ${id}`
         })
         .children(
           h.header.class("drawer-head").children(
+            h.div.class("drawer-head-top").children(
+              h.span.class("drawer-breadcrumb").children(
+                `Niveau 3 · Pièce d'archive · ${id}`
+              ),
+              h.button
+                .class("drawer-close")
+                .attrs({ type: "button", "aria-label": "Fermer la pièce" })
+                .on("click", SourceDrawerMessage.ClickedClose())
+                .children(
+                  h.span.class("drawer-close-desktop").children("Fermer ×"),
+                  h.span.class("drawer-close-mobile").children(`← ${contextLabel}`)
+                )
+            ),
             h.div.class("drawer-head-meta").children(
               h.span.class("drawer-id").children(id),
               LayerBadge(h, layer),
-              StatusBadge(h, status),
+              TierMark(h, status, false),
               h.span
                 .class(supportKindClass(supportKind))
                 .attrs({ title: supportKindTooltip(supportKind) })
-                .children(supportKindShortLabel(supportKind))
-            ),
-            h.button
-              .class("drawer-close")
-              .attrs({ type: "button", "aria-label": "Fermer la pièce" })
-              .on("click", SourceDrawerMessage.ClickedClose())
-              .children("Fermer ×")
+                .children(supportKindShortLabel(supportKind)),
+              h.a
+                .class("drawer-permalink")
+                .attrs({
+                  href: pieceHash,
+                  "data-piece-id": id,
+                  title: `Ouvrir la pièce ${id} dans la liseuse`
+                })
+                .children(pieceHash)
+            )
           ),
           h.div.class("drawer-body").children(
             h.h2.class("drawer-title").children(title),
@@ -153,7 +172,7 @@ export const SourceDrawer = SourceDrawerDef.make({
                   .children(readerCtaLabel)
               ),
 
-            // 2. Vignette cliquable vers la liseuse si un fac-similé local existe
+            // 2. Vignette WebP cliquable vers la liseuse si un fac-similé local existe
             thumbSrc !== undefined &&
               indexed !== undefined &&
               h.button
@@ -190,18 +209,14 @@ export const SourceDrawer = SourceDrawerDef.make({
                     ? `Extrait verbatim lu sur pièce (1 / ${indexed.excerptCount})`
                     : "Extrait verbatim lu sur pièce"
                 ),
-                h.figure.class("raw-excerpt").children(
-                  h.figcaption.class("raw-excerpt-cap").children(
-                    h.span
-                      .class("raw-excerpt-label")
-                      .children(firstExcerpt.heading),
+                h.figure.class("archive-quote", "archive-quote--drawer").children(
+                  h.div.class("archive-quote-head").children(
+                    h.span.class("archive-quote-label").children(firstExcerpt.heading),
                     firstExcerpt.locator &&
-                      h.span
-                        .class("raw-excerpt-loc")
-                        .children(firstExcerpt.locator)
+                      h.span.class("mono").children(firstExcerpt.locator)
                   ),
                   h.blockquote
-                    .class("raw-excerpt-text")
+                    .class("archive-quote-text")
                     .children(firstExcerpt.quote)
                 ),
                 indexed !== undefined &&
@@ -209,10 +224,14 @@ export const SourceDrawer = SourceDrawerDef.make({
                   h.a
                     .class("reader-secondary-link")
                     .attrs({ href: buildPieceHash(id, firstExcerpt.page ?? readerPage) })
-                    .on("click", SourceDrawerMessage.ClickedOpenReader({
-                      pieceId: id,
-                      page: firstExcerpt.page ?? readerPage
-                    }))
+                    .on(
+                      "click",
+                      SourceDrawerMessage.ClickedOpenReader({
+                        pieceId: id,
+                        page: firstExcerpt.page ?? readerPage
+                      }),
+                      { preventDefault: true }
+                    )
                     .children(
                       `Lire les ${indexed.excerptCount} extraits verbatim dans la liseuse →`
                     )
@@ -222,15 +241,15 @@ export const SourceDrawer = SourceDrawerDef.make({
               firstExcerpt === undefined &&
               fallbackExcerpts.length > 0 &&
               h.section.class("drawer-section").children(
-                h.h3.children("Extraits bruts lus sur pièce (verbatim)"),
+                h.h3.children("Extraits lus sur pièce (transcription)"),
                 ...fallbackExcerpts.map((ex) =>
-                  h.figure.class("raw-excerpt").children(
-                    h.figcaption.class("raw-excerpt-cap").children(
-                      h.span.class("raw-excerpt-label").children(ex.label),
-                      h.span.class("raw-excerpt-loc").children(ex.locator)
+                  h.figure.class("archive-quote", "archive-quote--drawer").children(
+                    h.div.class("archive-quote-head").children(
+                      h.span.class("archive-quote-label").children(ex.label),
+                      h.span.class("mono").children(ex.locator)
                     ),
                     h.blockquote
-                      .class("raw-excerpt-text")
+                      .class("archive-quote-text")
                       .children(ex.text)
                   )
                 )

@@ -15,9 +15,10 @@ const DOSSIERS_BY_CODE: Readonly<
     id: "banque-de-france-1796-1945",
     code: "01",
     title: "Banque de France, 1796–1945",
-    question: "Qui, de l'État ou de la Banque, a obtenu le dernier mot ?",
+    question:
+      "Née privée en 1800 pour tenir l'État à distance, placée sous gouverneur en 1806, capable de faire chuter un gouvernement en 1925 : qui tient l'autre, de l'État ou de la Banque ?",
     result:
-      "L'État, trois fois : en avril 1806, en juillet 1936 et en décembre 1945. En avril 1925, la Banque exerce une pression documentée en publiant un dépassement de plafond jusque-là masqué, suivie de la chute d'Herriot au Sénat le 10 avril.",
+      "L'État l'emporte trois fois par la loi : en avril 1806 (gouverneur à veto absolu), en juillet 1936 (éviction des banquiers du Conseil) et en décembre 1945 (nationalisation du capital). En avril 1925, la Banque exerce une pression documentée en publiant un dépassement jusque-là masqué, suivie de la chute d'Herriot au Sénat le 10 avril.",
     proofStatus: "provisoire",
     proofGap:
       "Six exercices de comptes rendus 1800–1815 restent non contrôlés sur Gallica et les Situations générales de 1805 attendent la salle de lecture.",
@@ -28,9 +29,9 @@ const DOSSIERS_BY_CODE: Readonly<
     code: "00",
     title: "Law, Escompte et Assignats, 1716–1797",
     question:
-      "Pourquoi trois expériences françaises de papier-monnaie ont-elles cédé là où Londres a tenu ?",
+      "Par quel mécanisme la France brûle-t-elle trois fois son papier-monnaie entre 1716 et 1797, alors que Londres suspend l'or vingt-quatre ans sans faire faillite ?",
     result:
-      "Les banques d'émission tiennent tant qu'elles restent séparées du déficit public ; les trois s'effondrent dès que cette frontière saute (1720, 1787, 1790). La Banque d'Angleterre traverse le siècle grâce à l'impôt voté par le Parlement.",
+      "La Banque générale (1716–1718) et la Caisse d'Escompte (1776–1783) fonctionnent tant qu'elles restent séparées du déficit public ; chacune s'effondre dès que cette frontière saute (5 mars 1720, février 1787, 29 septembre 1790). La Banque d'Angleterre tient grâce à l'impôt voté par le Parlement.",
     proofStatus: "provisoire",
     proofGap:
       "Les séries françaises et les grands livres de la Banque d'Angleterre sont lus ; les brouillons de Law (AN G/7) et l'annexe C.1 des Lords (1819) restent à ouvrir sur pièces d'archives.",
@@ -41,9 +42,9 @@ const DOSSIERS_BY_CODE: Readonly<
     code: "02",
     title: "Banque de France, 1945–2025",
     question:
-      "Y a-t-il eu dépossession de la souveraineté monétaire, et à quelle date exacte ?",
+      "Quand et par quels textes l'État cesse-t-il de financer sa trésorerie par sa propre banque centrale : en 1973, entre 1984 et 1986, ou en 1993 ?",
     result:
-      "Non en 1973 : l'article 19 maintient les avances au Trésor (20,5 milliards par convention du 17 septembre). Oui le 3 août 1993 : le Conseil constitutionnel censure l'indépendance, qui entre en droit le 1er janvier 1994.",
+      "Non en 1973 : l'article 19 maintient les avances au Trésor (20,5 milliards dont 10,5 gratuits par convention du 17 septembre). La mise en marché s'opère de 1984 à 1990, et la rupture juridique intervient le 3 août 1993 (censure 93-324 DC) avant l'entrée en vigueur du 1er janvier 1994.",
     proofStatus: "provisoire",
     proofGap:
       "La série annuelle continue des concours directs au Trésor 1945–1993 et les procès-verbaux du Conseil national du crédit restent à ouvrir.",

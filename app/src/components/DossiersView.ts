@@ -31,53 +31,62 @@ export const DossiersView = DossiersDef.make({
     ClickedCycleFilter: ($, { cycle }) => $.evolve({ cycleFilter: cycle })
   },
   view: (h, model) => {
+    const showCycleFilter = AVAILABLE_CYCLES.length > 1
     const visible =
-      model.cycleFilter === "all"
+      !showCycleFilter || model.cycleFilter === "all"
         ? DOSSIERS_CATALOG
         : DOSSIERS_CATALOG.filter((d) => d.cycle === model.cycleFilter)
 
     return h.div.class("home-root").children(
       h.header.class("home-header").children(
-        h.div.class("wrap").children(
+        h.div.class("wrap", "home-wrap").children(
+          h.div.class("home-kicker").children("Cahiers d'histoire monétaire · Cycle Monnaie et État"),
           h.h1.class("home-title").children("Enquêtes sur pièces"),
-          h.div
-            .class("cycle-filter-bar")
-            .attrs({ role: "group", "aria-label": "Filtrer par cycle" })
-            .children(
-              h.span.class("cycle-filter-label").children("Cycle :"),
-              h.button
-                .class("cycle-pill", model.cycleFilter === "all" && "is-active")
-                .attrs({ type: "button" })
-                .on("click", DossiersMessage.ClickedCycleFilter({ cycle: "all" }))
-                .children("Tous"),
-              ...AVAILABLE_CYCLES.map((cycle) =>
+          h.p.class("home-lead").children(
+            "Ce que les registres, les lois et les télégrammes disent — et ce qu'ils ne disent pas — des rapports entre monnaie et État en France, de 1716 à nos jours. Chaque dossier suit une grande frise chronologique dont on peut ouvrir chaque épisode jusqu'au texte original et à la pièce scannée."
+          ),
+          showCycleFilter &&
+            h.div
+              .class("cycle-filter-bar")
+              .attrs({ role: "group", "aria-label": "Filtrer par cycle" })
+              .children(
+                h.span.class("cycle-filter-label").children("Cycle :"),
                 h.button
-                  .class(
-                    "cycle-pill",
-                    model.cycleFilter === cycle && "is-active"
-                  )
+                  .class("cycle-pill", model.cycleFilter === "all" && "is-active")
                   .attrs({ type: "button" })
-                  .on(
-                    "click",
-                    DossiersMessage.ClickedCycleFilter({ cycle })
-                  )
-                  .children(cycle)
+                  .on("click", DossiersMessage.ClickedCycleFilter({ cycle: "all" }))
+                  .children("Tous"),
+                ...AVAILABLE_CYCLES.map((cycle) =>
+                  h.button
+                    .class(
+                      "cycle-pill",
+                      model.cycleFilter === cycle && "is-active"
+                    )
+                    .attrs({ type: "button" })
+                    .on(
+                      "click",
+                      DossiersMessage.ClickedCycleFilter({ cycle })
+                    )
+                    .children(cycle)
+                )
               )
-            )
         )
       ),
       h.section.class("home-list-section").children(
-        h.div.class("wrap").children(
+        h.div.class("wrap", "home-wrap").children(
           h.div.class("home-dossier-list").children(
             ...visible.map((dossier) =>
               h.article
                 .class("home-dossier-card")
                 .children(
                   h.div.class("home-card-top").children(
-                    h.span.class("home-card-cycle").children(dossier.cycle),
-                    h.span.class("mono", "muted-text").children(
+                    h.span.class("home-card-num").children(
                       `Dossier ${dossier.code}`
-                    )
+                    ),
+                    h.span.class("home-card-cycle").children(dossier.cycle),
+                    h.span
+                      .class("proof-mark", `proof-mark-${dossier.proofStatus}`)
+                      .children(PROOF_STATUS_LABELS[dossier.proofStatus])
                   ),
                   h.h2.class("home-card-title").children(
                     h.button
@@ -93,11 +102,21 @@ export const DossiersView = DossiersDef.make({
                   ),
                   h.p.class("home-card-question").children(dossier.question),
                   h.p.class("home-card-result").children(dossier.result),
-                  h.p.class("home-card-proof").children(
-                    h.span
-                      .class("proof-pill", `proof-pill-${dossier.proofStatus}`)
-                      .children(PROOF_STATUS_LABELS[dossier.proofStatus]),
-                    h.span.class("home-card-gap").children(dossier.proofGap)
+                  h.div.class("home-card-foot").children(
+                    h.p.class("home-card-gap").children(
+                      h.span.class("home-card-gap-label").children("Lacunes ouvertes : "),
+                      dossier.proofGap
+                    ),
+                    h.button
+                      .class("home-card-open")
+                      .attrs({ type: "button" })
+                      .on(
+                        "click",
+                        DossiersMessage.ClickedOpenDossier({
+                          dossierId: dossier.id
+                        })
+                      )
+                      .children("Ouvrir la frise →")
                   )
                 )
             )

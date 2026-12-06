@@ -1,6 +1,7 @@
 import type {
   DossierEntrySpec,
   DossierNavItem,
+  DossierTimelineSpec,
   PieceEvidenceBlock,
   SectionGapSpec,
   WorkfileLink
@@ -22,62 +23,78 @@ export type Dossier01PageId =
   | "d1_a3"
 
 export const DOSSIER01_NAV_ITEMS: ReadonlyArray<DossierNavItem> = [
-  { id: "d1_entree", kind: "entry", code: "00", shortTitle: "Entrée" },
+  { id: "d1_entree", kind: "entry", code: "00", shortTitle: "Grande frise" },
   {
     id: "d1_s1",
     kind: "section",
     code: "1",
+    dateLabel: "1800",
     shortTitle: "Le contrat privé",
-    question: "Qui crée la Banque de France en 1800 ?"
-  },
-  {
-    id: "d1_s2",
-    kind: "section",
-    code: "2",
-    shortTitle: "Ce qui est contesté",
-    question: "Sur quels points les récits dominants résistent-ils aux pièces ?"
+    question:
+      "Qui apporte l'argent, qui tient les clés, et pourquoi l'arrêté du 18 janvier ne crée-t-il rien ?"
   },
   {
     id: "d1_s3",
     kind: "section",
-    code: "3",
+    code: "2",
+    dateLabel: "Sept. 1805",
     shortTitle: "La caisse vide",
-    question: "Que fait une banque d'émission quand le Trésor lui a pris son métal ?"
+    question:
+      "Quand il ne reste que 1,2 million en cave face à 79 millions de billets, que font les régents ?"
   },
   {
     id: "d1_s4",
     kind: "section",
-    code: "4",
+    code: "3",
+    dateLabel: "Avr. 1806",
     shortTitle: "La tutelle",
-    question: "Qui commande la Banque après avril 1806 ?"
+    question:
+      "L'action chute à 1 077 francs cinq jours avant l'installation de Crétet : que prend Napoléon ?"
   },
   {
     id: "d1_s5",
     kind: "section",
-    code: "5",
+    code: "4",
+    dateLabel: "1848–1865",
     shortTitle: "Le monopole national",
-    question: "Comment la Banque de Paris devient-elle la Banque de France ?"
+    question:
+      "Comment la révolution de 1848 offre-t-elle en six semaines le monopole national à la « Banque de Paris » ?"
   },
   {
     id: "d1_s6",
     kind: "section",
-    code: "6",
+    code: "5",
+    dateLabel: "1871–1913",
     shortTitle: "La Commune et la redevance",
-    question: "Que coûte le privilège à l'État, et que rapporte-t-il ?"
+    question:
+      "Pourquoi la Banque remet-elle 16,7 millions à la Commune, 257 millions à Versailles, et 227 millions de dividendes ?"
   },
   {
     id: "d1_s7",
     kind: "section",
-    code: "7",
+    code: "6",
+    dateLabel: "Avr. 1925",
     shortTitle: "Le chiffre",
-    question: "Comment une banque fait-elle tomber un ministère sans fermer ses guichets ?"
+    question:
+      "Sans fermer un seul guichet ni relever son taux, comment la Banque précipite-t-elle la chute d'Herriot ?"
   },
   {
     id: "d1_s8",
     kind: "section",
-    code: "8",
+    code: "7",
+    dateLabel: "1935–1945",
     shortTitle: "La réforme",
-    question: "Que reste-t-il des régents après juillet 1936 ?"
+    question:
+      "Pourquoi la Régence bloque-t-elle Flandin en mai 1935, vote-t-elle 24 milliards à Blum en juin 1936, puis perd ses sièges ?"
+  },
+  {
+    id: "d1_s2",
+    kind: "transversal",
+    code: "T1",
+    dateLabel: "Débats",
+    shortTitle: "Ce qui est contesté",
+    question:
+      "Sur quels points précis la mémoire officielle, Guillemin et Lacroix-Riz cèdent-ils devant les pièces ?"
   },
   {
     id: "d1_a1",
@@ -100,14 +117,15 @@ export const DOSSIER01_NAV_ITEMS: ReadonlyArray<DossierNavItem> = [
 ]
 
 /**
- * Entrée du Dossier 01 (alignée sur architecture-annales.md §11).
+ * Entrée du Dossier 01.
  */
 export const DOSSIER01_ENTRY: DossierEntrySpec = {
   code: "01",
   title: "Banque de France, 1796–1945",
-  question: "Qui, de l'État ou de la Banque, a obtenu le dernier mot ?",
+  question:
+    "Née privée en 1800 pour tenir l'État à distance, placée sous gouverneur en 1806, capable de faire chuter un gouvernement en 1925 : qui tient l'autre, de l'État ou de la Banque ?",
   answer:
-    "L'État, trois fois : la loi du 22 avril 1806 retire la direction aux régents pour la confier à un gouverneur nommé par l'Empereur, la loi du 24 juillet 1936 retire les banquiers du Conseil général, la loi du 2 décembre 1945 retire le capital aux actionnaires. En avril 1925, la Banque exerce une pression documentée en publiant un chiffre jusque-là masqué, sans fermer ses guichets, suivie de la chute d'Herriot au Sénat le 10 avril.",
+    "L'État l'emporte trois fois par la loi : le 22 avril 1806 retire la direction aux régents pour la confier à un gouverneur nommé par l'Empereur, le 24 juillet 1936 retire les banquiers du Conseil général, le 2 décembre 1945 retire le capital aux actionnaires. En avril 1925, la Banque exerce une pression documentée en publiant un chiffre jusque-là masqué, sans fermer ses guichets, suivie de la chute d'Herriot au Sénat le 10 avril.",
   contested: [
     {
       label: "Mémoire de la Banque",
@@ -132,15 +150,215 @@ export const DOSSIER01_ENTRY: DossierEntrySpec = {
   proofDetail:
     "Établi sur pièces normatives et sur dix exercices de comptes rendus contrôlés au centime. Six restent à ouvrir sur Gallica ; la ventilation du portefeuille de 1805 attend les Situations générales, en salle de lecture.",
   firstSectionId: "d1_s1",
-  firstSectionLabel: "Commencer par : 1. Le contrat privé (1800)",
-  updatedLabel: "Mis à jour avril 2026"
+  firstSectionLabel: "Ouvrir l'épisode 1 (1800)",
+  updatedLabel: "Mis à jour déc. 2026"
+}
+
+export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
+  spanLabel: "1796–1945",
+  stripTitle: "Taux d'escompte officiel aux crises clés (1800–1936)",
+  stripSubtitle:
+    "Courbe des taux officiels vérifiés sur pièces (BF-001, BF-031, Webstat P2-005) : de la baisse impériale à 4 % au pic de 1857 (10 %) puis aux coups de frein de 1925 (7 %) et mai 1935 (6 %).",
+  stripUnit: "Taux officiel en % · cliquer un jalon",
+  stripPoints: [
+    { year: "1800", label: "Contrat privé", value: 6, targetId: "d1_s1" },
+    { year: "1805", label: "Caisse vide", value: 6, targetId: "d1_s3", alert: true },
+    { year: "1807", label: "Tutelle 4 %", value: 4, targetId: "d1_s4" },
+    { year: "1857", label: "Pic 10 %", value: 10, targetId: "d1_s5", alert: true },
+    { year: "1871", label: "Commune", value: 6, targetId: "d1_s6" },
+    { year: "1897", label: "Encaisse-or", value: 2, targetId: "d1_s6" },
+    { year: "1925", label: "Faux bilans", value: 7, targetId: "d1_s7", alert: true },
+    { year: "1935", label: "Crise Flandin", value: 6, targetId: "d1_s8", alert: true },
+    { year: "1936", label: "Réforme 2 %", value: 2, targetId: "d1_s8" }
+  ],
+  episodes: [
+    {
+      id: "d1_s1",
+      dateLabel: "1800–1803",
+      code: "1",
+      title: "Le contrat privé",
+      question:
+        "Qui apporte l'argent, qui tient les clés, et pourquoi l'arrêté du 18 janvier ne crée-t-il rien ?",
+      summary:
+        "Le 13 février 1800, sept banquiers fondent une société particulière au capital privé mais amorcée par 5 000 actions de la Caisse d'amortissement ; en 1803, l'État leur accorde le monopole parisien contre un plafond de dividende à 6 %.",
+      quote:
+        "On ne voit de ressource que dans l'existence d'une banque formée par une association de particuliers et hors de la dépendance du gouvernement.",
+      quoteSourceId: "POL-001",
+      quoteCote: "Bulletin de police du 19 janvier 1800 · AN F/7 (Aulard t. 1, p. 98)",
+      quotePage: 98,
+      quoteKind: "archive",
+      depthLabel: "4 pièces · fac-similé · 1 graphique",
+      contestedTargetId: "d1_s2",
+      contestedTag: "Récit confronté"
+    },
+    {
+      id: "d1_s3",
+      dateLabel: "Sept. 1805 – Janv. 1806",
+      code: "2",
+      title: "La caisse vide",
+      question:
+        "Quand il ne reste que 1,2 million en cave face à 79 millions de billets, que font les régents ?",
+      summary:
+        "Épuisée par le papier du Trésor escompté pour la Grande Armée, la Banque rationne ses remboursements le 24 septembre 1805 et demande aux Domaines de bloquer l'enregistrement des protêts.",
+      quote:
+        "Voilà, Sire, pourquoi avec un excédent de plus de Cinquante millions en valeurs de toute solidité, nous n'avons en ce moment qu'environ Douze cent mille francs en numéraire.",
+      quoteSourceId: "BF-017",
+      quoteCote: "Lettre de Perregaux à Napoléon, 23 sept. 1805 · ABF Reg. 3, f° 278",
+      quoteKind: "archive",
+      depthLabel: "3 pièces · procès-verbaux manuscrits · 1 graphique"
+    },
+    {
+      id: "d1_s4",
+      dateLabel: "Avr. 1806 – 1814",
+      code: "3",
+      title: "La tutelle",
+      question:
+        "L'action chute à 1 077 francs cinq jours avant l'installation de Crétet : que prend Napoléon ?",
+      summary:
+        "La loi du 22 avril 1806 place un gouverneur assermenté à veto absolu et trois receveurs généraux au Conseil ; le décret de 1808 garantit 6 % aux porteurs, avant la mobilisation fiscale de 1811–1814.",
+      quote:
+        "Le Gouverneur présidera le Conseil général de la Banque et tous les Comités ; nulle délibération ne pourra être exécutée si elle n'est revêtue de sa signature.",
+      quoteSourceId: "BF-003",
+      quoteCote: "Loi du 22 avril 1806, art. 19 · Législation BdF, p. 16",
+      quotePage: 16,
+      quoteKind: "statute",
+      depthLabel: "4 pièces · fac-similé · 1 graphique 2 panneaux",
+      contestedTargetId: "d1_s2",
+      contestedTag: "Récit confronté"
+    },
+    {
+      id: "d1_s5",
+      dateLabel: "1848–1865",
+      code: "4",
+      title: "Le monopole national",
+      question:
+        "Comment la révolution de 1848 offre-t-elle en six semaines le monopole national à la « Banque de Paris » ?",
+      summary:
+        "Face à la panique de mars 1848, le Gouvernement provisoire fusionne les neuf banques départementales dans la Banque de France contre 150 millions de prêts ; le Second Empire double son capital en 1857 puis liquide la Banque de Savoie en 1865.",
+      quote:
+        "L'association formée à Paris sous le nom de BANQUE DE FRANCE aura le privilège exclusif d'émettre des billets de Banque aux conditions énoncées par la présente Loi.",
+      quoteSourceId: "BF-002",
+      quoteCote: "Loi du 24 germinal an XI, art. 1er · point de départ parisien",
+      quotePage: 7,
+      quoteKind: "statute",
+      depthLabel: "2 pièces · 1 graphique · 1848–1865"
+    },
+    {
+      id: "d1_s6",
+      dateLabel: "1871–1913",
+      code: "5",
+      title: "La Commune et la redevance",
+      question:
+        "Pourquoi la Banque remet-elle 16,7 millions à la Commune, 257 millions à Versailles, et 227 millions de dividendes ?",
+      summary:
+        "Sous le cours forcé de 1870–1877, le service de trésorerie à 1 % coexiste avec des dividendes records (360,81 F brut en 1873). À partir de 1897, la République reprend un tiers du surplus partagé par redevance et avances gratuites.",
+      quote:
+        "Enlevez la confiance, et le billet de banque n'est plus qu'un assignat.",
+      quoteSourceId: "BF-031",
+      quoteCote: "Charles Beslay, mars 1871 · cité par Maxime Du Camp (1878)",
+      quoteKind: "archive",
+      depthLabel: "3 blocs · série DFIH 1815–1913 · 1 graphique"
+    },
+    {
+      id: "d1_s7",
+      dateLabel: "Avr. 1925",
+      code: "6",
+      title: "Le chiffre",
+      question:
+        "Sans fermer un seul guichet ni relever son taux, comment la Banque précipite-t-elle la chute d'Herriot ?",
+      summary:
+        "Après treize mois de bilans ajustés, le gouverneur Robineau, Rothschild et Wendel saisissent l'Élysée (6 avril), transmettent leur lettre aux commissions du Parlement (7 avril) et publient le bilan réel à 43 milliards (9 avril).",
+      quote:
+        "la présente lettre doit être portée à la connaissance des Commissions financières du Parlement, en même temps que le texte de cette convention",
+      quoteSourceId: "P2-001",
+      quoteCote: "PVCG 7 avril 1925 · ABF 1069201116 AR 57, Reg. 113, f° 221",
+      quoteKind: "archive",
+      depthLabel: "2 pièces · clause 1805 / 1925 · 1 graphique",
+      contestedTargetId: "d1_s2",
+      contestedTag: "Récit confronté"
+    },
+    {
+      id: "d1_s8",
+      dateLabel: "1935–1945",
+      code: "7",
+      title: "La réforme",
+      question:
+        "Pourquoi la Régence bloque-t-elle Flandin en mai 1935, vote-t-elle 24 milliards à Blum en juin 1936, puis perd ses sièges ?",
+      summary:
+        "Le veto par le taux frappe Flandin en mai 1935 (2,5 % à 6 % en cinq jours). Un an plus tard, la Régence vote à l'unanimité les avances au Front populaire avant que la loi du 24 juillet 1936 n'évince les banquiers du Conseil.",
+      quote:
+        "Tous les Effets de la dette flottante émis par le Trésor public et venant à échéance dans un délai de trois mois au maximum sont admis sans limitation au réescompte de l'Institut d'Émission, sauf au profit du Trésor public.",
+      quoteSourceId: "P2-003",
+      quoteCote: "Loi du 24 juillet 1936, art. 13 · Législation BdF, p. 209",
+      quotePage: 209,
+      quoteKind: "statute",
+      depthLabel: "3 pièces · fac-similé · 1 graphique quotidien",
+      contestedTargetId: "d1_s2",
+      contestedTag: "Récit confronté"
+    }
+  ],
+  transversals: [
+    {
+      id: "d1_s2",
+      kind: "confrontation",
+      kicker: "Banc de confrontation",
+      title: "Ce qui est contesté",
+      summary:
+        "Mémoire institutionnelle (1806, 2025), Henri Guillemin (1969) et Annie Lacroix-Riz (2016, 2018) passés au crible des procès-verbaux et lois.",
+      sourceIds: ["BF-001", "BF-003", "BF-022", "BF-023"]
+    },
+    {
+      id: "d1_a1",
+      kind: "balance",
+      kicker: "Historiographie",
+      title: "Neuf énoncés et sept écoles",
+      summary:
+        "Tableau des neuf écarts constatés sur pièces, panorama des sept courants et règle critique sur les archives policières.",
+      sourceIds: ["BF-015", "BF-022", "BF-023"]
+    },
+    {
+      id: "d1_a2",
+      kind: "balance",
+      kicker: "Contrôle et audit",
+      title: "10 exercices contrôlés et 69 notes auditées",
+      summary:
+        "Vérification primaire 1800–1815, recensement des 316 séances numérisées et audit des 69 notes d'archives Lacroix-Riz.",
+      sourceIds: ["BF-019", "BF-030", "P2-002"]
+    }
+  ],
+  annexes: [
+    {
+      id: "d1_a1",
+      kind: "annex",
+      kicker: "A1",
+      title: "Les récits et l'écart",
+      summary: "Neuf énoncés confrontés, sept écoles et règle policière."
+    },
+    {
+      id: "d1_a2",
+      kind: "annex",
+      kicker: "A2",
+      title: "Inventaire et contrôle",
+      summary: "Bordereau, 10/16 exercices 1800–1815 et audit Lacroix-Riz."
+    },
+    {
+      id: "d1_a3",
+      kind: "annex",
+      kicker: "A3",
+      title: "Archives et chantiers ouverts",
+      summary: "Plan de tir en salle, 24 fonds privés et question coloniale."
+    }
+  ]
 }
 
 export interface Dossier01SectionSpec {
   readonly code: string
+  readonly dateLabel?: string
   readonly title: string
   readonly question: string
   readonly answer: string
+  readonly contestedTargetId?: string
+  readonly contestedTag?: string
   readonly introParagraphs?: ReadonlyArray<string>
   readonly evidenceBlocks: ReadonlyArray<PieceEvidenceBlock>
   readonly closingParagraphs?: ReadonlyArray<string>
@@ -158,62 +376,67 @@ const W = (file: string, label: string): WorkfileLink => ({
  */
 export const SECTION_1: Dossier01SectionSpec = {
   code: "1",
+  dateLabel: "1800–1803",
   title: "Le contrat privé",
-  question: "Qui crée la Banque de France en 1800 ?",
+  question:
+    "Qui apporte l'argent, qui tient les clés, et pourquoi l'arrêté du 18 janvier ne crée-t-il rien ?",
   answer:
-    "Sept banquiers, par contrat privé du 13 février 1800, avec l'argent des cautionnements de l'État. L'arrêté consulaire du 28 nivôse dépose des fonds dans une banque à venir ; il ne la crée pas.",
+    "Sept banquiers signent un contrat privé le 13 février 1800 et gardent tous les sièges de direction, pendant que la Caisse d'amortissement fournit cinq millions sur les fonds de cautionnement. L'arrêté consulaire du 28 nivôse dépose des fonds dans une banque à venir ; il ne la fonde pas.",
+  contestedTargetId: "d1_s2",
+  contestedTag: "Récit confronté",
   evidenceBlocks: [
     {
       contextBefore:
-        "La mémoire institutionnelle retient la date du 18 janvier 1800 (28 nivôse an VIII) comme acte de naissance par décret. La lecture conjointe de l'arrêté consulaire et des statuts fondamentaux montre deux actes juridiques distincts, séparés de vingt-six jours.",
-      pieceHeading: "Arrêté du 28 nivôse an VIII (18 janvier 1800) et Statuts du 24 pluviôse (13 février 1800)",
+        "La mémoire institutionnelle retient la date du 18 janvier 1800 (28 nivôse an VIII) comme acte de naissance par décret. Sur le plan juridique, l'arrêté consulaire ordonne seulement à la Caisse d'amortissement de verser ses fonds dans la banque à venir et d'y acheter 5 000 actions. Vingt-six jours plus tard, sept négociants et banquiers — Perregaux, Le Couteulx-Canteleu, Mallet, Demautort, Périer, Perrée et Robillard — signent des statuts de société particulière enregistrés au Tribunal de commerce, sans aucun représentant de l'État.",
+      pieceHeading: "Statuts primitifs du 24 pluviôse an VIII (13 février 1800), art. 15 et 26",
       sourceId: "BF-001",
       cote: "Législation relative à la Banque de France, 1800–1936",
-      folio: "pp. 1–7, art. 1–4 de l'arrêté et art. 1, 7, 15, 25–26 des statuts",
+      folio: "pp. 2–6, art. 15 et 26",
+      page: 2,
+      date: "13 février 1800",
+      quoteKind: "statute",
       pieceSays:
-        "L'arrêté du 28 nivôse ordonne le versement de la moitié des fonds reçus par la Caisse d'amortissement en compte courant à la Banque de France et l'achat d'actions pour cinq millions de francs. Le 13 février 1800, sept négociants et banquiers — Perregaux, Le Couteulx-Canteleu, Mallet, Demautort, Périer, Perrée et Robillard — signent des statuts de société particulière au capital de trente millions divisés en trente mille actions, sans aucun représentant de l'État ni au Comité central ni au Conseil de régence.",
+        "ART. 15. Le Conseil général élit un Comité central composé de trois de ses membres. Ce Comité est spécialement et privativement chargé de l'ensemble des opérations de la Banque. […] ART. 26. Les présents Statuts serviront d'acte d'union entre les actionnaires […] ils seront enregistrés au Tribunal de commerce de Paris.",
+      pieceContext:
+        "Huit des quinze premiers régents proviennent directement de la Caisse des comptes courants fondée en 1796, qui apporte ses locaux de l'hôtel Massiac et 24,56 millions d'actifs (CAP-001). Sur les 7 590 actions rémunérées en An VIII, l'État en détient 5 000 via la Caisse d'amortissement, mais ne siège ni au Comité central ni au Conseil de régence.",
       conclusion:
-        "L'État fournit la trésorerie d'amorçage (5 000 actions sur les 7 590 libérées de l'An VIII), mais la société est fondée et gouvernée par un contrat privé enregistré au Tribunal de commerce."
+        "L'État fournit la trésorerie d'amorçage, mais la société est fondée et gouvernée par un contrat privé enregistré au Tribunal de commerce."
     },
     {
       contextBefore:
-        "Cette création ne sort pas du néant au lendemain de Brumaire : elle prolonge l'établissement privé que ces mêmes banquiers administrent depuis 1796.",
-      pieceHeading: "Continuité de la Caisse des comptes courants (1796–1800) et prêt de novembre 1799",
-      sourceId: "CAP-001",
-      cote: "AN Minutier central (actes Perregaux) et dossiers biographiques",
-      folio: "Notice de synthèse (pièce localisée)",
-      pieceSays:
-        "Huit des quinze premiers régents de 1800 proviennent de la Caisse des comptes courants fondée le 29 juin 1796, qui apporte ses locaux de l'hôtel Massiac et 24,56 millions d'actifs. Lorsque Bonaparte réunit les banquiers parisiens le 24 novembre 1799 pour obtenir douze millions d'urgence, ceux-ci n'avancent que trois millions.",
-      conclusion:
-        "Les fondateurs transfèrent leur propre caisse privée dans le nouvel instrument, tout en limitant leur exposition directe au Trésor.",
-      cannotDraw:
-        "Cette notice étant au palier localisé et les papiers personnels de Perregaux ayant disparu avant 1808, on ne peut prouver aucun pacte financier secret préalable au 18 Brumaire."
-    },
-    {
-      contextBefore:
-        "Les rapports quotidiens du ministère de la Police générale permettent d'observer comment la place de Paris accueille le projet dans la semaine qui suit l'arrêté du 28 nivôse.",
+        "Les rapports quotidiens du ministère de la Police générale éclairent la contrainte de crédit qui s'impose au lendemain de l'arrêté du 28 nivôse : quatre ans après le mandat territorial, la place de Paris se défie de toute banque publique.",
       pieceHeading: "Bulletins de police des 19 et 23 janvier 1800",
       sourceId: "POL-001",
       cote: "Archives nationales, F/7 (édition Aulard, t. 1)",
       folio: "pp. 98 et 108",
+      page: 98,
+      date: "19 & 23 janvier 1800",
+      quoteKind: "archive",
       pieceSays:
-        "Les négociants manifestent « la plus grande répugnance à confier des fonds à une banque qui tiendrait au gouvernement » (19 janvier), redoutant qu'un établissement public ne répète la faillite des assignats. Quatre jours plus tard, le bulletin note que les souscripteurs veulent « que cette banque soit entièrement indépendante du gouvernement ».",
+        "On ne voit de ressource que dans l'existence d'une banque formée par une association de particuliers et hors de la dépendance du gouvernement.",
+      pieceContext:
+        "Quatre jours plus tard (23 janvier, p. 108), le rapport ajoute que les négociants « insinuent qu'elle ne peut inspirer de confiance, puisqu'elle tiendra au gouvernement ». Lorsque Bonaparte avait réuni les banquiers parisiens le 24 novembre 1799 pour obtenir 12 millions d'urgence, ceux-ci n'avaient avancé que 3 millions (CAP-001).",
       conclusion:
-        "L'indépendance statutaire de février 1800 répond aussi à une contrainte de crédit : quatre ans après le mandat territorial, une banque d'État ne trouverait pas de souscripteurs.",
+        "L'indépendance statutaire de février 1800 répond aussi à une contrainte de marché : une banque d'État n'aurait pas trouvé de souscripteurs.",
       cannotDraw:
-        "Les bulletins de Fouché mesurent l'état d'esprit du commerce parisien et ce que la police surveille ; ils ne documentent pas les négociations tenues chez le ministre Gaudin."
+        "Les bulletins de Fouché mesurent l'état d'esprit du commerce parisien rapporté à la police ; les papiers personnels de Perregaux ayant disparu avant 1808, ils ne documentent pas les négociations tenues chez le ministre Gaudin."
     },
     {
       contextBefore:
-        "Trois ans après la fondation, l'État accorde le premier monopole légal, en échange d'une première limite posée aux dividendes.",
-      pieceHeading: "Loi du 24 germinal an XI (14 avril 1803)",
+        "Trois ans après la fondation, l'État accorde le premier monopole légal parisien pour quinze ans, impose la liquidation des caisses concurrentes et pose un premier plafond au dividende.",
+      pieceHeading: "Loi du 24 germinal an XI (14 avril 1803), art. 1er et 8",
       sourceId: "BF-002",
       cote: "Législation relative à la Banque de France, 1800–1936",
-      folio: "pp. 9–14, art. 1, 8–9, 28 et 30",
+      folio: "pp. 7–10, art. 1, 8, 9, 28 et 30",
+      page: 7,
+      date: "14 avril 1803",
+      quoteKind: "statute",
       pieceSays:
-        "La loi confère à la Banque le privilège exclusif d'émettre des billets à Paris pour quinze ans, impose la liquidation des caisses concurrentes et porte le capital statutaire à 45 millions. En contrepartie, le dividende annuel est plafonné à 6 %, le surplus étant converti en rentes 5 % consolidés immobilisées au bilan.",
+        "ARTICLE PREMIER. L'association formée à Paris sous le nom de BANQUE DE FRANCE aura le privilège exclusif d'émettre des billets de Banque aux conditions énoncées par la présente Loi. […] ART. 8. Le dividende annuel, à compter du 1er vendémiaire an XIII, ne pourra excéder six pour cent pour chaque action de mille francs […] Le fonds de réserve sera converti en cinq pour cent consolidés.",
+      pieceContext:
+        "Le capital statutaire est porté de 30 à 45 millions et l'article 30 impose aux caisses concurrentes de retirer leurs billets avant le 1er vendémiaire an XII, mais la direction reste intégralement aux mains des quinze régents.",
       conclusion:
-        "En 1803, l'État vend le monopole parisien et capture le surplus de bénéfice en dette publique, mais laisse la direction entièrement entre les mains des quinze régents."
+        "En 1803, l'État vend le monopole parisien et capture le surplus de bénéfice en dette publique, sans encore prendre la direction exécutive."
     }
   ],
   gap: {
@@ -229,8 +452,7 @@ export const SECTION_1: Dossier01SectionSpec = {
 }
 
 /**
- * Section 2 — Ce qui est contesté (arbitrage validé : juste après la 1re section de preuve)
- * 600 à 900 mots, précis et sourcé ; meilleur argument de chaque récit avant la pièce qui le limite.
+ * Volet transversal T1 — Ce qui est contesté
  */
 export interface NarrativeDebateBlock {
   readonly id: string
@@ -242,9 +464,10 @@ export interface NarrativeDebateBlock {
 }
 
 export const SECTION_2_HEADER = {
-  code: "2",
+  code: "T1",
   title: "Ce qui est contesté",
-  question: "Sur quels points les récits dominants résistent-ils aux pièces ?",
+  question:
+    "Sur quels points précis la mémoire officielle, Guillemin et Lacroix-Riz cèdent-ils devant les pièces ?",
   answer:
     "Aucun des trois récits les plus répandus ne tient intact devant les textes : la mémoire officielle efface le contrat privé de 1800 et la crise de 1805, Henri Guillemin inverse la loi de 1806, et Annie Lacroix-Riz projette un veto constant sur un siècle où la contrainte change de sens."
 } as const
@@ -293,51 +516,72 @@ export const SECTION_2_WORKFILES: ReadonlyArray<WorkfileLink> = [
 ]
 
 /**
- * Section 3 — La caisse vide (section témoin fidèle à architecture-annales.md §10)
+ * Section 3 — La caisse vide (sept. 1805 – janv. 1806)
  */
 export const SECTION_3: Dossier01SectionSpec = {
-  code: "3",
+  code: "2",
+  dateLabel: "Sept. 1805 – Janv. 1806",
   title: "La caisse vide",
-  question: "Que fait une banque d'émission quand le Trésor lui a pris son métal ?",
+  question:
+    "Quand il ne reste que 1,2 million en cave face à 79 millions de billets, que font les régents ?",
   answer:
-    "Elle rationne les paiements en espèces, et elle demande qu'on n'enregistre pas les protêts.",
+    "Ils rationnent les paiements en espèces à un billet par porteur dès le 24 septembre 1805, demandent aux Domaines une défense confidentielle d'enregistrer les protêts, et tiennent quatre mois jusqu'aux contributions d'Austerlitz.",
   introParagraphs: [
-    "En septembre 1805, Napoléon quitte Boulogne pour l'Allemagne. Le Trésor est à court d'espèces. Ses fournisseurs, les Négociants réunis, ont payé la Grande Armée avec des traites sur les recettes futures de l'Empire, et ils ont fait escompter ces traites par la Banque de France contre des billets convertibles en or et en argent. Le 23 septembre 1805, le papier du Trésor représente l'essentiel du portefeuille de la Banque ; ses caves ne tiennent plus que 1 200 000 francs d'espèces en face de billets en circulation qui montent jusqu'à 79 millions dans l'exercice."
+    "En septembre 1805, Napoléon quitte Boulogne pour l'Allemagne. Le Trésor est à court d'espèces. Ses fournisseurs, les Négociants réunis, ont payé la Grande Armée avec des traites sur les recettes futures de l'Empire et les ont fait escompter par la Banque de France contre des billets convertibles en or et en argent. Le 23 septembre 1805, le papier du Trésor occupe l'essentiel du portefeuille ; les caves ne tiennent plus qu'environ 1 200 000 francs en espèces face à des billets montant jusqu'à 79 millions dans l'exercice."
   ],
   evidenceBlocks: [
     {
-      pieceHeading: "Procès-verbal du Conseil général, séances des 21 et 24 septembre 1805",
+      contextBefore:
+        "Deux jours après avoir admis encore 477 000 francs présentés par le ministre du Trésor (21 septembre, f° 276), le président Jean-Frédéric Perregaux adresse à Napoléon un aveu chiffré de l'épuisement de l'encaisse.",
+      pieceHeading: "Lettre de Perregaux à Napoléon (23 septembre 1805) et séance du 24 septembre",
       sourceId: "BF-017",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 2",
       folio: "Registre 3, f° 276–279",
+      date: "23 & 24 septembre 1805",
+      quoteKind: "archive",
       pieceSays:
-        "Le 21 septembre 1805, le Conseil admet encore à l'escompte 477 000 francs pour compléter le crédit de douze millions accordé au Trésor ; le 23 septembre, Perregaux écrit à l'Empereur qu'il ne reste qu'environ douze cent mille francs en numéraire. Le 24 septembre (2 vendémiaire an XIV), les régents décident que les deux Caisses de Dépense ne paieront en espèces que « les appoints audessous de cinq cents francs » et qu'il ne sera payé « qu'un Billet à chacune des parties prenantes », puis demandent aux ministres une « défense confidentielle à tous les agents de l'administration des Domaines à Paris et aux environs d'enregistrer les protêts faute de payement » lorsque le débiteur offre des billets de Banque.",
+        "L'Empressement que la Banque met toujours à escompter les obligations qui lui sont présentées par les principaux agents du Trésor et par le Trésor lui-même. […] Voilà, Sire, pourquoi avec un excédent de plus de Cinquante millions en valeurs de toute solidité, nous n'avons en ce moment qu'environ Douze cent mille francs en numéraire.",
+      pieceContext:
+        "Dès le lendemain (24 septembre, 2 vendémiaire an XIV, f° 276–277), le Conseil décide que les Caisses de Dépense ne paieront en espèces que « les appoints audessous de cinq cents francs » et « qu'un Billet à chacune des parties prenantes », tout en sollicitant des ministres une « défense confidentielle à tous les agents de l'administration des Domaines à Paris et aux environs d'enregistrer les protêts faute de payement ».",
       conclusion:
-        "Pour éviter le dépôt de bilan formel après avoir absorbé le papier du Trésor, la banque privée rationne le remboursement en espèces dès le 24 septembre et sollicite de l'administration des Domaines la suspension confidentielle de l'enregistrement des protêts."
+        "Pour éviter le dépôt de bilan formel après avoir absorbé le papier du Trésor, la banque privée rationne le remboursement en espèces et demande à l'État la suspension confidentielle des protêts."
     },
     {
-      pieceHeading: "Bulletins du ministère de la Police générale, octobre–novembre 1805",
+      contextBefore:
+        "À l'extérieur de l'hôtel Massiac, les bulletins quotidiens de Fouché suivent les files d'attente (jusqu'à 400 personnes à 9 heures), la perte de 8 à 10 % sur le billet en ville et un incident que les procès-verbaux de la Banque passent sous silence.",
+      pieceHeading: "Bulletin de police n° 309 du 28 septembre 1805",
       sourceId: "POL-002",
       cote: "Archives nationales, F/7 (édition d'Hauterive, t. 2)",
-      folio: "Bulletins d'octobre–novembre 1805",
+      folio: "t. 2, pp. 104–105",
+      page: 104,
+      date: "28 septembre 1805",
+      quoteKind: "archive",
       pieceSays:
-        "Les billets se négocient en ville à 8 à 10 % de perte. Les files d'attente s'allongent devant l'hôtel Massiac. Le 5 novembre, Jacques Récamier — régent de la Banque — dépose son bilan pour 21 millions de francs. Les rapports de Fouché suivent l'inquiétude des commerçants et des porteurs devant les guichets rationnés.",
+        "Quelques-uns ont été arrêtés, et parmi eux se sont trouvés deux commissionnaires du caissier de M. Perregaux, ayant chacun un billet de 1 000 francs à changer. Le sieur Laffitte, associé de M. Perregaux, s'est présenté pour se disculper et a déclaré que c'était une erreur personnelle du caissier.",
+      pieceContext:
+        "Les billets cèdent 8 à 10 % en ville ; le 5 novembre 1805, le régent Jacques Récamier dépose son bilan pour 21 millions de francs après que Benjamin Delessert a fait couper les escomptes extraordinaires au Conseil.",
       conclusion:
-        "La perte sur le billet et la faillite d'un régent traduisent la rupture de confiance dès que la convertibilité à vue cesse d'être assurée."
+        "La perte sur le billet, les commissionnaires pris dans la queue et la faillite d'un régent traduisent la rupture de confiance dès que la convertibilité à vue cesse."
     },
     {
+      contextBefore:
+        "La sortie de crise est enregistrée au Registre 4 : quatre mois jour pour jour après le rationnement, la Régence abroge ses arrêtés d'exception sans adresser de justification à l'Empereur.",
       pieceHeading: "Procès-verbaux du Conseil général des 25 et 29 janvier 1806",
       sourceId: "BF-018",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 2",
       folio: "Registre 4, f° 16–20",
+      date: "25 & 29 janvier 1806",
+      quoteKind: "archive",
       pieceSays:
-        "Le 25 janvier 1806, la Régence vote de ne pas envoyer de lettre justificative à l'Empereur et abroge tous les arrêtés d'exception pris entre le 24 septembre et le 8 novembre 1805 (rationnement des espèces, distribution des bulletins de remboursement par les maires des douze arrondissements de Paris, et acheminement de monnaie de cuivre dans un rayon de soixante lieues). Le 29 janvier 1806, deux jours après le renvoi de Barbé-Marbois aux Tuileries, le régent Médard Desprez siège encore au Comité d'escompte.",
+        "Sont rapportés : les arrêtés des 2, 3, 4 et 8 vendémiaire an 14 (24, 25, 26 et 30 sept. 1805) sur les remboursements, dividendes, comptes courants et escomptes ; les arrêtés des 16 et 17 brumaire (7 et 8 nov. 1805) organisant la distribution des bulletins de remboursement par les maires des 12 arrondissements de Paris ; et l'ordre de faire venir de la monnaie de cuivre dans un rayon de 60 lieues (à 6–8 % de perte de port).",
+      pieceContext:
+        "Le 29 janvier 1806, deux jours après le renvoi du ministre Barbé-Marbois aux Tuileries, le régent Médard Desprez siège encore au Comité d'escompte : la sanction impériale tombe en avril (confiscation de Desprez et loi du 22 avril).",
       conclusion:
-        "Le rationnement court effectivement du 24 septembre 1805 au 25 janvier 1806 ; l'abrogation des mesures d'urgence précède de trois mois la reprise en main statutaire par la loi du 22 avril 1806."
+        "Le rationnement court effectivement du 24 septembre 1805 au 25 janvier 1806 et précède de trois mois la reprise en main statutaire par la loi du 22 avril 1806."
     }
   ],
   closingParagraphs: [
-    "La Banque n'a pas fait faillite. Elle a repris les paiements à vue en janvier 1806, dès que les contributions de guerre autrichiennes et le redressement du Trésor ont regarni ses caves. Mais le 22 avril 1806, la loi met fin au régime privé de 1800 : elle crée un gouverneur nommé par l'Empereur, doté d'un droit de veto absolu, et fait entrer trois receveurs généraux au Conseil général. L'État a répondu à la crise en prenant la direction (voir Section 4)."
+    "La Banque n'a pas fait faillite. Elle a repris les paiements à vue en janvier 1806, dès que les contributions de guerre autrichiennes et le redressement du Trésor ont regarni ses caves. Mais le 22 avril 1806, la loi met fin au régime privé de 1800 : elle crée un gouverneur nommé par l'Empereur, doté d'un droit de veto absolu, et fait entrer trois receveurs généraux au Conseil général."
   ],
   gap: {
     text: "La ventilation quotidienne exacte du portefeuille entre effets de commerce et papier du Trésor avant 1820 manque aux bilans imprimés ; elle attend l'ouverture des Situations générales quotidiennes (1245200215 AR 4 à 469) en salle de lecture.",
@@ -351,62 +595,84 @@ export const SECTION_3: Dossier01SectionSpec = {
 }
 
 /**
- * Section 4 — La tutelle
+ * Section 4 — La tutelle (1806–1814)
  */
 export const SECTION_4: Dossier01SectionSpec = {
-  code: "4",
+  code: "3",
+  dateLabel: "Avr. 1806 – 1814",
   title: "La tutelle",
-  question: "Qui commande la Banque après avril 1806 ?",
+  question:
+    "L'action chute à 1 077 francs cinq jours avant l'installation de Crétet : que prend Napoléon ?",
   answer:
-    "L'Empereur : un gouverneur nommé et assermenté détient un veto absolu sur toute délibération, trois receveurs généraux entrent au Conseil, et le Conseil d'État statue sans recours.",
+    "La direction exécutive entière : un gouverneur nommé et assermenté détient le veto absolu sur toute délibération (art. 19), trois receveurs généraux entrent au Conseil (art. 9), et le Conseil d'État statue sans recours (art. 21). En échange, le décret de 1808 garantit un plancher de 6 % aux actionnaires.",
+  contestedTargetId: "d1_s2",
+  contestedTag: "Récit confronté",
   evidenceBlocks: [
     {
       contextBefore:
-        "Trois mois après la convocation aux Tuileries, le Corps législatif adopte la réforme organique qui fixe l'architecture de la Banque pour cent trente ans.",
-      pieceHeading: "Loi du 22 avril 1806",
+        "Trois mois après la convocation aux Tuileries, la loi organique du 22 avril 1806 supprime le Comité central privé des régents et fixe l'architecture de la Banque pour cent trente ans.",
+      pieceHeading: "Loi du 22 avril 1806, articles 19 et 21",
       sourceId: "BF-003",
       cote: "Législation relative à la Banque de France, 1800–1936",
-      folio: "pp. 15–19, art. 9, 10, 12, 16, 19 et 21",
+      folio: "pp. 14–16, art. 9, 10, 12, 16, 19 et 21",
+      page: 16,
+      date: "22 avril 1806",
+      quoteKind: "statute",
       pieceSays:
-        "La direction des affaires est exercée par un gouverneur et deux sous-gouverneurs nommés par l'Empereur (art. 10 et 12). « Nulle délibération ne pourra être exécutée, si elle n'est revêtue de la signature du gouverneur » (art. 19). Trois régents doivent être pris parmi les receveurs généraux des contributions publiques (art. 9), le capital est doublé à 90 millions et le Conseil d'État connaît sans recours des infractions (art. 21).",
+        "ART. 19. Nul effet ne pourra être escompté que sur la proposition du Conseil général et sur l'approbation formelle du Gouverneur. […] Le Gouverneur présidera le Conseil général de la Banque et tous les Comités ; nulle délibération ne pourra être exécutée si elle n'est revêtue de sa signature.",
+      pieceContext:
+        "L'article 9 impose trois receveurs généraux des contributions publiques parmi les quinze régents, le capital est doublé à 90 millions et l'article 21 confie au Conseil d'État la juridiction définitive et sans recours sur les infractions.",
       conclusion:
-        "La loi retire aux régents la direction exécutive (suppression du Comité central) et place la Banque sous le veto permanent du représentant de l'État."
+        "La loi retire aux régents la direction exécutive et place toute décision sous le veto permanent du représentant de l'État."
     },
     {
       contextBefore:
-        "L'installation du premier gouverneur révèle le contraste entre la rhétorique apaisante et la réaction immédiate du marché financier.",
-      pieceHeading: "Discours d'installation d'Emmanuel Crétet (13 mai 1806) et bulletin de police (8 mai 1806)",
+        "Cinq jours après que le bulletin de police n° 1094 du 8 mai 1806 a relevé la chute de l'action à 1 077,50 francs (« les régents avaient répondu que le moment n'était pas opportun » pour émettre les actions nouvelles), le premier gouverneur Emmanuel Crétet habille la reprise en main en simple ajustement de forme.",
+      pieceHeading: "Discours d'installation du gouverneur Emmanuel Crétet (13 mai 1806)",
       sourceId: "BF-016",
-      cote: "Le Moniteur universel, mai 1806 ; AN F/7 (bulletin du 8 mai 1806)",
-      folio: "Installation du 13 mai 1806 ; bulletin du 8 mai 1806",
+      cote: "Yale Program on Financial Stability, article 1994 · AN F/7 (POL-002, 8 mai 1806)",
+      folio: "pp. 2–3",
+      page: 2,
+      date: "13 mai 1806",
+      quoteKind: "archive",
       pieceSays:
-        "Le 13 mai 1806, Crétet présente la réforme comme une « simple substitution » de forme qui « ne change rien aux principes constitutifs » de l'établissement. Cinq jours plus tôt, le bulletin de police du 8 mai constate pourtant que l'action de la Banque a plongé à 1 077,50 francs en Bourse et que les régents diffèrent l'émission des nouvelles actions créées par la loi.",
+        "À cette circonstance près, la loi ne change rien aux institutions fondamentales de la Banque. […] l'innovation introduite dans l'administration de la Banque se réduit à une substitution du Gouverneur et des deux Sous-Gouverneurs au Comité central…",
+      pieceContext:
+        "Cinq jours plus tôt (POL-002, p. 353), la Bourse cotait les actions à 1 077 fr. 50 et la rente à 61 fr. 90, sanctionnant la reprise en main que Crétet présente comme anodine.",
       conclusion:
         "Les actionnaires lisent la loi de 1806 comme une prise de contrôle, à l'opposé de la formule apaisante du gouverneur et de la lecture de Guillemin."
     },
     {
       contextBefore:
-        "Le décret statutaire de janvier 1808 achève le compromis impérial : tutelle administrative ferme, contre garanties patrimoniales pour les porteurs.",
-      pieceHeading: "Décret impérial du 16 janvier 1808 (Statuts fondamentaux)",
+        "Le décret statutaire du 16 janvier 1808 achève le compromis impérial : tutelle administrative ferme contre garanties patrimoniales pour les porteurs.",
+      pieceHeading: "Décret impérial du 16 janvier 1808 (Statuts fondamentaux), art. 21 et 38",
       sourceId: "BF-004",
       cote: "Législation relative à la Banque de France, 1800–1936",
-      folio: "pp. 21–31, art. 5, 16, 21, 22 et 38",
+      folio: "pp. 18–22, art. 5, 16, 21 et 38",
+      page: 20,
+      date: "16 janvier 1808",
+      quoteKind: "statute",
       pieceSays:
-        "Le décret autorise les avances sur effets publics à échéance fixe (art. 16), permet d'immobiliser les actions en majorats (art. 5), garantit un plancher de dividende de 6 % par prélèvement sur la réserve (art. 21) et ne laisse aux trois censeurs élus qu'un seul contre-pouvoir : un vote unanime pour arrêter une émission de billets (art. 38).",
+        "ART. 21. En cas d'insuffisance des bénéfices pour ouvrir un dividende dans la proportion de six pour cent sur le capital de mille francs, il est pourvu en prenant sur les fonds de réserve. […] ART. 38. Toute délibération ayant pour objet la création ou l'émission des billets de Banque doit être approuvée par les Censeurs. Le refus unanime des Censeurs suspend l'effet.",
+      pieceContext:
+        "Le décret autorise également les avances sur effets publics à échéance fixe (art. 16) et l'immobilisation des actions en majorats héréditaires (art. 5). En 1808, le bénéfice net contrôlé atteint 5,40 millions de francs (BF-019) ; dès 1811–1814, les avances au Trésor remontent à 161,4 M (1811), 273,4 M (1812) et 343,3 M (1813), jusqu'à représenter 317,2 % des escomptes commerciaux en 1814.",
       conclusion:
-        "L'Empire offre aux actionnaires un titre sûr, garanti à 6 % et anobli par le majorat, en échange de leur docilité administrative."
+        "L'Empire offre aux actionnaires un titre garanti à 6 % et anobli par le majorat en échange de leur docilité, puis mobilise massivement le bilan dans les campagnes de 1811–1814."
     },
     {
       contextBefore:
-        "Les comptes rendus annuels lus sur Le Moniteur et la collection Goldsmith montrent comment la tutelle fonctionne en pratique entre 1807 et 1814 : répit fiscal jusqu'en 1810, puis mobilisation croissante dans les campagnes de 1811–1814.",
-      pieceHeading: "Comptes rendus des assemblées générales (19 janvier 1809 et 27 janvier 1814)",
+        "À l'assemblée générale du 27 janvier 1814, le rapport du censeur Martin fils d'André constate sans détour que la rentabilité de la Banque ne repose plus sur le commerce mais sur les effets publics.",
+      pieceHeading: "Compte rendu de l'Assemblée générale du 27 janvier 1814 (rapport du censeur Martin)",
       sourceId: "BF-030",
-      cote: "Le Moniteur universel et Comptes rendus annuels (collection Goldsmith / Gallica)",
-      folio: "AG du 19 janv. 1809 (BF-019) et AG du 27 janv. 1814 (rapport du censeur Martin)",
-      pieceSays:
-        "En 1808, le bénéfice net s'élève à 5,40 millions de francs (pour 62 480 puis 73 449 actions rémunérées, dividende de 73 francs) et les avances au Trésor tombent à 35,1 millions (6,3 % des escomptes). Dès 1811, les avances repartent à la hausse : 161,4 millions (1811), 273,4 millions (1812), 343,3 millions (1813). À l'assemblée du 27 janvier 1814, le censeur Martin fils d'André constate que les effets publics, portés à 75 millions, « produisirent la majeure partie du dividende » ; en 1814, les avances représentent 317,2 % des escomptes commerciaux effondrés à 84,7 millions.",
+      cote: "Le Moniteur universel / Collection Goldsmith · AG du 27 janvier 1814",
+      folio: "Rapport des censeurs, exercice 1813",
+      date: "27 janvier 1814",
+      quoteKind: "archive",
+      pieceSays: "produisirent la majeure partie du dividende",
+      pieceContext:
+        "Portés à 75 millions en portefeuille alors que les escomptes commerciaux s'effondrent à 84,7 millions en 1814, les effets du gouvernement assurent l'essentiel du dividende, avant que l'article 21 ne complète le plancher de 6 %.",
       conclusion:
-        "Sous tutelle impériale, la Banque sert d'abord le commerce en 1807–1810 grâce à la Caisse de service de Mollien, puis finance massivement les dernières campagnes de l'Empire jusqu'en 1814."
+        "Sous tutelle impériale, la Banque sert le commerce en 1807–1810 grâce à la Caisse de service de Mollien, puis bascule dans le financement des dernières campagnes jusqu'en 1814."
     }
   ],
   gap: {
@@ -422,42 +688,61 @@ export const SECTION_4: Dossier01SectionSpec = {
 }
 
 /**
- * Section 5 — Le monopole national
+ * Section 5 — Le monopole national (1848–1865)
+ * Respect strict des paliers : BF-002 (confronté) pour le verrou initial parisien,
+ * et citation 1845 explicitement balisée secondaire_a_verifier sur BF-031.
  */
 export const SECTION_5: Dossier01SectionSpec = {
-  code: "5",
+  code: "4",
+  dateLabel: "1848–1865",
   title: "Le monopole national",
-  question: "Comment la Banque de Paris devient-elle la Banque de France ?",
+  question:
+    "Comment la révolution de 1848 offre-t-elle en six semaines le monopole national à la « Banque de Paris » ?",
   answer:
-    "Par la crise de 1848 : le Gouvernement provisoire lui livre par décret les neuf banques départementales en échange de 150 millions de prêts, puis le Second Empire double son capital en 1857 contre 100 millions de rentes et une avance permanente.",
+    "En mettant fin au partage territorial de 1803 : le Gouvernement provisoire décrète le cours forcé le 15 mars 1848, cantonne les neuf banques départementales à leur ressort puis les absorbe les 27 avril et 2 mai en échange de 150 millions de prêts, avant le doublement du capital de 1857 et le rachat de la Banque de Savoie en 1865.",
   introParagraphs: [
-    "Jusqu'en février 1848, la Banque de France n'a de monopole qu'à Paris et dans la quinzaine de villes où elle a ouvert des comptoirs. Neuf banques départementales d'émission (Rouen, Nantes, Bordeaux, Lyon, Marseille, Lille, Le Havre, Toulouse et Orléans) battent billet en province. La loi du 30 juin 1840 a déjà introduit une asymétrie juridique décisive : une simple ordonnance suffit à la Banque de France pour ouvrir un comptoir, tandis qu'une loi votée par les Chambres est exigée pour créer ou proroger une banque départementale."
+    "Jusqu'en février 1848, la Banque de France n'a de monopole qu'à Paris et dans la quinzaine de villes où elle a ouvert des comptoirs. Neuf banques départementales d'émission (Rouen, Nantes, Bordeaux, Lyon, Marseille, Lille, Le Havre, Toulouse et Orléans) battent billet en province. La loi du 30 juin 1840 a déjà introduit une asymétrie décisive : une simple ordonnance suffit à la Banque de France pour ouvrir un comptoir, tandis qu'une loi est exigée pour créer ou proroger une banque départementale."
   ],
   evidenceBlocks: [
     {
-      pieceHeading: "Décrets des 15 mars, 27 avril et 2 mai 1848 (cours forcé et absorption des neuf banques)",
-      sourceId: "BF-031",
-      cote: "DFIH (Annuaire de la Compagnie des Agents de Change 1880 & 1888) ; JSFS 1880",
-      folio: "Notice statutaire BdF (dfih.fr/issuers/104)",
+      contextBefore:
+        "Le texte statutaire de 1803 fixe le périmètre d'origine : le monopole légal s'arrête aux portes de Paris, ce qui avait permis l'essor des neuf banques départementales entre 1817 et 1838.",
+      pieceHeading: "Loi du 24 germinal an XI (14 avril 1803), art. 30 — Périmètre parisien initial",
+      sourceId: "BF-002",
+      cote: "Législation relative à la Banque de France, 1800–1936",
+      folio: "p. 10, art. 30",
+      page: 10,
+      date: "14 avril 1803",
+      quoteKind: "statute",
       pieceSays:
-        "Le 15 mars 1848, le Gouvernement provisoire établit le cours légal et le cours forcé, abaisse la plus petite coupure à 100 francs et fixe un plafond d'émission de 350 millions. Les 27 avril et 2 mai 1848, il fusionne les neuf banques départementales dans la Banque de France par échange titre pour titre : le capital passe de 67,90 millions (après le rachat de 22 100 actions propres sous la Restauration) à 91,25 millions (+23 350 actions), et le plafond unifié à 452 millions (puis 525 millions en décembre 1849 ; circulation moyenne de 356 millions en 1848). En échange, la Banque prête 150 millions à l'État (ramenés à 75 millions en août 1850) et soutient Paris et Marseille.",
+        "La Caisse d'Escompte du Commerce, le Comptoir Commercial, la Factorerie et autres associations qui ont émis des billets à Paris ne pourront, à dater de la publication de la présente, en créer de nouveaux, et seront tenus de retirer ceux qu'ils ont en circulation d'ici au 1er vendémiaire prochain.",
+      pieceContext:
+        "Quarante-cinq ans plus tard, la crise de février–mars 1848 fait sauter la limite parisienne en six semaines (DFIH, Annuaire CAC 1880 & 1888, BF-031) : le 15 mars 1848, le cours forcé est établi avec un plafond de 350 M et une coupure abaissée à 100 F ; le 25 mars, les 9 banques départementales sont cantonnées à leur département (102 M de plafonds) ; les 27 avril et 2 mai 1848, elles sont absorbées titre pour titre (+23 350 actions, capital porté de 67,90 M à 91,25 M, plafond unifié à 452 M puis 525 M, circulation moyenne de 356 M en 1848) contre 150 M de prêts à la République (ramenés à 75 M en août 1850).",
       conclusion:
-        "La IIe République achète sa trésorerie d'urgence en supprimant d'un trait de plume la concurrence bancaire provinciale."
+        "La IIe République achète sa trésorerie d'urgence en supprimant d'un trait de plume la concurrence bancaire provinciale laissée ouverte depuis 1803."
     },
     {
-      pieceHeading: "Loi du 9 juin 1857, convention du 10 juin 1857 et décret du 8 avril 1865",
+      contextBefore:
+        "L'argument central que la Banque fait valoir auprès du pouvoir politique, de Guizot en 1845 à Napoléon III en 1857, est sa capacité de mobilisation instantanée au profit du Trésor.",
+      pieceHeading: "Délégation de la Banque devant le président du Conseil (21 mars 1845) et pacte de 1857–1865",
       sourceId: "BF-031",
-      cote: "DFIH (Annuaire CAC 1880 & 1888) ; JSFS 1893 et 1911",
-      folio: "Prorogation de 1857 et rachat de la Banque de Savoie (1865)",
+      cote: "Archives historiques BdF (cité in analyse 17) · DFIH Annuaire CAC 1880 & 1888",
+      folio: "21 mars 1845 ; loi du 9 juin 1857 et décret du 8 avril 1865",
+      date: "1845 · 1857–1865",
+      quoteKind: "archive",
       pieceSays:
-        "Dix ans avant l'échéance de 1867, le Second Empire proroge le privilège jusqu'au 31 décembre 1897 et autorise la Banque à relever l'escompte au-delà de 6 %. En contrepartie, le capital est doublé à 182,5 millions (182 500 actions souscrites à 1 100 francs par les porteurs), dont 100 millions sont versés au Trésor contre des rentes 3 % à 75 francs, assortis d'une avance permanente de 60 millions à 3 %. Le 8 avril 1865, le rachat du privilège de la Banque de Savoie met fin à la tentative des frères Pereire d'ouvrir une banque d'émission rivale.",
+        "Une institution qui, dans un moment donné, peut sur-le-champ prêter 100 millions au Trésor…",
+      quoteTierNote:
+        "Citation de 1845 au palier secondaire à vérifier sur pièce originale (cité via Archives historiques BdF) ; chiffres 1848–1865 lus sur DFIH / Annuaire CAC 1880–1888 (BF-031).",
+      pieceContext:
+        "Par la loi du 9 juin 1857 et la convention du 10 juin 1857, le Second Empire proroge le privilège jusqu'en 1897 et libère l'escompte au-delà de 6 % ; en contrepartie, le capital double à 182,5 M (actions souscrites à 1 100 F), dont 100 M versés au Trésor en rentes 3 % à 75 F, assortis d'une avance permanente de 60 M à 3 %. Le 8 avril 1865, le rachat de la Banque de Savoie met fin à la tentative concurrente des frères Pereire.",
       conclusion:
-        "À partir de 1865, la Banque dispose du monopole national complet d'émission, consolidé par un double pacte financier avec l'État impérial."
+        "À partir de 1865, la Banque détient le monopole national complet d'émission, consolidé par un double pacte financier avec l'État."
     }
   ],
   gap: {
-    text: "Les effectifs annuels d'actionnaires avant 1857 (10 611 titulaires en 1857) et les bilans complets des exercices 1848–1865 restent à dépouiller sur les Comptes rendus Gallica et le Grand Livre des Actionnaires.",
-    sourceIds: ["BF-005", "BF-020"]
+    text: "Les textes intégraux des décrets de mars–mai 1848 et de la loi du 9 juin 1857 sont reconstitués via DFIH (Annuaire CAC 1880–1888) ; les effectifs d'actionnaires avant 1857 et les Comptes rendus 1848–1865 restent à ouvrir directement sur Gallica.",
+    sourceIds: ["BF-005", "BF-020", "BF-031"]
   },
   workfiles: [
     W("17-pole-central-1815-1914-autonomie-relative-et-richesse.md", "Pôle central 1815–1914 (17)")
@@ -465,50 +750,51 @@ export const SECTION_5: Dossier01SectionSpec = {
 }
 
 /**
- * Section 6 — La Commune et la redevance
+ * Section 6 — La Commune et la redevance (1871–1913)
  */
 export const SECTION_6: Dossier01SectionSpec = {
-  code: "6",
+  code: "5",
+  dateLabel: "1871–1913",
   title: "La Commune et la redevance",
-  question: "Que coûte le privilège à l'État, et que rapporte-t-il ?",
+  question:
+    "Pourquoi la Banque remet-elle 16,7 millions à la Commune, 257 millions à Versailles, et 227 millions de dividendes ?",
   answer:
-    "En franc-or sans inflation, le titre distribue 4 874,8 F de dividendes entre 1815 et 1857, puis 18 219,84 F pour deux actions entre 1858 et 1913 (162,7 F par an et par action). À partir de 1897, la République reprend une part croissante du surplus, jusqu'à 18,13 millions prélevés en 1913.",
+    "Parce qu'elle préserve ses 2,98 milliards d'actifs rue de La Vrillière tout en finançant Versailles à 1 % sous cours forcé, ce qui porte le dividende au sommet du siècle (360,81 F brut en 1873). À partir de 1897, la IIIe République reprend un tiers du surplus partagé par redevance et avances gratuites.",
   evidenceBlocks: [
     {
       contextBefore:
-        "La guerre franco-prussienne et le printemps 1871 exposent les deux versants du pacte : service de trésorerie à 1 % pour l'État, mais bénéfices records pour les actionnaires grâce au volume des avances sous cours forcé.",
-      pieceHeading: "Commune de Paris (mars–mai 1871) et emprunts de libération (1871–1874)",
+        "Au printemps 1871, le gouverneur Rouland organise une banque de repli à Versailles tandis que le sous-gouverneur de Plœuc négocie rue de La Vrillière avec Charles Beslay, délégué de la Commune, en invoquant le spectre de l'assignat. Beslay reprend la formule mot pour mot.",
+      pieceHeading: "Face-à-face Plœuc / Charles Beslay (mars–mai 1871) et comptes 1871–1874",
       sourceId: "BF-031",
-      cote: "DFIH (Annuaire CAC 1880) et tableaux JSFS 1880, 1884, 1906",
-      folio: "Série annuelle des dividendes et avances 1870–1875",
+      cote: "Maxime Du Camp, Revue des Deux Mondes (1878, t. 27) · DFIH Annuaire CAC 1880 · JSFS 1906",
+      folio: "Mars–mai 1871 ; série annuelle 1870–1875",
+      date: "Mars–mai 1871",
+      quoteKind: "archive",
       pieceSays:
-        "Sous le cours forcé rétabli le 12 août 1870 (plafond porté jusqu'à 3,2 milliards en juillet 1872), la Banque conserve 2,98 milliards de valeurs en cave au printemps 1871 : elle remet 16,69 millions à la Commune (dont 9,4 millions appartenant déjà à la Ville de Paris) et avance 257 à 315 millions au gouvernement de Versailles. Elle prête ensuite 1 470 à 1 530 millions à 1 % pour régler l'indemnité de cinq milliards. Les volumes portent le dividende net à 270 F (1871), 320 F (1872), 350 F net (360,81 F brut en 1873) et 285 F net (1874), soit 227,1 millions versés en quatre ans.",
+        "Enlevez la confiance, et le billet de banque n'est plus qu'un assignat.",
+      pieceContext:
+        "Sur 2,98 milliards conservés rue de La Vrillière, la Banque remet 16,69 millions à la Commune (dont 9,4 M appartenant déjà à la Ville de Paris) et mobilise 257 à 315 millions pour Versailles, avant de prêter 1 470 à 1 530 millions à 1 % pour régler l'indemnité de cinq milliards. Les volumes portent le dividende net à 270 F (1871), 320 F (1872), 350 F net (360,81 F brut en 1873) et 285 F net (1874), soit 227,1 millions versés aux actionnaires en quatre ans.",
       conclusion:
-        "L'État obtient une liquidité d'urgence à 1 % que le marché privé facturait 5 à 6 %, tandis que l'expansion du bilan assure aux actionnaires les quatre exercices les plus rémunérateurs du siècle."
+        "L'État obtient une liquidité d'urgence à 1 % que le marché facturait 5 à 6 %, tandis que l'expansion du bilan assure aux actionnaires les quatre exercices les plus rémunérateurs du siècle."
     },
     {
       contextBefore:
-        "Entre 1815 et 1913, la parité métallique du franc germinal (322,58 mg d'or à 900/1000) reste inchangée : un franc de dividende en 1845 ou en 1913 est un franc-or réel.",
-      pieceHeading: "Rendement cumulé en franc-or et composition de l'actionnariat (1815–1913)",
+        "Sur la longue durée du franc-or (1815–1913), la série annuelle DFIH et les statistiques d'Alfred Neymarck mesurent à la fois le rendement réel du titre et le verrouillage électoral réservé aux deux cents plus forts actionnaires. Jean Bouvier résume cette alliance entre règle métallique et ordre patrimonial.",
+      pieceHeading: "Série DFIH 1815–1913, loi du 17 novembre 1897 et note de Jean Bouvier",
       sourceId: "BF-031",
-      cote: "DFIH (dfih.fr/issuers/104/profit-dividends) et Neymarck, JSFS 1893, 1896, 1911, 1914",
-      folio: "Série annuelle complète 1815–1913 et répartition 1910",
+      cote: "DFIH (dfih.fr/issuers/104) · Loi du 17 nov. 1897 · Neymarck JSFS 1909 & 1914 · Bouvier Annales 1988, p. 951",
+      folio: "Annales ESC 1988, p. 951 ; JSFS 1914, p. 119",
+      page: 951,
+      date: "1815–1913 (analyse 1988)",
+      quoteKind: "archive",
       pieceSays:
-        "Un porteur achetant une action en 1815 (1 228 F au plus haut) et souscrivant une seconde action en 1857 (1 100 F) engage 2 328 F ; ses deux titres valent 9 310 F fin 1913 (pic à 6 880 F en octobre 1881). Sur la série annuelle DFIH, il perçoit 4 874,8 F de dividendes bruts de 1815 à 1857 (plus 200 F de réserve en 1820), puis 18 219,84 F pour ses deux actions de 1858 à 1913, soit 162,7 F par an et par action (14,8 % sur le prix d'émission de 1 100 F). Les actionnaires passent de 10 611 (1857) à 32 251 (1913), dont 78,8 % détiennent une à cinq actions en 1910 ; seuls les 200 plus forts porteurs (16,4 % du capital en 1895) votent à l'Assemblée générale.",
+        "La contrainte de la convertibilité métallique est une contrainte globale qui, disciplinant l'émission, sauve la monnaie, donc l'ordre social lui-même.",
+      quoteTierNote:
+        "Analyse historiographique (Jean Bouvier, Annales ESC 1988, p. 951) ; séries dividendes et prélèvements 1815–1913 lues sur pièces primaires DFIH et JSFS (BF-031).",
+      pieceContext:
+        "En franc-or constant, un porteur achetant une action en 1815 et souscrivant la seconde en 1857 (2 328 F engagés) perçoit 4 874,8 F de dividendes bruts sur 1815–1857 puis 18 219,84 F sur 1858–1913 (162,7 F par an et par action). À partir de la loi du 17 novembre 1897 (durcie en 1911), la République rend gratuites les avances permanentes (180 M puis 200 M), dote le Crédit agricole et prélève 18,13 M d'impôts et redevance en 1913 contre 36,50 M de dividendes nets (49,7 % des dividendes nets, un tiers du surplus partagé).",
       conclusion:
-        "La diffusion du titre parmi trente-deux mille rentiers coexiste avec le verrouillage électoral réservé aux deux cents plus gros actionnaires."
-    },
-    {
-      contextBefore:
-        "À l'expiration du privilège de 1857, la IIIe République modifie durablement le partage du seigneuriage.",
-      pieceHeading: "Loi du 17 novembre 1897 et convention de 1911 (redevance et avances gratuites)",
-      sourceId: "BF-031",
-      cote: "Loi du 17 novembre 1897 (art. 5–7) ; Théry JSFS 1910 ; Neymarck JSFS 1914",
-      folio: "Barème de redevance 1897–1913 et dotation du Crédit agricole",
-      pieceSays:
-        "La loi de 1897 supprime tout intérêt sur les avances permanentes portées à 180 millions (200 millions en 1911), affecte 40 millions et une redevance proportionnelle sur la circulation productive au financement du Crédit agricole (50,13 millions de redevance sur 1897–1907) et impose la gratuité des services de trésorerie (plus de 10 milliards d'opérations en 1908). En 1913, impôts et redevance atteignent 18,13 millions de francs contre 36,50 millions de dividendes nets, soit 49,7 % des dividendes nets (un tiers du surplus partagé).",
-      conclusion:
-        "À la veille de 1914, l'État a repris un tiers du profit distribuable, des avances permanentes gratuites et un trésor de guerre de 3,52 milliards d'or."
+        "À la veille de 1914, la diffusion du titre parmi 32 251 rentiers coexiste avec le suffrage censitaire des 200 et une reprise fiscale d'un tiers du surplus par l'État républicain."
     }
   ],
   gap: {
@@ -522,42 +808,56 @@ export const SECTION_6: Dossier01SectionSpec = {
 }
 
 /**
- * Section 7 — Le chiffre (section témoin fidèle à architecture-annales.md §10)
- * Inclut la clause de commensurabilité en trois lignes sur la comparaison 1805 / 1925
- * et la prudence stricte sur Herriot.
+ * Section 7 — Le chiffre (avril 1925)
  */
 export const SECTION_7: Dossier01SectionSpec = {
-  code: "7",
+  code: "6",
+  dateLabel: "Avr. 1925",
   title: "Le chiffre",
-  question: "Comment une banque fait-elle tomber un ministère sans fermer ses guichets ?",
+  question:
+    "Sans fermer un seul guichet ni relever son taux, comment la Banque précipite-t-elle la chute d'Herriot ?",
   answer:
-    "En publiant, le 9 avril 1925, le dépassement qu'elle avait masqué jusque-là.",
+    "En publiant, le 9 avril 1925, le dépassement du plafond légal de 41 milliards qu'elle masquait depuis mars 1924, après avoir saisi le président Doumergue le 6 et transmis sa lettre comminatoire aux commissions financières du Parlement le 7.",
+  contestedTargetId: "d1_s2",
+  contestedTag: "Récit confronté",
   introParagraphs: [
-    "La Première Guerre mondiale brise le franc germinal. Dès le 5 août 1914, le cours forcé est décrété et la convention secrète du 11 novembre 1911 active 2,9 milliards d'avances à 1 %. De 1913 à 1924, la circulation de billets passe de 5,71 à 40,60 milliards. La convention François-Marsal du 29 décembre 1920 fixe un plafond légal d'émission à 41 milliards. Dès le 13 mars 1924, sous le ministère Poincaré, la Banque commence à ajuster ses bilans hebdomadaires pour ne pas afficher le franchissement de ce plafond.",
+    "La Première Guerre mondiale brise le franc germinal. Dès le 5 août 1914, le cours forcé est décrété et la convention secrète du 11 novembre 1911 active 2,9 milliards d'avances à 1 %. De 1913 à 1924, la circulation de billets passe de 5,71 à 40,60 milliards. La convention François-Marsal du 29 décembre 1920 fixe un plafond légal à 41 milliards. Dès le 13 mars 1924, sous le ministère Poincaré, la Banque ajuste ses bilans hebdomadaires pour ne pas afficher le dépassement.",
     "La scène qui suit se joue un an plus tard, face au gouvernement du Cartel des gauches présidé par Édouard Herriot."
   ],
   evidenceBlocks: [
     {
-      pieceHeading: "Procès-verbaux du Conseil général des 2, 7 et 8 avril 1925",
+      contextBefore:
+        "Le 6 avril 1925 au soir, le gouverneur Georges Robineau et les régents Édouard de Rothschild et François de Wendel se rendent à l'Élysée informer le président Gaston Doumergue (f° 217). Le lendemain, le Conseil autorise une convention de +4 milliards mais y joint une lettre comminatoire adressée au Parlement.",
+      pieceHeading: "Procès-verbal du Conseil général, séance extraordinaire n° 26 du 7 avril 1925",
       sourceId: "P2-001",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 57",
-      folio: "Registre 113, f° 208, 217–224 (séances des 2, 7 et 8 avril 1925)",
+      folio: "Registre 113, f° 217–221",
+      date: "7 avril 1925",
+      quoteKind: "archive",
       pieceSays:
-        "Le 2 avril 1925, le gouverneur Georges Robineau lit au Conseil général l'état réel de la circulation : elle dépasse de 2 milliards le plafond légal de 41 milliards fixé par la loi. Depuis le 13 mars 1924, les bilans hebdomadaires étaient présentés de manière à masquer le dépassement. Le 6 avril, une délégation de la Banque va à l'Élysée en informer le président Doumergue. Le 7, le Conseil adresse une lettre aux commissions des finances de la Chambre et du Sénat. Le 8, il vote la publication du bilan réel le lendemain : 43 milliards au lieu de 41.",
+        "d'éviter toute mesure susceptible de porter atteinte au renouvellement régulier des bons […] la présente lettre doit être portée à la connaissance des Commissions financières du Parlement, en même temps que le texte de cette convention",
+      pieceContext:
+        "Dans la même lettre (f° 220), le Conseil rappelle qu'il a évité « la suspension immédiate des paiements du Trésor » par des escomptes aux établissements privés tout en adressant quatre mises en garde écrites depuis décembre 1924. Le 8 avril (f° 222–224), il refuse de relever le taux d'escompte mais vote la publication du bilan réel le lendemain : 43 004 762 000 F au lieu de 41 milliards.",
       conclusion:
-        "La Banque ne ferme pas ses guichets et ne refuse pas l'escompte : elle rend public un dépassement comptable qu'elle couvrait depuis treize mois."
+        "La Banque ne ferme aucun guichet et ne relève pas son taux : elle porte le conflit devant l'Élysée et les commissions parlementaires puis rend public le dépassement comptable qu'elle couvrait depuis treize mois."
     },
     {
-      pieceHeading: "Chronologie des 9–15 avril 1925 et séries de billets (1924–1926)",
+      contextBefore:
+        "Vingt-quatre heures après la publication du bilan hebdomadaire du 9 avril (43,00 milliards), le cabinet Herriot est renversé au Sénat le 10 avril 1925 ; cinq jours plus tard, le Parlement relève le plafond légal à 45 milliards, puis à 51 et 58,5 milliards avant fin 1925 (P2-005). Trois ans plus tard, les souvenirs d'Émile Moreau éclairent un autre levier personnel du gouverneur face à Poincaré.",
+      pieceHeading: "Émile Moreau · Souvenirs d'un gouverneur de la Banque de France",
       sourceId: "P2-005",
-      cote: "Séries Webstat Banque de France et lois de relèvement du plafond (1925)",
-      folio: "Bilans hebdomadaires d'avril 1925 ; lois des 15 avril, 27 juin et 4 décembre 1925",
+      cote: "Émile Moreau (1954, BnF Essentiels) · Webstat BdF · FRASER BMS Table 165",
+      folio: "Juin 1928 ; séries hebdomadaires 1924–1926",
+      date: "Avril 1925 · Juin 1928",
+      quoteKind: "archive",
       pieceSays:
-        "Le 9 avril 1925, le bilan hebdomadaire affiche 43,00 milliards de billets. Le 10 avril, Édouard Herriot est renversé au Sénat sur un vote budgétaire. Cinq jours plus tard, le 15 avril 1925, le Parlement porte le plafond légal à 45 milliards, puis à 51 milliards le 27 juin et à 58,5 milliards le 4 décembre 1925. La crise des changes ne se clôt qu'avec la stabilisation de fait de décembre 1926 puis la loi du 25 juin 1928 (franc Poincaré).",
+        "Mais moi, j'avais le rôle ingrat de représenter les techniciens, ceux qui savaient qu'après la saignée financière des dernières années, il était impossible de retrouver la parité du franc de germinal. […] [J'ai convaincu] Poincaré au début de juin 1928, en mettant dans la balance de son jugement la menace de ma démission.",
+      pieceContext:
+        "Sur avril 1925, trois faits sont établis sur procès-verbal (P2-001) : démarche à l'Élysée le 6, lettre aux commissions le 7, publication du chiffre réel les 8–9 avril, suivie du vote sénatorial du 10 avril. L'explication la plus solide reste : pression documentée, chute le 10 avril au Sénat.",
       conclusion:
-        "Trois faits sont établis sur pièce : la démarche à l'Élysée le 6, la lettre aux commissions le 7, la publication du chiffre réel les 8–9 avril. La formulation rigoureuse sur Herriot est : pression documentée, chute le 10 avril au Sénat — plus solide qu'une causalité attribuée sans aveu au procès-verbal.",
+        "Dans l'entre-deux-guerres, la Banque pèse sur l'exécutif par la transparence comptable (avril 1925) puis par l'expertise technique et la menace de démission du gouverneur (juin 1928).",
       cannotDraw:
-        "Le procès-verbal ne contient à aucun moment de délibération déclarant renverser le président du Conseil ; il établit une séquence de pression publique suivie d'un vote sénatorial, non un aveu de complot."
+        "Le procès-verbal d'avril 1925 ne contient à aucun moment de délibération déclarant renverser le président du Conseil ; il établit une séquence de pression publique suivie d'un vote sénatorial, non un aveu de complot."
     }
   ],
   gap: {
@@ -593,50 +893,70 @@ export const COMMENSURABILITY_CLAUSE: ReadonlyArray<{
 ]
 
 /**
- * Section 8 — La réforme
+ * Section 8 — La réforme (1935–1945)
  */
 export const SECTION_8: Dossier01SectionSpec = {
-  code: "8",
+  code: "7",
+  dateLabel: "1935–1945",
   title: "La réforme",
-  question: "Que reste-t-il des régents après juillet 1936 ?",
+  question:
+    "Pourquoi la Régence bloque-t-elle Flandin en mai 1935, vote-t-elle 24 milliards à Blum en juin 1936, puis perd ses sièges ?",
   answer:
-    "Leurs actions, pas leur siège : la loi du 24 juillet 1936 retire les banquiers du Conseil général et supprime le vote par procuration, sans toucher à la propriété du capital, qui reste privée jusqu'au 2 décembre 1945.",
+    "En mai 1935, la Banque porte son taux de 2,5 % à 6 % en cinq jours contre Flandin pour imposer les pleins pouvoirs budgétaires. En mai–juin 1936, déjà engagée dans 9,29 milliards de réescompte sous Laval et Sarraut, la Régence vote à l'unanimité les avances à Blum avant que la loi du 24 juillet 1936 ne retire aux banquiers leurs sièges de régents tout en laissant le capital privé jusqu'au 2 décembre 1945.",
+  contestedTargetId: "d1_s2",
+  contestedTag: "Récit confronté",
   evidenceBlocks: [
     {
       contextBefore:
-        "Un an avant le Front populaire, la Banque exerce un veto documenté — mais contre un gouvernement de centre-droit, Pierre-Étienne Flandin, et par l'arme du taux d'escompte.",
-      pieceHeading: "Série quotidienne du taux d'escompte et sorties d'or (1935–1936)",
+        "En janvier 1935, Pierre-Étienne Flandin limoge le gouverneur Clément Moret qui refusait le réescompte des bons du Trésor. Quatre mois plus tard, son successeur Jean Tannery retourne l'arme du taux contre Flandin lui-même (2,5 % à 6 % en cinq jours, 23–28 mai 1935), précipitant sa chute le 31 mai.",
+      pieceHeading: "Doctrine Moret (1934–1935) et série quotidienne Webstat (mai 1935 – juin 1936)",
       sourceId: "P2-005",
-      cote: "Webstat Banque de France et Annuaire statistique de la France (1934–1936)",
-      folio: "Relevés quotidiens du taux officiel et bilans hebdomadaires d'encaisse-or",
+      cote: "Webstat BdF · Quennouëlle-Corre (2007, p. 5) · FRASER BMS (1935–1936)",
+      folio: "Taux officiel quotidien et sorties d'or mars 1935 – juin 1936",
+      date: "1935–1936",
+      quoteKind: "archive",
       pieceSays:
-        "Entre le 23 et le 28 mai 1935, la Banque porte son taux d'escompte de 2,5 % à 6 % en cinq jours (3 % le 23, 4 % le 25, 6 % le 28) en subordonnant le réescompte des bons du Trésor aux pleins pouvoirs budgétaires ; le cabinet Flandin tombe le 31 mai. Les sorties d'or démarrent dès mars 1935 : sur 32,52 milliards perdus entre mars 1935 et juin 1936, 20,70 milliards (près des deux tiers) sortent avant le premier tour électoral d'avril 1936.",
+        "D'après la tradition de la Banque, depuis 1804, le bon du Trésor n'est pas par principe un papier statutairement bancable, parce qu'il ne peut être protesté",
+      quoteTierNote:
+        "Citation Moret au palier secondaire (Quennouëlle-Corre 2007, p. 5) ; séries quotidiennes du taux d'escompte et de l'or lues directement sur Webstat et FRASER (P2-005).",
+      pieceContext:
+        "Entre le 23 et le 28 mai 1935, la Banque relève son taux à 3 %, 4 % puis 6 % en conditionnant le réescompte aux pleins pouvoirs budgétaires. Sur 32,52 milliards d'or perdus entre mars 1935 et juin 1936, 20,70 milliards (près des deux tiers) sortent avant le premier tour électoral d'avril 1936.",
       conclusion:
-        "La pression monétaire la plus brutale de la période s'exerce en mai 1935 par le taux d'escompte, et l'hémorragie d'or précède d'un an l'arrivée du Front populaire."
+        "Le veto monétaire le plus dur de la période s'exerce en mai 1935 par le taux d'escompte, et l'hémorragie d'or précède d'un an l'arrivée du Front populaire."
     },
     {
       contextBefore:
-        "Entre la victoire électorale du 3 mai 1936 et l'entrée en vigueur de la réforme, les procès-verbaux lus du Conseil général montrent une conduite inverse de la légende d'un blocus financier.",
+        "Entre la victoire électorale du 3 mai 1936 et l'entrée en vigueur de la réforme, les procès-verbaux lus du Registre 126 montrent une conduite inverse de la légende d'un blocus financier : la Banque avait déjà absorbé 9,29 milliards de bons sous Laval et Sarraut et ne peut ouvrir de crise publique sans s'auto-incriminer.",
       pieceHeading: "Procès-verbaux du Conseil général des 22 mai, 15 juin et 18 juin 1936",
       sourceId: "P2-002",
       cote: "Archives historiques de la Banque de France, 1069201116 AR 64",
-      folio: "Registre 126, séances 25 (pp. 235–246), 31 et 32",
+      folio: "Registre 126, séance 25 (pp. 4–6), séances 31 et 32",
+      page: 5,
+      date: "22 mai – 18 juin 1936",
+      quoteKind: "archive",
       pieceSays:
-        "Le 22 mai 1936, sur demande du ministre sortant Marcel Régnier (Tannery précise n'avoir pas encore vu Vincent Auriol, absent de Paris), le Conseil vote à l'unanimité +1,5 milliard de réescompte sans poser de conditions. Le 15 juin, les régents (dont Édouard de Rothschild et René Duchemin) votent encore +750 millions. Le 18 juin, ils adoptent à l'unanimité la convention ouvrant 24 milliards d'avances nouvelles à deux pour mille, tandis que le taux d'escompte est ramené de 6 % à 3 % entre le 23 juin et le 9 juillet.",
+        "au courant des concours que la Banque a fournis au Trésor et de celui qu'elle va lui apporter encore",
+      pieceContext:
+        "Le 22 mai 1936 (séance datée à tort du 28 mai en note 41 de Lacroix-Riz), Tannery rencontre le ministre sortant Marcel Régnier (il précise n'avoir pas encore vu Vincent Auriol, absent de Paris), Rothschild et Wendel ne posent aucune « condition », et le Conseil vote à l'unanimité +1,5 milliard de réescompte. Le 15 juin, Duchemin et Rothschild votent encore +750 millions ; le 18 juin, l'ancienne Régence adopte à l'unanimité les 24 milliards d'avances à deux pour mille, tandis que le taux revient de 6 % à 3 % le 9 juillet.",
       conclusion:
         "En mai–juin 1936, l'ancienne Régence ne refuse pas les avances au gouvernement Blum ; elle accompagne la transition en attendant la loi annoncée."
     },
     {
       contextBefore:
-        "La loi votée en juillet et son décret d'application d'août liquident l'architecture électorale de 1800–1806 sans nationaliser le capital.",
-      pieceHeading: "Loi du 24 juillet 1936 et décret du 13 août 1936",
+        "La loi votée en juillet et son décret d'application d'août liquident le collège des 200 familles, évince les banquiers du Conseil général et brise l'arme du refus de réescompte des bons du Trésor, sans encore nationaliser le capital.",
+      pieceHeading: "Loi du 24 juillet 1936 (art. 13) et décret du 13 août 1936 (art. 8)",
       sourceId: "P2-003",
       cote: "Législation relative à la Banque de France, 1800–1936",
       folio: "pp. 207–213, art. 1–13 de la loi et art. 8 du décret",
+      page: 209,
+      date: "24 juillet & 13 août 1936",
+      quoteKind: "statute",
       pieceSays:
-        "Tous les actionnaires français siègent désormais à l'Assemblée générale à raison d'une voix par porteur, sans vote par procuration (décret du 13 août, art. 8), mettant fin au collège des 200. Le Conseil général compte vingt conseillers et exclut tout administrateur de banque privée (art. 9) ; un Comité permanent de sept membres est créé (art. 11) ; l'article 13 impose le réescompte illimité des bons du Trésor à trois mois au plus, sauf au profit direct du Trésor. Le capital reste privé jusqu'à la loi du 2 décembre 1945.",
+        "Tous les Effets de la dette flottante émis par le Trésor public et venant à échéance dans un délai de trois mois au maximum sont admis sans limitation au réescompte de l'Institut d'Émission, sauf au profit du Trésor public.",
+      pieceContext:
+        "Tous les actionnaires français siègent désormais à l'Assemblée générale à raison d'une voix chacun, en personne « sans pouvoir se faire représenter » (décret du 13 août, art. 8). L'article 9 exclut tout administrateur de banque du Conseil général de 20 conseillers et l'article 11 crée le Comité permanent. Le capital reste privé jusqu'à la loi du 2 décembre 1945.",
       conclusion:
-        "La réforme de 1936 retire aux banquiers leurs sièges de régents, mais maintient la propriété privée des actions et ne lève pas la contrainte extérieure de l'étalon-or, qui impose l'accord tripartite du 25 septembre et la dévaluation du 1er octobre 1936."
+        "La réforme de 1936 retire aux banquiers leurs sièges de régents, mais maintient la propriété privée des actions et ne lève pas la contrainte de l'étalon-or, qui impose l'accord tripartite du 25 septembre et la dévaluation du 1er octobre 1936."
     }
   ],
   closingParagraphs: [

@@ -16,6 +16,7 @@ import { LACROIX_RIZ_NOTES } from "../app/src/data/lacroixRizNotes.ts"
 import type {
   DossierEntrySpec,
   DossierNavItem,
+  DossierTimelineSpec,
   PieceEvidenceBlock,
   SectionGapSpec,
   WorkfileLink
@@ -235,6 +236,12 @@ const checkSectionSpec = (
     if (b.pieceHeading !== undefined) {
       checkEditorialProse(`${bScope}.pieceHeading`, b.pieceHeading, { forbidPrologue })
     }
+    if (b.pieceContext !== undefined) {
+      checkEditorialProse(`${bScope}.pieceContext`, b.pieceContext, { forbidPrologue })
+    }
+    if (b.quoteTierNote !== undefined) {
+      checkEditorialProse(`${bScope}.quoteTierNote`, b.quoteTierNote, { forbidPrologue })
+    }
     checkEditorialProse(`${bScope}.conclusion`, b.conclusion, { forbidPrologue })
     if (b.cannotDraw !== undefined) {
       checkEditorialProse(`${bScope}.cannotDraw`, b.cannotDraw, { forbidPrologue })
@@ -242,6 +249,61 @@ const checkSectionSpec = (
     checkSourceIds(`${bScope}.sourceId`, [b.sourceId])
   }
 }
+
+// 3b. Grandes frises chronologiques + rails transversaux des 3 dossiers
+const checkTimelineSpec = (
+  scope: string,
+  timeline: DossierTimelineSpec,
+  navItems: ReadonlyArray<DossierNavItem>,
+  forbidPrologue: boolean
+) => {
+  const validTargets = new Set(navItems.map((n) => n.id))
+  checkEditorialProse(`${scope}.stripTitle`, timeline.stripTitle, { forbidPrologue })
+  checkEditorialProse(`${scope}.stripSubtitle`, timeline.stripSubtitle, { forbidPrologue })
+  for (let i = 0; i < timeline.stripPoints.length; i++) {
+    const pt = timeline.stripPoints[i]!
+    if (!validTargets.has(pt.targetId)) {
+      fail(`${scope}.stripPoints[${i}]`, "valid-target-id", `Cible inconnue : "${pt.targetId}"`)
+    }
+  }
+  for (let i = 0; i < timeline.episodes.length; i++) {
+    const ep = timeline.episodes[i]!
+    const epScope = `${scope}.episodes[${ep.id}]`
+    if (!validTargets.has(ep.id)) {
+      fail(epScope, "valid-target-id", `Épisode absent de NAV_ITEMS : "${ep.id}"`)
+    }
+    checkTitle(`${epScope}.title`, ep.title, 60, { forbidPrologue })
+    checkEditorialProse(`${epScope}.question`, ep.question, { forbidPrologue })
+    checkEditorialProse(`${epScope}.summary`, ep.summary, { forbidPrologue })
+    checkSourceIds(`${epScope}.quoteSourceId`, [ep.quoteSourceId])
+    if (ep.contestedTargetId !== undefined && !validTargets.has(ep.contestedTargetId)) {
+      fail(`${epScope}.contestedTargetId`, "valid-target-id", `Cible inconnue : "${ep.contestedTargetId}"`)
+    }
+    if (ep.mirrorTargetId !== undefined && !validTargets.has(ep.mirrorTargetId)) {
+      fail(`${epScope}.mirrorTargetId`, "valid-target-id", `Cible inconnue : "${ep.mirrorTargetId}"`)
+    }
+  }
+  for (let i = 0; i < timeline.transversals.length; i++) {
+    const t = timeline.transversals[i]!
+    const tScope = `${scope}.transversals[${t.id}]`
+    if (!validTargets.has(t.id)) {
+      fail(tScope, "valid-target-id", `Volet transversal absent de NAV_ITEMS : "${t.id}"`)
+    }
+    checkTitle(`${tScope}.title`, t.title, 60, { forbidPrologue })
+    checkEditorialProse(`${tScope}.summary`, t.summary, { forbidPrologue })
+    checkSourceIds(`${tScope}.sourceIds`, t.sourceIds)
+  }
+  for (let i = 0; i < timeline.annexes.length; i++) {
+    const a = timeline.annexes[i]!
+    if (!validTargets.has(a.id)) {
+      fail(`${scope}.annexes[${a.id}]`, "valid-target-id", `Annexe absente de NAV_ITEMS : "${a.id}"`)
+    }
+  }
+}
+
+checkTimelineSpec("DOSSIER00_TIMELINE", D0.DOSSIER00_TIMELINE, D0.DOSSIER00_NAV_ITEMS, true)
+checkTimelineSpec("DOSSIER01_TIMELINE", D1.DOSSIER01_TIMELINE, D1.DOSSIER01_NAV_ITEMS, false)
+checkTimelineSpec("DOSSIER02_TIMELINE", D2.DOSSIER02_TIMELINE, D2.DOSSIER02_NAV_ITEMS, false)
 
 for (const [name, spec] of [
   ["D0_SECTION_1", D0.D0_SECTION_1],
