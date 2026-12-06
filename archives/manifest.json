@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:38:50.239Z",
+  "generatedAt": "2026-12-06T17:44:40.451Z",
   "counts": {
     "dossiers": 3,
     "analyses": 29,
@@ -188,8 +188,8 @@
     },
     {
       "file": "biens-nationaux-1791-1798.csv",
-      "bytes": 4345,
-      "sha256": "bf643374233ef2ec"
+      "bytes": 4731,
+      "sha256": "6ffbb63638878139"
     }
   ],
   "pdfs": [

@@ -15,10 +15,12 @@ import {
   parseHashToTab,
   readInitialTheme
 } from "./components/App.ts"
+import { initGlossaryPopover } from "./framework/glossaire.ts"
 
 const initialTheme = readInitialTheme()
 if (typeof document !== "undefined") {
   document.documentElement.dataset.theme = initialTheme
+  initGlossaryPopover()
 }
 
 const rootEl = document.getElementById("app")

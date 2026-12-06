@@ -3,6 +3,7 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { AVAILABLE_CYCLES, DOSSIERS_CATALOG } from "../data/dossiersCatalog.ts"
 import { PROOF_STATUS_LABELS } from "../framework/dossierTemplate.ts"
+import { annotatePedagogicText } from "../framework/glossaire.ts"
 
 export const DossiersMessage = UiSchema.TaggedEnum({
   ClickedOpenDossier: { dossierId: Schema.String },
@@ -100,12 +101,12 @@ export const DossiersView = DossiersDef.make({
                       )
                       .children(dossier.title)
                   ),
-                  h.p.class("home-card-question").children(dossier.question),
-                  h.p.class("home-card-result").children(dossier.result),
+                  h.p.class("home-card-question").children(...annotatePedagogicText(h, dossier.question)),
+                  h.p.class("home-card-result").children(...annotatePedagogicText(h, dossier.result)),
                   h.div.class("home-card-foot").children(
                     h.p.class("home-card-gap").children(
                       h.span.class("home-card-gap-label").children("Lacunes ouvertes : "),
-                      dossier.proofGap
+                      ...annotatePedagogicText(h, dossier.proofGap)
                     ),
                     h.button
                       .class("home-card-open")

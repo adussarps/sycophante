@@ -142,15 +142,15 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
   spanLabel: "1716–1797",
   stripTitle: "Tenue du papier-monnaie en France face aux ruptures (1716–1797)",
   stripSubtitle:
-    "Indice synthétique de tenue du papier au pair (100 = pair métallique) : deux phases privées viables, trois décrochages après capture fiscale, et le contre-champ de Londres en 1797.",
-  stripUnit: "Base 100 = pair métallique · cliquer un jalon",
+    "Indice synthétique de tenue du papier par rapport à sa valeur en métal (100 = pair métallique) : deux banques privées stables, trois décrochages après ponction fiscale de l'État, et le contre-champ de Londres en 1797.",
+  stripUnit: "Base 100 = valeur métallique · cliquer un jalon",
   stripPoints: [
     { year: "1716", label: "Banque générale", value: 100, targetId: "d0_s1" },
-    { year: "1720", label: "Plancher 9 000 L", value: 18, targetId: "d0_s3", alert: true },
+    { year: "1720", label: "Plancher 9 000 livres", value: 18, targetId: "d0_s3", alert: true },
     { year: "1776", label: "Caisse d'Escompte", value: 100, targetId: "d0_s1" },
     { year: "1788", label: "Cours forcé", value: 42, targetId: "d0_s4", alert: true },
     { year: "1790", label: "Assignat forcé", value: 91, targetId: "d0_s5" },
-    { year: "1796", label: "0,36 livre", value: 1, targetId: "d0_s5", alert: true },
+    { year: "1796", label: "0,36 livre / 100", value: 1, targetId: "d0_s5", alert: true },
     { year: "1797", label: "Londres tient", value: 86, targetId: "d0_s6" }
   ],
   episodes: [
@@ -162,7 +162,7 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
       question:
         "Comment deux banques privées font-elles tomber l'escompte à 4 % et tenir le change tant que le Roi n'y touche pas ?",
       summary:
-        "Avant toute fuite en avant, la Banque générale de Law (1716–1718) puis la Caisse d'Escompte de Turgot et Panchaud (1776–1783) circulent au pair avec un bilan commercial discipliné.",
+        "Avant toute fuite en avant, la Banque générale de Law (1716–1718) puis la Caisse d'Escompte de Turgot et Panchaud (1776–1783) achètent les promesses de paiement du commerce (l'escompte) et maintiennent leurs billets au pair métallique grâce à une gestion disciplinée.",
       quote:
         "La Banque promet payer au Porteur à veüe […] Écus d'Espèces du poids & titre de ce jour.",
       quoteSourceId: "PRE-001",
@@ -180,7 +180,7 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
       question:
         "Pourquoi la garantie de l'action à 9 000 livres transforme-t-elle en trois mois un billet recherché en émeute mortelle rue Vivienne ?",
       summary:
-        "Une fois nationalisée en Banque royale et adossée au rachat illimité des actions à 9 000 livres (5 mars 1720), la banque imprime 792 millions en trente jours avant de laisser seize étouffés rue Vivienne le 17 juillet.",
+        "Une fois nationalisée en Banque royale et obligée de racheter toute action à 9 000 livres tournois (près de 25 à 30 ans de salaire d'un ouvrier parisien) dès le 5 mars 1720, la banque imprime 792 millions de livres tournois en trente jours avant l'émeute mortelle rue Vivienne le 17 juillet.",
       quote:
         "Hier, mercredi 17, la rue Vivienne fut remplie de quinze mille âmes, dès trois heures du matin. La foule fut si considérable, qu'il y eut seize personnes d'étouffées avant cinq heures.",
       quoteSourceId: "PRE-003",
@@ -198,7 +198,7 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
       question:
         "Comment une caisse commerciale qui refusait toute aventure coloniale finit-elle vidée par le Trésor royal puis supprimée par la Convention ?",
       summary:
-        "Quatre ponctions successives (6 millions en 1783, 70 millions de capital confisqués par Calonne en 1787, cours forcé en août 1788, 265 millions d'engagements fin 1789) asphyxient la Caisse avant son abolition en août 1793.",
+        "Quatre ponctions successives du Trésor royal (6 millions de livres tournois en 1783, 70 millions de capital confisqués par Calonne en 1787, cours forcé en août 1788, 265 millions d'engagements fin 1789) vident les réserves de la Caisse avant sa suppression en août 1793.",
       quote:
         "Les associations connues sous le nom de Caisse d'escompte […] sont supprimées, et se libéreront d'ici au 1er janvier prochain.",
       quoteSourceId: "PRE-005",
@@ -214,7 +214,7 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
       question:
         "Pourquoi un bon gagé sur des terres bien réelles perd-il 99,64 % de sa valeur en six ans, et qui achète les biens nationaux à 3 % du nominal ?",
       summary:
-        "Transformé en monnaie forcée sans intérêt le 29 septembre 1790 puis utilisé pour financer 82 % des dépenses de guerre, l'assignat tombe à 0,3625 livre au bris des planches du 19 février 1796, avant la banqueroute des Deux-Tiers.",
+        "Transformé en papier-monnaie à cours forcé sans intérêt le 29 septembre 1790 puis utilisé pour financer 82 % des dépenses de guerre, l'assignat tombe à 0,3625 livre tournois pour 100 livres (7 sous 3 deniers) lors du bris des planches du 19 février 1796, avant la banqueroute des Deux-Tiers.",
       quote:
         "Avec de l'argent on pourra toujours se passer d'assignats, tandis qu'il sera impossible avec des assignats de se passer d'argent.",
       quoteSourceId: "PRE-006",
@@ -286,7 +286,7 @@ export const D0_LAW_CALLOUT: EpisodeCalloutSpec = {
   kicker: "Rectification documentaire",
   title: "Non, l'action de Law n'est jamais montée à 18 000 livres",
   text:
-    "À Paris en 1719–1720, les actions de 500 livres nominales étaient cotées en pourcentage du pair (100 = 500 L). Lorsque Marmont du Hautchamp (1739) note un sommet à « dix-huit cents », il s'agit de 1 800 % du pair (9 000 L), recopié en « dix-huit mille » durant deux siècles. Les cours quotidiens attestés (Gazette d'Amsterdam, Leydse Courant, Giraudeau / Yale ICF) culminent à 10 025 livres le 2 décembre 1719 et 10 100 livres le 8 janvier 1720.",
+    "À Paris en 1719–1720, les actions de 500 livres tournois de valeur nominale étaient cotées en pourcentage de leur valeur de départ (un cours affiché à « 100 » valait 500 livres tournois). Lorsque Marmont du Hautchamp (1739) note un sommet à « dix-huit cents », il s'agit de 1 800 % du pair, soit 9 000 livres tournois (environ 25 à 30 ans de salaire d'un ouvrier parisien), recopié par erreur en « dix-huit mille » durant deux siècles. Les cours quotidiens attestés (Gazette d'Amsterdam, Leydse Courant, Giraudeau / Yale ICF) culminent à 10 025 livres tournois le 2 décembre 1719 et 10 100 livres tournois le 8 janvier 1720.",
   sourceIds: ["PRE-002", "PRE-003"]
 }
 
@@ -340,13 +340,13 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
   question:
     "Comment deux banques privées font-elles tomber l'escompte à 4 % et tenir le change tant que le Roi n'y touche pas ?",
   answer:
-    "Par deux garde-fous inscrits dans leurs statuts : séparation complète d'avec la dette royale et convertibilité stricte en espèces. Entre 1716 et décembre 1718, la Banque générale de Law tient le change au-dessus du pair ; entre 1776 et 1783, la Caisse d'Escompte escompte à 4 % sans incident.",
+    "Par deux garde-fous inscrits dans leurs statuts : ne jamais financer la dette royale et rembourser chaque billet à vue en pièces d'argent ou d'or (la convertibilité). Leur métier de base est l'escompte commercial : un marchand qui détient une promesse de paiement de 1 000 livres tournois payable dans 60 jours la revend aujourd'hui à la banque 990 livres en espèces, et la banque garde 10 livres pour l'avance. Tant que cette règle tient, la Banque générale (1716–1718) soutient le change de Paris à Londres et la Caisse d'Escompte (1776–1783) prête au commerce à 4 % sans incident.",
   contestedTargetId: "d0_s2",
   contestedTag: "Récit confronté",
   blocks: [
     {
       contextBefore:
-        "Six mois après que treize banquiers parisiens ont rejeté par 9 voix contre 4 un projet de banque d'État (24 octobre 1715), John Law obtient une banque strictement privée au capital de 6 millions de livres, fermée par trois clés distinctes et soumise à deux interdictions statutaire strictes : aucun commerce (art. XVIII) et aucun emprunt à intérêt (art. XIX). La promesse imprimée sur ses billets fixe un poids d'argent invariable.",
+        "Six mois après que treize banquiers parisiens ont rejeté par 9 voix contre 4 un projet de banque d'État (24 octobre 1715), John Law obtient une banque strictement privée au capital de 6 millions de livres tournois, fermée par trois clés distinctes et soumise à deux interdictions statutaires strictes : aucun commerce (art. XVIII) et aucun emprunt à intérêt (art. XIX). La promesse imprimée sur ses billets garantit au porteur un poids d'argent fixe.",
       pieceHeading: "Lettres patentes du 2 mai 1716 · Formule des billets de la Banque générale",
       sourceId: "PRE-001",
       cote: "BnF F-20974 (93) · Gallica ark:/12148/bd6t54204102p · AN E//1985",
@@ -356,7 +356,7 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
       pieceSays:
         "La Banque promet payer au Porteur à veüe […] Écus d'Espèces du poids & titre de ce jour.",
       pieceContext:
-        "Admis en paiement de tous les impôts royaux par l'arrêt du 10 avril 1717, ces billets protègent le porteur lors de la refonte monétaire de mai 1718 : le stock net en circulation reste contenu à 39,5 millions de livres fin 1718 pour environ 50 % d'encaisse métallique.",
+        "Admis en paiement de tous les impôts royaux par l'arrêt du 10 avril 1717, ces billets protègent le porteur lors de la refonte monétaire de mai 1718 : le stock net en circulation reste contenu à 39,5 millions de livres tournois fin 1718, avec environ 50 % d'encaisse métallique (la moitié de la valeur des billets directement couverte en pièces d'or et d'argent dans les coffres).",
       conclusion:
         "Entre 1716 et décembre 1718, la Banque générale fonctionne comme une banque d'émission privée solvable, soutenue par des règles prudentielles strictes.",
       cannotDraw:
@@ -364,7 +364,7 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
     },
     {
       contextBefore:
-        "L'ancien caissier Nicolas Dutot consigne les cotes mensuelles du change Paris–Londres dès l'ouverture des guichets : alors que le pair métallique s'établit à 45 ⅓ deniers sterling, la cote se hisse entre 47,1 et 48,5 deniers de mai 1716 à juin 1717.",
+        "L'ancien caissier Nicolas Dutot consigne chaque mois le taux de change entre Paris et Londres dès l'ouverture des guichets : à Londres, on cote combien de pence sterling les changeurs donnent pour 1 écu de 3 livres tournois (sachant que 1 livre sterling vaut 240 pence). Alors que l'équivalence exacte en métal (le pair métallique) s'établit à 45,3 pence sterling, la cote se hisse entre 47,1 et 48,5 pence sterling de mai 1716 à juin 1717.",
       pieceHeading: "Nicolas Dutot · Réflexions politiques sur les finances et le commerce",
       sourceId: "PRE-002",
       cote: "La Haye, 1738, t. II",
@@ -378,7 +378,7 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
     },
     {
       contextBefore:
-        "Cinquante-six ans après la chute de Law, Turgot et le banquier genevois Isaac Panchaud évitent jusqu'au mot « banque » pour fonder une caisse d'escompte privée. Pour éviter toute dérive, l'arrêt fondateur encadre étroitement ses opérations et son taux.",
+        "Cinquante-six ans après la chute de Law, le mot « banque » reste tabou. Turgot et le banquier genevois Isaac Panchaud fondent donc une simple « Caisse d'Escompte » privée, dédiée au crédit commercial à court terme : racheter aux négociants leurs lettres de change avant échéance contre des espèces ou des billets convertibles. Pour éviter toute dérive, l'arrêt fondateur encadre étroitement ses opérations et plafonne son intérêt à 4 % par an.",
       pieceHeading: "Arrêt du Conseil du 24 mars 1776 · Caisse d'Escompte",
       sourceId: "PRE-005",
       cote: "Gallica btv1b86150360 · Mirabeau, De la Caisse d'escompte (1785)",
@@ -389,14 +389,14 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
       pieceSays:
         "escompter des lettres de change et autres effets commerçables, à la volonté des administrateurs, à un taux d'intérêt qui ne pourra, dans aucun cas, excéder quatre pour cent l'an",
       pieceContext:
-        "Une fois dispensée par l'arrêt du 22 septembre 1776 de déposer 10 millions au Trésor, la Caisse porte sa circulation de 1 million en 1778 à plus de 40 millions en 1783 tout en remboursant ses billets à vue en espèces.",
+        "Une fois dispensée par l'arrêt du 22 septembre 1776 de déposer 10 millions de livres tournois au Trésor, la Caisse porte ses billets en circulation de 1 million de livres tournois en 1778 à plus de 40 millions de livres tournois en 1783, tout en remboursant chaque billet à vue en pièces de métal.",
       conclusion:
         "Deux banques d'émission françaises distinctes ont fonctionné sans crise monétaire tant que leur bilan est resté séparé du déficit royal."
     }
   ],
   chartTitle: "Deux banques viables avant capture fiscale (1716–1783)",
   chartCaption:
-    "À gauche : change Paris–Londres tenu au-dessus du pair (45,3 d.) et billets disciplinés de la Banque générale (1716–1718). À droite : essor commercial de la Caisse d'Escompte à 4 % avant la ponction de 1783.",
+    "À gauche : billets et encaisse métallique de la Caisse d'Escompte (en millions de livres tournois) avant la ponction de 1783. À droite : billets contenus de la Banque générale et change Paris–Londres tenu au-dessus du pair métallique de 45,3 pence sterling pour 1 écu de 3 livres tournois (1716–1718).",
   chartSourceIds: ["PRE-001", "PRE-002", "PRE-005"],
   gap: {
     text:
@@ -480,16 +480,16 @@ export const D0_SECTION_3: Dossier00SectionSpec = {
   question:
     "Pourquoi la garantie de l'action à 9 000 livres transforme-t-elle en trois mois un billet recherché en émeute mortelle rue Vivienne ?",
   answer:
-    "Parce qu'une fois la banque nationalisée (4 décembre 1718) et décrochée de l'écu métallique (22 avril 1719), l'arrêt du 5 mars 1720 engage la Banque royale à racheter toute action à 9 000 livres en billets neufs : en trente jours, la circulation saute de 792 millions de livres, l'or fuit par Calais et l'arrêt de réduction de moitié du 21 mai brise définitivement le crédit.",
+    "Parce qu'une fois la banque nationalisée (4 décembre 1718) et décrochée de l'écu métallique (22 avril 1719), l'arrêt du 5 mars 1720 oblige la Banque royale à racheter toute action à 9 000 livres tournois en billets neufs (alors qu'un ouvrier gagne 1 à 1,5 livre par jour) : en trente jours, la masse de billets saute de 792 millions de livres tournois, l'or fuit par Calais et l'arrêt du 21 mai divisant billets et actions par deux brise définitivement la confiance.",
   contestedTargetId: "d0_s2",
   contestedTag: "Récit confronté",
   introParagraphs: [
-    "L'effondrement du Système se joue en trois actes datés. Acte I (4 décembre 1718 – 22 avril 1719) : les deux verrous de 1716 sautent — le Roi rachète la Banque générale pour en faire la Banque royale, puis abandonne l'écu de poids fixe pour la livre tournois. Acte II (août 1719 – mars 1720) : pour convertir 1,5 milliard de dette publique en actions de la Compagnie des Indes, Law fusionne Banque et Compagnie (22–24 février 1720), plafonne à 500 livres la détention privée d'espèces (27 février) et fixe par l'arrêt du 5 mars 1720 un guichet de rachat illimité de l'action à 9 000 livres en billets neufs. Acte III (mai – décembre 1720 et Visa 1721) : la circulation bondit de 1 261,5 millions (mars) à 2 054,0 millions (avril) puis 2 359 millions (juin), soit le double du stock métallique du royaume (~1,2 milliard)."
+    "L'effondrement du Système se joue en trois actes datés. Acte I (4 décembre 1718 – 22 avril 1719) : les deux verrous de 1716 sautent — le Roi rachète la Banque générale pour en faire la Banque royale, puis abandonne la garantie en écus de poids fixe au profit de simples livres tournois. Acte II (août 1719 – mars 1720) : pour convertir 1,5 milliard de livres tournois de dette royale en actions de la Compagnie des Indes dans la fièvre d'agiotage de la rue Quincampoix, Law fusionne Banque et Compagnie (22–24 février 1720), interdit aux particuliers de garder plus de 500 livres tournois en pièces d'or ou d'argent (27 février) et ouvre le 5 mars 1720 un guichet garantissant le rachat illimité de chaque action à 9 000 livres tournois en billets neufs. Acte III (mai – décembre 1720 et opération du Visa 1721) : la masse de billets bondit de 1 261,5 millions (mars) à 2 054,0 millions (avril) puis 2 359 millions de livres tournois (juin), soit près du double de tout le stock d'or et d'argent circulant dans le royaume (environ 1,2 milliard)."
   ],
   blocks: [
     {
       contextBefore:
-        "Malgré l'arrêt du 27 février 1720 qui interdit de détenir plus de 500 livres en espèces sous peine de confiscation et de dénonciation, la fuite vers l'or s'accélère dès l'ouverture du guichet à 9 000 livres. Depuis Paris, le député britannique William Pulteney décrit l'hémorragie métallique à son ministre James Craggs.",
+        "Malgré l'arrêt du 27 février 1720 qui interdit de détenir plus de 500 livres tournois en pièces sous peine de confiscation et de dénonciation, la fuite vers l'or s'accélère dès l'ouverture du guichet de rachat à 9 000 livres tournois. Depuis Paris, le député britannique William Pulteney décrit cette hémorragie métallique à son ministre James Craggs.",
       pieceHeading: "Dépêche diplomatique de William Pulteney à James Craggs",
       sourceId: "PRE-003",
       cote: "The National Archives (Kew), PRO SP 78/166",
@@ -499,13 +499,13 @@ export const D0_SECTION_3: Dossier00SectionSpec = {
       pieceSays:
         "J'ai avis de Calais que douze millions de livres en or y ont été embarqués le 12 courant pour Londres ; j'ai lieu de croire que ce n'est ni la première ni la dernière cargaison.",
       pieceContext:
-        "Entre mars et fin mai 1720, la Compagnie dépense 1 213,5 à 1 319,5 millions de billets neufs pour racheter 27 à 28 % de ses propres actions (Dutot 1738, t. II, pp. 363–365 ; Velde 2014). En un seul mois (mars–avril 1720), la circulation nette bondit de +792 millions de livres.",
+        "Entre mars et fin mai 1720, la Compagnie dépense 1 213,5 à 1 319,5 millions de livres tournois en billets neufs pour racheter 27 à 28 % de ses propres actions (Dutot 1738, t. II, pp. 363–365 ; Velde 2014). En un seul mois (mars–avril 1720), les billets en circulation bondissent de 792 millions de livres tournois.",
       conclusion:
-        "Le prix plancher de 9 000 livres transforme chaque vendeur d'actions en créateur automatique de monnaie et précipite la fuite du métal hors du royaume."
+        "Le prix plancher de 9 000 livres tournois transforme chaque vendeur d'actions en créateur automatique de monnaie et précipite la fuite du métal hors du royaume."
     },
     {
       contextBefore:
-        "Coincé par l'explosion papier, Law fait publier le 21 mai 1720 un arrêt réduisant progressivement de moitié actions et billets (brouillon autographe localisé sous AN G/7/1628–1629). Six jours plus tard, le Conseil recule en avouant l'échec dans l'arrêt de révocation du 27 mai, puis rationne les guichets de la rue Vivienne à un seul billet de 10 livres par personne. Deux chroniqueurs notent sur le vif l'émeute du 17 juillet.",
+        "Coincé par l'explosion du papier, Law fait publier le 21 mai 1720 un arrêt réduisant progressivement de moitié actions et billets (brouillon autographe localisé sous AN G/7/1628–1629). Six jours plus tard, le Conseil recule en avouant l'échec dans l'arrêt de révocation du 27 mai, puis rationne les guichets de la rue Vivienne à un seul billet de 10 livres tournois par personne. Deux chroniqueurs notent sur le vif l'émeute du 17 juillet.",
       pieceHeading: "Edmond Barbier (Chronique) et Mathieu Marais (Journal)",
       sourceId: "PRE-003",
       cote: "Barbier, Chronique t. I, pp. 43–57 · Marais, Journal · Hautchamp t. VI, p. 103",
@@ -516,13 +516,13 @@ export const D0_SECTION_3: Dossier00SectionSpec = {
       pieceSays:
         "Hier, mercredi 17, la rue Vivienne fut remplie de quinze mille âmes, dès trois heures du matin. La foule fut si considérable, qu'il y eut seize personnes d'étouffées avant cinq heures. […] à six heures, on en porta trois à la porte du Palais-Royal.",
       pieceContext:
-        "Le même jour, Mathieu Marais écrit : « On ne veut point ni billets parce qu'ils sont décrédités, ni argent parce qu'il diminue tous les jours. » La Banque suspend ses paiements en espèces le 17 juillet ; le change Paris–Londres touche 6,00 deniers le 20 septembre (-80 %) ; tous les billets sont démonétisés le 1er novembre et Law quitte Paris le 14 décembre 1720.",
+        "Le même jour, Mathieu Marais écrit : « On ne veut point ni billets parce qu'ils sont décrédités, ni argent parce qu'il diminue tous les jours. » La Banque suspend ses paiements en espèces le 17 juillet ; le change Paris–Londres s'effondre à 6,0 pence sterling pour 1 écu de 3 livres tournois le 20 septembre (contre 45,3 pence sterling au pair de 1716, soit plus de 80 % de perte à Londres) ; tous les billets sont démonétisés le 1er novembre et Law quitte Paris le 14 décembre 1720.",
       conclusion:
         "L'arrêt du 21 mai brise la promesse d'invariabilité du billet ; la révocation du 27 mai ne rétablit jamais la confiance et ouvre cinq mois d'agonie jusqu'à la démonétisation."
     },
     {
       contextBefore:
-        "Entre 1721 et 1724, les frères Pâris liquident le Système par le Visa (552 362 déclarations dans BnF NAF 2560, fol. 870). Alors que le public ordinaire n'encaisse au marché que 17 à 20 % en 1722, le mémoire de l'inspecteur de la Banque Fénelon documente l'accès privilégié des initiés aux espèces.",
+        "Entre 1721 et 1724, les frères Pâris liquident le Système par l'opération du Visa (552 362 déclarations dans BnF NAF 2560, fol. 870). Alors que le public ordinaire ne récupère sur le marché que 17 à 20 % de sa mise en 1722, le mémoire de l'inspecteur de la Banque Fénelon documente l'accès privilégié des initiés aux pièces d'or et d'argent.",
       pieceHeading: "Mémoire de l'inspecteur Fénelon et bilan du Visa (1721–1724)",
       sourceId: "PRE-004",
       cote: "AN G/7/1119 (mémoire Fénelon) · BnF NAF 2560, fol. 870 · Velde (2014, p. 107)",
@@ -532,7 +532,7 @@ export const D0_SECTION_3: Dossier00SectionSpec = {
       pieceSays:
         "il était d'usage établi à la Banque de payer en espèces les billets aux porteurs d'ordres spéciaux de M. Law",
       pieceContext:
-        "Au Visa, les créances inférieures à 500 livres ne subissent aucune coupe nominale, mais les certificats de liquidation ne s'échangent qu'à 22–25 % en 1722 (récupération réelle de 17 à 20 %). L'État allège surtout sa dette par 44 % de dévaluation métallique entre 1715 (28 L/marc) et 1726 (49,8 L/marc).",
+        "Lors de l'opération du Visa, les créances inférieures à 500 livres tournois ne subissent aucune coupe sur le papier, mais les certificats de remboursement remis aux porteurs ne se revendent qu'à 22–25 % de leur valeur en 1722 (soit une récupération réelle de 17 à 20 %). L'État allège surtout sa dette par 44 % de dévaluation métallique entre 1715 (28 livres par marc d'argent) et 1726 (49,8 livres par marc d'argent), en divisant presque par deux le poids d'argent de chaque livre.",
       quoteTierNote: "Cité via Velde (2014, p. 107), cote AN G/7/1119 localisée",
       conclusion:
         "La liquidation répartit les pertes de manière asymétrique : les initiés réalisent en espèces et en terres tandis que les porteurs ordinaires perdent environ quatre cinquièmes de leur valeur marchande."
@@ -540,7 +540,7 @@ export const D0_SECTION_3: Dossier00SectionSpec = {
   ],
   chartTitle: "Billets de la Banque royale et cours de l'action (1716–1721)",
   chartCaption:
-    "En haut : explosion du stock net de billets après la garantie de cours du 5 mars 1720 (+792 M L en un mois). En bas : cours attesté de l'action (pic 10 025–10 100 L), plancher à 9 000 L et chute après l'arrêt du 21 mai.",
+    "En haut : explosion du stock net de billets après la garantie de cours du 5 mars 1720 (+792 millions de livres tournois en un mois). Au milieu : cours attesté de l'action (pic à 10 025–10 100 livres tournois), plancher à 9 000 livres tournois et chute après l'arrêt du 21 mai. En bas : chute du change à Londres de 48,0 à 6,0 pence sterling pour 1 écu de 3 livres tournois.",
   chartSourceIds: ["PRE-002", "PRE-003", "PRE-004"],
   gap: {
     text:
@@ -561,11 +561,11 @@ export const D0_SECTION_4: Dossier00SectionSpec = {
   question:
     "Comment une caisse commerciale qui refusait toute aventure coloniale finit-elle vidée par le Trésor royal puis supprimée par la Convention ?",
   answer:
-    "Par quatre ponctions successives du Trésor royal : une avance secrète de 6 millions déclenche la panique d'août 1783, Calonne capte 70 millions de son capital en février 1787, le cours forcé est imposé le 18 août 1788 et ses engagements sur l'État atteignent 265 millions fin 1789 avant son abolition par décret le 24 août 1793.",
+    "Par quatre ponctions successives du Trésor royal : une avance secrète de 6 millions de livres tournois déclenche la panique d'août 1783, Calonne capte 70 millions de son capital en février 1787, l'État impose le cours forcé (dispense de rembourser les billets en pièces) le 18 août 1788 et ses créances sur l'État atteignent 265 millions de livres tournois fin 1789 avant son abolition par décret le 24 août 1793.",
   blocks: [
     {
       contextBefore:
-        "Après la panique de septembre 1783 (encaisse tombée à 138 000 livres) et la ponction de 70 millions sur le nouveau capital de 100 millions imposée par Calonne le 18 février 1787, l'État décrète le cours forcé le 18 août 1788. Dans leurs Observations de février 1790 à la Commune de Paris, les administrateurs rappellent dans quelles conditions ils ont été aspirés par la trésorerie royale.",
+        "Après la panique de septembre 1783 — où la réserve de pièces en coffre (l'encaisse métallique) tombe à 138 000 livres tournois — et la ponction de 70 millions de livres tournois sur le nouveau capital de 100 millions imposée par Calonne le 18 février 1787, l'État décrète le cours forcé le 18 août 1788. Dans leurs Observations de février 1790 à la Commune de Paris, les administrateurs rappellent comment la trésorerie royale les a aspirés.",
       pieceHeading: "Observations des administrateurs de la Caisse d'escompte et rapport AP t. XIX",
       sourceId: "PRE-005",
       cote: "ARTFL frc/5077 (fév. 1790) · Archives parlementaires t. XV et t. XIX, p. 3",
@@ -576,13 +576,13 @@ export const D0_SECTION_4: Dossier00SectionSpec = {
       pieceSays:
         "En janvier 1789, les actionnaires de la caisse d'escompte voulant venir au secours de l'État qui succombait sous le poids des besoins offrirent au gouvernement de lui prêter 25 millions",
       pieceContext:
-        "Aux 70 millions de 1787 et aux 25 millions de janvier 1789 s'ajoutent deux avances de 90 et 80 millions — soit 265 millions d'engagements cumulés sur le Trésor fin 1789. Dans leurs Observations de février 1790, les administrateurs résument la situation de septembre 1788 en quatre mots : « la banqueroute était faite ».",
+        "Aux 70 millions de 1787 et aux 25 millions de janvier 1789 s'ajoutent deux avances de 90 et 80 millions — soit 265 millions de livres tournois d'engagements cumulés sur le Trésor fin 1789 (plus de la moitié des recettes fiscales annuelles de la monarchie). Dans leurs Observations de février 1790, les administrateurs résument la situation de septembre 1788 en quatre mots : « la banqueroute était faite ».",
       conclusion:
         "La capture fiscale de la Caisse d'Escompte est consommée dès 1787–1789, vidant son assise commerciale avant la création des assignats."
     },
     {
       contextBefore:
-        "Écartée par la Constituante qui préfère émettre directement ses propres assignats, la Caisse ne conserve plus que 2,6 millions de billets en mai 1793. Le 24 août 1793, sur rapport de Joseph Cambon, la Convention vote sa suppression.",
+        "Écartée par la Constituante qui préfère émettre directement ses propres assignats, la Caisse ne conserve plus que 2,6 millions de livres tournois de billets en mai 1793. Le 24 août 1793, sur rapport de Joseph Cambon, la Convention vote sa suppression.",
       pieceHeading: "Décret de la Convention nationale du 24 août 1793, article 1er",
       sourceId: "PRE-005",
       cote: "Archives parlementaires, t. LXXII, p. 701",
@@ -598,7 +598,7 @@ export const D0_SECTION_4: Dossier00SectionSpec = {
   ],
   chartTitle: "Engagements de la Caisse d'Escompte sur l'État (1783–1789)",
   chartCaption:
-    "Progression des ponctions du Trésor sur le bilan de la Caisse : avance secrète (6 M, 1783), prélèvement sur le capital (70 M, 1787), puis avances de 1788–1789 portant le total à 265 millions de livres.",
+    "Progression des ponctions du Trésor royal sur le bilan de la Caisse : avance secrète (6 millions de livres tournois en 1783), prélèvement sur le capital (70 millions en 1787), puis avances de 1788–1789 portant le total à 265 millions de livres tournois.",
   chartSourceIds: ["PRE-005"],
   gap: {
     text:
@@ -618,13 +618,13 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
   question:
     "Pourquoi un bon gagé sur des terres bien réelles perd-il 99,64 % de sa valeur en six ans, et qui achète les biens nationaux à 3 % du nominal ?",
   answer:
-    "Parce que le décret du 29 septembre 1790 transforme un bon hypothécaire à 5 % (400 millions) en papier-monnaie forcé sans intérêt (1,2 milliard), puis la guerre de 1792 fait reposer 82 % des dépenses publiques sur la planche : après 45,58 milliards émis, 100 livres d'assignats ne valent plus que 0,3625 livre le 19 février 1796, et les acquéreurs qui étalent leurs annuités paient les biens nationaux entre 3 % et 20 % du nominal.",
+    "Parce que le décret du 29 septembre 1790 transforme un titre d'emprunt à 5 % gagé sur les terres du clergé (400 millions de livres tournois) en papier-monnaie à cours forcé sans intérêt (1,2 milliard), puis la guerre de 1792 fait reposer 82 % des dépenses publiques sur la planche à billets (seigneuriage) : après 45,58 milliards émis, 100 livres d'assignats ne valent plus que 0,3625 livre tournois (7 sous 3 deniers, moins que le prix d'un pain avant 1789) le 19 février 1796, et les acheteurs qui étalent leurs annuités paient les biens nationaux entre 3 % et 20 % du prix initial — soit un gain réel de 80 % à 97 %.",
   contestedTargetId: "d0_s2",
   contestedTag: "Récit confronté",
   blocks: [
     {
       contextBefore:
-        "Né en décembre 1789 comme simple bon hypothécaire à 5 % gagé sur les biens du clergé, l'assignat bascule le 29 septembre 1790 en monnaie forcée sans intérêt. Onze jours avant le vote, Charles-Maurice de Talleyrand expose à la Constituante la mécanique exacte de la dépréciation à venir.",
+        "Né en décembre 1789 comme simple titre d'emprunt rapportant 5 % et gagé sur la vente des terres du clergé, l'assignat bascule le 29 septembre 1790 en papier-monnaie à cours forcé sans intérêt. Onze jours avant le vote, Charles-Maurice de Talleyrand expose à la Constituante la mécanique exacte de la dépréciation à venir.",
       pieceHeading: "Talleyrand · Opinion sur la fabrication des assignats-monnoie",
       sourceId: "PRE-006",
       cote: "Internet Archive opinion00unse_3cx · Archives parlementaires t. XVIII–XIX",
@@ -635,13 +635,13 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
       pieceSays:
         "avec de l'argent on pourra toujours se passer d'assignats, tandis qu'il sera impossible avec des assignats de se passer d'argent […] il sera impossible d'obliger les vendeurs à les prendre au pair des espèces",
       pieceContext:
-        "Malgré les mises en garde convergentes de Talleyrand, Dupont de Nemours, Condorcet et Necker, la Constituante porte l'émission à 1,2 milliard sans intérêt le 29 septembre 1790. Avant même l'entrée en guerre d'avril 1792, le papier perd déjà 31,5 % en décembre 1791.",
+        "Malgré les mises en garde convergentes de Talleyrand, Dupont de Nemours, Condorcet et Necker, la Constituante porte l'émission à 1,2 milliard de livres tournois sans intérêt le 29 septembre 1790. Avant même l'entrée en guerre d'avril 1792, le billet perd déjà 31,5 % en décembre 1791.",
       conclusion:
-        "Le passage du bon hypothécaire à la monnaie forcée est acté dès septembre 1790 en pleine conscience du risque de dépréciation, dix-huit mois avant la guerre."
+        "Le passage du titre gagé à la monnaie forcée est acté dès septembre 1790 en pleine conscience du risque de dépréciation, dix-huit mois avant la guerre."
     },
     {
       contextBefore:
-        "L'entrée en guerre d'avril 1792 transforme la planche en budget de dernier recours (environ 82 % des dépenses publiques réelles entre avril 1792 et août 1795 selon Sargent et Velde). L'échelle officielle de dépréciation de la Seine et les comptes des émissions consignent le rebond coercitif du Maximum puis la chute finale.",
+        "L'entrée en guerre d'avril 1792 transforme la planche à billets en budget de dernier recours : environ 82 % des dépenses publiques réelles entre avril 1792 et août 1795 sont financées par seigneuriage (la taxe invisible que paient tous les porteurs dont les billets fondent), selon Sargent et Velde. L'échelle officielle de dépréciation de la Seine et les comptes des émissions consignent le rebond contraint sous le Maximum (prix plafonnés par la loi) puis la chute finale.",
       pieceHeading: "Tableau officiel de dépréciation de la Seine et bilan Salefranque",
       sourceId: "PRE-007",
       cote: "BHVP 28148 · Salefranque, JSFS t. 39 (1898), pp. 97–100",
@@ -652,13 +652,13 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
       pieceSays:
         "Oct. 1793 : 30,00 l. ; déc. 1793 (Maximum et Terreur) : 51,50 l. ; déc. 1794 (abolition du Maximum) : 23,00 l. ; juin 1795 : 4,00 l. ; 19 févr. 1796 (30 pluviôse an IV) : 45 581 412 018 F émis, 100 l. = 0,3625 l. (-99,64 %).",
       pieceContext:
-        "Le 19 février 1796, les planches sont brisées place Vendôme. Les 2,4 milliards de mandats territoriaux lancés ensuite cotent 18 francs dès mars 1796 et sont démonétisés à 1 % le 4 février 1797 ; la banqueroute des Deux-Tiers (30 septembre 1797) ramène le Tiers consolidé 5 % à 7,00 francs en septembre–octobre 1799 (PRE-008).",
+        "Note de lecture sur les unités de la pièce : « l. » désigne la livre tournois (remplacée par le franc « F » en 1795 à quasi-parité). Un billet de 100 livres ne vaut plus que 7 sous 3 deniers (0,3625 livre) le 19 février 1796, quand les planches sont brisées place Vendôme : le prix du pain a été multiplié par neuf en 1795 et le change à Londres s'effondre sous 1 penny sterling (contre 29 à 30 pence avant 1789, soit environ 97 % de perte). Les 2,4 milliards de mandats territoriaux lancés ensuite cotent 18 francs pour 100 francs dès mars 1796 et sont démonétisés à 1 % le 4 février 1797 ; la banqueroute des Deux-Tiers (30 septembre 1797) ramène la rente du Tiers consolidé 5 % à 7,00 francs pour 100 francs de nominal en septembre–octobre 1799 (PRE-008).",
       conclusion:
         "Une fois les recettes fiscales effondrées et le Maximum aboli, l'hyperinflation dissout la valeur du papier et ruine le crédit public jusqu'à la veille de 1800."
     },
     {
       contextBefore:
-        "Qui profite de cette fonte monétaire ? Les quittances vérifiées sur les sommiers des Domaines (Cher, Haute-Garonne, Vosges) et les actes notariés d'Anzin mesurent le prix réel en métal payé par les acquéreurs qui étalent leurs paiements en 1795–1796.",
+        "Qui profite de cette fonte monétaire ? Les quittances vérifiées sur les sommiers des Domaines (registres comptables du Cher, de la Haute-Garonne et des Vosges) et les actes notariés d'Anzin mesurent le prix réel en métal payé par les acquéreurs qui étalent leurs annuités jusqu'en 1795–1796, et donc le gain réel capté par l'acheteur.",
       pieceHeading: "Sommiers des Domaines et quittances vérifiées (1793–1796)",
       sourceId: "PRE-009",
       cote: "Marion (1908, p. XVII) · AD 31 6 Q · Schwab (Vosges) · AN MC/ET/XLVIII/550",
@@ -668,14 +668,14 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
       pieceSays:
         "Toulouse, Las Brugues (AD 31 6 Q) : 125 000 l. (févr. 1795), 3 708 l. réelles (2,97 %). Mines d'Anzin (46,18 %, 10 juil. 1795) : Claude Périer et Le Couteulx, 2 261 700 l. en assignats = 79 160 à 84 814 l. métal.",
       pieceContext:
-        "Sur environ 4,725 millions d'hectares vendus entre 1790 et 1799 (Bodinier et Teyssier 2000), la bourgeoisie acquiert environ la moitié des surfaces et la paysannerie 35 à 40 %. Les deux acquéreurs d'Anzin, Claude Périer et Jean-Barthélemy Le Couteulx, siègent cinq ans plus tard parmi les fondateurs de la Banque de France.",
+        "Concrètement, sur le domaine de Las Brugues, ne payer que 2,97 % du prix initial représente un gain réel de 97,0 % pour l'acheteur (payé 34 fois moins cher) ; sur les mines d'Anzin, le rabais réel dépasse 96 %. Sur environ 4,725 millions d'hectares vendus entre 1790 et 1799 (près de 9 % du territoire français, Bodinier et Teyssier 2000), la bourgeoisie acquiert environ la moitié des surfaces et la paysannerie 35 à 40 %. Les deux acquéreurs d'Anzin, Claude Périer et Jean-Barthélemy Le Couteulx, siègent cinq ans plus tard parmi les fondateurs de la Banque de France.",
       conclusion:
         "L'effondrement de l'assignat opère un transfert foncier et industriel mesurable sur quittances au profit des acheteurs capables d'étaler leurs versements."
     }
   ],
   chartTitle: "Dépréciation de l'assignat et émissions (1789–1799)",
   chartCaption:
-    "En haut : valeur métallique officielle dans la Seine de 100 livres d'assignats (rebond coercitif du Maximum à 51,50 l. en déc. 1793, puis chute à 0,3625 l. en févr. 1796). En bas : stock cumulé émis (45,58 Mds F).",
+    "En haut : valeur métallique officielle dans la Seine de 100 livres tournois d'assignats (rebond contraint sous le Maximum à 51,50 livres en déc. 1793, puis chute à 0,3625 livre en févr. 1796). En bas : stock cumulé émis jusqu'à 45,58 milliards de francs.",
   chartSourceIds: ["PRE-006", "PRE-007", "PRE-008"],
   gap: {
     text:
@@ -696,13 +696,13 @@ export const D0_SECTION_6: Dossier00SectionSpec = {
   question:
     "En 1797, la Banque d'Angleterre cesse elle aussi de payer en or : pourquoi son billet tient-il pendant vingt-quatre ans de guerre ?",
   answer:
-    "Parce que la suspension votée par Westminster s'appuie sur l'impôt sur le revenu (1799), dix années consécutives d'excédents primaires (1802–1812) et le marché liquide des Consols 3 %. Avec seulement 7,9 % de couverture or en 1815, Londres finance 888,7 millions de livres de dette avec 1,61 % d'inflation annuelle moyenne.",
+    "Parce que la suspension de l'or votée par le Parlement britannique s'appuie sur l'impôt sur le revenu (1799), dix années consécutives d'excédents primaires (impôts supérieurs aux dépenses hors intérêts, 1802–1812) et le marché liquide des Consols 3 % (emprunts perpétuels de l'État britannique). Avec seulement 7,9 % de couverture or en 1815, Londres finance 888,7 millions de livres sterling de dette (environ 22,4 milliards de francs-or) avec 1,61 % d'inflation annuelle moyenne.",
   contestedTargetId: "d0_s2",
   contestedTag: "Récit confronté",
   blocks: [
     {
       contextBefore:
-        "Un an jour pour jour après le bris des planches d'assignats à Paris, la Banque d'Angleterre voit son encaisse tomber à 1,11 million de livres après le débarquement français de Fishguard. Le 26 février 1797, le Conseil privé suspend les paiements en espèces ; 4 000 marchands de la Cité s'engagent dès le lendemain à accepter le billet, avant confirmation parlementaire le 3 mai.",
+        "Un an jour pour jour après le bris des planches d'assignats à Paris, la Banque d'Angleterre voit son encaisse métallique tomber à 1,11 million de livres sterling après le débarquement français de Fishguard. Le 26 février 1797, le Conseil privé suspend les paiements en pièces d'or ; 4 000 marchands de la Cité s'engagent dès le lendemain à accepter le billet, avant confirmation parlementaire le 3 mai.",
       pieceHeading: "Order in Council (26 février 1797) et Bank Restriction Act (3 mai 1797)",
       sourceId: "BF-027",
       cote: "37 Geo. 3 c. 45, préambule & s. II · Grands livres BoE 1696–2019",
@@ -712,7 +712,7 @@ export const D0_SECTION_6: Dossier00SectionSpec = {
       pieceSays:
         "It is the unanimous opinion of the Board, that it is indispensably necessary for the public service, that the directors of the Bank of England should forbear issuing any cash in payment, until the sense of parliament can be taken on that subject.",
       pieceContext:
-        "L'article II du Bank Restriction Act dispose ensuite qu'« it shall not be lawful for the said Governor and Company to issue any Cash in Payment of any Debt or Demand ». Les billets passent de 9,19 millions de livres (1797) à 26,09 millions (1815) pour 2,05 millions d'encaisse (7,9 %), tandis que l'impôt sur le revenu (1799) et les Consols 3 % financent 888,7 millions de livres de dette avec +1,61 % d'inflation annuelle moyenne.",
+        "L'article II du Bank Restriction Act dispose ensuite qu'« it shall not be lawful for the said Governor and Company to issue any Cash in Payment of any Debt or Demand ». Les billets passent de 9,19 millions de livres sterling (1797) à 26,09 millions (1815) pour 2,05 millions d'encaisse-or (couverture de 7,9 %), tandis que l'impôt sur le revenu (1799) et les Consols 3 % financent 888,7 millions de livres sterling de dette (environ 18 fois la dette perpétuelle française de l'époque) avec +1,61 % d'inflation annuelle moyenne.",
       conclusion:
         "L'inconvertibilité ne détruit pas la monnaie lorsque le billet s'adosse à un Parlement qui vote l'impôt et à une dette consolidée liquide."
     },
@@ -738,7 +738,7 @@ export const D0_SECTION_6: Dossier00SectionSpec = {
   ],
   chartTitle: "Banque d'Angleterre sous Restriction (1793–1821)",
   chartCaption:
-    "En haut : billets BoE en circulation et encaisse métallique en millions de livres (couverture tombée à 7,9 % en 1815 puis remontée à 53,9 % en 1821). En bas : dette publique britannique et stabilité du rendement des Consols 3 %.",
+    "En haut : billets de la Banque d'Angleterre et encaisse métallique en millions de livres sterling (couverture tombée à 7,9 % en 1815 puis remontée à 53,9 % en 1821). Au milieu et en bas : dette publique britannique en millions de livres sterling et rendement des Consols 3 % contenu entre 4 % et 6 %.",
   chartSourceIds: ["BF-027"],
   gap: {
     text:
@@ -831,33 +831,33 @@ export const D0_COMPARATIVE_MATRIX: ReadonlyArray<ThreeExperiencesRow> = [
   {
     institution: "Banque générale puis Banque royale (Law)",
     dates: "1716–1720",
-    whyItWorked: "Billets convertibles en écus invariables, escompte à 4–6 %, circulation contenue (39,5 M L), change au-dessus du pair (48 d.).",
-    trigger: "Nationalisation (4 déc. 1718), reprise de 1,5 Md de dette royale, puis prix plancher à 9 000 L en billets neufs (5 mars 1720) et arrêt du 21 mai.",
-    outcome: "Circulation multipliée par 60 (2,36 Mds L), change tombé à 6 d. (-80 %), 16 morts rue Vivienne, 17 à 20 % récupérés au Visa.",
+    whyItWorked: "Billets convertibles en écus invariables, escompte à 4–6 %, circulation contenue (39,5 millions de livres tournois), change à Londres au-dessus du pair (48,0 pence sterling pour 1 écu).",
+    trigger: "Nationalisation (4 déc. 1718), reprise de 1,5 milliard de livres tournois de dette royale, puis prix plancher à 9 000 livres tournois en billets neufs (5 mars 1720) et arrêt du 21 mai.",
+    outcome: "Circulation multipliée par 60 (2,36 milliards de livres tournois), change tombé à 6,0 pence sterling (-80 %), 16 morts rue Vivienne, 17 à 20 % récupérés lors de l'opération du Visa.",
     sourceIds: ["PRE-001", "PRE-002", "PRE-003", "PRE-004"]
   },
   {
     institution: "Caisse d'Escompte (Turgot et Panchaud)",
     dates: "1776–1793",
-    whyItWorked: "Escompte commercial plafonné à 4 %, aucune spéculation coloniale : circulation de 1 M à plus de 40 M sans incident de 1776 à 1783.",
-    trigger: "Avance secrète de 6 M (août 1783), prélèvement de 70 M sur le capital (fév. 1787), cours forcé (août 1788) et 265 M d'engagements fin 1789.",
-    outcome: "Encaisse réduite à 138 000 l. en sept. 1783 ; suppression votée par la Convention sur rapport de Cambon le 24 août 1793.",
+    whyItWorked: "Escompte commercial plafonné à 4 %, aucune spéculation coloniale : circulation de 1 million à plus de 40 millions de livres tournois sans incident de 1776 à 1783.",
+    trigger: "Avance secrète de 6 millions de livres tournois (août 1783), prélèvement de 70 millions sur le capital (fév. 1787), cours forcé (août 1788) et 265 millions d'engagements fin 1789.",
+    outcome: "Encaisse métallique réduite à 138 000 livres tournois en sept. 1783 ; suppression votée par la Convention sur rapport de Cambon le 24 août 1793.",
     sourceIds: ["PRE-005"]
   },
   {
     institution: "Assignats et Mandats territoriaux",
     dates: "1789–1797",
-    whyItWorked: "Créés en décembre 1789 comme bons hypothécaires à 5 % (400 M) gagés sur les biens du clergé et destinés à être brûlés.",
+    whyItWorked: "Créés en décembre 1789 comme titres d'emprunt à 5 % (400 millions de livres tournois) gagés sur les biens du clergé et destinés à être brûlés.",
     trigger: "Cours forcé sans intérêt (29 sept. 1790), guerre (avril 1792), effondrement fiscal (82 % des dépenses par la planche) et fin du Maximum (déc. 1794).",
-    outcome: "45,58 Mds F émis au 19 fév. 1796, valeur à 0,3625 l. (-99,64 %), mandats à 1 %, Deux-Tiers (30 sept. 1797) et rente à 7 F en sept. 1799.",
+    outcome: "45,58 milliards de francs émis au 19 fév. 1796, valeur à 0,3625 livre tournois pour 100 livres (-99,64 %), mandats territoriaux à 1 %, banqueroute des Deux-Tiers (30 sept. 1797) et rente à 7 francs en sept. 1799.",
     sourceIds: ["PRE-006", "PRE-007", "PRE-008"]
   },
   {
     institution: "Contre-champ : Banque d'Angleterre",
     dates: "1797–1821",
-    whyItWorked: "Société privée à dirigeants élus depuis 1694, adossée au Parlement fiscal (Income Tax 1799, excédents primaires 1802–1812) et aux Consols 3 %.",
+    whyItWorked: "Société privée à dirigeants élus depuis 1694, adossée au Parlement fiscal (impôt sur le revenu 1799, excédents primaires 1802–1812) et aux Consols 3 %.",
     trigger: "Panique rurale et débarquement de Fishguard (fév. 1797) entraînant vingt-quatre ans d'inconvertibilité sous contrôle parlementaire.",
-    outcome: "Dette portée à £888,7 M (22,4 Mds F) à 4,2–5,25 %, inflation de +1,61 % par an (1797–1815), retour intégral à l'or le 1er mai 1821.",
+    outcome: "Dette portée à 888,7 millions de livres sterling (environ 22,4 milliards de francs-or) à 4,2–5,25 %, inflation de +1,61 % par an (1797–1815), retour intégral à l'or le 1er mai 1821.",
     sourceIds: ["BF-027"]
   }
 ]
@@ -992,34 +992,40 @@ export interface BienNationalRow {
   readonly id: number
   readonly date: string
   readonly bien: string
+  readonly shortLabel: string
   readonly dept: string
   readonly acquereur: string
   readonly regime: string
   readonly prixNominal: string
   readonly valeurReelle: string
+  readonly partPayeePct: number
+  readonly gainReelPct: number
+  readonly gainReelLabel: string
+  readonly multipleLabel: string
+  readonly isDirectReceipt: boolean
   readonly note: string
   readonly status: "primaire_lu" | "localise" | "secondaire_a_verifier"
 }
 
 export const BIENS_NATIONAUX: ReadonlyArray<BienNationalRow> = [
-  { id: 1, date: "2 janv. 1791", bien: "Domaine du Terral (ex-évêques de Maguelone)", dept: "Hérault (34)", acquereur: "Pierre-Joseph Cambon et frères", regime: "14 mai 1790 (12 annuités)", prixNominal: "131 000 l.", valeurReelle: "119 865 l. (borne haute)", note: "Cours Seine 91,5 % ; valeur inférieure si étalé sur 12 ans", status: "primaire_lu" },
-  { id: 2, date: "4 janv. 1791", bien: "Château et domaine de Saint-Drézéry", dept: "Hérault (34)", acquereur: "J.-J.-R. de Cambacérès (futur Deuxième Consul)", regime: "14 mai 1790 (12 annuités)", prixNominal: "50 100 l.", valeurReelle: "45 842 l. (borne haute)", note: "Via prête-nom ; borne haute au cours de janv. 1791 (91,5 %)", status: "secondaire_a_verifier" },
-  { id: 3, date: "17 janv. 1791", bien: "Clos de Vougeot (50 ha vignes) et Château de Gilly", dept: "Côte-d'Or (21)", acquereur: "Focard puis banquiers L. et P.-A. Ravel", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 140 600 l.", valeurReelle: "1 043 649 l. (borne haute)", note: "Estimé 400 000 l. ; borne haute au cours de janv. 1791", status: "secondaire_a_verifier" },
-  { id: 4, date: "Janv. 1791", bien: "Granges de Vaulerent (234 ha) et Longperrier (643 ha)", dept: "Seine-et-Oise (95)", acquereur: "L.-M. Lepeletier de Saint-Fargeau (député)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 312 000 l.", valeurReelle: "1 200 480 l. (borne haute)", note: "Ex-abbaye de Chaalis ; borne haute au cours de janv. 1791", status: "secondaire_a_verifier" },
-  { id: 5, date: "Janv.–mars 1791", bien: "Ferme du Château de Tremblay (1 240 arpents)", dept: "Seine-et-Oise (93)", acquereur: "Jean Girardot de Marigny (Caisse d'Escompte)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 079 700 l.", valeurReelle: "977 129 à 987 926 l.", note: "AD Yvelines Q 354 ; borne haute si étalé sur 12 ans", status: "localise" },
-  { id: 6, date: "4 mai 1791", bien: "Abbaye de Cîteaux (bâtiments et 800 ha)", dept: "Côte-d'Or (21)", acquereur: "Société Duleu/Dardelin puis J.-F.-X. Fromme d'Amance", regime: "14 mai 1790 (12 annuités)", prixNominal: "862 000 l.", valeurReelle: "734 855 l. (borne haute)", note: "AD Côte-d'Or Q 822–825 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
-  { id: 7, date: "Mai 1791", bien: "Abbaye de Royaumont (filature de 300 ouvriers)", dept: "Seine-et-Oise (95)", acquereur: "Marquis Bourguet de Guilhem de Travanet", regime: "14 mai 1790 (12 annuités)", prixNominal: "642 341 l.", valeurReelle: "547 596 l. (borne haute)", note: "AN F/17/1263 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
-  { id: 8, date: "25–30 mai 1791", bien: "Fermes de Chalmassy et de l'Archevêché à Tremblay", dept: "Seine-et-Oise (93)", acquereur: "Guillaume Mallet (3e régent fondateur BdF)", regime: "14 mai 1790 (12 annuités)", prixNominal: "270 000 l.", valeurReelle: "230 175 l. (borne haute)", note: "ANMT 57 AQ ; Chalmassy érigée en majorat impérial (1813)", status: "localise" },
-  { id: 9, date: "17 janv. 1792", bien: "Abbaye de Saint-Wandrille (Fontenelle)", dept: "Seine-Inf. (76)", acquereur: "Nicolas-Cyprien Lenoir (industriel d'Yvetot)", regime: "14 mai 1790 (12 annuités)", prixNominal: "100 000 l.", valeurReelle: "64 500 l. (borne haute)", note: "Cours Seine janv. 1792 = 64,5 % (borne haute)", status: "secondaire_a_verifier" },
-  { id: 10, date: "10 févr. 1792", bien: "Abbaye de Clairvaux (papeterie puis prison d'État)", dept: "Aube (10)", acquereur: "Pierre Cauzon (architecte à Bar-sur-Aube)", regime: "14 mai 1790 (12 annuités)", prixNominal: "160 500 l.", valeurReelle: "91 485 à 103 523 l.", note: "Confirmé par décret du 8 avr. 1794 ; borne haute", status: "primaire_lu" },
-  { id: 11, date: "Janv. 1793", bien: "Domaine rural du Cher (cas comptable sur quittances)", dept: "Cher (18)", acquereur: "Acquéreur du Cher (relevé AD Cher Q)", regime: "Annuités soldées 1793–95", prixNominal: "30 000 F", valeurReelle: "5 903,80 F (19,7 %)", note: "Calcul direct sur quittances par Marcel Marion (1908, p. XVII)", status: "primaire_lu" },
-  { id: 12, date: "28 sept. 1793", bien: "Abbaye royale de Chaalis (bâtiments et bois)", dept: "Oise (60)", acquereur: "Pierre-Étienne-Joseph Paris (négociant)", regime: "Assignats (2e phase)", prixNominal: "159 000 l.", valeurReelle: "47 700 l. (borne haute)", note: "Estimée 331 405 l. en 1791 ; cours Seine sept. 1793 = 30 %", status: "secondaire_a_verifier" },
-  { id: 13, date: "Févr.–mars 1795", bien: "Domaine de Las Brugues (Saint-Simon, Toulouse)", dept: "Haute-Garonne (31)", acquereur: "Acquéreur toulousain (sommier AD 31 6 Q)", regime: "Assignats hyperinflation", prixNominal: "125 000 l.", valeurReelle: "3 708 l. (2,97 %)", note: "Calcul direct sur sommiers 6 Q par Henri Martin", status: "primaire_lu" },
-  { id: 14, date: "10 juil. 1795", bien: "Compagnie des Mines d'Anzin (46,18 % du capital)", dept: "Nord (59)", acquereur: "Claude Périer, Le Couteulx, Sabatier et Desprez", regime: "Biens d'émigrés (assignats)", prixNominal: "2 261 700 l.", valeurReelle: "79 160 à 84 814 l.", note: "AN MC/ET/XLVIII/550 ; cours Seine juil. 1795 = 3,50 à 3,75 %", status: "localise" },
-  { id: 15, date: "Mai–juin 1796", bien: "Abbaye de Chaumousey et plus de 48 ha de terres", dept: "Vosges (88)", acquereur: "Soumissionnaire sans enchères (Vosges)", regime: "Mandats (28 ventôse IV)", prixNominal: "54 989 l. (estim.)", valeurReelle: "6 500 F (11,8 %)", note: "Calcul direct sur dossiers des Vosges par Léon Schwab", status: "primaire_lu" },
-  { id: 16, date: "12 juin 1796", bien: "Château et domaine de Vilgénis (455,5 ha ex-Condé)", dept: "Seine-et-Oise (91)", acquereur: "Dettmar Basse (diplomate de Francfort)", regime: "Mandats (28 ventôse IV)", prixNominal: "727 588 l.", valeurReelle: "29 104 à 58 207 l.", note: "Soumission sans enchères ; cours mandats prairial IV = 4 à 8 %", status: "secondaire_a_verifier" },
-  { id: 17, date: "Juil.–août 1796", bien: "Maison rue Tolosane (Toulouse)", dept: "Haute-Garonne (31)", acquereur: "Soumissionnaire toulousain (sommier AD 31 6 Q)", regime: "Mandats (28 ventôse IV)", prixNominal: "36 000 l. (estim.)", valeurReelle: "6 048 l. (16,8 %)", note: "Soldée par 151 200 l. de mandats à 4 % ; calcul direct H. Martin", status: "primaire_lu" },
-  { id: 18, date: "21 avr. 1798", bien: "Abbaye de Cluny (Cluny III)", dept: "Saône-et-Loire (71)", acquereur: "Bâtonnard, Vachier et Génillon", regime: "Bons des Deux-Tiers (an VI)", prixNominal: "2 014 000 F", valeurReelle: "38 266 à 50 000 F", note: "Payée en bons des Deux-Tiers (1,90 %) et numéraire, non en assignats", status: "secondaire_a_verifier" }
+  { id: 1, date: "2 janv. 1791", bien: "Domaine du Terral (ex-évêques de Maguelone)", shortLabel: "Domaine du Terral (1791)", dept: "Hérault (34)", acquereur: "Pierre-Joseph Cambon et frères", regime: "14 mai 1790 (12 annuités)", prixNominal: "131 000 livres tournois", valeurReelle: "119 865 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Cours Seine 91,5 % ; gain nettement plus élevé si payé par annuités jusqu'en 1795", status: "primaire_lu" },
+  { id: 2, date: "4 janv. 1791", bien: "Château et domaine de Saint-Drézéry", shortLabel: "Saint-Drézéry (1791)", dept: "Hérault (34)", acquereur: "J.-J.-R. de Cambacérès (futur Deuxième Consul)", regime: "14 mai 1790 (12 annuités)", prixNominal: "50 100 livres tournois", valeurReelle: "45 842 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Via prête-nom ; borne haute au cours de janv. 1791 (91,5 %)", status: "secondaire_a_verifier" },
+  { id: 3, date: "17 janv. 1791", bien: "Clos de Vougeot (50 ha vignes) et Château de Gilly", shortLabel: "Clos de Vougeot (1791)", dept: "Côte-d'Or (21)", acquereur: "Focard puis banquiers L. et P.-A. Ravel", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 140 600 livres tournois", valeurReelle: "1 043 649 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Estimé 400 000 livres ; borne haute au cours de janv. 1791", status: "secondaire_a_verifier" },
+  { id: 4, date: "Janv. 1791", bien: "Granges de Vaulerent (234 ha) et Longperrier (643 ha)", shortLabel: "Vaulerent & Longperrier (1791)", dept: "Seine-et-Oise (95)", acquereur: "L.-M. Lepeletier de Saint-Fargeau (député)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 312 000 livres tournois", valeurReelle: "1 200 480 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Ex-abbaye de Chaalis ; borne haute au cours de janv. 1791", status: "secondaire_a_verifier" },
+  { id: 5, date: "Janv.–mars 1791", bien: "Ferme du Château de Tremblay (1 240 arpents)", shortLabel: "Ferme de Tremblay (1791)", dept: "Seine-et-Oise (93)", acquereur: "Jean Girardot de Marigny (Caisse d'Escompte)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 079 700 livres tournois", valeurReelle: "977 129 à 987 926 livres (90,5–91,5 %)", partPayeePct: 91.0, gainReelPct: 9.0, gainReelLabel: "au moins 8,5 à 9,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "AD Yvelines Q 354 ; borne haute si étalé sur 12 ans", status: "localise" },
+  { id: 6, date: "4 mai 1791", bien: "Abbaye de Cîteaux (bâtiments et 800 ha)", shortLabel: "Abbaye de Cîteaux (1791)", dept: "Côte-d'Or (21)", acquereur: "Société Duleu/Dardelin puis J.-F.-X. Fromme d'Amance", regime: "14 mai 1790 (12 annuités)", prixNominal: "862 000 livres tournois", valeurReelle: "734 855 livres (85,3 %, borne haute)", partPayeePct: 85.25, gainReelPct: 14.75, gainReelLabel: "au moins 14,8 %", multipleLabel: "×1,2 (ou plus si étalé)", isDirectReceipt: false, note: "AD Côte-d'Or Q 822–825 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
+  { id: 7, date: "Mai 1791", bien: "Abbaye de Royaumont (filature de 300 ouvriers)", shortLabel: "Abbaye de Royaumont (1791)", dept: "Seine-et-Oise (95)", acquereur: "Marquis Bourguet de Guilhem de Travanet", regime: "14 mai 1790 (12 annuités)", prixNominal: "642 341 livres tournois", valeurReelle: "547 596 livres (85,3 %, borne haute)", partPayeePct: 85.25, gainReelPct: 14.75, gainReelLabel: "au moins 14,8 %", multipleLabel: "×1,2 (ou plus si étalé)", isDirectReceipt: false, note: "AN F/17/1263 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
+  { id: 8, date: "25–30 mai 1791", bien: "Fermes de Chalmassy et de l'Archevêché à Tremblay", shortLabel: "Fermes de Chalmassy (1791)", dept: "Seine-et-Oise (93)", acquereur: "Guillaume Mallet (3e régent fondateur BdF)", regime: "14 mai 1790 (12 annuités)", prixNominal: "270 000 livres tournois", valeurReelle: "230 175 livres (85,3 %, borne haute)", partPayeePct: 85.25, gainReelPct: 14.75, gainReelLabel: "au moins 14,8 %", multipleLabel: "×1,2 (ou plus si étalé)", isDirectReceipt: false, note: "ANMT 57 AQ ; Chalmassy érigée en majorat impérial (1813)", status: "localise" },
+  { id: 9, date: "17 janv. 1792", bien: "Abbaye de Saint-Wandrille (Fontenelle)", shortLabel: "Saint-Wandrille (1792)", dept: "Seine-Inf. (76)", acquereur: "Nicolas-Cyprien Lenoir (industriel d'Yvetot)", regime: "14 mai 1790 (12 annuités)", prixNominal: "100 000 livres tournois", valeurReelle: "64 500 livres (64,5 %, borne haute)", partPayeePct: 64.5, gainReelPct: 35.5, gainReelLabel: "au moins 35,5 %", multipleLabel: "×1,6 (ou plus si étalé)", isDirectReceipt: false, note: "Cours Seine janv. 1792 = 64,5 % (borne haute)", status: "secondaire_a_verifier" },
+  { id: 10, date: "10 févr. 1792", bien: "Abbaye de Clairvaux (papeterie puis prison d'État)", shortLabel: "Abbaye de Clairvaux (1792)", dept: "Aube (10)", acquereur: "Pierre Cauzon (architecte à Bar-sur-Aube)", regime: "14 mai 1790 (12 annuités)", prixNominal: "160 500 livres tournois", valeurReelle: "91 485 à 103 523 livres (57–64,5 %)", partPayeePct: 60.75, gainReelPct: 39.25, gainReelLabel: "au moins 35,5 à 43,0 %", multipleLabel: "×1,6 à ×1,8", isDirectReceipt: false, note: "Confirmé par décret du 8 avr. 1794 ; borne haute", status: "primaire_lu" },
+  { id: 11, date: "Janv. 1793", bien: "Domaine rural du Cher (cas comptable sur quittances)", shortLabel: "Domaine du Cher (1793)", dept: "Cher (18)", acquereur: "Acquéreur du Cher (relevé AD Cher Q)", regime: "Annuités soldées 1793–95", prixNominal: "30 000 francs", valeurReelle: "5 903,80 francs (19,7 %)", partPayeePct: 19.7, gainReelPct: 80.3, gainReelLabel: "80,3 % (quittance)", multipleLabel: "payé 5 fois moins cher", isDirectReceipt: true, note: "Calcul direct sur quittances par Marcel Marion (1908, p. XVII)", status: "primaire_lu" },
+  { id: 12, date: "28 sept. 1793", bien: "Abbaye royale de Chaalis (bâtiments et bois)", shortLabel: "Abbaye de Chaalis (1793)", dept: "Oise (60)", acquereur: "Pierre-Étienne-Joseph Paris (négociant)", regime: "Assignats (2e phase)", prixNominal: "159 000 livres tournois", valeurReelle: "47 700 livres (30,0 %, borne haute)", partPayeePct: 30.0, gainReelPct: 70.0, gainReelLabel: "au moins 70,0 %", multipleLabel: "payé 3,3 fois moins cher", isDirectReceipt: false, note: "Estimée 331 405 livres en 1791 ; cours Seine sept. 1793 = 30 %", status: "secondaire_a_verifier" },
+  { id: 13, date: "Févr.–mars 1795", bien: "Domaine de Las Brugues (Saint-Simon, Toulouse)", shortLabel: "Las Brugues, Toulouse (1795)", dept: "Haute-Garonne (31)", acquereur: "Acquéreur toulousain (sommier AD 31 6 Q)", regime: "Assignats hyperinflation", prixNominal: "125 000 livres tournois", valeurReelle: "3 708 livres (2,97 %)", partPayeePct: 2.97, gainReelPct: 97.03, gainReelLabel: "97,0 % (quittance)", multipleLabel: "payé 34 fois moins cher", isDirectReceipt: true, note: "Calcul direct sur sommiers des Domaines 6 Q par Henri Martin", status: "primaire_lu" },
+  { id: 14, date: "10 juil. 1795", bien: "Compagnie des Mines d'Anzin (46,18 % du capital)", shortLabel: "Mines d'Anzin (1795)", dept: "Nord (59)", acquereur: "Claude Périer, Le Couteulx, Sabatier et Desprez", regime: "Biens d'émigrés (assignats)", prixNominal: "2 261 700 livres tournois", valeurReelle: "79 160 à 84 814 livres (3,5–3,75 %)", partPayeePct: 3.63, gainReelPct: 96.37, gainReelLabel: "96,3 à 96,5 %", multipleLabel: "payé ~27 fois moins cher", isDirectReceipt: false, note: "AN MC/ET/XLVIII/550 ; cours Seine juil. 1795 = 3,50 à 3,75 %", status: "localise" },
+  { id: 15, date: "Mai–juin 1796", bien: "Abbaye de Chaumousey et plus de 48 ha de terres", shortLabel: "Abbaye de Chaumousey (1796)", dept: "Vosges (88)", acquereur: "Soumissionnaire sans enchères (Vosges)", regime: "Mandats (28 ventôse IV)", prixNominal: "54 989 livres (estim.)", valeurReelle: "6 500 francs (11,8 %)", partPayeePct: 11.8, gainReelPct: 88.2, gainReelLabel: "88,2 % (quittance)", multipleLabel: "payé 8,5 fois moins cher", isDirectReceipt: true, note: "Calcul direct sur dossiers des Vosges par Léon Schwab", status: "primaire_lu" },
+  { id: 16, date: "12 juin 1796", bien: "Château et domaine de Vilgénis (455,5 ha ex-Condé)", shortLabel: "Château de Vilgénis (1796)", dept: "Seine-et-Oise (91)", acquereur: "Dettmar Basse (diplomate de Francfort)", regime: "Mandats (28 ventôse IV)", prixNominal: "727 588 livres tournois", valeurReelle: "29 104 à 58 207 livres (4–8 %)", partPayeePct: 6.0, gainReelPct: 94.0, gainReelLabel: "92,0 à 96,0 %", multipleLabel: "payé 12 à 25 fois moins cher", isDirectReceipt: false, note: "Soumission sans enchères ; cours mandats prairial IV = 4 à 8 %", status: "secondaire_a_verifier" },
+  { id: 17, date: "Juil.–août 1796", bien: "Maison rue Tolosane (Toulouse)", shortLabel: "Rue Tolosane, Toulouse (1796)", dept: "Haute-Garonne (31)", acquereur: "Soumissionnaire toulousain (sommier AD 31 6 Q)", regime: "Mandats (28 ventôse IV)", prixNominal: "36 000 livres (estim.)", valeurReelle: "6 048 livres (16,8 %)", partPayeePct: 16.8, gainReelPct: 83.2, gainReelLabel: "83,2 % (quittance)", multipleLabel: "payé 6 fois moins cher", isDirectReceipt: true, note: "Soldée par 151 200 livres de mandats à 4 % ; calcul direct H. Martin", status: "primaire_lu" },
+  { id: 18, date: "21 avr. 1798", bien: "Abbaye de Cluny (Cluny III)", shortLabel: "Abbaye de Cluny (1798)", dept: "Saône-et-Loire (71)", acquereur: "Bâtonnard, Vachier et Génillon", regime: "Bons des Deux-Tiers (an VI)", prixNominal: "2 014 000 francs", valeurReelle: "38 266 à 50 000 francs (1,9–2,5 %)", partPayeePct: 2.2, gainReelPct: 97.8, gainReelLabel: "97,5 à 98,1 %", multipleLabel: "payé 40 à 50 fois moins cher", isDirectReceipt: false, note: "Payée en bons des Deux-Tiers (1,90 %) et numéraire, non en assignats", status: "secondaire_a_verifier" }
 ]
 
 export const D0_READING_ROOM_PLAN: ReadonlyArray<{

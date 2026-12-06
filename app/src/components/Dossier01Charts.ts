@@ -285,7 +285,7 @@ export const renderD1Section3Figure = <M>(
   const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
     key: `d1s3_${r.year}`,
     dateLabel: `${r.exercise} (${r.year})`,
-    valuesLabel: `Escomptes ${formatFr(r.commercialDiscountsM, 1)} M · Avances ${formatFr(r.treasuryAdvancesM, 1)} M · Encaisse ${formatFr(r.specieMinM, 1)}–${formatFr(r.specieMaxM, 1)} M · Billets max ${formatFr(r.notesMaxM, 1)} M`,
+    valuesLabel: `Escomptes : ${formatFr(r.commercialDiscountsM, 1)} millions de francs · Avances État : ${formatFr(r.treasuryAdvancesM, 1)} millions · Encaisse métallique : ${formatFr(r.specieMinM, 1)}–${formatFr(r.specieMaxM, 1)} millions · Billets max : ${formatFr(r.notesMaxM, 1)} millions`,
     grade: r.grade,
     note:
       r.year === 1805
@@ -387,7 +387,7 @@ export const renderD1Section3Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: botT - 18,
-        title: "B. Plafond annuel des billets et fourchette d'encaisse métallique min–max (M F, origine 0)"
+        title: "B. Plafond annuel des billets et fourchette d'encaisse métallique min–max (millions de francs, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -519,10 +519,10 @@ export const renderD1Section3Figure = <M>(
       csvFile: "1800-1815-bdf.csv",
       columns: [
         { header: "Exercice" },
-        { header: "Escomptes (M)", numeric: true },
-        { header: "Avances (M)", numeric: true },
-        { header: "Encaisse min–max (M)", numeric: true },
-        { header: "Billets max (M)", numeric: true },
+        { header: "Escomptes (millions F)", numeric: true },
+        { header: "Avances État (millions F)", numeric: true },
+        { header: "Encaisse min–max (millions F)", numeric: true },
+        { header: "Billets max (millions F)", numeric: true },
         { header: "Grade" }
       ],
       rows: rows.map((r) => [
@@ -556,7 +556,7 @@ export const renderD1Section4Figure = <M>(
   const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
     key: `d1s4_${r.year}`,
     dateLabel: `${r.exercise} (${r.year})`,
-    valuesLabel: `Escomptes ${formatFr(r.commercialDiscountsM, 1)} M · Avances ${formatFr(r.treasuryAdvancesM, 1)} M · Ratio ${formatFr(r.ratioPct, 1)} %`,
+    valuesLabel: `Escomptes commerciaux : ${formatFr(r.commercialDiscountsM, 1)} millions de francs · Avances au Trésor : ${formatFr(r.treasuryAdvancesM, 1)} millions · Ratio : ${formatFr(r.ratioPct, 1)} %`,
     grade: r.grade,
     note:
       r.year === 1800
@@ -812,7 +812,7 @@ export const renderD1Section4Figure = <M>(
     kicker: "Figure 01.4",
     title: props.title,
     question: "La tutelle de 1806 contient-elle les avances au Trésor, et jusqu'à quelle date ?",
-    unit: "M F (panneau A) et % (panneau B) · Origine 0",
+    unit: "Millions de francs (panneau A) et % (panneau B) · Origine 0",
     ariaSummary:
       "Deux panneaux de 1800 à 1815 : volumes d'escomptes et d'avances en millions de francs, puis ratio avances sur escomptes retombant de 71,8 % en 1806 à 6,3 % en 1808 avant de bondir à 317,2 % en 1814.",
     legend: [
@@ -833,8 +833,8 @@ export const renderD1Section4Figure = <M>(
       csvFile: "1800-1815-bdf.csv",
       columns: [
         { header: "Exercice" },
-        { header: "Escomptes (M)", numeric: true },
-        { header: "Avances (M)", numeric: true },
+        { header: "Escomptes (millions F)", numeric: true },
+        { header: "Avances État (millions F)", numeric: true },
         { header: "Ratio (%)", numeric: true },
         { header: "Grade" }
       ],
@@ -909,7 +909,7 @@ export const renderD1Section5Figure = <M>(
   const datums: ReadonlyArray<InspectedDatum> = milestones.map((m) => ({
     key: m.key,
     dateLabel: m.label,
-    valuesLabel: `Capital ${formatFr(m.capitalM, 2)} M F · ${m.branches} succursales · Contreparties Trésor ${formatIntFr(m.treasuryPermanentM)} M F`,
+    valuesLabel: `Capital social : ${formatFr(m.capitalM, 2)} millions de francs · ${m.branches} succursales · Contreparties au Trésor : ${formatIntFr(m.treasuryPermanentM)} millions de francs`,
     grade: "primaire_lu",
     note: m.note,
     sourceId: m.sourceId
@@ -943,8 +943,8 @@ export const renderD1Section5Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: 20,
-        title: "A. Capital social de la Banque de France (M F, origine 0) et maillage de succursales",
-        subtitle: "Cours forcé temporaire 1848–1850 : plafond légal relevé à 452 M puis 525 M (levé le 6 août 1850)"
+        title: "A. Capital social de la Banque de France (millions de francs, origine 0) et maillage de succursales",
+        subtitle: "Cours forcé temporaire 1848–1850 : plafond légal relevé à 452 puis 525 millions de francs (levé le 6 août 1850)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -989,7 +989,7 @@ export const renderD1Section5Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: botT - 16,
-        title: "B. Contreparties permanentes au Trésor : avances permanentes et rentes 3 % immobilisées (M F, origine 0)"
+        title: "B. Contreparties permanentes au Trésor : avances et rentes 3 % (millions de francs, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -1087,9 +1087,9 @@ export const renderD1Section5Figure = <M>(
       csvNote: "Jalons de capital (BF-005, BF-031) et série longue 1815–1913 disponible dans 1815-1913-bdf.csv.",
       columns: [
         { header: "Jalon" },
-        { header: "Capital (M F)", numeric: true },
+        { header: "Capital (millions F)", numeric: true },
         { header: "Succursales", numeric: true },
-        { header: "Contreparties Trésor (M F)", numeric: true }
+        { header: "Contreparties Trésor (millions F)", numeric: true }
       ],
       rows: milestones.map((m) => [
         m.label,
@@ -1122,7 +1122,7 @@ export const renderD1Section6Figure = <M>(
     ...divs.map((r) => ({
       key: `d1s6_div_${r.year}`,
       dateLabel: `Exercice ${r.year}`,
-      valuesLabel: `Dividende brut ${formatFr(r.dividendGrossF, 2)} F/action · ${formatIntFr(r.sharesCount)} actions`,
+      valuesLabel: `Dividende brut : ${formatFr(r.dividendGrossF, 2)} francs-or par action · ${formatIntFr(r.sharesCount)} actions`,
       grade: r.grade,
       note:
         r.year === 1857
@@ -1135,7 +1135,7 @@ export const renderD1Section6Figure = <M>(
     ...redOnly.map((r) => ({
       key: `d1s6_red_${r.year}`,
       dateLabel: `Redevance ${r.year}`,
-      valuesLabel: `Redevance seule : ${formatFr(r.redevanceOnlyM!, 3)} M F`,
+      valuesLabel: `Redevance seule versée à l'État : ${formatFr(r.redevanceOnlyM!, 3)} millions de francs`,
       grade: r.grade,
       note: r.note,
       sourceId: "BF-005"
@@ -1275,7 +1275,7 @@ export const renderD1Section6Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: botT - 18,
-        title: "B1. Redevance seule à l'État (1897–1910, M F)"
+        title: "B1. Redevance seule versée à l'État (1897–1910, millions de francs)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -1328,7 +1328,7 @@ export const renderD1Section6Figure = <M>(
       renderPanelTitle(h, {
         x: rightX0,
         y: botT - 18,
-        title: "B2. Total fiscal (impôts + redevance, M F)"
+        title: "B2. Total fiscal : impôts et redevance (millions de francs)"
       }),
       renderHorizontalGrid(h, {
         x0: rightX0,
@@ -1410,7 +1410,7 @@ export const renderD1Section6Figure = <M>(
     kicker: "Figure 01.6",
     title: props.title,
     question: "Comment la rente actionnariale séculaire (1815–1913) se partage-t-elle avec l'État après la loi de 1897 ?",
-    unit: "Francs-or / action (A) · M F (B1 et B2) · Origine 0",
+    unit: "Francs-or par action (A) · Millions de francs (B1 et B2) · Origine 0",
     ariaSummary:
       "Série complète DFIH des 99 dividendes annuels de 1815 à 1913 avec pic à 360,81 francs en 1873, puis redevance seule de 1897 à 1910 séparée du total fiscal impôts plus redevance de 1898, 1908 et 1913 (18,13 millions contre 36,50 millions de dividendes nets).",
     legend: [
@@ -1430,9 +1430,9 @@ export const renderD1Section6Figure = <M>(
       csvNote: "Tableau des prélèvements 1897–1913 ; la série annuelle complète des 99 dividendes est dans 1815-1913-dividendes-dfih.csv.",
       columns: [
         { header: "Année", numeric: true },
-        { header: "Redevance seule (M)", numeric: true },
-        { header: "Total fiscal (M)", numeric: true },
-        { header: "Dividendes nets (M)", numeric: true }
+        { header: "Redevance seule (millions F)", numeric: true },
+        { header: "Total fiscal (millions F)", numeric: true },
+        { header: "Dividendes nets (millions F)", numeric: true }
       ],
       rows: SERIES_REDEVANCE_BDF_1897_1913.map((r) => [
         String(r.year),
@@ -1530,7 +1530,7 @@ export const renderD1Section7Figure = <M>(
     ...wwi.map((r) => ({
       key: `d1s7_wwi_${r.year}`,
       dateLabel: `Guerre / après-guerre · ${r.year}`,
-      valuesLabel: `Billets ${formatFr(r.notesBn, 2)} Mds · Plafond ${formatFr(r.capBn, 1)} Mds · Avances État ${formatFr(r.advancesBn, 1)} Mds`,
+      valuesLabel: `Billets en circulation : ${formatFr(r.notesBn, 2)} milliards de francs · Plafond légal : ${formatFr(r.capBn, 1)} milliards · Avances État : ${formatFr(r.advancesBn, 1)} milliards`,
       grade: "primaire_lu" as const,
       note: `Change £ : ${formatFr(r.fxGbp, 2)} F · Indice prix de gros (1914=100) : ${formatFr(r.wholesaleIdx1914, 1)}`,
       sourceId: "P2-005"
@@ -1538,7 +1538,7 @@ export const renderD1Section7Figure = <M>(
     ...crisisPoints.map((p) => ({
       key: p.key,
       dateLabel: p.label,
-      valuesLabel: `Billets ${formatFr(p.notesBn, 2)} Mds · Plafond ${formatFr(p.capBn, 1)} Mds · Écart ${p.notesBn - p.capBn >= 0 ? "+" : ""}${formatFr(p.notesBn - p.capBn, 2)} Mds`,
+      valuesLabel: `Billets : ${formatFr(p.notesBn, 2)} milliards de francs · Plafond légal : ${formatFr(p.capBn, 1)} milliards · Écart : ${p.notesBn - p.capBn >= 0 ? "+" : ""}${formatFr(p.notesBn - p.capBn, 2)} milliards`,
       grade: p.fauxBilan ? ("mixte" as const) : ("primaire_lu" as const),
       note: p.note,
       sourceId: "P2-001"
@@ -1585,7 +1585,7 @@ export const renderD1Section7Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: 20,
-        title: "A. Amont de guerre 1913–1924 : billets, plafond légal et avances à l'État (Mds F, origine 0)"
+        title: "A. Amont de guerre 1913–1924 : billets, plafond légal et avances à l'État (milliards de francs, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -1642,7 +1642,7 @@ export const renderD1Section7Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: p2T - 18,
-        title: "B. Crise du plafond 1924–1926 : billets et plafond légal (Mds F, origine 0 stricte)"
+        title: "B. Crise du plafond 1924–1926 : billets et plafond légal (milliards de francs, origine 0 stricte)"
       }),
       renderRegimeBand(h, {
         x0: xCr("1924-03"),
@@ -1727,7 +1727,7 @@ export const renderD1Section7Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: p3T - 16,
-        title: "C. Écart billets − plafond légal (Mds F, centré sur 0 : positif = dépassement)"
+        title: "C. Écart billets − plafond légal (milliards de francs, positif = dépassement)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -1808,9 +1808,9 @@ export const renderD1Section7Figure = <M>(
       csvNote: "Panneau A issu de 1913-1924-wwi.csv ; jalons 1924–1926 issus de 1924-1936-bdf.csv et des bilans hebdomadaires BdF (P2-001).",
       columns: [
         { header: "Date / Année" },
-        { header: "Billets (Mds)", numeric: true },
-        { header: "Plafond (Mds)", numeric: true },
-        { header: "Écart / Avances (Mds)", numeric: true },
+        { header: "Billets (milliards F)", numeric: true },
+        { header: "Plafond (milliards F)", numeric: true },
+        { header: "Écart / Avances (milliards F)", numeric: true },
         { header: "Repère", wrap: true }
       ],
       rows: [
@@ -1864,7 +1864,7 @@ export const renderD1Section8Figure = <M>(
     ...goldRows.map((r) => ({
       key: `d1s8_gold_${r.year}`,
       dateLabel: `Encaisse-or fin ${r.year}`,
-      valuesLabel: `Encaisse-or : ${formatFr(r.goldBn, 2)} Mds F · Billets : ${formatFr(r.notesBn, 2)} Mds F`,
+      valuesLabel: `Encaisse-or : ${formatFr(r.goldBn, 2)} milliards de francs Poincaré · Billets : ${formatFr(r.notesBn, 2)} milliards de francs`,
       grade: "primaire_lu" as const,
       note: r.regime,
       sourceId: r.sourceIds[0] ?? "P2-005"
@@ -2062,7 +2062,7 @@ export const renderD1Section8Figure = <M>(
     kicker: "Figure 01.8",
     title: props.title,
     question: "Comment la défense du Bloc-or conjugue-t-elle escalades du taux d'escompte et hémorragie d'encaisse-or ?",
-    unit: "% annuel (A) et Mds F (B) · Origine 0",
+    unit: "% annuel (A) et milliards de francs Poincaré (B) · Origine 0",
     ariaSummary:
       "Deux panneaux à origine zéro : escalier journalier Webstat du taux d'escompte de 2,5 % à 6 % en mai 1935 puis mai 1936 avant retour à 2 % en octobre 1936, et recul de l'encaisse-or de 83,02 milliards fin 1932 à 60,36 milliards fin 1936.",
     legend: [

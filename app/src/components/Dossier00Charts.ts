@@ -26,6 +26,10 @@ import {
   type InspectedDatum
 } from "../framework/charts/index.ts"
 import {
+  BIENS_NATIONAUX,
+  type BienNationalRow
+} from "../data/dossier00Content.ts"
+import {
   SERIES_ASSIGNATS_1789_1799,
   SERIES_BOE_1793_1821,
   SERIES_CAISSE_ESCOMPTE_1776_1793,
@@ -64,7 +68,7 @@ export const renderD0Section1Figure = <M>(
     ...caisseCommercial.map((r) => ({
       key: `d0s1_ce_${r.date}`,
       dateLabel: `Caisse d'Escompte · ${r.date.slice(0, 4)}`,
-      valuesLabel: `Billets ${formatFr(r.notesM!, 1)} M L · Encaisse ${formatFr(r.specieM!, 2)} M L`,
+      valuesLabel: `Billets : ${formatFr(r.notesM!, 1)} millions de livres tournois · Encaisse métallique : ${formatFr(r.specieM!, 2)} millions de livres`,
       grade: r.grade,
       note: r.event,
       sourceId: r.sourceIds[0] ?? "PRE-005"
@@ -73,8 +77,8 @@ export const renderD0Section1Figure = <M>(
       key: `d0s1_bg_${r.date}`,
       dateLabel: `Banque générale · ${r.date}`,
       valuesLabel:
-        `Billets nets ${formatFr(r.notesNetM, 1)} M L` +
-        (r.fxLondonD !== null ? ` · Change Londres ${formatFr(r.fxLondonD, 1)} d.` : ""),
+        `Billets nets : ${formatFr(r.notesNetM, 1)} millions de livres tournois` +
+        (r.fxLondonD !== null ? ` · Change à Londres : ${formatFr(r.fxLondonD, 1)} pence sterling par écu de 3 livres (pair 45,3)` : ""),
       grade: r.grade,
       note: r.event,
       sourceId: "PRE-001"
@@ -111,8 +115,8 @@ export const renderD0Section1Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: 22,
-        title: "A. Caisse d'Escompte (1777–1785) : billets en circulation et encaisse métallique (M livres)",
-        subtitle: "Origine 0 · Avant la capture du capital en février 1787 (alerte d'août 1783 sur avance secrète de 6 M)"
+        title: "A. Caisse d'Escompte (1777–1785) : billets et encaisse métallique (millions de livres tournois)",
+        subtitle: "Origine 0 · Avant la ponction du capital en février 1787 (alerte d'août 1783 : avance secrète de 6 millions)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -177,8 +181,8 @@ export const renderD0Section1Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: botT - 30,
-        title: "B. Banque générale de Law (mai 1716 – déc. 1718) : billets nets en circulation (M livres)",
-        subtitle: "Temps continu, origine 0 · Change Paris–Londres tenu à 47,1–48,0 d. (au-dessus du pair 45,3 d.)"
+        title: "B. Banque générale de Law (mai 1716 – déc. 1718) : billets nets (millions de livres tournois)",
+        subtitle: "Temps continu, origine 0 · Change à Londres tenu à 47,1–48,0 pence sterling par écu de 3 livres (pair : 45,3)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -236,8 +240,8 @@ export const renderD0Section1Figure = <M>(
                   "font-family": "var(--mono, ui-monospace, monospace)"
                 })
                 .children(
-                  `${formatFr(r.notesNetM, 1)} M` +
-                    (r.fxLondonD !== null ? ` (${formatFr(r.fxLondonD, 1)} d.)` : "")
+                  `${formatFr(r.notesNetM, 1)} M liv.` +
+                    (r.fxLondonD !== null ? ` (${formatFr(r.fxLondonD, 1)} pence)` : "")
                 )
           ]
         })
@@ -258,13 +262,13 @@ export const renderD0Section1Figure = <M>(
     kicker: "Figure 00.1",
     title: props.title,
     question: "Les deux premières banques d'émission françaises fonctionnaient-elles avant la ponction fiscale ?",
-    unit: "Millions de livres · Origine 0",
+    unit: "Millions de livres tournois · Origine 0",
     ariaSummary:
       "Deux panneaux à origine zéro : billets et encaisse métallique de la Caisse d'Escompte de 1777 à 1785, puis circulation nette disciplinée de la Banque générale de 1716 à 1718.",
     legend: [
-      { label: "Billets Caisse d'Escompte", color: CHART_TOKENS.series1, kind: "bar" },
-      { label: "Encaisse métallique", color: CHART_TOKENS.series4, kind: "bar" },
-      { label: "Billets Banque générale", color: CHART_TOKENS.series4, kind: "line" },
+      { label: "Billets Caisse d'Escompte (millions de livres)", color: CHART_TOKENS.series1, kind: "bar" },
+      { label: "Encaisse métallique (millions de livres)", color: CHART_TOKENS.series4, kind: "bar" },
+      { label: "Billets Banque générale (millions de livres)", color: CHART_TOKENS.series4, kind: "line" },
       { label: "Primaire lu (plein)", color: CHART_TOKENS.ink, kind: "dot-solid" },
       { label: "Localisé / secondaire (évidé)", color: CHART_TOKENS.ink, kind: "dot-hollow" }
     ],
@@ -278,9 +282,9 @@ export const renderD0Section1Figure = <M>(
       csvNote: "Panneau A issu de 1776-1793-caisse-escompte.csv ; panneau B issu de 1716-1720-law.csv.",
       columns: [
         { header: "Date" },
-        { header: "Escomptes (M L)", numeric: true },
-        { header: "Billets (M L)", numeric: true },
-        { header: "Encaisse (M L)", numeric: true },
+        { header: "Escomptes (millions de livres)", numeric: true },
+        { header: "Billets (millions de livres)", numeric: true },
+        { header: "Encaisse (millions de livres)", numeric: true },
         { header: "Grade" }
       ],
       rows: caisseCommercial.map((r) => [
@@ -312,9 +316,9 @@ export const renderD0Section3Figure = <M>(
     key: `d0s3_${r.date}`,
     dateLabel: r.date,
     valuesLabel:
-      `Billets ${formatFr(r.notesNetM, 1)} M L` +
-      (r.sharePriceL !== null ? ` · Action ${formatIntFr(r.sharePriceL)} L` : "") +
-      (r.fxLondonD !== null ? ` · Londres ${formatFr(r.fxLondonD, 2)} d.` : ""),
+      `Billets : ${formatFr(r.notesNetM, 1)} millions de livres tournois` +
+      (r.sharePriceL !== null ? ` · Action : ${formatIntFr(r.sharePriceL)} livres tournois` : "") +
+      (r.fxLondonD !== null ? ` · Change à Londres : ${formatFr(r.fxLondonD, 2)} pence sterling / écu de 3 livres (pair 45,3)` : ""),
     grade: r.grade,
     note: r.event,
     sourceId: r.date >= "1720-05" ? "PRE-004" : r.sharePriceL !== null ? "PRE-003" : "PRE-002"
@@ -390,7 +394,7 @@ export const renderD0Section3Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: 20,
-        title: "A. Stock net de billets en circulation (millions de livres, origine 0)"
+        title: "A. Stock net de billets en circulation (millions de livres tournois, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -458,7 +462,7 @@ export const renderD0Section3Figure = <M>(
         x0: padL,
         width: plotW,
         y: yShare(9000),
-        label: "Plancher garanti : 9 000 L",
+        label: "Plancher garanti : 9 000 livres tournois",
         color: CHART_TOKENS.series2,
         labelAlign: "start"
       }),
@@ -503,29 +507,29 @@ export const renderD0Section3Figure = <M>(
                     "font-weight": "650",
                     "font-family": "var(--mono, ui-monospace, monospace)"
                   })
-                  .children(`${formatIntFr(r.sharePriceL!)} L`)
+                  .children(`${formatIntFr(r.sharePriceL!)} liv.`)
             ]
           })
         }),
 
-      // Panneau C : Change Paris–Londres (deniers sterling pour 1 écu)
+      // Panneau C : Change Paris–Londres (pence sterling pour 1 écu de 3 livres)
       renderPanelTitle(h, {
         x: padL,
         y: p3T - 14,
-        title: "C. Change Paris–Londres (deniers sterling pour 1 écu, origine 0)"
+        title: "C. Change Paris–Londres (pence sterling pour 1 écu de 3 livres tournois, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
         width: plotW,
         ticks: [0, 15, 30, 45],
         yOf: yFx,
-        formatTick: (v) => `${v} d.`
+        formatTick: (v) => `${v} p.`
       }),
       renderHorizontalRefLine(h, {
         x0: padL,
         width: plotW,
         y: yFx(45.33),
-        label: "Pair métallique : 45,3 d.",
+        label: "Pair métallique : 45,3 pence / écu",
         color: CHART_TOKENS.series4,
         labelAlign: "end"
       }),
@@ -570,7 +574,7 @@ export const renderD0Section3Figure = <M>(
                     "font-weight": "650",
                     "font-family": "var(--mono, ui-monospace, monospace)"
                   })
-                  .children(`${formatFr(r.fxLondonD!, 1)} d.`)
+                  .children(`${formatFr(r.fxLondonD!, 1)} pence`)
             ]
           })
         }),
@@ -593,13 +597,13 @@ export const renderD0Section3Figure = <M>(
     kicker: "Figure 00.3",
     title: props.title,
     question: "Comment la garantie de cours du 5 mars 1720 fait-elle diverger billets, action et change à Londres ?",
-    unit: "Temps continu 1716–1721 · Origine 0",
+    unit: "Livres tournois & pence sterling / écu · Temps continu 1716–1721",
     ariaSummary:
-      "Trois panneaux alignés sur temps continu : stock net de billets de 0 à 2 359 millions de livres, action de la Compagnie des Indes jusqu'à 10 025 livres, et chute du change Paris-Londres de 48 à 6 deniers sterling.",
+      "Trois panneaux alignés sur temps continu : stock net de billets de 0 à 2 359 millions de livres tournois, action de la Compagnie des Indes jusqu'à 10 025 livres tournois, et chute du change Paris-Londres de 48 à 6 pence sterling par écu de 3 livres.",
     legend: [
-      { label: "Billets nets (M L)", color: CHART_TOKENS.series3, kind: "line" },
-      { label: "Action Compagnie des Indes (L)", color: CHART_TOKENS.series2, kind: "line" },
-      { label: "Change Paris–Londres (d.)", color: CHART_TOKENS.series1, kind: "line" },
+      { label: "Billets nets (millions de livres tournois)", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Action Compagnie des Indes (livres tournois)", color: CHART_TOKENS.series2, kind: "line" },
+      { label: "Change Paris–Londres (pence sterling / écu)", color: CHART_TOKENS.series1, kind: "line" },
       { label: "Primaire lu (plein)", color: CHART_TOKENS.ink, kind: "dot-solid" },
       { label: "Localisé / secondaire (évidé)", color: CHART_TOKENS.ink, kind: "dot-hollow" }
     ],
@@ -613,9 +617,9 @@ export const renderD0Section3Figure = <M>(
       csvFile: "1716-1720-law.csv",
       columns: [
         { header: "Date" },
-        { header: "Billets nets (M L)", numeric: true },
-        { header: "Action (L)", numeric: true },
-        { header: "Londres (d.)", numeric: true },
+        { header: "Billets nets (millions de livres)", numeric: true },
+        { header: "Action (livres tournois)", numeric: true },
+        { header: "Change Londres (pence / écu)", numeric: true },
         { header: "Grade" },
         { header: "Événement", wrap: true }
       ],
@@ -650,7 +654,7 @@ export const renderD0Section4Figure = <M>(
   const datums: ReadonlyArray<InspectedDatum> = captureRows.map((r) => ({
     key: `d0s4_${r.date}`,
     dateLabel: r.date,
-    valuesLabel: `Engagements cumulés : ${formatIntFr(r.cumTreasuryClaimsM!)} M livres`,
+    valuesLabel: `Engagements cumulés : ${formatIntFr(r.cumTreasuryClaimsM!)} millions de livres tournois`,
     grade: r.grade,
     note: r.event,
     sourceId: r.sourceIds[0] ?? "PRE-005"
@@ -762,11 +766,11 @@ export const renderD0Section4Figure = <M>(
     kicker: "Figure 00.4",
     title: props.title,
     question: "À quel rythme le Trésor royal absorbe-t-il le bilan de la Caisse d'Escompte entre 1783 et 1789 ?",
-    unit: "Millions de livres · Temps continu · Origine 0",
+    unit: "Millions de livres tournois · Temps continu · Origine 0",
     ariaSummary:
-      "Progression chronologique réelle des engagements cumulés de la Caisse d'Escompte sur le Trésor : 6 M en août 1783, 70 M en février 1787, 95 M en août 1788, 185 M en avril 1789 et 265 M en décembre 1789.",
+      "Progression chronologique réelle des engagements cumulés de la Caisse d'Escompte sur le Trésor royal : 6 millions en août 1783, 70 millions en février 1787, 95 millions en août 1788, 185 millions en avril 1789 et 265 millions de livres tournois en décembre 1789.",
     legend: [
-      { label: "Engagements cumulés (M L)", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Engagements cumulés (millions de livres tournois)", color: CHART_TOKENS.series3, kind: "line" },
       { label: "Primaire lu (AP t. XV & XIX)", color: CHART_TOKENS.series3, kind: "dot-solid" },
       { label: "Secondaire à vérifier (1783)", color: CHART_TOKENS.series3, kind: "dot-hollow" }
     ],
@@ -779,7 +783,7 @@ export const renderD0Section4Figure = <M>(
       csvFile: "1776-1793-caisse-escompte.csv",
       columns: [
         { header: "Date" },
-        { header: "Engagements cumulés (M L)", numeric: true },
+        { header: "Engagements cumulés (millions de livres)", numeric: true },
         { header: "Grade" },
         { header: "Fait documenté", wrap: true }
       ],
@@ -815,9 +819,9 @@ export const renderD0Section5Figure = <M>(
     dateLabel: r.date,
     valuesLabel:
       r.rente5PctF !== null
-        ? `Rente 5 % : ${formatFr(r.rente5PctF, 2)} F · Cumul figé ${formatFr(r.cumIssuedBn, 2)} Mds`
-        : `100 l. = ${formatFr(r.seineValue100l, 2)} l. métal · Cumul ${formatFr(r.cumIssuedBn, 2)} Mds` +
-          (r.netCircBn !== null ? ` (circ. nette ${formatFr(r.netCircBn, 2)} Mds)` : ""),
+        ? `Rente 5 % : ${formatFr(r.rente5PctF, 2)} francs pour 100 francs · Émissions figées à ${formatFr(r.cumIssuedBn, 2)} milliards de francs`
+        : `100 livres d'assignats = ${formatFr(r.seineValue100l, 2)} livres en métal · Émissions cumulées : ${formatFr(r.cumIssuedBn, 2)} milliards de francs` +
+          (r.netCircBn !== null ? ` (en circulation nette : ${formatFr(r.netCircBn, 2)} milliards)` : ""),
     grade: r.grade,
     note: r.event,
     sourceId: r.date <= "1790-09" ? "PRE-006" : r.date >= "1797-01" ? "PRE-008" : "PRE-007"
@@ -873,11 +877,11 @@ export const renderD0Section5Figure = <M>(
         level: 0
       }),
 
-      // Panneau A : Valeur métal 100 l. assignats (1789–1796) puis Rente 5 % (1797–1799)
+      // Panneau A : Valeur métal 100 livres d'assignats (1789–1796) puis Rente 5 % (1797–1799)
       renderPanelTitle(h, {
         x: padL,
         y: 22,
-        title: "A. Valeur métallique de 100 l. d'assignats (1789–1796), puis cours de la rente 5 % (1797–1799)"
+        title: "A. Valeur en métal de 100 livres d'assignats (1789–1796), puis cours de la rente 5 % (1797–1799)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -931,7 +935,7 @@ export const renderD0Section5Figure = <M>(
                   "font-weight": "650",
                   "font-family": "var(--mono, ui-monospace, monospace)"
                 })
-                .children(r.date === "1796-02" ? "0,36 l." : `${formatFr(r.seineValue100l, 1)} l.`)
+                .children(r.date === "1796-02" ? "0,36 liv." : `${formatFr(r.seineValue100l, 1)} liv.`)
           ]
         })
       }),
@@ -973,7 +977,7 @@ export const renderD0Section5Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: botT - 14,
-        title: "B. Émissions cumulées autorisées/brutes (Mds F, origine 0) et jalons de circulation nette"
+        title: "B. Émissions cumulées d'assignats (milliards de francs, origine 0) et circulation nette"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -1051,13 +1055,13 @@ export const renderD0Section5Figure = <M>(
     kicker: "Figure 00.5",
     title: props.title,
     question: "À quelle vitesse 100 livres d'assignats s'effondrent-elles face aux émissions, puis comment évolue la rente 5 % ?",
-    unit: "Temps continu 1789–1799 · Origine 0",
+    unit: "Livres tournois (pour 100 livres) & milliards de francs · Temps continu",
     ariaSummary:
-      "Deux panneaux sur temps continu : valeur métallique de 100 livres d'assignats tombant à 0,36 livre en février 1796 suivie de la rente 5 % de 1797 à 1799, et émissions cumulées strictement croissantes jusqu'à 45,58 milliards.",
+      "Deux panneaux sur temps continu : valeur métallique de 100 livres d'assignats tombant à 0,36 livre en février 1796 suivie de la rente 5 % de 1797 à 1799, et émissions cumulées strictement croissantes jusqu'à 45,58 milliards de francs.",
     legend: [
-      { label: "Valeur métal 100 l. assignats (Seine)", color: CHART_TOKENS.series1, kind: "line" },
-      { label: "Cours rente 5 % métal (1797–1799)", color: CHART_TOKENS.series2, kind: "line" },
-      { label: "Émissions cumulées (Mds F)", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Valeur métal de 100 livres d'assignats (Seine)", color: CHART_TOKENS.series1, kind: "line" },
+      { label: "Cours rente 5 % en francs métal (1797–1799)", color: CHART_TOKENS.series2, kind: "line" },
+      { label: "Émissions cumulées (milliards de francs)", color: CHART_TOKENS.series3, kind: "line" },
       { label: "Jalons circulation nette (séparés)", color: CHART_TOKENS.series4, kind: "dot-hollow" }
     ],
     dense: true,
@@ -1070,10 +1074,10 @@ export const renderD0Section5Figure = <M>(
       csvFile: "1789-1799-assignats-et-rente.csv",
       columns: [
         { header: "Date" },
-        { header: "Cumul (Mds)", numeric: true },
-        { header: "Circ. nette", numeric: true },
-        { header: "100 l. Seine", numeric: true },
-        { header: "Rente 5 % (F)", numeric: true },
+        { header: "Cumul émis (milliards F)", numeric: true },
+        { header: "Circ. nette (milliards F)", numeric: true },
+        { header: "Valeur de 100 livres (Seine)", numeric: true },
+        { header: "Rente 5 % (francs)", numeric: true },
         { header: "Événement", wrap: true }
       ],
       rows: rows.map((r) => [
@@ -1105,7 +1109,7 @@ export const renderD0Section6Figure = <M>(
   const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
     key: `d0s6_${r.year}`,
     dateLabel: String(r.year),
-    valuesLabel: `Billets £${formatFr(r.notesM, 2)} M · Or £${formatFr(r.bullionM, 2)} M (${formatFr(r.coverPct, 1)} %) · Dette £${formatFr(r.debtM, 1)} M · Consols ${formatFr(r.consolsPct, 2)} %`,
+    valuesLabel: `Billets : ${formatFr(r.notesM, 2)} millions £ · Encaisse-or : ${formatFr(r.bullionM, 2)} millions £ (couverture ${formatFr(r.coverPct, 1)} %) · Dette : ${formatFr(r.debtM, 1)} millions £ · Rendement Consols 3 % : ${formatFr(r.consolsPct, 2)} %`,
     grade: r.grade,
     note:
       r.year >= 1797 && r.year <= 1821
@@ -1169,14 +1173,14 @@ export const renderD0Section6Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: 22,
-        title: "A. Billets de la Banque d'Angleterre et encaisse-or (£ millions, origine 0)"
+        title: "A. Billets de la Banque d'Angleterre et encaisse-or (millions de livres sterling, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
         width: plotW,
         ticks: [0, 10, 20, 30],
         yOf: yNotes,
-        formatTick: (v) => `£${v} M`
+        formatTick: (v) => `${v} M£`
       }),
       renderSegmentedLine(h, {
         points: rows.map((r) => ({ x: xOf(r.year), y: yNotes(r.notesM), grade: r.grade })),
@@ -1231,14 +1235,14 @@ export const renderD0Section6Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: p2T - 14,
-        title: "B. Dette publique britannique (£ millions, origine 0)"
+        title: "B. Dette publique britannique (millions de livres sterling, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
         width: plotW,
         ticks: [0, 300, 600, 900],
         yOf: yDebt,
-        formatTick: (v) => `£${v}`
+        formatTick: (v) => `${v} M£`
       }),
       renderSegmentedLine(h, {
         points: rows.map((r) => ({ x: xOf(r.year), y: yDebt(r.debtM), grade: r.grade })),
@@ -1307,14 +1311,14 @@ export const renderD0Section6Figure = <M>(
     kicker: "Figure 00.6",
     title: props.title,
     question: "Comment Londres traverse-t-elle 24 ans de cours forcé sans hyperinflation ni défaut souverain ?",
-    unit: "Temps continu 1793–1821 · Origine 0",
+    unit: "Millions de livres sterling (£) & % annuel · Origine 0",
     ariaSummary:
-      "Trois panneaux sur temps continu de 1793 à 1821 : billets BoE et encaisse-or, dette publique britannique passant de 272 à 889 millions de livres, et rendement des Consols 3 % contenu entre 4 % et 6 %.",
+      "Trois panneaux sur temps continu de 1793 à 1821 : billets de la Banque d'Angleterre et encaisse-or, dette publique britannique passant de 272 à 889 millions de livres sterling, et rendement des Consols 3 % contenu entre 4 % et 6 %.",
     legend: [
-      { label: "Billets BoE (£M)", color: CHART_TOKENS.series1, kind: "line" },
-      { label: "Encaisse-or (£M)", color: CHART_TOKENS.series2, kind: "line" },
-      { label: "Dette publique UK (£M)", color: CHART_TOKENS.series4, kind: "line" },
-      { label: "Rendement Consols 3 %", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Billets Banque d'Angleterre (millions de livres sterling)", color: CHART_TOKENS.series1, kind: "line" },
+      { label: "Encaisse-or (millions de livres sterling)", color: CHART_TOKENS.series2, kind: "line" },
+      { label: "Dette publique britannique (millions de livres sterling)", color: CHART_TOKENS.series4, kind: "line" },
+      { label: "Rendement des Consols 3 % (% annuel)", color: CHART_TOKENS.series3, kind: "line" },
       { label: "Bank Restriction Act (1797–1821)", color: CHART_TOKENS.zoneNeutral, kind: "zone" }
     ],
     dense: true,
@@ -1327,11 +1331,11 @@ export const renderD0Section6Figure = <M>(
       csvFile: "1793-1821-boe.csv",
       columns: [
         { header: "Année", numeric: true },
-        { header: "Billets (£M)", numeric: true },
-        { header: "Or (£M)", numeric: true },
-        { header: "Couv. (%)", numeric: true },
-        { header: "Dette (£M)", numeric: true },
-        { header: "Consols (%)", numeric: true }
+        { header: "Billets (millions £)", numeric: true },
+        { header: "Encaisse-or (millions £)", numeric: true },
+        { header: "Couverture or (%)", numeric: true },
+        { header: "Dette publique (millions £)", numeric: true },
+        { header: "Rendement Consols (%)", numeric: true }
       ],
       rows: rows.map((r) => [
         String(r.year),
@@ -1340,6 +1344,203 @@ export const renderD0Section6Figure = <M>(
         formatFr(r.coverPct, 1),
         formatFr(r.debtM, 1),
         formatFr(r.consolsPct, 2)
+      ])
+    }
+  })
+}
+
+/**
+ * Annexe A3 — Biens nationaux (1791–1798) : part réellement payée en métal vs gain réel de l'acheteur (%).
+ * Barres empilées à 100 % sur 10 cas représentatifs (dont les 4 calculs directs sur quittances).
+ */
+export const renderD0BiensNationauxFigure = <M>(
+  h: Html.H<M>,
+  props: {
+    readonly title: string
+    readonly caption: string
+    readonly sourceIds: ReadonlyArray<string>
+    readonly interaction: ChartInteractionHandlers<M>
+  }
+): View.Content<M, never> => {
+  const featuredIds = new Set([1, 9, 11, 12, 13, 14, 15, 16, 17, 18])
+  const rows: ReadonlyArray<BienNationalRow> = BIENS_NATIONAUX.filter((b) =>
+    featuredIds.has(b.id)
+  )
+
+  const fmtPaid = (v: number) => formatFr(v, v < 3 ? 2 : 1)
+
+  const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
+    key: `d0a3_${r.id}`,
+    dateLabel: `${r.shortLabel} · ${r.date}`,
+    valuesLabel: `Payé en métal : ${fmtPaid(r.partPayeePct)} % · Gain réel de l'acheteur : ${r.gainReelLabel} · ${r.multipleLabel}`,
+    grade: r.status,
+    note: `${r.acquereur} — Prix nominal : ${r.prixNominal} · Valeur métal : ${r.valeurReelle}. ${r.note}`,
+    sourceId: "PRE-009"
+  }))
+
+  const W = 760
+  const rowH = 34
+  const padL = 198
+  const padR = 178
+  const padT = 54
+  const padB = 34
+  const plotW = W - padL - padR
+  const H = padT + rows.length * rowH + padB
+
+  const xPct = (pct: number) => padL + (Math.max(0, Math.min(100, pct)) / 100) * plotW
+
+  const id = "fig-d0-a3"
+  const svg = h.svg
+    .class("chart-svg", "chart-svg-dense")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-labelledby": `${id}-title ${id}-desc`
+    })
+    .children(
+      renderPanelTitle(h, {
+        x: 12,
+        y: 22,
+        title: "Part payée en métal et gain réel de l'acheteur (% du prix initial, 1791–1798)",
+        subtitle: "★ = calcul direct sur quittances (sommiers des Domaines) · Autres cas : borne haute au cours Seine (gain minimal)"
+      }),
+      // Grille verticale 0 % - 25 % - 50 % - 75 % - 100 %
+      ...[0, 25, 50, 75, 100].map((pct) => {
+        const x = xPct(pct)
+        return h.g.children(
+          h.line.attrs({
+            x1: fmt(x),
+            x2: fmt(x),
+            y1: fmt(padT - 4),
+            y2: fmt(padT + rows.length * rowH),
+            stroke: pct === 0 || pct === 100 ? CHART_TOKENS.axis : CHART_TOKENS.grid,
+            "stroke-width": pct === 0 ? "1.2" : "1",
+            ...(pct > 0 && pct < 100 ? { "stroke-dasharray": "2 3" } : {})
+          }),
+          h.svgText
+            .attrs({
+              x: fmt(x),
+              y: fmt(padT + rows.length * rowH + 18),
+              "text-anchor": pct === 0 ? "start" : pct === 100 ? "end" : "middle",
+              fill: CHART_TOKENS.muted,
+              "font-size": "9.5",
+              "font-family": "var(--mono, ui-monospace, monospace)"
+            })
+            .children(`${pct} %`)
+        )
+      }),
+      ...rows.map((r, idx) => {
+        const y = padT + idx * rowH + 5
+        const barH = 22
+        const paidW = Math.max(2, (r.partPayeePct / 100) * plotW)
+        const gainW = Math.max(0, plotW - paidW)
+        const keyId = `d0a3_${r.id}`
+        const isActive = props.interaction.activeKey === keyId
+        return interactiveSvgTarget(h, {
+          keyId,
+          ariaLabel: `${r.bien} (${r.date}) : ${formatFr(r.partPayeePct, 1)} % payé en métal, gain réel de l'acheteur ${r.gainReelLabel} (${r.multipleLabel})`,
+          activeKey: props.interaction.activeKey,
+          onInspect: props.interaction.onInspect,
+          onActivate: props.interaction.onOpenSource("PRE-009"),
+          children: [
+            // Étiquette du bien à gauche
+            h.svgText
+              .attrs({
+                x: fmt(padL - 8),
+                y: fmt(y + 14),
+                "text-anchor": "end",
+                fill: r.isDirectReceipt ? CHART_TOKENS.ink : CHART_TOKENS.muted,
+                "font-size": "10",
+                "font-weight": r.isDirectReceipt || isActive ? "650" : "400",
+                "font-family": "var(--sans, sans-serif)"
+              })
+              .children(`${r.isDirectReceipt ? "★ " : ""}${r.shortLabel}`),
+            // Segment payé en valeur métal
+            h.rect.attrs({
+              x: fmt(padL),
+              y: fmt(y),
+              width: fmt(paidW),
+              height: fmt(barH),
+              rx: "2",
+              fill: CHART_TOKENS.series2,
+              opacity: isActive ? "1" : "0.9"
+            }),
+            // Segment gain réel de l'acheteur (% économisé)
+            h.rect.attrs({
+              x: fmt(padL + paidW),
+              y: fmt(y),
+              width: fmt(gainW),
+              height: fmt(barH),
+              rx: "2",
+              fill: CHART_TOKENS.series4,
+              opacity: r.isDirectReceipt ? (isActive ? "0.98" : "0.88") : (isActive ? "0.82" : "0.66")
+            }),
+            // Annotation gain à l'intérieur si barre assez large
+            gainW >= 82 &&
+              h.svgText
+                .attrs({
+                  x: fmt(padL + paidW + gainW / 2),
+                  y: fmt(y + 14),
+                  "text-anchor": "middle",
+                  fill: r.isDirectReceipt ? "var(--surface, #ffffff)" : "#ffffff",
+                  "font-size": "9.5",
+                  "font-weight": "650",
+                  "font-family": "var(--mono, ui-monospace, monospace)"
+                })
+                .children(`Gain ${r.isDirectReceipt ? "" : "≥ "}${formatFr(r.gainReelPct, 1)} %`),
+            // Résumé chiffré à droite de la barre
+            h.svgText
+              .attrs({
+                x: fmt(padL + plotW + 8),
+                y: fmt(y + 14),
+                "text-anchor": "start",
+                fill: r.isDirectReceipt ? CHART_TOKENS.series4 : CHART_TOKENS.muted,
+                "font-size": "9.5",
+                "font-weight": r.isDirectReceipt ? "650" : "500",
+                "font-family": "var(--mono, ui-monospace, monospace)"
+              })
+              .children(
+                `Payé ${fmtPaid(r.partPayeePct)} % · Gain ${r.isDirectReceipt ? "" : "≥"}${formatFr(r.gainReelPct, 1)} %`
+              )
+          ]
+        })
+      })
+    )
+
+  return renderStandardChartFigure(h, {
+    id,
+    kicker: "Figure 00.7",
+    title: props.title,
+    question: "Quelle part du prix initial les acheteurs de Biens nationaux économisent-ils réellement grâce à la chute du papier ?",
+    unit: "% du prix initial (100 % = part payée en métal + gain réel de l'acheteur)",
+    ariaSummary:
+      "Barres horizontales comparant la part réellement payée en métal et le gain réel de l'acheteur sur dix ventes de Biens nationaux entre 1791 et 1798 : de 8,5 % minimum en 1791 jusqu'à 80,3 % dans le Cher (1793), 88,2 % à Chaumousey (1796) et 97,0 % à Las Brugues (1795).",
+    legend: [
+      { label: "Part réellement payée en valeur métal (%)", color: CHART_TOKENS.series2, kind: "bar" },
+      { label: "Gain réel de l'acheteur (% du prix économisé)", color: CHART_TOKENS.series4, kind: "bar" }
+    ],
+    dense: true,
+    chart: svg,
+    inspectedDatum: findDatum(datums, props.interaction.activeKey),
+    caption: props.caption,
+    sourceIds: props.sourceIds,
+    onOpenSource: props.interaction.onOpenSource,
+    dataTable: {
+      csvFile: "biens-nationaux-1791-1798.csv",
+      csvNote: "Gain réel (%) = 100 % moins la part effectivement payée en valeur métal (les bornes hautes indiquent un gain minimal si l'acheteur a étalé ses annuités).",
+      columns: [
+        { header: "Date" },
+        { header: "Bien" },
+        { header: "Part payée (%)", numeric: true },
+        { header: "Gain réel acheteur", numeric: true },
+        { header: "Équivalent" }
+      ],
+      rows: rows.map((r) => [
+        r.date,
+        r.shortLabel,
+        `${formatFr(r.partPayeePct, 1)} %`,
+        r.gainReelLabel,
+        r.multipleLabel
       ])
     }
   })

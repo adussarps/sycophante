@@ -330,7 +330,7 @@ export const renderD2Section3Figure = <M>(
     ...gold.map((g) => ({
       key: `d2s3_gold_${g.year}`,
       dateLabel: `Or France–USA · ${g.year}`,
-      valuesLabel: `${g.goldFlowMUsd > 0 ? "+" : ""}${formatFr(g.goldFlowMUsd, 1)} M$`,
+      valuesLabel: `${g.goldFlowMUsd > 0 ? "+" : ""}${formatFr(g.goldFlowMUsd, 1)} millions de dollars d'or`,
       grade: g.grade,
       note: g.note,
       sourceId: g.sourceIds[0] ?? "MOD-027"
@@ -440,7 +440,7 @@ export const renderD2Section3Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: botT - 18,
-        title: "B. Flux nets d'or entre la France et le Trésor américain, 1965–1969 (M$, positif = achats français)"
+        title: "B. Flux nets d'or entre la France et le Trésor américain, 1965–1969 (millions de dollars, positif = achats français)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -510,7 +510,7 @@ export const renderD2Section3Figure = <M>(
     kicker: "Figure 02.3",
     title: props.title,
     question: "Pourquoi le Circuit du Trésor et le SME butent-ils à neuf reprises sur la contrainte de change entre 1945 et 1983 ?",
-    unit: "% de dévaluation (A) · M$ or (B) · Origine 0",
+    unit: "% de dévaluation (A) · Millions de dollars d'or (B) · Origine 0",
     ariaSummary:
       "Neuf dévaluations du franc de 1945 à 1983 (six sous le Circuit de 59 % à 11,1 %, trois sous le SME de 3 % à 8 % jusqu'au 21 mars 1983), et retournement des flux d'or France-USA (+1 485 M$ achetés en 1965–1966, −925 M$ revendus en 1968–1969).",
     legend: [
@@ -567,9 +567,9 @@ export const renderD2Section4Figure = <M>(
     key: `d2s4_${r.year}`,
     dateLabel: String(r.year),
     valuesLabel:
-      `Dette ${formatFr(r.debtPctGdp, 1)} % PIB` +
-      (r.debtBnEur !== null ? ` (${formatFr(r.debtBnEur, 1)} Md€)` : "") +
-      (r.interestPctGdp !== null ? ` · Intérêts ${formatFr(r.interestPctGdp, 1)} % PIB` : ""),
+      `Dette : ${formatFr(r.debtPctGdp, 1)} % du PIB` +
+      (r.debtBnEur !== null ? ` (${formatFr(r.debtBnEur, 1)} milliards d'euros)` : "") +
+      (r.interestPctGdp !== null ? ` · Intérêts : ${formatFr(r.interestPctGdp, 1)} % du PIB` : ""),
     grade: r.grade,
     note: r.event,
     sourceId: r.sourceIds[0] ?? "MOD-012"
@@ -804,7 +804,7 @@ export const renderD2Section4Figure = <M>(
       columns: [
         { header: "Année", numeric: true },
         { header: "Dette (% PIB)", numeric: true },
-        { header: "Dette (Md€)", numeric: true },
+        { header: "Dette (milliards €)", numeric: true },
         { header: "Intérêts (% PIB)", numeric: true },
         { header: "Grade" }
       ],
@@ -869,7 +869,7 @@ export const renderD2Section5Figure = <M>(
     ...apurement.map((a) => ({
       key: a.key,
       dateLabel: `Concours directs BdF · ${a.label}`,
-      valuesLabel: `${formatFr(a.amountBnF, 2)} Md F (plafond 1973 = 20,5 Md F)`,
+      valuesLabel: `${formatFr(a.amountBnF, 2)} milliards de francs (plafond légal de 1973 = 20,5 milliards)`,
       grade: "primaire_lu" as const,
       note: a.note,
       sourceId: "MOD-007"
@@ -993,20 +993,20 @@ export const renderD2Section5Figure = <M>(
       renderPanelTitle(h, {
         x: padLBot,
         y: botT - 18,
-        title: "B. Concours directs de la Banque de France au Trésor jusqu'à l'apurement de 1993 (Md F, ordre chronologique)"
+        title: "B. Concours directs de la Banque de France au Trésor jusqu'à l'apurement de 1993 (milliards de francs)"
       }),
       renderHorizontalGrid(h, {
         x0: padLBot,
         width: plotWBot,
         ticks: [0, 10, 20, 30, 40],
         yOf: yAp,
-        formatTick: (v) => `${v} Md`
+        formatTick: (v) => `${v} Md F`
       }),
       renderHorizontalRefLine(h, {
         x0: padLBot,
         width: plotWBot,
         y: yAp(20.5),
-        label: "Plafond initial loi 1973 : 20,5 Md F",
+        label: "Plafond initial loi 1973 : 20,5 milliards de francs",
         color: CHART_TOKENS.series2,
         labelAlign: "start"
       }),
@@ -1059,7 +1059,7 @@ export const renderD2Section5Figure = <M>(
     kicker: "Figure 02.5",
     title: props.title,
     question: "Qui détient la dette négociable en 2025, et comment s'apurent en 1993 les concours directs hérités de 1973 ?",
-    unit: "% de la dette (A) · Md F (B) · Origine 0",
+    unit: "% de la dette (A) · Milliards de francs (B) · Origine 0",
     ariaSummary:
       "Détenteurs T2 2025 en barres horizontales triées sans troncature : 55,4 % Investisseurs non-résidents, 23,1 % Autres résidents français dont Eurosystème, 10,3 % Établissements de crédit, 9,8 % Assurances, 1,7 % OPCVM (somme arrondie 100,3 %). Panneau B : concours directs en ordre chronologique 0 en S1 1983, 5,76 Md F en S2 1983, 36,03 Md F fin 1992 face à la ligne de référence du plafond 1973 à 20,5 Md F.",
     legend: [
@@ -1115,11 +1115,11 @@ export const renderD2Section7Figure = <M>(
       key: `d2s7_res_${r.year}`,
       dateLabel: `Comptes BdF · ${r.year}`,
       valuesLabel:
-        `Bilan ${formatFr(r.balanceSheetBn, 1)} Md€` +
-        (r.monetaryIncomeBn !== null ? ` · Rev. monétaire ${r.monetaryIncomeBn > 0 ? "+" : ""}${formatFr(r.monetaryIncomeBn, 1)}` : "") +
-        ` · Ordinaire ${r.ordinaryResultBn > 0 ? "+" : ""}${formatFr(r.ordinaryResultBn, 1)}` +
-        ` · Net ${r.netResultBn > 0 ? "+" : ""}${formatFr(r.netResultBn, 1)}` +
-        (r.stateTransferBn !== null ? ` · État ${formatFr(r.stateTransferBn, 1)} Md€` : ""),
+        `Bilan : ${formatFr(r.balanceSheetBn, 1)} milliards d'euros` +
+        (r.monetaryIncomeBn !== null ? ` · Revenu monétaire : ${r.monetaryIncomeBn > 0 ? "+" : ""}${formatFr(r.monetaryIncomeBn, 1)} Mds €` : "") +
+        ` · Résultat ordinaire : ${r.ordinaryResultBn > 0 ? "+" : ""}${formatFr(r.ordinaryResultBn, 1)} Mds €` +
+        ` · Net : ${r.netResultBn > 0 ? "+" : ""}${formatFr(r.netResultBn, 1)} Mds €` +
+        (r.stateTransferBn !== null ? ` · Versé à l'État : ${formatFr(r.stateTransferBn, 1)} milliards d'euros` : ""),
       grade: "primaire_lu" as const,
       note: r.note,
       sourceId: "MOD-010"
@@ -1180,7 +1180,7 @@ export const renderD2Section7Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: 20,
-        title: "A. Compte de résultat BdF, 2021–2025 (Md€ — 2019–2020 non extrapolés)",
+        title: "A. Compte de résultat de la Banque de France, 2021–2025 (milliards d'euros)",
         subtitle: "Couleur fixe par agrégat quel que soit le signe · Zéro exact (0,0) marqué sur l'axe sans barre fictive"
       }),
       renderHorizontalGrid(h, {
@@ -1321,7 +1321,7 @@ export const renderD2Section7Figure = <M>(
       renderPanelTitle(h, {
         x: rightX0,
         y: botT - 18,
-        title: "B2. Total de bilan 2021–2025 (Md€, origine 0)"
+        title: "B2. Total de bilan 2021–2025 (milliards d'euros, origine 0)"
       }),
       renderHorizontalGrid(h, {
         x0: rightX0,
@@ -1380,7 +1380,7 @@ export const renderD2Section7Figure = <M>(
     kicker: "Figure 02.7",
     title: props.title,
     question: "Comment le retournement des taux BCE en 2022–2024 retourne-t-il le compte de résultat de la Banque de France ?",
-    unit: "Md€ (A, B2) et % du PIB (B1) · Origine 0",
+    unit: "Milliards d'euros (A, B2) et % du PIB (B1) · Origine 0",
     ariaSummary:
       "Compte de résultat Banque de France 2021–2025 avec couleurs fixes par série (perte ordinaire de -17,9 Md€ et nette de -7,7 Md€ en 2024, redressement à +8,1 Md€ en 2025), face aux paliers de bilan en % du PIB (13,2 %, 27,6 %, 68,2 %) et à la contraction du bilan de 2 042,8 à 1 521 Md€.",
     legend: [
@@ -1401,11 +1401,11 @@ export const renderD2Section7Figure = <M>(
       csvNote: "Série annuelle homogène 2021–2025 (rapports annuels BdF) ; 2019–2020 non extrapolés.",
       columns: [
         { header: "Année", numeric: true },
-        { header: "Bilan (Md€)", numeric: true },
-        { header: "Rev. monétaire", numeric: true },
-        { header: "Rés. ordinaire", numeric: true },
-        { header: "Rés. net", numeric: true },
-        { header: "État", numeric: true }
+        { header: "Bilan (milliards €)", numeric: true },
+        { header: "Rev. monétaire (milliards €)", numeric: true },
+        { header: "Rés. ordinaire (milliards €)", numeric: true },
+        { header: "Rés. net (milliards €)", numeric: true },
+        { header: "Versé à l'État (milliards €)", numeric: true }
       ],
       rows: rows.map((r) => [
         String(r.year),
