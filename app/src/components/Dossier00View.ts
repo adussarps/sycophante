@@ -15,7 +15,6 @@ import {
   D0_SECTION_2_GAP,
   D0_SECTION_2_HEADER,
   D0_SECTION_2_WORKFILES,
-  D0_SECTION_3,
   D0_SECTION_4,
   D0_SECTION_5,
   D0_SECTION_6,
@@ -31,7 +30,6 @@ import type {
 } from "../framework/dossierTemplate.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
 import {
-  renderD0Section1Figure,
   renderD0Section3Figure,
   renderD0Section4Figure,
   renderD0Section5Figure,
@@ -41,10 +39,8 @@ import {
   renderAnnexHeader,
   renderDossierShell,
   renderDossierTimeline,
-  renderEpisodeCallout,
-  renderEpisodeSubLinks,
+  renderFiveStepSection,
   renderGapLine,
-  renderPieceEvidenceBlock,
   renderSectionHeader,
   renderWorkfileLinks
 } from "./DossierTemplate.ts"
@@ -59,7 +55,6 @@ export const Dossier00PageSchema = Schema.Literals([
   "d0_entree",
   "d0_s1",
   "d0_s2",
-  "d0_s3",
   "d0_s4",
   "d0_s5",
   "d0_s6",
@@ -101,7 +96,7 @@ const DOSSIER00_BORDEREAU = BORDEREAU_ENTRIES.filter((e) =>
   e.dossier.startsWith("00-")
 )
 
-const renderStandardSection = <M>(
+const renderD0FiveStepAct = <M>(
   h: Html.H<M>,
   spec: Dossier00SectionSpec,
   onNavigate: (id: string) => M,
@@ -113,37 +108,25 @@ const renderStandardSection = <M>(
     readonly subLinks?: ReadonlyArray<EpisodeSubLink>
   }
 ): View.Content<M, never> =>
-  h.div.class("dossier-section-body").children(
-    renderSectionHeader(h, {
-      code: spec.code,
-      dateLabel: spec.dateLabel,
-      kindLabel: options?.kindLabel,
-      title: spec.title,
-      question: spec.question,
-      answer: spec.answer,
-      contestedTargetId: spec.contestedTargetId,
-      contestedTag: spec.contestedTag,
-      onNavigate
-    }),
-    ...(spec.introParagraphs ?? []).map((p) =>
-      h.p.class("annales-prose", "episode-intro").children(p)
-    ),
-    ...spec.blocks.map((block) =>
-      renderPieceEvidenceBlock(h, block, onOpenSource)
-    ),
-    options?.callout !== undefined &&
-      renderEpisodeCallout(h, options.callout, onOpenSource),
-    options?.figureNode !== undefined && options.figureNode,
-    options?.subLinks !== undefined &&
-      renderEpisodeSubLinks(
-        h,
-        "Prolongements et comparaisons",
-        options.subLinks,
-        onNavigate
-      ),
-    renderGapLine(h, spec.gap, onOpenSource),
-    renderWorkfileLinks(h, spec.workfiles)
-  )
+  renderFiveStepSection(h, {
+    code: spec.code,
+    dateLabel: spec.dateLabel,
+    kindLabel: options?.kindLabel ?? "Acte",
+    title: spec.title,
+    question: spec.question,
+    answer: spec.answer,
+    contestedTargetId: spec.contestedTargetId,
+    contestedTag: spec.contestedTag,
+    fiveSteps: spec.fiveSteps,
+    figureNode: options?.figureNode,
+    blocks: spec.blocks,
+    callout: options?.callout,
+    subLinks: options?.subLinks,
+    gap: spec.gap,
+    workfiles: spec.workfiles,
+    onNavigate,
+    onOpenSource
+  })
 
 export const Dossier00View = Dossier00Def.make({
   init: () => ({
@@ -185,14 +168,15 @@ export const Dossier00View = Dossier00Def.make({
           })
 
         case "d0_s1":
-          return renderStandardSection(h, D0_SECTION_1, onNavigate, onOpenSource, {
-            figureNode: renderD0Section1Figure(h, {
+          return renderD0FiveStepAct(h, D0_SECTION_1, onNavigate, onOpenSource, {
+            figureNode: renderD0Section3Figure(h, {
               title: D0_SECTION_1.chartTitle!,
-              caption:
-                "Panneau A : la Caisse d'Escompte fonctionne huit ans sur un escompte commercial couvert en espèces, hormis l'alerte d'août 1783 sur avance secrète de 6 millions. Panneau B : la Banque générale de Law contient son stock net de billets sous 45 millions de livres tout en maintenant le change Paris–Londres au-dessus du pair métallique (45,3 d.).",
+              caption: D0_SECTION_1.chartCaption!,
               sourceIds: D0_SECTION_1.chartSourceIds ?? [],
               interaction: chartInteraction
-            })
+            }),
+            callout: D0_LAW_CALLOUT,
+            subLinks: D0_LAW_SUBLINKS
           })
 
         case "d0_s2":
@@ -237,20 +221,8 @@ export const Dossier00View = Dossier00Def.make({
             renderWorkfileLinks(h, D0_SECTION_2_WORKFILES)
           )
 
-        case "d0_s3":
-          return renderStandardSection(h, D0_SECTION_3, onNavigate, onOpenSource, {
-            figureNode: renderD0Section3Figure(h, {
-              title: D0_SECTION_3.chartTitle!,
-              caption: D0_SECTION_3.chartCaption!,
-              sourceIds: D0_SECTION_3.chartSourceIds ?? [],
-              interaction: chartInteraction
-            }),
-            callout: D0_LAW_CALLOUT,
-            subLinks: D0_LAW_SUBLINKS
-          })
-
         case "d0_s4":
-          return renderStandardSection(h, D0_SECTION_4, onNavigate, onOpenSource, {
+          return renderD0FiveStepAct(h, D0_SECTION_4, onNavigate, onOpenSource, {
             figureNode: renderD0Section4Figure(h, {
               title: D0_SECTION_4.chartTitle!,
               caption: D0_SECTION_4.chartCaption!,
@@ -260,7 +232,7 @@ export const Dossier00View = Dossier00Def.make({
           })
 
         case "d0_s5":
-          return renderStandardSection(h, D0_SECTION_5, onNavigate, onOpenSource, {
+          return renderD0FiveStepAct(h, D0_SECTION_5, onNavigate, onOpenSource, {
             figureNode: renderD0Section5Figure(h, {
               title: D0_SECTION_5.chartTitle!,
               caption: D0_SECTION_5.chartCaption!,
@@ -270,8 +242,8 @@ export const Dossier00View = Dossier00Def.make({
           })
 
         case "d0_s6":
-          return renderStandardSection(h, D0_SECTION_6, onNavigate, onOpenSource, {
-            kindLabel: "Contre-champ transversal",
+          return renderD0FiveStepAct(h, D0_SECTION_6, onNavigate, onOpenSource, {
+            kindLabel: "Contrepoint · Acte",
             figureNode: renderD0Section6Figure(h, {
               title: D0_SECTION_6.chartTitle!,
               caption: D0_SECTION_6.chartCaption!,
@@ -563,6 +535,7 @@ export const Dossier00View = Dossier00Def.make({
     return renderDossierShell(h, {
       dossierCode: "00",
       dossierTitle: "Law, Escompte et Assignats, 1716–1797",
+      spanLabel: DOSSIER00_TIMELINE.spanLabel,
       items: DOSSIER00_NAV_ITEMS,
       activeId: page,
       onNavigate,

@@ -17,6 +17,7 @@ import type {
   DossierEntrySpec,
   DossierNavItem,
   DossierTimelineSpec,
+  FiveStepEpisodeSpec,
   PieceEvidenceBlock,
   SectionGapSpec,
   WorkfileLink
@@ -32,9 +33,14 @@ interface Violation {
 }
 
 const violations: Array<Violation> = []
+const warnings: Array<Violation> = []
 
 const fail = (scope: string, rule: string, detail: string) => {
   violations.push({ scope, rule, detail })
+}
+
+const warn = (scope: string, rule: string, detail: string) => {
+  warnings.push({ scope, rule, detail })
 }
 
 const BANNED_TRUTH_RE =
@@ -43,6 +49,41 @@ const BANNED_REALITE_RE = /\ben\s+réalité\b/iu
 const BANNED_VS_RE = /\bvs\b/i
 const BANNED_TITLE_TICS_RE = /[—~→!]/
 const PROLOGUE_RE = /\bprologue\b/i
+const OPAQUE_UNIT_RE =
+  /(?:\b\d[\d\s,.]*\s*(?:M\s+L|Mds?\s+[LF]|L\/marc)\b|\b\d[\d\s,.]*\s+[dl]\.(?!\s*\d)|£\s*\d[\d\s,.]*\s*M\b)/u
+const BARE_JARGON_HEADING_RE =
+  /\b(?:réescompte|convertibilité|inconvertibilité|pair métallique|effets commerçables|encaisse métallique|dette flottante)\b/iu
+
+const checkOpaqueUnits = (
+  scope: string,
+  text: string,
+  severity: "fail" | "warn"
+) => {
+  const m = text.match(OPAQUE_UNIT_RE)
+  if (!m) return
+  const msg = `Unité abrégée opaque "${m[0]}" hors citation verbatim : "${text.slice(0, 120)}"`
+  if (severity === "fail") {
+    fail(scope, "no-opaque-unit", msg)
+  } else {
+    warn(scope, "opaque-unit", msg)
+  }
+}
+
+const checkHeadingJargon = (
+  scope: string,
+  text: string,
+  severity: "fail" | "warn"
+) => {
+  const cleaned = text.replace(/Caisse d'[Ee]scompte/gu, "")
+  const m = cleaned.match(BARE_JARGON_HEADING_RE)
+  if (!m) return
+  const msg = `Jargon bancaire nu "${m[0]}" dans un titre ou une question : "${text.slice(0, 120)}"`
+  if (severity === "fail") {
+    fail(scope, "no-bare-jargon-heading", msg)
+  } else {
+    warn(scope, "bare-jargon-heading", msg)
+  }
+}
 
 const countWords = (text: string): number =>
   text
@@ -194,6 +235,7 @@ interface GenericSectionSpec {
   readonly title: string
   readonly question: string
   readonly answer: string
+  readonly fiveSteps?: FiveStepEpisodeSpec
   readonly blocks?: ReadonlyArray<PieceEvidenceBlock>
   readonly evidenceBlocks?: ReadonlyArray<PieceEvidenceBlock>
   readonly chartTitle?: string
@@ -207,16 +249,24 @@ interface GenericSectionSpec {
 const checkSectionSpec = (
   scope: string,
   spec: GenericSectionSpec,
-  forbidPrologue: boolean
+  forbidPrologue: boolean,
+  validTargets?: ReadonlySet<string>
 ) => {
+  const unitSeverity: "fail" | "warn" = forbidPrologue ? "fail" : "warn"
   checkTitle(`${scope}.title`, spec.title, 60, { forbidPrologue })
+  checkHeadingJargon(`${scope}.title`, spec.title, unitSeverity)
   checkEditorialProse(`${scope}.question`, spec.question, { forbidPrologue })
+  checkHeadingJargon(`${scope}.question`, spec.question, unitSeverity)
+  checkOpaqueUnits(`${scope}.question`, spec.question, unitSeverity)
   checkEditorialProse(`${scope}.answer`, spec.answer, { forbidPrologue })
+  checkOpaqueUnits(`${scope}.answer`, spec.answer, unitSeverity)
   if (spec.chartTitle !== undefined) {
     checkTitle(`${scope}.chartTitle`, spec.chartTitle, 60, { forbidPrologue })
+    checkOpaqueUnits(`${scope}.chartTitle`, spec.chartTitle, unitSeverity)
   }
   if (spec.chartCaption !== undefined) {
     checkEditorialProse(`${scope}.chartCaption`, spec.chartCaption, { forbidPrologue })
+    checkOpaqueUnits(`${scope}.chartCaption`, spec.chartCaption, unitSeverity)
   }
   checkSourceIds(`${scope}.chartSourceIds`, spec.chartSourceIds)
   if (spec.noChartNote !== undefined) {
@@ -226,25 +276,103 @@ const checkSectionSpec = (
   checkSourceIds(`${scope}.gap.sourceIds`, spec.gap.sourceIds)
   checkWorkfiles(scope, spec.workfiles)
 
+  if (spec.fiveSteps !== undefined) {
+    const fs = spec.fiveSteps
+    if (fs.problem.length === 0) {
+      fail(`${scope}.fiveSteps.problem`, "five-steps-problem", "Temps 1 (problème concret) vide")
+    }
+    fs.problem.forEach((p, idx) => {
+      checkEditorialProse(`${scope}.fiveSteps.problem[${idx}]`, p, { forbidPrologue })
+      checkOpaqueUnits(`${scope}.fiveSteps.problem[${idx}]`, p, unitSeverity)
+    })
+    if (fs.mechanismExample.title.trim().length < 8) {
+      fail(`${scope}.fiveSteps.mechanismExample.title`, "five-steps-example", "Titre d'exemple concret manquant")
+    }
+    checkEditorialProse(`${scope}.fiveSteps.mechanismExample.title`, fs.mechanismExample.title, {
+      forbidPrologue
+    })
+    checkOpaqueUnits(`${scope}.fiveSteps.mechanismExample.title`, fs.mechanismExample.title, unitSeverity)
+    if (fs.mechanismExample.intro !== undefined) {
+      checkEditorialProse(`${scope}.fiveSteps.mechanismExample.intro`, fs.mechanismExample.intro, {
+        forbidPrologue
+      })
+      checkOpaqueUnits(`${scope}.fiveSteps.mechanismExample.intro`, fs.mechanismExample.intro, unitSeverity)
+    }
+    if (fs.mechanismExample.steps.length < 3) {
+      fail(
+        `${scope}.fiveSteps.mechanismExample.steps`,
+        "five-steps-example-steps",
+        `L'exemple concret doit comporter au moins 3 étapes (trouvé : ${fs.mechanismExample.steps.length})`
+      )
+    }
+    fs.mechanismExample.steps.forEach((step, idx) => {
+      checkEditorialProse(`${scope}.fiveSteps.mechanismExample.steps[${idx}]`, step, {
+        forbidPrologue
+      })
+      checkOpaqueUnits(`${scope}.fiveSteps.mechanismExample.steps[${idx}]`, step, unitSeverity)
+    })
+    if (fs.mechanismExample.takeaway !== undefined) {
+      checkEditorialProse(
+        `${scope}.fiveSteps.mechanismExample.takeaway`,
+        fs.mechanismExample.takeaway,
+        { forbidPrologue }
+      )
+      checkOpaqueUnits(
+        `${scope}.fiveSteps.mechanismExample.takeaway`,
+        fs.mechanismExample.takeaway,
+        unitSeverity
+      )
+    }
+    if (fs.tippingPoint.length === 0) {
+      fail(`${scope}.fiveSteps.tippingPoint`, "five-steps-tipping", "Temps 3 (point de bascule) vide")
+    }
+    fs.tippingPoint.forEach((p, idx) => {
+      checkEditorialProse(`${scope}.fiveSteps.tippingPoint[${idx}]`, p, { forbidPrologue })
+      checkOpaqueUnits(`${scope}.fiveSteps.tippingPoint[${idx}]`, p, unitSeverity)
+    })
+    if (fs.bridgeToNext !== undefined) {
+      checkEditorialProse(`${scope}.fiveSteps.bridgeToNext.text`, fs.bridgeToNext.text, {
+        forbidPrologue
+      })
+      checkOpaqueUnits(`${scope}.fiveSteps.bridgeToNext.text`, fs.bridgeToNext.text, unitSeverity)
+      checkEditorialProse(
+        `${scope}.fiveSteps.bridgeToNext.targetLabel`,
+        fs.bridgeToNext.targetLabel,
+        { forbidPrologue }
+      )
+      if (validTargets && !validTargets.has(fs.bridgeToNext.targetId)) {
+        fail(
+          `${scope}.fiveSteps.bridgeToNext.targetId`,
+          "valid-target-id",
+          `Cible de pont inconnue : "${fs.bridgeToNext.targetId}"`
+        )
+      }
+    }
+  }
+
   const blocks = spec.blocks ?? spec.evidenceBlocks ?? []
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i]!
     const bScope = `${scope}.blocks[${i}]`
     if (b.contextBefore !== undefined) {
       checkEditorialProse(`${bScope}.contextBefore`, b.contextBefore, { forbidPrologue })
+      checkOpaqueUnits(`${bScope}.contextBefore`, b.contextBefore, unitSeverity)
     }
     if (b.pieceHeading !== undefined) {
       checkEditorialProse(`${bScope}.pieceHeading`, b.pieceHeading, { forbidPrologue })
     }
     if (b.pieceContext !== undefined) {
       checkEditorialProse(`${bScope}.pieceContext`, b.pieceContext, { forbidPrologue })
+      checkOpaqueUnits(`${bScope}.pieceContext`, b.pieceContext, unitSeverity)
     }
     if (b.quoteTierNote !== undefined) {
       checkEditorialProse(`${bScope}.quoteTierNote`, b.quoteTierNote, { forbidPrologue })
     }
     checkEditorialProse(`${bScope}.conclusion`, b.conclusion, { forbidPrologue })
+    checkOpaqueUnits(`${bScope}.conclusion`, b.conclusion, unitSeverity)
     if (b.cannotDraw !== undefined) {
       checkEditorialProse(`${bScope}.cannotDraw`, b.cannotDraw, { forbidPrologue })
+      checkOpaqueUnits(`${bScope}.cannotDraw`, b.cannotDraw, unitSeverity)
     }
     checkSourceIds(`${bScope}.sourceId`, [b.sourceId])
   }
@@ -257,24 +385,91 @@ const checkTimelineSpec = (
   navItems: ReadonlyArray<DossierNavItem>,
   forbidPrologue: boolean
 ) => {
+  const unitSeverity: "fail" | "warn" = forbidPrologue ? "fail" : "warn"
   const validTargets = new Set(navItems.map((n) => n.id))
   checkEditorialProse(`${scope}.stripTitle`, timeline.stripTitle, { forbidPrologue })
   checkEditorialProse(`${scope}.stripSubtitle`, timeline.stripSubtitle, { forbidPrologue })
+
+  // Bandeau « L'histoire en 30 secondes » obligatoire (>= 3 étapes)
+  if (!timeline.storyIn30s || timeline.storyIn30s.length < 3) {
+    fail(
+      `${scope}.storyIn30s`,
+      "timeline-story-30s",
+      `Le bandeau « L'histoire en 30 secondes » doit comporter au moins 3 étapes (trouvé : ${timeline.storyIn30s?.length ?? 0})`
+    )
+  } else {
+    timeline.storyIn30s.forEach((step, idx) => {
+      if (step.period.trim().length === 0 || step.text.trim().length < 20) {
+        fail(
+          `${scope}.storyIn30s[${idx}]`,
+          "timeline-story-30s-item",
+          `Étape storyIn30s incomplète à l'index ${idx}`
+        )
+      }
+      checkEditorialProse(`${scope}.storyIn30s[${idx}].text`, step.text, { forbidPrologue })
+      checkOpaqueUnits(`${scope}.storyIn30s[${idx}].text`, step.text, unitSeverity)
+    })
+  }
+
   for (let i = 0; i < timeline.stripPoints.length; i++) {
     const pt = timeline.stripPoints[i]!
     if (!validTargets.has(pt.targetId)) {
       fail(`${scope}.stripPoints[${i}]`, "valid-target-id", `Cible inconnue : "${pt.targetId}"`)
     }
   }
+  if (timeline.stripSegments) {
+    timeline.stripSegments.forEach((seg, si) => {
+      seg.points.forEach((pt, pi) => {
+        if (!validTargets.has(pt.targetId)) {
+          fail(
+            `${scope}.stripSegments[${si}].points[${pi}]`,
+            "valid-target-id",
+            `Cible inconnue : "${pt.targetId}"`
+          )
+        }
+      })
+    })
+  }
+  if (timeline.stripCounterpart && !validTargets.has(timeline.stripCounterpart.targetId)) {
+    fail(
+      `${scope}.stripCounterpart`,
+      "valid-target-id",
+      `Cible inconnue : "${timeline.stripCounterpart.targetId}"`
+    )
+  }
+
+  let prevStartYear = -Infinity
   for (let i = 0; i < timeline.episodes.length; i++) {
     const ep = timeline.episodes[i]!
     const epScope = `${scope}.episodes[${ep.id}]`
     if (!validTargets.has(ep.id)) {
       fail(epScope, "valid-target-id", `Épisode absent de NAV_ITEMS : "${ep.id}"`)
     }
+    if (!Number.isFinite(ep.startYear) || ep.startYear < prevStartYear) {
+      fail(
+        `${epScope}.startYear`,
+        "timeline-chronological-order",
+        `Ordre chronologique rompu : ${ep.startYear} précède ${prevStartYear}`
+      )
+    }
+    prevStartYear = ep.startYear
+    if (ep.whatChanges.trim().length < 20) {
+      fail(`${epScope}.whatChanges`, "timeline-causal-connector", `Champ "whatChanges" manquant ou trop court`)
+    }
+    if (ep.triggersNext.trim().length < 20) {
+      fail(`${epScope}.triggersNext`, "timeline-causal-connector", `Champ "triggersNext" manquant ou trop court`)
+    }
     checkTitle(`${epScope}.title`, ep.title, 60, { forbidPrologue })
+    checkHeadingJargon(`${epScope}.title`, ep.title, unitSeverity)
     checkEditorialProse(`${epScope}.question`, ep.question, { forbidPrologue })
+    checkHeadingJargon(`${epScope}.question`, ep.question, unitSeverity)
+    checkOpaqueUnits(`${epScope}.question`, ep.question, unitSeverity)
     checkEditorialProse(`${epScope}.summary`, ep.summary, { forbidPrologue })
+    checkOpaqueUnits(`${epScope}.summary`, ep.summary, unitSeverity)
+    checkEditorialProse(`${epScope}.whatChanges`, ep.whatChanges, { forbidPrologue })
+    checkOpaqueUnits(`${epScope}.whatChanges`, ep.whatChanges, unitSeverity)
+    checkEditorialProse(`${epScope}.triggersNext`, ep.triggersNext, { forbidPrologue })
+    checkOpaqueUnits(`${epScope}.triggersNext`, ep.triggersNext, unitSeverity)
     checkSourceIds(`${epScope}.quoteSourceId`, [ep.quoteSourceId])
     if (ep.contestedTargetId !== undefined && !validTargets.has(ep.contestedTargetId)) {
       fail(`${epScope}.contestedTargetId`, "valid-target-id", `Cible inconnue : "${ep.contestedTargetId}"`)
@@ -291,6 +486,7 @@ const checkTimelineSpec = (
     }
     checkTitle(`${tScope}.title`, t.title, 60, { forbidPrologue })
     checkEditorialProse(`${tScope}.summary`, t.summary, { forbidPrologue })
+    checkOpaqueUnits(`${tScope}.summary`, t.summary, unitSeverity)
     checkSourceIds(`${tScope}.sourceIds`, t.sourceIds)
   }
   for (let i = 0; i < timeline.annexes.length; i++) {
@@ -305,14 +501,14 @@ checkTimelineSpec("DOSSIER00_TIMELINE", D0.DOSSIER00_TIMELINE, D0.DOSSIER00_NAV_
 checkTimelineSpec("DOSSIER01_TIMELINE", D1.DOSSIER01_TIMELINE, D1.DOSSIER01_NAV_ITEMS, false)
 checkTimelineSpec("DOSSIER02_TIMELINE", D2.DOSSIER02_TIMELINE, D2.DOSSIER02_NAV_ITEMS, false)
 
+const D0_TARGETS = new Set(D0.DOSSIER00_NAV_ITEMS.map((n) => n.id))
 for (const [name, spec] of [
   ["D0_SECTION_1", D0.D0_SECTION_1],
-  ["D0_SECTION_3", D0.D0_SECTION_3],
   ["D0_SECTION_4", D0.D0_SECTION_4],
   ["D0_SECTION_5", D0.D0_SECTION_5],
   ["D0_SECTION_6", D0.D0_SECTION_6]
 ] as const) {
-  checkSectionSpec(name, spec, true)
+  checkSectionSpec(name, spec, true, D0_TARGETS)
 }
 
 for (const [name, spec] of [
@@ -516,6 +712,13 @@ if (bf027Entries.length !== 1) {
 }
 
 // Rapport final
+if (warnings.length > 0) {
+  console.warn(`[check-editorial] ${warnings.length} avertissement(s) didactique(s) non bloquant(s) (D01/D02) :`)
+  for (const w of warnings) {
+    console.warn(`  ~ [${w.rule}] ${w.scope}: ${w.detail}`)
+  }
+}
+
 if (violations.length > 0) {
   console.error(`[check-editorial] ${violations.length} violation(s) détectée(s) :`)
   for (const v of violations) {
@@ -529,7 +732,8 @@ const d1Words = contestedWordCount(D1.DOSSIER01_ENTRY)
 const d2Words = contestedWordCount(D2.DOSSIER02_ENTRY)
 
 console.log(
-  `[check-editorial] OK — 0 violation · cartes accueil=${DOSSIERS_CATALOG.length} · ` +
+  `[check-editorial] OK — 0 violation · ${warnings.length} avertissement(s) non bloquant(s) · ` +
+    `cartes accueil=${DOSSIERS_CATALOG.length} · ` +
     `blocs contestés=${d0Words}/${d1Words}/${d2Words} mots (<=150) · ` +
     `bordereaux=${BORDEREAU_ENTRIES.length} pièces · BF-027 -> Dossier 00`
 )

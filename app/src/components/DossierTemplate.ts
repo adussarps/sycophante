@@ -8,8 +8,12 @@ import {
   type DossierTimelineSpec,
   type EpisodeCalloutSpec,
   type EpisodeSubLink,
+  type FiveStepEpisodeSpec,
+  type LongTermStripPoint,
+  type LongTermStripSegment,
   type PieceEvidenceBlock,
   type SectionGapSpec,
+  type StoryStep,
   type WorkfileLink
 } from "../framework/dossierTemplate.ts"
 import {
@@ -30,42 +34,163 @@ const wrapGuillemets = (raw: string): string => {
 }
 
 /**
+ * Bandeau « L'histoire en 30 secondes » (Couche 1 du framework didactique).
+ * 3 à 4 étapes numérotées en français courant pour comprendre toute la trajectoire
+ * avant d'ouvrir le premier acte.
+ */
+const renderStoryIn30s = <M>(
+  h: Html.H<M>,
+  steps: ReadonlyArray<StoryStep>
+): View.Content<M, never> => {
+  if (steps.length === 0) return h.div.children()
+  return h.section
+    .class("story-30s")
+    .attrs({ "aria-label": "L'histoire en 30 secondes" })
+    .children(
+      h.div.class("story-30s-head").children(
+        h.span.class("story-30s-kicker").children("L'histoire en 30 secondes"),
+        h.span
+          .class("story-30s-hint")
+          .children(`${steps.length} étapes clés pour suivre le fil`)
+      ),
+      h.ol.class("story-30s-grid").children(
+        ...steps.map((step, i) =>
+          h.li.class("story-30s-step").children(
+            h.div.class("story-30s-step-top").children(
+              h.span.class("story-30s-num").children(`0${i + 1}`),
+              h.span.class("story-30s-period").children(step.period)
+            ),
+            h.p.class("story-30s-text").children(step.text)
+          )
+        )
+      )
+    )
+}
+
+/**
  * Ruban de longue durée synchronisé (SVG piloté exclusivement par les variables --chart-*).
- * Cliquable pour ouvrir directement l'épisode correspondant au jalon daté.
+ * Supporte les coupures explicites sur les vides historiques (stripSegments) et un contre-champ
+ * étranger détaché (stripCounterpart) pour ne jamais relier deux époques disjointes ou deux pays.
  */
 const renderLongTermStrip = <M>(
   h: Html.H<M>,
   timeline: DossierTimelineSpec,
   onNavigate: (id: string) => M
 ): View.Content<M, never> => {
-  const pts = timeline.stripPoints
-  if (pts.length === 0) return h.div.children()
+  const segments: ReadonlyArray<LongTermStripSegment> =
+    timeline.stripSegments !== undefined && timeline.stripSegments.length > 0
+      ? timeline.stripSegments
+      : timeline.stripPoints.length > 0
+        ? [{ points: timeline.stripPoints }]
+        : []
 
-  const W = 820
-  const H = 144
+  const allPts: ReadonlyArray<LongTermStripPoint> = segments.flatMap(
+    (s) => s.points
+  )
+  if (allPts.length === 0) return h.div.children()
+
+  const counterpart = timeline.stripCounterpart
+  const W = 920
+  const H = 166
   const padL = 44
-  const padR = 44
-  const padT = 26
-  const padB = 46
-  const plotW = W - padL - padR
+  const padR = 24
+  const padT = 30
+  const padB = 50
+  const counterpartW = counterpart !== undefined ? 182 : 0
+  const counterpartGap = counterpart !== undefined ? 48 : 0
+  const mainPlotW = W - padL - padR - counterpartW - counterpartGap
   const plotH = H - padT - padB
 
-  const maxRaw = Math.max(...pts.map((p) => p.value))
-  const maxVal = maxRaw <= 10 ? Math.ceil(maxRaw / 2) * 2 : maxRaw <= 100 ? 100 : Math.ceil(maxRaw / 10) * 10
+  const allValues = [
+    ...allPts.map((p) => p.value),
+    ...(counterpart !== undefined ? [counterpart.value] : [])
+  ]
+  const maxRaw = Math.max(...allValues)
+  const maxVal =
+    maxRaw <= 10
+      ? Math.ceil(maxRaw / 2) * 2
+      : maxRaw <= 100
+        ? 100
+        : Math.ceil(maxRaw / 10) * 10
 
-  const coords = pts.map((p, i) => {
-    const x =
-      pts.length === 1 ? padL + plotW / 2 : padL + (i / (pts.length - 1)) * plotW
-    const clamped = Math.max(0, Math.min(maxVal, p.value))
-    const y = padT + (1 - clamped / maxVal) * plotH
-    return { ...p, x, y }
-  })
+  const yOfVal = (v: number): number => {
+    const clamped = Math.max(0, Math.min(maxVal, v))
+    return padT + (1 - clamped / maxVal) * plotH
+  }
 
-  const pathD = coords
-    .map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
-    .join(" ")
+  // Répartition horizontale honnête : espaces réservés pour les coupures explicites
+  const gapCount = segments.filter(
+    (s, idx) => idx < segments.length - 1 && s.gapAfterLabel !== undefined
+  ).length
+  const smallBreakCount = segments.length - 1 - gapCount
+  const explicitGapW = gapCount > 0 ? 112 : 0
+  const smallBreakW = smallBreakCount > 0 ? 34 : 0
+  const usableW = Math.max(
+    180,
+    mainPlotW - gapCount * explicitGapW - smallBreakCount * smallBreakW
+  )
+  const totalPointSlots = Math.max(1, allPts.length - 1)
 
-  const areaD = `${pathD} L ${coords[coords.length - 1]!.x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0]!.x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+  interface PositionedSegment {
+    readonly label?: string | undefined
+    readonly gapAfterLabel?: string | undefined
+    readonly startX: number
+    readonly endX: number
+    readonly gapStartX?: number | undefined
+    readonly gapEndX?: number | undefined
+    readonly coords: ReadonlyArray<LongTermStripPoint & { readonly x: number; readonly y: number }>
+  }
+
+  const positionedSegments: Array<PositionedSegment> = []
+  let cursorX = padL
+  const totalUnits = segments.reduce(
+    (acc, s) => acc + Math.max(1, s.points.length - 1),
+    0
+  )
+
+  for (let sIdx = 0; sIdx < segments.length; sIdx++) {
+    const seg = segments[sIdx]!
+    const segUnits = Math.max(1, seg.points.length - 1)
+    const segW =
+      segments.length === 1
+        ? mainPlotW
+        : (segUnits / Math.max(1, totalUnits)) * usableW
+    const segStartX = cursorX
+    const coords = seg.points.map((p, i) => {
+      const x =
+        seg.points.length === 1
+          ? segStartX + segW / 2
+          : segStartX + (i / (seg.points.length - 1)) * segW
+      return { ...p, x, y: yOfVal(p.value) }
+    })
+    const segEndX = segStartX + segW
+    let gapStartX: number | undefined
+    let gapEndX: number | undefined
+    if (sIdx < segments.length - 1) {
+      const isExplicitGap = seg.gapAfterLabel !== undefined
+      const stepGap = isExplicitGap ? explicitGapW : smallBreakW
+      gapStartX = segEndX + 10
+      gapEndX = segEndX + stepGap - 10
+      cursorX = segEndX + stepGap
+    } else {
+      cursorX = segEndX
+    }
+    positionedSegments.push({
+      label: seg.label,
+      gapAfterLabel: seg.gapAfterLabel,
+      startX: segStartX,
+      endX: segEndX,
+      gapStartX,
+      gapEndX,
+      coords
+    })
+  }
+
+  // Silence unused variable warning if single segment
+  void totalPointSlots
+
+  const cpX0 = padL + mainPlotW + counterpartGap
+  const cpCenterX = cpX0 + counterpartW / 2
 
   return h.section
     .class("long-term-strip")
@@ -73,7 +198,9 @@ const renderLongTermStrip = <M>(
     .children(
       h.div.class("long-term-strip-head").children(
         h.div.children(
-          h.span.class("long-term-kicker").children(`Repère de longue durée · ${timeline.spanLabel}`),
+          h.span
+            .class("long-term-kicker")
+            .children(`Repère de longue durée · ${timeline.spanLabel}`),
           h.h2.class("long-term-title").children(timeline.stripTitle)
         ),
         h.span.class("long-term-unit").children(timeline.stripUnit)
@@ -88,14 +215,14 @@ const renderLongTermStrip = <M>(
             "aria-label": timeline.stripTitle
           })
           .children(
-            // Lignes de repère horizontales + graduation Y
+            // Lignes de repère horizontales + graduation Y (uniquement sur la zone principale)
             ...[0, 0.5, 1].map((frac) => {
               const y = padT + (1 - frac) * plotH
               const tickVal = Math.round(maxVal * frac)
               return h.g.children(
                 h.line.attrs({
                   x1: String(padL),
-                  x2: String(W - padR),
+                  x2: String(padL + mainPlotW),
                   y1: y.toFixed(1),
                   y2: y.toFixed(1),
                   stroke: "var(--chart-grid)",
@@ -114,71 +241,258 @@ const renderLongTermStrip = <M>(
                   .children(String(tickVal))
               )
             }),
-            // Aire légère sous la courbe
-            h.path.attrs({
-              d: areaD,
-              fill: "var(--chart-zone-neutral)"
+
+            // Segments disjoints + coupures explicites
+            ...positionedSegments.flatMap((seg) => {
+              const pathD = seg.coords
+                .map(
+                  (c, i) =>
+                    `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`
+                )
+                .join(" ")
+              const areaD =
+                seg.coords.length > 1
+                  ? `${pathD} L ${seg.coords[seg.coords.length - 1]!.x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${seg.coords[0]!.x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+                  : ""
+
+              const segElements: Array<View.Content<M, never>> = []
+
+              if (seg.label !== undefined) {
+                segElements.push(
+                  h.svgText
+                    .attrs({
+                      x: ((seg.startX + seg.endX) / 2).toFixed(1),
+                      y: String(padT - 11),
+                      "text-anchor": "middle",
+                      fill: "var(--chart-muted)",
+                      "font-family": "var(--mono)",
+                      "font-size": "9",
+                      "font-weight": "600"
+                    })
+                    .children(seg.label)
+                )
+              }
+
+              if (areaD.length > 0) {
+                segElements.push(
+                  h.path.attrs({
+                    d: areaD,
+                    fill: "var(--chart-zone-neutral)"
+                  })
+                )
+              }
+
+              if (seg.coords.length > 1) {
+                segElements.push(
+                  h.path.attrs({
+                    d: pathD,
+                    fill: "none",
+                    stroke: "var(--chart-series-2)",
+                    "stroke-width": "2"
+                  })
+                )
+              }
+
+              // Coupure explicite (ex. 56 ans sans banque)
+              if (
+                seg.gapAfterLabel !== undefined &&
+                seg.gapStartX !== undefined &&
+                seg.gapEndX !== undefined
+              ) {
+                const gx = seg.gapStartX
+                const gw = Math.max(20, seg.gapEndX - seg.gapStartX)
+                const midX = gx + gw / 2
+                const parts = seg.gapAfterLabel.split(" · ")
+                segElements.push(
+                  h.g.class("strip-gap-band").children(
+                    h.rect.attrs({
+                      x: gx.toFixed(1),
+                      y: String(padT),
+                      width: gw.toFixed(1),
+                      height: String(plotH),
+                      fill: "var(--chart-surface)",
+                      stroke: "var(--chart-axis)",
+                      "stroke-width": "1",
+                      "stroke-dasharray": "3 3",
+                      rx: "2"
+                    }),
+                    h.svgText
+                      .attrs({
+                        x: midX.toFixed(1),
+                        y: (padT + plotH / 2 - (parts.length > 1 ? 4 : -3)).toFixed(1),
+                        "text-anchor": "middle",
+                        fill: "var(--chart-muted)",
+                        "font-family": "var(--mono)",
+                        "font-size": "8.5",
+                        "font-weight": "600"
+                      })
+                      .children(parts[0]!),
+                    ...(parts.length > 1
+                      ? [
+                          h.svgText
+                            .attrs({
+                              x: midX.toFixed(1),
+                              y: (padT + plotH / 2 + 10).toFixed(1),
+                              "text-anchor": "middle",
+                              fill: "var(--chart-muted)",
+                              "font-family": "var(--sans)",
+                              "font-size": "8.5"
+                            })
+                            .children(parts.slice(1).join(" · "))
+                        ]
+                      : [])
+                  )
+                )
+              }
+
+              // Points cliquables du segment
+              for (const c of seg.coords) {
+                segElements.push(
+                  h.g
+                    .class("strip-node")
+                    .on("click", onNavigate(c.targetId))
+                    .children(
+                      h.line.attrs({
+                        x1: c.x.toFixed(1),
+                        x2: c.x.toFixed(1),
+                        y1: c.y.toFixed(1),
+                        y2: (padT + plotH).toFixed(1),
+                        stroke: c.alert
+                          ? "var(--chart-series-1)"
+                          : "var(--chart-axis)",
+                        "stroke-width": "1",
+                        "stroke-dasharray": "2 2"
+                      }),
+                      h.circle.attrs({
+                        cx: c.x.toFixed(1),
+                        cy: c.y.toFixed(1),
+                        r: c.alert ? "5.5" : "4.2",
+                        fill: c.alert
+                          ? "var(--chart-series-1)"
+                          : "var(--chart-bg)",
+                        stroke: c.alert
+                          ? "var(--chart-series-1)"
+                          : "var(--chart-series-2)",
+                        "stroke-width": "2"
+                      }),
+                      h.svgText
+                        .attrs({
+                          x: c.x.toFixed(1),
+                          y: (padT + plotH + 17).toFixed(1),
+                          "text-anchor": "middle",
+                          fill: c.alert
+                            ? "var(--chart-series-1)"
+                            : "var(--chart-ink)",
+                          "font-family": "var(--mono)",
+                          "font-size": "10.5",
+                          "font-weight": c.alert ? "600" : "500"
+                        })
+                        .children(c.year),
+                      h.svgText
+                        .attrs({
+                          x: c.x.toFixed(1),
+                          y: (padT + plotH + 31).toFixed(1),
+                          "text-anchor": "middle",
+                          fill: "var(--chart-muted)",
+                          "font-family": "var(--sans)",
+                          "font-size": "9.5"
+                        })
+                        .children(c.label)
+                    )
+                )
+              }
+
+              return segElements
             }),
-            // Courbe principale
-            h.path.attrs({
-              d: pathD,
-              fill: "none",
-              stroke: "var(--chart-series-2)",
-              "stroke-width": "2"
-            }),
-            // Jalons datés cliquables
-            ...coords.map((c) =>
+
+            // Contre-champ étranger détaché (jamais relié à la série française)
+            counterpart !== undefined &&
               h.g
-                .class("strip-node")
-                .on("click", onNavigate(c.targetId))
+                .class("strip-node", "strip-counterpart-group")
+                .on("click", onNavigate(counterpart.targetId))
                 .children(
                   h.line.attrs({
-                    x1: c.x.toFixed(1),
-                    x2: c.x.toFixed(1),
-                    y1: c.y.toFixed(1),
-                    y2: (padT + plotH).toFixed(1),
-                    stroke: c.alert ? "var(--chart-series-1)" : "var(--chart-axis)",
+                    x1: (cpX0 - counterpartGap / 2).toFixed(1),
+                    x2: (cpX0 - counterpartGap / 2).toFixed(1),
+                    y1: String(padT - 14),
+                    y2: String(H - 12),
+                    stroke: "var(--chart-axis)",
+                    "stroke-width": "1.2",
+                    "stroke-dasharray": "4 4"
+                  }),
+                  h.rect.attrs({
+                    x: cpX0.toFixed(1),
+                    y: String(padT - 6),
+                    width: String(counterpartW),
+                    height: String(plotH + 12),
+                    fill: "var(--chart-surface)",
+                    stroke: "var(--chart-series-4)",
                     "stroke-width": "1",
-                    "stroke-dasharray": "2 2"
+                    rx: "3"
+                  }),
+                  h.svgText
+                    .attrs({
+                      x: cpCenterX.toFixed(1),
+                      y: String(padT - 12),
+                      "text-anchor": "middle",
+                      fill: "var(--chart-series-4)",
+                      "font-family": "var(--mono)",
+                      "font-size": "8.8",
+                      "font-weight": "600"
+                    })
+                    .children("Contre-champ · Autre pays"),
+                  // Barre de comparaison ancrée à 0
+                  h.rect.attrs({
+                    x: (cpCenterX - 18).toFixed(1),
+                    y: yOfVal(counterpart.value).toFixed(1),
+                    width: "36",
+                    height: Math.max(
+                      4,
+                      padT + plotH - yOfVal(counterpart.value)
+                    ).toFixed(1),
+                    fill: "var(--chart-series-4)",
+                    opacity: "0.24",
+                    rx: "2"
                   }),
                   h.circle.attrs({
-                    cx: c.x.toFixed(1),
-                    cy: c.y.toFixed(1),
-                    r: c.alert ? "5.5" : "4.2",
-                    fill: c.alert ? "var(--chart-series-1)" : "var(--chart-bg)",
-                    stroke: c.alert ? "var(--chart-series-1)" : "var(--chart-series-2)",
-                    "stroke-width": "2"
+                    cx: cpCenterX.toFixed(1),
+                    cy: yOfVal(counterpart.value).toFixed(1),
+                    r: "5",
+                    fill: "var(--chart-bg)",
+                    stroke: "var(--chart-series-4)",
+                    "stroke-width": "2.2"
                   }),
                   h.svgText
                     .attrs({
-                      x: c.x.toFixed(1),
+                      x: cpCenterX.toFixed(1),
                       y: (padT + plotH + 17).toFixed(1),
                       "text-anchor": "middle",
-                      fill: c.alert ? "var(--chart-series-1)" : "var(--chart-ink)",
+                      fill: "var(--chart-series-4)",
                       "font-family": "var(--mono)",
                       "font-size": "10.5",
-                      "font-weight": c.alert ? "600" : "500"
+                      "font-weight": "600"
                     })
-                    .children(c.year),
+                    .children(`${counterpart.year} · ${counterpart.label}`),
                   h.svgText
                     .attrs({
-                      x: c.x.toFixed(1),
+                      x: cpCenterX.toFixed(1),
                       y: (padT + plotH + 31).toFixed(1),
                       "text-anchor": "middle",
                       fill: "var(--chart-muted)",
                       "font-family": "var(--sans)",
-                      "font-size": "9.5"
+                      "font-size": "9"
                     })
-                    .children(c.label)
+                    .children(counterpart.detail)
                 )
-            )
           )
       )
     )
 }
 
 /**
- * Niveau 1 : Grande frise chronologique du dossier + courbe de longue durée + rail transversal.
+ * Niveau 1 : Grande frise chronologique horizontale (gauche -> droite sur desktop,
+ * verticale sur mobile) + bandeau « L'histoire en 30 secondes » + ruban longue durée
+ * + volets transversaux et annexes.
  */
 export const renderDossierTimeline = <M>(
   h: Html.H<M>,
@@ -196,6 +510,7 @@ export const renderDossierTimeline = <M>(
   const otherTransversals = timeline.transversals.filter(
     (t) => t.kind !== "confrontation"
   )
+  const isScrollableRail = timeline.episodes.length > 4
 
   return h.div.class("dossier-timeline-page").children(
     h.header.class("dossier-entry-header").children(
@@ -210,185 +525,254 @@ export const renderDossierTimeline = <M>(
       ),
       h.h1.class("dossier-entry-title").children(entry.title),
       h.p.class("dossier-entry-question").children(entry.question),
-      h.div.class("dossier-entry-answer").children(
-        h.p.children(entry.answer)
-      )
+      h.div.class("dossier-entry-answer").children(h.p.children(entry.answer))
     ),
+
+    renderStoryIn30s(h, timeline.storyIn30s),
 
     renderLongTermStrip(h, timeline, onNavigate),
 
-    h.div.class("timeline-layout").children(
-      // Colonne principale : Grande Frise chronologique (Niveau 1)
-      h.section
-        .class("timeline-main")
-        .attrs({ "aria-label": `Grande frise chronologique du dossier ${entry.code}` })
-        .children(
-          h.div.class("timeline-section-head").children(
-            h.span.class("timeline-section-kicker").children("Niveau 1 · Grande frise chronologique"),
-            h.h2.class("timeline-section-title").children("Les ruptures datées de l'enquête")
+    // Grande frise horizontale pleine largeur (gauche -> droite sur desktop >= 960px)
+    h.section
+      .class("timeline-main")
+      .attrs({
+        "aria-label": `Grande frise chronologique du dossier ${entry.code}`
+      })
+      .children(
+        h.div.class("timeline-section-head").children(
+          h.div.children(
+            h.span
+              .class("timeline-section-kicker")
+              .children("Niveau 1 · Grande frise chronologique"),
+            h.h2
+              .class("timeline-section-title")
+              .children("De gauche à droite : les actes de l'enquête")
           ),
-          h.ol.class("timeline-spine").children(
-            ...timeline.episodes.map((ep) => {
-              const qIndexed = PIECES_INDEX[ep.quoteSourceId]
-              const qStatus = qIndexed?.status ?? getSourceStatus(ep.quoteSourceId)
-              const qPage =
-                ep.quotePage ??
-                (qIndexed?.supportKind === "pdf" || qIndexed?.supportKind === "iiif"
-                  ? qIndexed.defaultPage
-                  : null)
-              const qHref = buildPieceHash(ep.quoteSourceId, qPage)
-              return h.li.class("timeline-node").children(
-                h.div.class("timeline-node-marker").attrs({ "aria-hidden": "true" }).children(
-                  h.span.class("timeline-node-dot")
-                ),
-                h.div.class("timeline-node-content").children(
-                  h.div.class("timeline-node-top").children(
-                    h.span.class("timeline-node-date").children(ep.dateLabel),
-                    h.span.class("timeline-node-code").children(`Épisode ${ep.code}`),
-                    ep.contestedTargetId !== undefined &&
-                      h.button
-                        .class("disputed-anchor-btn")
-                        .attrs({
-                          type: "button",
-                          title: "Ouvrir la confrontation historiographique sur cette date"
-                        })
-                        .on("click", onNavigate(ep.contestedTargetId))
-                        .children(ep.contestedTag ?? "Récit confronté")
-                  ),
-                  h.h3.class("timeline-node-title").children(
-                    h.button
-                      .class("timeline-node-title-btn")
-                      .attrs({ type: "button" })
-                      .on("click", onNavigate(ep.id))
-                      .children(ep.title)
-                  ),
-                  h.p.class("timeline-node-question").children(ep.question),
-                  h.p.class("timeline-node-summary").children(ep.summary),
-                  h.figure
-                    .class(
-                      "archive-quote",
-                      "archive-quote--compact",
-                      ep.quoteKind === "statute" && "archive-quote--statute"
-                    )
-                    .children(
-                      h.blockquote
-                        .class("archive-quote-text")
-                        .children(wrapGuillemets(ep.quote)),
-                      h.figcaption.class("archive-quote-foot").children(
-                        h.span.class("archive-quote-ref").children(
-                          h.span.class("mono").children(ep.quoteSourceId),
-                          ` · ${ep.quoteCote}`
-                        ),
-                        h.div.class("archive-quote-controls").children(
-                          qStatus !== undefined && TierMark(h, qStatus, true),
-                          h.a
-                            .class("archive-quote-action")
-                            .attrs({
-                              href: qHref,
-                              "data-piece-id": ep.quoteSourceId,
-                              ...(qPage !== null
-                                ? { "data-piece-page": String(qPage) }
-                                : {}),
-                              title: `Ouvrir ${ep.quoteSourceId} dans la liseuse`
-                            })
-                            .children("Voir la pièce ↗")
-                        )
-                      )
-                    ),
-                  ep.mirrorTargetId !== undefined &&
-                    ep.mirrorTag !== undefined &&
-                    h.div.class("timeline-mirror-row").children(
-                      h.button
-                        .class("timeline-mirror-btn")
-                        .attrs({ type: "button" })
-                        .on("click", onNavigate(ep.mirrorTargetId))
-                        .children(`En miroir · ${ep.mirrorTag} →`)
-                    ),
-                  h.div.class("timeline-node-foot").children(
-                    h.span.class("timeline-depth-meta").children(ep.depthLabel),
-                    h.button
-                      .class("timeline-open-btn")
-                      .attrs({ type: "button" })
-                      .on("click", onNavigate(ep.id))
-                      .children("Ouvrir le tiroir d'enquête →")
-                  )
-                )
-              )
-            })
-          )
+          h.span
+            .class("timeline-scroll-hint")
+            .children(
+              isScrollableRail
+                ? `${timeline.episodes.length} actes · faire défiler horizontalement →`
+                : `${timeline.episodes.length} actes chronologiques · cliquer un acte pour ouvrir son tiroir`
+            )
         ),
 
-      // Rail transversal latéral (volets non événementiels)
-      h.aside
-        .class("transversal-rail")
-        .attrs({ "aria-label": "Volets transversaux du dossier" })
-        .children(
-          h.div.class("rail-block").children(
-            h.div.class("rail-kicker").children("Rail transversal · Historiographie"),
-            h.h2.class("rail-heading").children("Ce qui est contesté"),
-            h.ul.class("rail-contested-list").children(
-              ...entry.contested.map((item) =>
-                h.li.class("rail-contested-item").children(
-                  h.div.class("rail-contested-text").children(
-                    h.strong.children(`${item.label} : `),
-                    item.statement
-                  ),
-                  h.div.class("contested-chips").children(
-                    ...item.sourceIds.map((id) => PieceChip(h, id, onOpenSource))
+        // Repères rapides sur l'axe temporel quand il y a plus de 4 actes
+        isScrollableRail &&
+          h.nav
+            .class("timeline-axis-nav")
+            .attrs({ "aria-label": "Accès rapide aux actes de la frise" })
+            .children(
+              ...timeline.episodes.map((ep) =>
+                h.button
+                  .class("timeline-axis-pill")
+                  .attrs({ type: "button" })
+                  .on("click", onNavigate(ep.id))
+                  .children(
+                    h.span.class("timeline-axis-pill-date").children(ep.dateLabel),
+                    h.span.class("timeline-axis-pill-title").children(ep.title)
                   )
-                )
-              )
-            ),
-            confrontationLink !== undefined &&
-              h.button
-                .class("rail-open-btn")
-                .attrs({ type: "button" })
-                .on("click", onNavigate(confrontationLink.id))
-                .children("Ouvrir le banc de confrontation →")
-          ),
-
-          otherTransversals.length > 0 &&
-            h.div.class("rail-block").children(
-              h.div.class("rail-kicker").children("Contre-champs et bilans"),
-              ...otherTransversals.map((panel) =>
-                h.div.class("rail-panel-card").children(
-                  h.span.class("rail-panel-kind").children(panel.kicker),
-                  h.h3.class("rail-panel-title").children(
-                    h.button
-                      .class("rail-panel-title-btn")
-                      .attrs({ type: "button" })
-                      .on("click", onNavigate(panel.id))
-                      .children(`${panel.title} →`)
-                  ),
-                  h.p.class("rail-panel-summary").children(panel.summary),
-                  panel.sourceIds !== undefined &&
-                    panel.sourceIds.length > 0 &&
-                    h.div.class("contested-chips").children(
-                      ...panel.sourceIds.map((id) => PieceChip(h, id, onOpenSource))
-                    )
-                )
               )
             ),
 
-          h.div.class("rail-block").children(
-            h.div.class("rail-kicker").children("Annexes de référence"),
-            h.ul.class("rail-annex-list").children(
-              ...timeline.annexes.map((a) =>
-                h.li.children(
-                  h.button
-                    .class("rail-annex-btn")
-                    .attrs({ type: "button" })
-                    .on("click", onNavigate(a.id))
+        h.div
+          .class(
+            "timeline-track-viewport",
+            isScrollableRail && "is-scrollable"
+          )
+          .children(
+            h.ol
+              .class(
+                "timeline-track",
+                isScrollableRail ? "is-scrollable" : "is-grid"
+              )
+              .children(
+                ...timeline.episodes.map((ep, idx) => {
+                  const isLast = idx === timeline.episodes.length - 1
+                  const qIndexed = PIECES_INDEX[ep.quoteSourceId]
+                  const qStatus =
+                    qIndexed?.status ?? getSourceStatus(ep.quoteSourceId)
+                  const qPage =
+                    ep.quotePage ??
+                    (qIndexed?.supportKind === "pdf" ||
+                    qIndexed?.supportKind === "iiif"
+                      ? qIndexed.defaultPage
+                      : null)
+                  const qHref = buildPieceHash(ep.quoteSourceId, qPage)
+
+                  return h.li
+                    .class("timeline-node", isLast && "is-last")
+                    .attrs({ "data-timeline-act": ep.id })
                     .children(
-                      h.span.class("rail-annex-code").children(a.kicker),
-                      h.span.class("rail-annex-title").children(a.title)
+                      h.div.class("timeline-node-axis").children(
+                        h.span
+                          .class("timeline-node-dot")
+                          .attrs({ "aria-hidden": "true" }),
+                        h.span
+                          .class("timeline-node-code")
+                          .children(`Acte ${ep.code}`),
+                        h.span.class("timeline-node-date").children(ep.dateLabel),
+                        !isLast &&
+                          h.span
+                            .class("timeline-axis-arrow")
+                            .attrs({ "aria-hidden": "true" })
+                            .children("→")
+                      ),
+                      h.div.class("timeline-node-content").children(
+                        h.div.class("timeline-node-top").children(
+                          h.h3.class("timeline-node-title").children(
+                            h.button
+                              .class("timeline-node-title-btn")
+                              .attrs({ type: "button" })
+                              .on("click", onNavigate(ep.id))
+                              .children(ep.title)
+                          ),
+                          ep.contestedTargetId !== undefined &&
+                            h.button
+                              .class("disputed-anchor-btn")
+                              .attrs({
+                                type: "button",
+                                title:
+                                  "Ouvrir la confrontation historiographique sur cette date"
+                              })
+                              .on("click", onNavigate(ep.contestedTargetId))
+                              .children(ep.contestedTag ?? "Récit confronté")
+                        ),
+                        h.p.class("timeline-node-question").children(ep.question),
+                        h.div.class("timeline-what-changes").children(
+                          h.span
+                            .class("timeline-field-kicker")
+                            .children("Ce qui change ici"),
+                          h.p.children(ep.whatChanges)
+                        ),
+                        h.div.class("timeline-triggers-next").children(
+                          h.span.class("timeline-trigger-kicker").children(
+                            h.span
+                              .class("timeline-trigger-arrow-h")
+                              .attrs({ "aria-hidden": "true" })
+                              .children("→"),
+                            h.span
+                              .class("timeline-trigger-arrow-v")
+                              .attrs({ "aria-hidden": "true" })
+                              .children("↓"),
+                            isLast
+                              ? " Ce que ça ouvre"
+                              : " Ce que ça déclenche"
+                          ),
+                          h.p.children(ep.triggersNext)
+                        ),
+                        ep.mirrorTargetId !== undefined &&
+                          ep.mirrorTag !== undefined &&
+                          h.div.class("timeline-mirror-row").children(
+                            h.button
+                              .class("timeline-mirror-btn")
+                              .attrs({ type: "button" })
+                              .on("click", onNavigate(ep.mirrorTargetId))
+                              .children(`En miroir · ${ep.mirrorTag} →`)
+                          ),
+                        h.div.class("timeline-node-foot").children(
+                          h.div.class("timeline-node-meta-row").children(
+                            h.span
+                              .class("timeline-depth-meta")
+                              .children(ep.depthLabel),
+                            h.div.class("timeline-piece-mini").children(
+                              qStatus !== undefined &&
+                                TierMark(h, qStatus, true),
+                              h.a
+                                .class("archive-quote-action")
+                                .attrs({
+                                  href: qHref,
+                                  "data-piece-id": ep.quoteSourceId,
+                                  ...(qPage !== null
+                                    ? { "data-piece-page": String(qPage) }
+                                    : {}),
+                                  title: `Ouvrir ${ep.quoteSourceId} (${ep.quoteCote}) dans la liseuse`
+                                })
+                                .children(`${ep.quoteSourceId} ↗`)
+                            )
+                          ),
+                          h.button
+                            .class("timeline-open-btn")
+                            .attrs({ type: "button" })
+                            .on("click", onNavigate(ep.id))
+                            .children("Ouvrir l'acte →")
+                        )
+                      )
                     )
+                })
+              )
+          )
+      ),
+
+    // Volet transversal & annexes sous la frise horizontale
+    h.aside
+      .class("timeline-below-shelf")
+      .attrs({ "aria-label": "Volets transversaux et annexes du dossier" })
+      .children(
+        h.div.class("rail-block").children(
+          h.div.class("rail-kicker").children("Rail transversal · Historiographie"),
+          h.h2.class("rail-heading").children("Ce qui est contesté"),
+          h.ul.class("rail-contested-list").children(
+            ...entry.contested.map((item) =>
+              h.li.class("rail-contested-item").children(
+                h.div.class("rail-contested-text").children(
+                  h.strong.children(`${item.label} : `),
+                  item.statement
+                ),
+                h.div.class("contested-chips").children(
+                  ...item.sourceIds.map((id) => PieceChip(h, id, onOpenSource))
                 )
               )
             )
           ),
+          confrontationLink !== undefined &&
+            h.button
+              .class("rail-open-btn")
+              .attrs({ type: "button" })
+              .on("click", onNavigate(confrontationLink.id))
+              .children("Ouvrir le banc de confrontation →")
+        ),
 
-          h.div.class("rail-block", "rail-proof-block").children(
+        otherTransversals.length > 0 &&
+          h.div.class("rail-block").children(
+            h.div.class("rail-kicker").children("Contre-champs et bilans"),
+            ...otherTransversals.map((panel) =>
+              h.div.class("rail-panel-card").children(
+                h.span.class("rail-panel-kind").children(panel.kicker),
+                h.h3.class("rail-panel-title").children(
+                  h.button
+                    .class("rail-panel-title-btn")
+                    .attrs({ type: "button" })
+                    .on("click", onNavigate(panel.id))
+                    .children(`${panel.title} →`)
+                ),
+                h.p.class("rail-panel-summary").children(panel.summary),
+                panel.sourceIds !== undefined &&
+                  panel.sourceIds.length > 0 &&
+                  h.div.class("contested-chips").children(
+                    ...panel.sourceIds.map((id) => PieceChip(h, id, onOpenSource))
+                  )
+              )
+            )
+          ),
+
+        h.div.class("rail-block", "rail-annex-proof-col").children(
+          h.div.class("rail-kicker").children("Annexes de référence"),
+          h.ul.class("rail-annex-list").children(
+            ...timeline.annexes.map((a) =>
+              h.li.children(
+                h.button
+                  .class("rail-annex-btn")
+                  .attrs({ type: "button" })
+                  .on("click", onNavigate(a.id))
+                  .children(
+                    h.span.class("rail-annex-code").children(a.kicker),
+                    h.span.class("rail-annex-title").children(a.title)
+                  )
+              )
+            )
+          ),
+          h.div.class("rail-proof-inline").children(
             h.div.class("rail-kicker").children("État de la preuve"),
             h.p.class("rail-proof-text").children(
               h.strong.children(`${PROOF_STATUS_LABELS[entry.proofStatus]}. `),
@@ -396,14 +780,16 @@ export const renderDossierTimeline = <M>(
             )
           )
         )
-    )
+      )
   )
 }
 
 /**
  * Gabarit commun d'un dossier :
- * - Niveau 1 (activeId === entryId) : grande frise pleine largeur + rail transversal,
- * - Niveau 2 (épisode, volet transversal ou annexe) : mini-frise latérale sticky + tiroir d'enquête ouvert.
+ * - Niveau 1 (activeId === entryId) : grande frise horizontale pleine largeur,
+ * - Niveau 2 (acte, volet transversal ou annexe) : bandeau horizontal des actes en tête
+ *   + tiroir détaillé ouvert en dessous sur toute la largeur lisible (prose 64ch, graphiques/pièces pleins)
+ *   + navigation « Acte précédent / Acte suivant ».
  */
 export const renderDossierShell = <M>(
   h: Html.H<M>,
@@ -424,16 +810,17 @@ export const renderDossierShell = <M>(
   const transversalItems = items.filter((i) => i.kind === "transversal")
   const annexItems = items.filter((i) => i.kind === "annex")
   const activeItem = items.find((i) => i.id === activeId)
-  const isTimelineOverview = entryItem !== undefined && activeId === entryItem.id
+  const isTimelineOverview =
+    entryItem !== undefined && activeId === entryItem.id
 
-  // Niveau 1 : vue Grande Frise pleine largeur (sans sidebar redondante)
+  // Niveau 1 : vue Grande Frise horizontale pleine largeur
   if (isTimelineOverview) {
     return h.div.class("timeline-shell").children(
       h.div.class("wrap", "timeline-wrap").children(content)
     )
   }
 
-  // Ordre linéaire de pagination : épisodes chronologiques, puis transversaux, puis annexes
+  // Ordre linéaire de pagination : actes chronologiques, puis transversaux, puis annexes
   const orderedNav: ReadonlyArray<DossierNavItem> = [
     ...sectionItems,
     ...transversalItems,
@@ -441,129 +828,118 @@ export const renderDossierShell = <M>(
   ]
   const idx = orderedNav.findIndex((i) => i.id === activeId)
   const prev = idx > 0 ? orderedNav[idx - 1] : undefined
-  const next = idx >= 0 && idx < orderedNav.length - 1 ? orderedNav[idx + 1] : undefined
+  const next =
+    idx >= 0 && idx < orderedNav.length - 1 ? orderedNav[idx + 1] : undefined
   const spanLabel = options.spanLabel ?? options.dossierTitle
 
-  return h.div.class("annales-shell").children(
-    // Mini-frise latérale (desktop)
-    h.aside
-      .class("annales-toc")
-      .attrs({ "aria-label": `Frise du dossier ${options.dossierCode}` })
+  const prevLabel =
+    prev !== undefined
+      ? prev.kind === "section"
+        ? "Acte précédent"
+        : "Précédent"
+      : "Niveau 1"
+  const nextLabel =
+    next !== undefined
+      ? next.kind === "section"
+        ? "Acte suivant"
+        : "Suivant"
+      : "Fin du dossier"
+
+  return h.div.class("episode-shell").children(
+    // Barre mobile (< 960px) : retour direct à la frise
+    entryItem !== undefined &&
+      h.div.class("episode-mobile-bar").children(
+        h.button
+          .class("episode-mobile-back")
+          .attrs({ type: "button" })
+          .on("click", onNavigate(entryItem.id))
+          .children(`← Frise ${spanLabel}`),
+        activeItem !== undefined &&
+          h.span.class("episode-mobile-title").children(activeItem.shortTitle)
+      ),
+
+    // Ruban horizontal des actes en tête (desktop >= 960px) : tiroir détaillé juste en dessous
+    h.header
+      .class("episode-ribbon-bar")
+      .attrs({ "aria-label": `Navigation horizontale du dossier ${options.dossierCode}` })
       .children(
-        h.div.class("annales-toc-inner").children(
-          h.div.class("annales-toc-head").children(
-            h.span.class("annales-toc-code").children(`Dossier ${options.dossierCode}`),
-            h.span.class("annales-toc-title").children(options.dossierTitle)
-          ),
-          entryItem !== undefined &&
-            h.div.class("annales-toc-group").children(
+        h.div.class("wrap", "episode-ribbon-inner").children(
+          h.div.class("episode-ribbon-top").children(
+            entryItem !== undefined &&
               h.button
-                .class("annales-toc-back")
+                .class("episode-back-btn")
                 .attrs({ type: "button" })
                 .on("click", onNavigate(entryItem.id))
-                .children(`← Grande frise (${spanLabel})`)
-            ),
-          h.div.class("annales-toc-group").children(
-            h.div.class("annales-toc-group-label").children("Épisodes sur la frise"),
-            h.div.class("mini-frise-list").children(
-              ...sectionItems.map((item) => {
-                const active = activeId === item.id
-                return h.button
-                  .class("annales-toc-link", "mini-frise-link", active && "is-active")
-                  .attrs({
-                    type: "button",
-                    "aria-current": active ? "page" : "false"
-                  })
-                  .on("click", onNavigate(item.id))
-                  .children(
-                    h.span.class("annales-toc-num").children(item.dateLabel ?? item.code),
-                    h.span.class("annales-toc-label").children(item.shortTitle)
-                  )
-              })
-            )
-          ),
-          transversalItems.length > 0 &&
-            h.div.class("annales-toc-group").children(
-              h.div.class("annales-toc-group-label").children("Volets transversaux"),
+                .children(`← Grande frise · ${spanLabel}`),
+            h.div.class("episode-ribbon-aux").children(
               ...transversalItems.map((item) => {
                 const active = activeId === item.id
                 return h.button
-                  .class("annales-toc-link", active && "is-active")
+                  .class("ribbon-aux-btn", active && "is-active")
                   .attrs({
                     type: "button",
                     "aria-current": active ? "page" : "false"
                   })
                   .on("click", onNavigate(item.id))
-                  .children(
-                    h.span.class("annales-toc-num").children(item.dateLabel ?? item.code),
-                    h.span.class("annales-toc-label").children(item.shortTitle)
-                  )
-              })
-            ),
-          annexItems.length > 0 &&
-            h.div.class("annales-toc-group").children(
-              h.div.class("annales-toc-group-label").children("Annexes"),
+                  .children(item.shortTitle)
+              }),
               ...annexItems.map((item) => {
                 const active = activeId === item.id
                 return h.button
-                  .class("annales-toc-link", active && "is-active")
+                  .class("ribbon-aux-btn", "ribbon-annex-btn", active && "is-active")
                   .attrs({
                     type: "button",
-                    "aria-current": active ? "page" : "false"
+                    "aria-current": active ? "page" : "false",
+                    title: item.shortTitle
+                  })
+                  .on("click", onNavigate(item.id))
+                  .children(`${item.code} · ${item.shortTitle}`)
+              })
+            )
+          ),
+          h.nav
+            .class("episode-ribbon-track")
+            .attrs({ "aria-label": "Actes chronologiques du dossier" })
+            .children(
+              ...sectionItems.map((item) => {
+                const active = activeId === item.id
+                return h.button
+                  .class("episode-ribbon-step", active && "is-active")
+                  .attrs({
+                    type: "button",
+                    "aria-current": active ? "page" : "false",
+                    "data-ribbon-act": item.id
                   })
                   .on("click", onNavigate(item.id))
                   .children(
-                    h.span.class("annales-toc-num").children(item.code),
-                    h.span.class("annales-toc-label").children(item.shortTitle)
+                    h.span
+                      .class("episode-ribbon-dot")
+                      .attrs({ "aria-hidden": "true" }),
+                    h.span.class("episode-ribbon-meta").children(
+                      h.span
+                        .class("episode-ribbon-code")
+                        .children(`Acte ${item.code}`),
+                      item.dateLabel !== undefined &&
+                        h.span
+                          .class("episode-ribbon-date")
+                          .children(item.dateLabel)
+                    ),
+                    h.span
+                      .class("episode-ribbon-title")
+                      .children(item.shortTitle)
                   )
               })
             )
         )
       ),
 
-    // Colonne de lecture du tiroir d'épisode (Niveau 2)
-    h.div.class("annales-main-col").children(
-      // Barre mobile 390px : retour direct à la frise (zéro double tiroir superposé)
-      entryItem !== undefined &&
-        h.div.class("episode-mobile-bar").children(
-          h.button
-            .class("episode-mobile-back")
-            .attrs({ type: "button" })
-            .on("click", onNavigate(entryItem.id))
-            .children(`← Frise ${spanLabel}`),
-          activeItem !== undefined &&
-            h.span.class("episode-mobile-title").children(activeItem.shortTitle)
-        ),
-
-      // Fil d'Ariane desktop du tiroir Niveau 2
-      h.div.class("episode-topbar").children(
-        h.div.class("episode-breadcrumb").children(
-          entryItem !== undefined &&
-            h.button
-              .class("episode-crumb-link")
-              .attrs({ type: "button" })
-              .on("click", onNavigate(entryItem.id))
-              .children(`Dossier ${options.dossierCode} · ${spanLabel}`),
-          h.span.class("episode-crumb-sep").children("›"),
-          h.span.class("episode-crumb-current").children(
-            activeItem !== undefined
-              ? `${activeItem.dateLabel ?? activeItem.code} · ${activeItem.shortTitle}`
-              : ""
-          )
-        ),
-        entryItem !== undefined &&
-          h.button
-            .class("episode-back-btn")
-            .attrs({ type: "button" })
-            .on("click", onNavigate(entryItem.id))
-            .children("← Retour à la frise")
-      ),
-
-      h.article.class("annales-article").children(content),
+    // Tiroir détaillé ouvert en dessous sur toute la largeur lisible
+    h.div.class("wrap", "episode-drawer-wrap").children(
+      h.article.class("episode-drawer-panel", "annales-article").children(content),
 
       h.nav
         .class("annales-pager")
-        .attrs({ "aria-label": "Navigation dans le dossier" })
+        .attrs({ "aria-label": "Navigation entre actes" })
         .children(
           prev !== undefined
             ? h.button
@@ -571,10 +947,12 @@ export const renderDossierShell = <M>(
                 .attrs({ type: "button" })
                 .on("click", onNavigate(prev.id))
                 .children(
-                  h.span.class("pager-dir").children("Précédent"),
+                  h.span.class("pager-dir").children(`← ${prevLabel}`),
                   h.span
                     .class("pager-title")
-                    .children(`${prev.dateLabel ?? prev.code} · ${prev.shortTitle}`)
+                    .children(
+                      `${prev.dateLabel ?? prev.code} · ${prev.shortTitle}`
+                    )
                 )
             : entryItem !== undefined
               ? h.button
@@ -582,15 +960,17 @@ export const renderDossierShell = <M>(
                   .attrs({ type: "button" })
                   .on("click", onNavigate(entryItem.id))
                   .children(
-                    h.span.class("pager-dir").children("Niveau 1"),
-                    h.span.class("pager-title").children("Retour à la grande frise")
+                    h.span.class("pager-dir").children("← Niveau 1"),
+                    h.span
+                      .class("pager-title")
+                      .children("Retour à la grande frise")
                   )
               : h.button
                   .class("pager-btn", "pager-prev")
                   .attrs({ type: "button" })
                   .on("click", onBackHome())
                   .children(
-                    h.span.class("pager-dir").children("Accueil"),
+                    h.span.class("pager-dir").children("← Accueil"),
                     h.span.class("pager-title").children("Tous les dossiers")
                   ),
           next !== undefined
@@ -599,10 +979,12 @@ export const renderDossierShell = <M>(
                 .attrs({ type: "button" })
                 .on("click", onNavigate(next.id))
                 .children(
-                  h.span.class("pager-dir").children("Suivant"),
+                  h.span.class("pager-dir").children(`${nextLabel} →`),
                   h.span
                     .class("pager-title")
-                    .children(`${next.dateLabel ?? next.code} · ${next.shortTitle}`)
+                    .children(
+                      `${next.dateLabel ?? next.code} · ${next.shortTitle}`
+                    )
                 )
             : entryItem !== undefined
               ? h.button
@@ -611,7 +993,9 @@ export const renderDossierShell = <M>(
                   .on("click", onNavigate(entryItem.id))
                   .children(
                     h.span.class("pager-dir").children("Fin du dossier"),
-                    h.span.class("pager-title").children("Revenir à la grande frise")
+                    h.span
+                      .class("pager-title")
+                      .children("Revenir à la grande frise")
                   )
               : h.button
                   .class("pager-btn", "pager-next")
@@ -977,4 +1361,128 @@ export const renderAnnexHeader = <M>(
     h.div.class("section-q-kicker").children(`Annexe ${props.code}`),
     h.h1.class("section-q-title").children(props.title),
     h.p.class("annex-summary").children(props.summary)
+  )
+
+/**
+ * Gabarit didactique en 5 temps (Couche 2 du framework) :
+ * 1. Le problème concret (sans prérequis)
+ * 2. La machine expliquée sur un exemple concret chiffré (encadré distinct des citations d'archive)
+ * 3. Le point de bascule + graphique principal (AVANT les preuves primaires)
+ * 4. Les pièces à conviction (citations .archive-quote verbatim intactes) + lacune
+ * 5. Le pont causal vers l'acte suivant + liens de travail
+ */
+export const renderFiveStepSection = <M>(
+  h: Html.H<M>,
+  props: {
+    readonly code: string
+    readonly dateLabel?: string | undefined
+    readonly kindLabel?: string | undefined
+    readonly title: string
+    readonly question: string
+    readonly answer: string
+    readonly contestedTargetId?: string | undefined
+    readonly contestedTag?: string | undefined
+    readonly fiveSteps: FiveStepEpisodeSpec
+    readonly blocks: ReadonlyArray<PieceEvidenceBlock>
+    readonly figureNode?: View.Content<M, never> | undefined
+    readonly callout?: EpisodeCalloutSpec | undefined
+    readonly subLinks?: ReadonlyArray<EpisodeSubLink> | undefined
+    readonly gap: SectionGapSpec
+    readonly workfiles: ReadonlyArray<WorkfileLink>
+    readonly onNavigate: (id: string) => M
+    readonly onOpenSource: (sourceId: string) => M
+  }
+): View.Content<M, never> =>
+  h.div.class("dossier-section-body", "five-step-section").children(
+    renderSectionHeader(h, {
+      code: props.code,
+      dateLabel: props.dateLabel,
+      kindLabel: props.kindLabel ?? "Acte",
+      title: props.title,
+      question: props.question,
+      answer: props.answer,
+      contestedTargetId: props.contestedTargetId,
+      contestedTag: props.contestedTag,
+      onNavigate: props.onNavigate
+    }),
+
+    // Temps 1 — Le problème concret
+    h.section.class("five-step-block", "step-problem").children(
+      h.div.class("step-kicker").children("1 · Le problème concret"),
+      ...props.fiveSteps.problem.map((p) =>
+        h.p.class("annales-prose", "step-prose").children(p)
+      )
+    ),
+
+    // Temps 2 — La machine expliquée sur un exemple concret chiffré
+    h.section
+      .class("five-step-block", "step-mechanism", "mechanism-box")
+      .children(
+        h.div.class("step-kicker").children("2 · Comment marche la machine ?"),
+        h.h2
+          .class("mechanism-title")
+          .children(props.fiveSteps.mechanismExample.title),
+        props.fiveSteps.mechanismExample.intro !== undefined &&
+          h.p
+            .class("annales-prose", "mechanism-intro")
+            .children(props.fiveSteps.mechanismExample.intro),
+        h.ol.class("mechanism-steps").children(
+          ...props.fiveSteps.mechanismExample.steps.map((step) =>
+            h.li.class("mechanism-step-item").children(step)
+          )
+        ),
+        props.fiveSteps.mechanismExample.takeaway !== undefined &&
+          h.p
+            .class("annales-prose", "mechanism-takeaway")
+            .children(props.fiveSteps.mechanismExample.takeaway)
+      ),
+
+    // Temps 3 — Le point de bascule + graphique principal AVANT les pièces primaires
+    h.section.class("five-step-block", "step-tipping").children(
+      h.div.class("step-kicker").children("3 · Le point de bascule"),
+      ...props.fiveSteps.tippingPoint.map((p) =>
+        h.p.class("annales-prose", "step-prose").children(p)
+      ),
+      props.figureNode !== undefined &&
+        h.div.class("step-figure-wrap").children(props.figureNode)
+    ),
+
+    // Temps 4 — Les pièces à conviction (archives primaires verbatim intactes)
+    h.section.class("five-step-block", "step-evidence").children(
+      h.div.class("step-kicker").children("4 · Les pièces à conviction"),
+      h.p
+        .class("annales-note", "step-evidence-note")
+        .children(
+          "Chaque citation encadrée ci-dessous reproduit le texte original sans reformulation. Cliquer sur la cote ouvre la pièce et son fac-similé."
+        ),
+      ...props.blocks.map((block) =>
+        renderPieceEvidenceBlock(h, block, props.onOpenSource)
+      ),
+      props.callout !== undefined &&
+        renderEpisodeCallout(h, props.callout, props.onOpenSource),
+      renderGapLine(h, props.gap, props.onOpenSource)
+    ),
+
+    // Temps 5 — Le pont causal vers l'étape suivante
+    h.section.class("five-step-block", "step-bridge", "bridge-box").children(
+      h.div.class("step-kicker").children("5 · La suite sur la frise"),
+      h.p
+        .class("annales-prose", "bridge-text")
+        .children(props.fiveSteps.bridgeToNext.text),
+      h.button
+        .class("btn-secondary", "bridge-next-btn")
+        .attrs({ type: "button" })
+        .on("click", props.onNavigate(props.fiveSteps.bridgeToNext.targetId))
+        .children(`${props.fiveSteps.bridgeToNext.targetLabel} →`)
+    ),
+
+    props.subLinks !== undefined &&
+      renderEpisodeSubLinks(
+        h,
+        "Prolongements et comparaisons",
+        props.subLinks,
+        props.onNavigate
+      ),
+
+    renderWorkfileLinks(h, props.workfiles)
   )

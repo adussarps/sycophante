@@ -34,11 +34,10 @@ export const TabId = Schema.Literals([
   "dossiers",
   "methode",
   "sources",
-  // Dossier 00 : Law, Escompte et Assignats, 1716–1797 (6 sections + 3 annexes)
+  // Dossier 00 : Law, Escompte et Assignats, 1716–1797 (4 actes + 1 transversal + 3 annexes)
   "d0_entree",
   "d0_s1",
   "d0_s2",
-  "d0_s3",
   "d0_s4",
   "d0_s5",
   "d0_s6",
@@ -84,12 +83,11 @@ const isSiteTab = (tab: TabId): boolean =>
 
 const D0_SLUG_BY_TAB: Readonly<Record<Dossier00PageId, string>> = {
   d0_entree: "",
-  d0_s1: "episode/deux-banques",
+  d0_s1: "episode/john-law",
   d0_s2: "transversal/conteste",
-  d0_s3: "episode/plancher",
-  d0_s4: "episode/saignee",
+  d0_s4: "episode/caisse-escompte",
   d0_s5: "episode/assignats",
-  d0_s6: "transversal/londres",
+  d0_s6: "episode/londres",
   d0_a1: "a1",
   d0_a2: "a2",
   d0_a3: "a3"
@@ -170,9 +168,8 @@ export const parseHashToTab = (rawHash: string): TabId => {
 
   // Identifiants internes directs Dossier 00
   if (clean === "d0_entree") return "d0_entree"
-  if (clean === "d0_s1") return "d0_s1"
+  if (clean === "d0_s1" || clean === "d0_s3") return "d0_s1"
   if (clean === "d0_s2") return "d0_s2"
-  if (clean === "d0_s3") return "d0_s3"
   if (clean === "d0_s4") return "d0_s4"
   if (clean === "d0_s5") return "d0_s5"
   if (clean === "d0_s6") return "d0_s6"
@@ -196,10 +193,20 @@ export const parseHashToTab = (rawHash: string): TabId => {
         .replace(/^prologue\/?/, "")
     )
     if (sub === "" || sub === "entree" || sub === "d0_entree" || sub === "p_prologue") return "d0_entree"
-    if (sub === "d0_s1" || sub === "deux-banques" || sub === "banques") return "d0_s1"
+    if (
+      sub === "d0_s1" ||
+      sub === "d0_s3" ||
+      sub === "john-law" ||
+      sub === "deux-banques" ||
+      sub === "banques" ||
+      sub === "plancher" ||
+      sub === "law" ||
+      sub === "law-1716-1720"
+    ) {
+      return "d0_s1"
+    }
     if (sub === "d0_s2" || sub === "conteste") return "d0_s2"
-    if (sub === "d0_s3" || sub === "plancher" || sub === "law" || sub === "law-1716-1720") return "d0_s3"
-    if (sub === "d0_s4" || sub === "saignee" || sub === "escompte") return "d0_s4"
+    if (sub === "d0_s4" || sub === "caisse-escompte" || sub === "saignee" || sub === "escompte") return "d0_s4"
     if (sub === "d0_s5" || sub === "assignats") return "d0_s5"
     if (sub === "d0_s6" || sub === "londres" || sub === "londres-1797" || sub === "boe") return "d0_s6"
     if (sub === "d0_a1" || sub === "a1") return "d0_a1"

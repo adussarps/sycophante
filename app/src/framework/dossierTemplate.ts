@@ -100,13 +100,48 @@ export interface SectionGapSpec {
   readonly sourceIds?: ReadonlyArray<string>
 }
 
+export interface StoryStep {
+  readonly period: string
+  readonly text: string
+}
+
+export interface MechanismExampleSpec {
+  readonly title: string
+  readonly intro?: string
+  readonly steps: ReadonlyArray<string>
+  readonly takeaway?: string
+}
+
+export interface EpisodeBridgeSpec {
+  readonly text: string
+  readonly targetId: string
+  readonly targetLabel: string
+}
+
+export interface FiveStepEpisodeSpec {
+  /** Temps 1 : Le problème concret (2–3 phrases courtes sans prérequis) */
+  readonly problem: ReadonlyArray<string>
+  /** Temps 2 : La machine expliquée sur un exemple concret chiffré */
+  readonly mechanismExample: MechanismExampleSpec
+  /** Temps 3 : Le point de bascule sur le même exemple / acteur */
+  readonly tippingPoint: ReadonlyArray<string>
+  /** Temps 5 : Le pont causal vers l'acte suivant */
+  readonly bridgeToNext: EpisodeBridgeSpec
+}
+
 export interface TimelineMilestoneSpec {
   readonly id: string
+  readonly startYear: number
+  readonly endYear?: number
   readonly dateLabel: string
   readonly code: string
   readonly title: string
   readonly question: string
   readonly summary: string
+  /** Ce qui change concrètement à cet acte (Couche 1 du framework didactique) */
+  readonly whatChanges: string
+  /** Connecteur causal explicite vers l'acte suivant */
+  readonly triggersNext: string
   readonly quote: string
   readonly quoteSourceId: string
   readonly quoteCote: string
@@ -136,12 +171,33 @@ export interface LongTermStripPoint {
   readonly alert?: boolean
 }
 
+export interface LongTermStripSegment {
+  readonly label?: string
+  readonly points: ReadonlyArray<LongTermStripPoint>
+  /** Libellé d'un vide historique explicite affiché en coupure après ce segment */
+  readonly gapAfterLabel?: string
+}
+
+export interface LongTermStripCounterpart {
+  readonly year: string
+  readonly label: string
+  readonly detail: string
+  readonly value: number
+  readonly targetId: string
+}
+
 export interface DossierTimelineSpec {
   readonly spanLabel: string
+  /** Bandeau « L'histoire en 30 secondes » placé en tête du dossier */
+  readonly storyIn30s: ReadonlyArray<StoryStep>
   readonly stripTitle: string
   readonly stripSubtitle: string
   readonly stripUnit: string
   readonly stripPoints: ReadonlyArray<LongTermStripPoint>
+  /** Segments disjoints pour couper visuellement les vides historiques (ex. 56 ans sans banque) */
+  readonly stripSegments?: ReadonlyArray<LongTermStripSegment>
+  /** Contre-champ étranger affiché à part (jamais relié par une courbe continue) */
+  readonly stripCounterpart?: LongTermStripCounterpart
   readonly episodes: ReadonlyArray<TimelineMilestoneSpec>
   readonly transversals: ReadonlyArray<TransversalPanelLink>
   readonly annexes: ReadonlyArray<TransversalPanelLink>

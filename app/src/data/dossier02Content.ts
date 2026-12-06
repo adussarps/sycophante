@@ -148,6 +148,24 @@ export const DOSSIER02_ENTRY: DossierEntrySpec = {
 
 export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
   spanLabel: "1945–2025",
+  storyIn30s: [
+    {
+      period: "1945–1973",
+      text: "Nationalisée fin 1945, la Banque de France encadre le Circuit du Trésor : les banques doivent placer une part de leurs dépôts en bons de l'État pour financer la reconstruction sans faire tourner la planche à billets."
+    },
+    {
+      period: "1948–1983",
+      text: "Malgré le contrôle des changes, le franc subit neuf dévaluations jusqu'en mars 1983, quand les réserves de change s'épuisent face à la hausse mondiale des taux d'intérêt."
+    },
+    {
+      period: "1973–1993",
+      text: "Contrairement au mythe, la loi de 1973 n'interdit pas les avances au Trésor (36 milliards subsistent fin 1992). Bercy crée un marché moderne de la dette en 1984–1990, puis Maastricht interdit les avances directes en janvier 1994."
+    },
+    {
+      period: "2008–2025",
+      text: "Dans la zone euro, la Banque centrale européenne rachète massivement la dette sur le marché secondaire tout en gardant un pouvoir de conditionnalité, jusqu'au choc comptable provoqué par la remontée des taux en 2023–2025."
+    }
+  ],
   stripTitle: "Trajectoire de la dette publique en % du PIB (1950–2025)",
   stripSubtitle:
     "Série INSEE et comptes longs (MOD-012) : reflux sous le Circuit (27,4 % à 15,2 %), stagnation après 1973 (21,1 % en 1980), décollage après le choc Volcker puis 115,7 % fin 2025.",
@@ -166,6 +184,8 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
   episodes: [
     {
       id: "d2_s1",
+      startYear: 1945,
+      endYear: 1973,
       dateLabel: "1945–1973",
       code: "1",
       title: "Le Circuit",
@@ -173,6 +193,10 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
         "Comment l'État finance-t-il la reconstruction avec un bilan central contenu à 13,2 % du PIB ?",
       summary:
         "Nationalisée au 1er janvier 1946, la Banque encadre un système de répression financière (planchers de bons du Trésor à 25 % puis 20 %, crédit dirigé) tout en gardant une autonomie publique de friction (Baumgartner 1952).",
+      whatChanges:
+        "L'État nationalise la Banque de France et oblige les banques commerciales à immobiliser jusqu'à 25 % de leurs dépôts en bons du Trésor pour financer la reconstruction.",
+      triggersNext:
+        "Ce financement captif réduit la dette en pourcentage du PIB mais alimente l'inflation et expose le franc aux crises de change.",
       quote:
         "A compter du 1er janvier 1946, la Banque de France est nationalisée. […] Les actions de la Banque sont transférées à l'État, qui les détient en propriété.",
       quoteSourceId: "MOD-001",
@@ -182,6 +206,8 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d2_s3",
+      startYear: 1948,
+      endYear: 1983,
       dateLabel: "1948–1983",
       code: "2",
       title: "La contrainte extérieure",
@@ -189,6 +215,10 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
         "Pourquoi le franc dévalue-t-il neuf fois malgré le contrôle des changes, jusqu'à l'épuisement des réserves en mars 1983 ?",
       summary:
         "Des contreparties du Plan Marshall à la guerre de l'or (1965–1966) renversée par Mai 1968 puis au choc Volcker (19,93 % en juillet 1981), les archives étrangères documentent l'étau de balance des paiements qui ferme l'ancien régime.",
+      whatChanges:
+        "À chaque poussée d'inflation ou fuite de capitaux, les réserves de devises fondent et imposent neuf dévaluations du franc jusqu'au choc des taux américains de 1981–1983.",
+      triggersNext:
+        "L'épuisement des réserves en mars 1983 rend intenable le vieux financement fermé et pousse Bercy à réformer entièrement l'emprunt public.",
       quote:
         "Entre le 15 août 1982 — date à laquelle les pressions sur le franc français sont réapparues — et le 21 mars 1983 les sorties ont été de l'ordre de $14 milliards",
       quoteSourceId: "MOD-028",
@@ -198,6 +228,8 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d2_s4",
+      startYear: 1973,
+      endYear: 1973,
       dateLabel: "Janv.–Sept. 1973",
       code: "3",
       title: "Le mythe de 1973",
@@ -205,6 +237,10 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
         "Que dit l'article 19 de la loi du 3 janvier 1973, et pourquoi 36 milliards d'avances subsistent-ils encore fin 1992 ?",
       summary:
         "Loin d'interdire les avances au Trésor, la loi n° 73-7 les maintient expressément à l'article 19 ; la convention du 17 septembre consolide 20,5 milliards dont 10,5 gratuits, et l'encours atteint encore 36,03 milliards fin 1992.",
+      whatChanges:
+        "La loi de janvier 1973 codifie les statuts de la Banque mais maintient explicitement les prêts au Trésor (20,5 milliards dont 10,5 gratuits), sans rompre la trajectoire de la dette.",
+      triggersNext:
+        "Puisque 1973 n'a pas coupé le financement public, le basculement effectif vers les marchés financiers se joue onze ans plus tard, à Bercy.",
       quote:
         "Les concours de trésorerie apportés par la Banque au Trésor public s'élèvent à un montant maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés.",
       quoteSourceId: "MOD-005",
@@ -216,6 +252,8 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d2_s5",
+      startYear: 1984,
+      endYear: 1990,
       dateLabel: "1984–1990",
       code: "4",
       title: "La mise en marché",
@@ -223,6 +261,10 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
         "Pourquoi Bercy construit-il seul les OAT, le MATIF et les SVT avant même le traité de Maastricht ?",
       summary:
         "De la loi bancaire du 24 janvier 1984 à la levée du contrôle des changes (1990), la Direction du Trésor bâtit un marché obligataire standardisé qui finance aujourd'hui 115,7 % du PIB dont 55,4 % détenus par des non-résidents.",
+      whatChanges:
+        "Entre 1984 et 1990, Bercy crée des emprunts d'État standardisés vendus aux enchères aux investisseurs internationaux et lève le contrôle des changes pour abaisser le coût de la dette.",
+      triggersNext:
+        "L'État se finance désormais sur un marché obligataire ouvert, préparant l'inscription juridique de l'indépendance dans le traité de Maastricht.",
       quote:
         "Sont abrogés […] la loi n° 45-015 du 2 décembre 1945 relative à la nationalisation de la Banque de France et des grandes banques et à l'organisation du crédit, à l'exception de ses articles 1er, 3, 6, 7 et 8.",
       quoteSourceId: "MOD-006",
@@ -232,6 +274,8 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d2_s6",
+      startYear: 1993,
+      endYear: 1993,
       dateLabel: "Août–Déc. 1993",
       code: "5",
       title: "La censure",
@@ -239,6 +283,10 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
         "Pourquoi le Conseil constitutionnel censure-t-il l'indépendance le 3 août 1993 avant son entrée en vigueur le 1er janvier 1994 ?",
       summary:
         "La décision 93-324 DC établit que la politique monétaire appartient au Gouvernement (art. 20–21) et ne peut être transférée que par l'entrée en vigueur du traité de Maastricht ; l'interdiction absolue des avances s'applique le 1er janvier 1994.",
+      whatChanges:
+        "Le Conseil constitutionnel rappelle que la monnaie relève du gouvernement tant que le traité de Maastricht n'est pas en vigueur ; au 1er janvier 1994, les prêts directs à l'État sont définitivement interdits.",
+      triggersNext:
+        "Cette interdiction du financement direct prépare le passage à l'euro et déplace le levier monétaire vers les rachats de titres sur le marché secondaire.",
       quote:
         "Considérant que la définition de la politique monétaire est un élément essentiel et indissociable de la politique économique générale dont la détermination et la conduite incombent au Gouvernement",
       quoteSourceId: "MOD-008",
@@ -250,6 +298,8 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d2_s7",
+      startYear: 2008,
+      endYear: 2025,
       dateLabel: "2008–2025",
       code: "6",
       title: "Le bilan central",
@@ -257,6 +307,10 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
         "Comment l'Eurosystème rachète-t-il 830 milliards de dette française sans lever le veto de Francfort ni éviter le choc comptable de 2023–2025 ?",
       summary:
         "Le marché secondaire (PSPP/PEPP) porte le bilan BdF à 2 042,8 Mds€ fin 2021 mais maintient la conditionnalité supranationale (2011, 2015), avant que la hausse des taux ne creuse -17,9 Mds€ de résultat ordinaire en 2024.",
+      whatChanges:
+        "Pour contenir les crises de 2011–2020, la Banque centrale européenne rachète massivement la dette française aux investisseurs, puis subit de lourdes pertes comptables quand les taux remontent en 2023–2025.",
+      triggersNext:
+        "Bilan du cycle : comparer ce cadre européen aux contre-champs de la Banque d'Angleterre et de la Réserve fédérale américaine (Annexe A3).",
       quote:
         "Given the current circumstances, the Governing Council decided to maintain the ceiling to the provision of emergency liquidity assistance (ELA) to Greek banks at the level decided on Friday (26 June 2015).",
       quoteSourceId: "MOD-023",
