@@ -46,6 +46,9 @@ const SourceDrawerDef = Html.component({
 const isHttpUrl = (url: string | undefined): url is string =>
   url !== undefined && (url.startsWith("https://") || url.startsWith("http://"))
 
+const isGallicaUrl = (url: string | undefined): url is string =>
+  isHttpUrl(url) && url.includes("gallica.bnf.fr")
+
 export const SourceDrawer = SourceDrawerDef.make({
   init: () => ({}),
   update: {
@@ -77,6 +80,10 @@ export const SourceDrawer = SourceDrawerDef.make({
     const nature = indexed?.nature ?? piece!.nature
     const url = indexed?.url ?? piece?.url
     const secondaryUrl = indexed?.secondaryUrl ?? piece?.secondaryUrl
+    const gallicaRefUrl =
+      (isGallicaUrl(indexed?.gallicaUrl) ? indexed.gallicaUrl : undefined) ??
+      (isGallicaUrl(url) ? url : undefined) ??
+      (isGallicaUrl(secondaryUrl) ? secondaryUrl : undefined)
     const synthesis = indexed?.synthesis || piece?.summary || ""
     const gap = indexed?.ecart || piece?.gap
     const limits = indexed?.limits || piece?.limits || ""
@@ -332,7 +339,17 @@ export const SourceDrawer = SourceDrawerDef.make({
 
             // 7. Liens secondaires discrets (source externe & fiche brute .md)
             h.div.class("drawer-footer-meta").children(
+              gallicaRefUrl !== undefined &&
+                h.a
+                  .class("reader-secondary-link")
+                  .attrs({
+                    href: gallicaRefUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Référence originale sur Gallica (BnF) ↗"),
               isHttpUrl(url) &&
+                url !== gallicaRefUrl &&
                 h.a
                   .class("reader-secondary-link")
                   .attrs({
@@ -342,6 +359,7 @@ export const SourceDrawer = SourceDrawerDef.make({
                   })
                   .children("Lien d'origine externe ↗"),
               isHttpUrl(secondaryUrl) &&
+                secondaryUrl !== gallicaRefUrl &&
                 h.a
                   .class("reader-secondary-link")
                   .attrs({
@@ -349,7 +367,11 @@ export const SourceDrawer = SourceDrawerDef.make({
                     target: "_blank",
                     rel: "noopener noreferrer"
                   })
-                  .children("Miroir externe ↗"),
+                  .children(
+                    isGallicaUrl(secondaryUrl)
+                      ? "Second document sur Gallica (BnF) ↗"
+                      : "Miroir externe ↗"
+                  ),
               (indexed?.mdUrl ?? mirror?.mdUrl) &&
                 h.a
                   .class("reader-secondary-link")

@@ -7,6 +7,7 @@
     "build:corpus": "bun ../scripts/build-corpus.ts",
     "build:series": "bun ../scripts/build-series.ts",
     "check:editorial": "bun ../scripts/check-editorial.ts",
+    "mirror:gallica": "bun ../scripts/mirror-gallica.ts",
     "predev": "bun ../scripts/build-corpus.ts && bun ../scripts/build-series.ts",
     "dev": "vite",
     "prebuild": "bun ../scripts/build-corpus.ts && bun ../scripts/build-series.ts && bun ../scripts/check-editorial.ts",

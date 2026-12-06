@@ -18,23 +18,67 @@ import { LayerBadge, StatusBadge } from "../components/SourceChips.ts"
 
 const loadedDocuments = new Map<string, CompiledPieceDocument>()
 
+const IIIF_TIMEOUT_MS = 10_000
+
 const isHttpUrl = (url: string | undefined): url is string =>
   url !== undefined && (url.startsWith("https://") || url.startsWith("http://"))
 
+const isGallicaUrl = (url: string | undefined): url is string =>
+  isHttpUrl(url) && url.includes("gallica.bnf.fr")
+
+const resolveGallicaRefUrl = (
+  doc: CompiledPieceDocument | undefined,
+  indexGallicaUrl: string | undefined,
+  activeMedia: CompiledPieceMedia | undefined
+): string | undefined => {
+  if (isGallicaUrl(activeMedia?.externalUrl)) return activeMedia.externalUrl
+  if (isGallicaUrl(doc?.gallicaUrl)) return doc.gallicaUrl
+  if (isGallicaUrl(indexGallicaUrl)) return indexGallicaUrl
+  if (isGallicaUrl(doc?.url)) return doc.url
+  if (isGallicaUrl(doc?.secondaryUrl)) return doc.secondaryUrl
+  return undefined
+}
+
+const getLocalFacsimileIndices = (
+  media: ReadonlyArray<CompiledPieceMedia>
+): ReadonlyArray<number> => {
+  const out: Array<number> = []
+  for (let i = 0; i < media.length; i++) {
+    const m = media[i]!
+    if (m.kind === "facsimile" && !m.lfsMissing) out.push(i)
+  }
+  return out
+}
+
 const chooseInitialMediaIdx = (
   media: ReadonlyArray<CompiledPieceMedia>,
-  requestedPage: number | null
+  requestedPage: number | null,
+  docDefaultPage: number | null
 ): number => {
   if (media.length === 0) return -1
   if (requestedPage !== null) {
-    const pdfIdx = media.findIndex((m) => m.kind === "pdf" && !m.lfsMissing)
-    if (pdfIdx >= 0) return pdfIdx
-    const iiifIdx = media.findIndex((m) => m.kind === "iiif")
-    if (iiifIdx >= 0) return iiifIdx
-    const facMatch = media.findIndex(
+    const exactFac = media.findIndex(
       (m) => m.kind === "facsimile" && !m.lfsMissing && m.page === requestedPage
     )
-    if (facMatch >= 0) return facMatch
+    if (exactFac >= 0) return exactFac
+    const pdfIdx = media.findIndex((m) => m.kind === "pdf" && !m.lfsMissing)
+    if (pdfIdx >= 0) return pdfIdx
+    if (docDefaultPage !== null) {
+      const defaultFac = media.findIndex(
+        (m) => m.kind === "facsimile" && !m.lfsMissing && m.page === docDefaultPage
+      )
+      if (defaultFac >= 0) return defaultFac
+    }
+    const anyFac = media.findIndex((m) => m.kind === "facsimile" && !m.lfsMissing)
+    if (anyFac >= 0) return anyFac
+    const iiifIdx = media.findIndex((m) => m.kind === "iiif")
+    if (iiifIdx >= 0) return iiifIdx
+  }
+  if (docDefaultPage !== null) {
+    const defaultFac = media.findIndex(
+      (m) => m.kind === "facsimile" && !m.lfsMissing && m.page === docDefaultPage
+    )
+    if (defaultFac >= 0) return defaultFac
   }
   const facIdx = media.findIndex((m) => m.kind === "facsimile" && !m.lfsMissing)
   if (facIdx >= 0) return facIdx
@@ -59,7 +103,8 @@ const chooseInitialPage = (
 
 const mediaTabLabel = (media: CompiledPieceMedia, idx: number): string => {
   if (media.kind === "facsimile") {
-    return media.page ? `Fac-similé (p. ${media.page})` : `Fac-similé ${idx + 1}`
+    if (media.label.toLowerCase().includes("titre")) return "Page de titre"
+    return media.page ? `Planche p. ${media.page}` : `Fac-similé ${idx + 1}`
   }
   if (media.kind === "pdf") {
     const size = media.kb ? ` · ${media.kb} Ko` : ""
@@ -80,18 +125,31 @@ const findMediaIdxForExcerpt = (
   excerpt: CompiledPieceExcerpt
 ): number => {
   if (excerpt.facsimile) {
-    const clean = excerpt.facsimile.replace(/^.*\//, "")
-    const idx = media.findIndex(
-      (m) => m.kind === "facsimile" && (m.url?.endsWith(clean) ?? false)
+    const byId = media.findIndex(
+      (m) => m.kind === "facsimile" && !m.lfsMissing && m.id === excerpt.facsimile
     )
-    if (idx >= 0) return idx
+    if (byId >= 0) return byId
+    const clean = excerpt.facsimile.replace(/^.*\//, "")
+    const byUrl = media.findIndex(
+      (m) =>
+        m.kind === "facsimile" && !m.lfsMissing && (m.url?.endsWith(clean) ?? false)
+    )
+    if (byUrl >= 0) return byUrl
+  }
+  if (excerpt.media) {
+    const byId = media.findIndex(
+      (m) => m.id === excerpt.media && !m.lfsMissing
+    )
+    if (byId >= 0) return byId
+  }
+  if (excerpt.page !== undefined) {
+    const facByPage = media.findIndex(
+      (m) => m.kind === "facsimile" && !m.lfsMissing && m.page === excerpt.page
+    )
+    if (facByPage >= 0) return facByPage
   }
   if (excerpt.media === "pdf") {
     const idx = media.findIndex((m) => m.kind === "pdf" && !m.lfsMissing)
-    if (idx >= 0) return idx
-  }
-  if (excerpt.media === "iiif") {
-    const idx = media.findIndex((m) => m.kind === "iiif")
     if (idx >= 0) return idx
   }
   if (excerpt.media === "facsimile") {
@@ -103,6 +161,10 @@ const findMediaIdxForExcerpt = (
     if (pdfIdx >= 0) return pdfIdx
     const iiifIdx = media.findIndex((m) => m.kind === "iiif")
     if (iiifIdx >= 0) return iiifIdx
+  }
+  if (excerpt.media === "iiif") {
+    const idx = media.findIndex((m) => m.kind === "iiif")
+    if (idx >= 0) return idx
   }
   return -1
 }
@@ -148,6 +210,7 @@ export const PieceReaderMessage = UiSchema.TaggedEnum({
   EditedPageInput: { value: Schema.String },
   SubmittedPageInput: {},
   SteppedPage: { delta: Schema.Number },
+  SteppedLocalPlate: { delta: Schema.Number },
   ZoomedBy: { delta: Schema.Number },
   ResetView: {},
   RotatedRight: {},
@@ -173,6 +236,8 @@ export const PieceReaderMessage = UiSchema.TaggedEnum({
   },
   IiifImageLoaded: {},
   IiifFailed: {},
+  IiifTimedOut: {},
+  RetriedIiif: {},
   ToggledIiifEmbed: {},
   ClickedCopyPermalink: {},
   ClickedBack: {},
@@ -201,7 +266,8 @@ const PieceReaderDef = Html.component({
     totalPages: Schema.NullOr(Schema.Number),
     pdfStatus: Schema.Literals(["idle", "loading", "ready", "error"]),
     pdfError: Schema.NullOr(Schema.String),
-    iiifStatus: Schema.Literals(["idle", "loading", "ready", "error"]),
+    iiifStatus: Schema.Literals(["idle", "loading", "ready", "error", "timeout"]),
+    iiifRetryCount: Schema.Number,
     iiifImageUrl: Schema.String,
     iiifPageUrl: Schema.String,
     iiifEmbedUrl: Schema.String,
@@ -233,6 +299,7 @@ export const PieceReaderView = PieceReaderDef.make({
     pdfStatus: "idle",
     pdfError: null,
     iiifStatus: "idle",
+    iiifRetryCount: 0,
     iiifImageUrl: "",
     iiifPageUrl: "",
     iiifEmbedUrl: "",
@@ -262,6 +329,7 @@ export const PieceReaderView = PieceReaderDef.make({
         pdfStatus: "idle",
         pdfError: null,
         iiifStatus: "idle",
+        iiifRetryCount: 0,
         iiifImageUrl: "",
         iiifPageUrl: "",
         iiifEmbedUrl: "",
@@ -295,6 +363,7 @@ export const PieceReaderView = PieceReaderDef.make({
         pdfStatus: media?.kind === "pdf" ? "loading" : "idle",
         pdfError: null,
         iiifStatus: media?.kind === "iiif" ? "loading" : "idle",
+        iiifRetryCount: 0,
         iiifImageUrl: "",
         iiifUseEmbed: false,
         zoom: 1,
@@ -375,6 +444,32 @@ export const PieceReaderView = PieceReaderDef.make({
       )
     },
 
+    SteppedLocalPlate: ($, { delta }) => {
+      const doc = $.model.loadedPieceId
+        ? loadedDocuments.get($.model.loadedPieceId)
+        : undefined
+      if (!doc) return $.model
+      const localPlates = getLocalFacsimileIndices(doc.media)
+      if (localPlates.length <= 1) return $.model
+      const pos = localPlates.indexOf($.model.activeMediaIdx)
+      if (pos < 0) return $.model
+      const nextPos = Math.min(localPlates.length - 1, Math.max(0, pos + delta))
+      if (nextPos === pos) return $.model
+      const nextIdx = localPlates[nextPos]!
+      const nextMedia = doc.media[nextIdx]
+      const nextPage = nextMedia?.page ?? $.model.currentPage
+      return $.evolve({
+        activeMediaIdx: nextIdx,
+        currentPage: nextPage,
+        pageInput: String(nextPage),
+        zoom: 1,
+        rotation: 0,
+        panX: 0,
+        panY: 0,
+        copiedPermalink: false
+      })
+    },
+
     ZoomedBy: ($, { delta }) => {
       const next = Math.round(Math.min(4, Math.max(0.5, $.model.zoom + delta)) * 100) / 100
       return $.evolve({ zoom: next })
@@ -449,6 +544,18 @@ export const PieceReaderView = PieceReaderDef.make({
 
     IiifFailed: ($) => $.evolve({ iiifStatus: "error" }),
 
+    IiifTimedOut: ($) =>
+      $.model.iiifStatus === "loading"
+        ? $.evolve({ iiifStatus: "timeout" })
+        : $.model,
+
+    RetriedIiif: ($) =>
+      $.evolve({
+        iiifStatus: "loading",
+        iiifImageUrl: "",
+        iiifRetryCount: $.model.iiifRetryCount + 1
+      }),
+
     ToggledIiifEmbed: ($) => $.evolve({ iiifUseEmbed: !$.model.iiifUseEmbed }),
 
     ClickedCopyPermalink: ($) => {
@@ -496,7 +603,11 @@ export const PieceReaderView = PieceReaderDef.make({
           .then((loaded) => {
             if (cancelled) return
             loadedDocuments.set(targetId, loaded)
-            const mediaIdx = chooseInitialMediaIdx(loaded.media, reqPage)
+            const mediaIdx = chooseInitialMediaIdx(
+              loaded.media,
+              reqPage,
+              loaded.defaultPage ?? null
+            )
             const chosen = mediaIdx >= 0 ? loaded.media[mediaIdx] : undefined
             const page = chooseInitialPage(chosen, reqPage, loaded.defaultPage)
             controls.emit(
@@ -628,7 +739,8 @@ export const PieceReaderView = PieceReaderDef.make({
               $.model.loadedPieceId ?? "",
               activeMedia.provider ?? "",
               activeMedia.ark ?? activeMedia.iaId ?? activeMedia.eraraId ?? "",
-              $.model.currentPage
+              $.model.currentPage,
+              $.model.iiifRetryCount
             ],
             undefined,
             (_ctx, controls) => {
@@ -658,12 +770,38 @@ export const PieceReaderView = PieceReaderDef.make({
           )
         : false
 
+    const iiifTimeoutSub =
+      activeMedia &&
+      activeMedia.kind === "iiif" &&
+      $.model.iiifStatus === "loading" &&
+      !$.model.iiifUseEmbed
+        ? Subscription.direct<undefined, typeof PieceReaderMessage.Type>(
+            "IiifTimeout",
+            [
+              $.model.loadedPieceId ?? "",
+              $.model.currentPage,
+              $.model.iiifRetryCount
+            ],
+            undefined,
+            (_ctx, controls) => {
+              if (typeof window === "undefined") return () => {}
+              const timer = window.setTimeout(() => {
+                controls.emit(PieceReaderMessage.IiifTimedOut())
+              }, IIIF_TIMEOUT_MS)
+              return () => {
+                window.clearTimeout(timer)
+              }
+            }
+          )
+        : false
+
+    const localFacCount = doc ? getLocalFacsimileIndices(doc.media).length : 0
     const pointerAndKeysSub = Subscription.direct<
       undefined,
       typeof PieceReaderMessage.Type
     >(
       "ReaderPointerAndKeys",
-      [$.model.loadedPieceId ?? "", activeMedia?.kind ?? "none"],
+      [$.model.loadedPieceId ?? "", activeMedia?.kind ?? "none", localFacCount],
       undefined,
       (_ctx, controls) => {
         if (typeof window === "undefined") return () => {}
@@ -674,6 +812,8 @@ export const PieceReaderView = PieceReaderDef.make({
           activeMedia?.kind === "facsimile" || activeMedia?.kind === "iiif"
         const isPaged =
           activeMedia?.kind === "pdf" || activeMedia?.kind === "iiif"
+        const isMultiPlateFac =
+          activeMedia?.kind === "facsimile" && localFacCount > 1
 
         const onPointerDown = (ev: PointerEvent) => {
           if (!isImageStage || ev.button !== 0) return
@@ -720,6 +860,12 @@ export const PieceReaderView = PieceReaderDef.make({
           } else if (isPaged && ev.key === "ArrowRight") {
             ev.preventDefault()
             controls.emit(PieceReaderMessage.SteppedPage({ delta: 1 }))
+          } else if (isMultiPlateFac && ev.key === "ArrowLeft") {
+            ev.preventDefault()
+            controls.emit(PieceReaderMessage.SteppedLocalPlate({ delta: -1 }))
+          } else if (isMultiPlateFac && ev.key === "ArrowRight") {
+            ev.preventDefault()
+            controls.emit(PieceReaderMessage.SteppedLocalPlate({ delta: 1 }))
           } else if (ev.key === "+" || ev.key === "=") {
             controls.emit(PieceReaderMessage.ZoomedBy({ delta: 0.25 }))
           } else if (ev.key === "-") {
@@ -747,7 +893,7 @@ export const PieceReaderView = PieceReaderDef.make({
       }
     )
 
-    return [loadDocSub, pdfSub, iiifSub, pointerAndKeysSub]
+    return [loadDocSub, pdfSub, iiifSub, iiifTimeoutSub, pointerAndKeysSub]
   },
 
   view: (h, model) => {
@@ -774,10 +920,22 @@ export const PieceReaderView = PieceReaderDef.make({
       activeMedia?.kind === "iiif"
     const isPaged =
       activeMedia?.kind === "pdf" || activeMedia?.kind === "iiif"
+    const localFacIndices = getLocalFacsimileIndices(mediaList)
+    const activeLocalFacPos =
+      activeMedia?.kind === "facsimile"
+        ? localFacIndices.indexOf(model.activeMediaIdx)
+        : -1
+    const isMultiLocalFac = activeLocalFacPos >= 0 && localFacIndices.length > 1
     const zoomPct = Math.round(model.zoom * 100)
 
     const fallbackLocalIdx = mediaList.findIndex(
       (m) => (m.kind === "facsimile" || m.kind === "pdf") && !m.lfsMissing
+    )
+
+    const gallicaRefUrl = resolveGallicaRefUrl(
+      doc,
+      indexEntry?.gallicaUrl,
+      activeMedia
     )
 
     const externalHref =
@@ -785,8 +943,13 @@ export const PieceReaderView = PieceReaderDef.make({
         ? model.iiifPageUrl
         : activeMedia?.kind === "pdf" && activeMedia.url
           ? `${activeMedia.url}#page=${model.currentPage}`
-          : activeMedia?.externalUrl ??
+          : gallicaRefUrl ??
+            activeMedia?.externalUrl ??
             (isHttpUrl(doc?.url) ? doc.url : undefined)
+
+    const excerpts = doc?.verbatimExcerpts ?? []
+    const numericNotes = doc?.numericNotes ?? []
+    const citedIn = doc?.citedIn ?? indexEntry?.citedIn ?? []
 
     const renderLeftPaneBody = () => {
       if (model.loading && doc === undefined) {
@@ -859,14 +1022,65 @@ export const PieceReaderView = PieceReaderDef.make({
                     })
                 )
             ),
-          Boolean(activeMedia.caption || activeMedia.page) &&
-            h.div.class("reader-stage-caption").children(
-              h.span.children(
-                activeMedia.caption ??
-                  `Fac-similé local${activeMedia.page ? ` · page ${activeMedia.page}` : ""}`
+          isMultiLocalFac &&
+            h.div
+              .class("reader-plate-strip")
+              .attrs({
+                role: "tablist",
+                "aria-label": "Navigation entre les planches locales"
+              })
+              .children(
+                ...localFacIndices.map((mediaIdx, platePos) => {
+                  const plate = mediaList[mediaIdx]!
+                  const isActive = mediaIdx === model.activeMediaIdx
+                  const shortName = plate.label.toLowerCase().includes("titre")
+                    ? "Titre"
+                    : plate.page
+                      ? `p. ${plate.page}`
+                      : `Planche ${platePos + 1}`
+                  return h.button
+                    .class(
+                      "reader-plate-thumb",
+                      isActive && "reader-plate-thumb--active"
+                    )
+                    .attrs({
+                      type: "button",
+                      role: "tab",
+                      "aria-selected": isActive ? "true" : "false",
+                      title: plate.label
+                    })
+                    .on("click", PieceReaderMessage.SelectedMedia({ idx: mediaIdx }))
+                    .children(
+                      (plate.thumbUrl ?? plate.url) &&
+                        h.img
+                          .class("reader-plate-thumb-img")
+                          .attrs({
+                            src: plate.thumbUrl ?? plate.url ?? "",
+                            alt: plate.label,
+                            loading: "lazy"
+                          }),
+                      h.span.class("reader-plate-thumb-label").children(shortName)
+                    )
+                })
               ),
+          h.div.class("reader-stage-caption").children(
+            h.span.children(
+              activeMedia.caption ??
+                `Fac-similé local${activeMedia.page ? ` · page ${activeMedia.page}` : ""}`
+            ),
+            h.div.class("reader-caption-links").children(
+              gallicaRefUrl &&
+                h.a
+                  .class("reader-secondary-link")
+                  .attrs({
+                    href: gallicaRefUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Référence originale sur Gallica (BnF) ↗"),
               h.span.class("mono").children("Glisser · Molette · +/- · 0")
             )
+          )
         )
       }
 
@@ -950,14 +1164,25 @@ export const PieceReaderView = PieceReaderDef.make({
               activeMedia.caption ??
                 `PDF archivé · page ${model.currentPage}${model.totalPages ? ` / ${model.totalPages}` : ""}`
             ),
-            h.a
-              .class("reader-secondary-link")
-              .attrs({
-                href: `${activeMedia.url}#page=${model.currentPage}`,
-                target: "_blank",
-                rel: "noopener noreferrer"
-              })
-              .children(`Ouvrir le PDF natif (#page=${model.currentPage}) ↗`)
+            h.div.class("reader-caption-links").children(
+              gallicaRefUrl &&
+                h.a
+                  .class("reader-secondary-link")
+                  .attrs({
+                    href: gallicaRefUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Référence originale sur Gallica (BnF) ↗"),
+              h.a
+                .class("reader-secondary-link")
+                .attrs({
+                  href: `${activeMedia.url}#page=${model.currentPage}`,
+                  target: "_blank",
+                  rel: "noopener noreferrer"
+                })
+                .children(`Ouvrir le PDF natif (#page=${model.currentPage}) ↗`)
+            )
           )
         )
       }
@@ -987,6 +1212,110 @@ export const PieceReaderView = PieceReaderDef.make({
           )
         }
 
+        if (model.iiifStatus === "error" || model.iiifStatus === "timeout") {
+          const isTimeout = model.iiifStatus === "timeout"
+          const providerName =
+            model.iiifProviderLabel ||
+            (activeMedia.provider === "gallica" ? "Gallica (BnF)" : "IIIF")
+          const targetPageUrl =
+            model.iiifPageUrl ||
+            gallicaRefUrl ||
+            activeMedia.externalUrl ||
+            (isHttpUrl(doc?.url) ? doc.url : "")
+          const localSynthesis = doc?.synthesis || indexEntry?.synthesis || ""
+
+          return h.div.class("reader-notice-card", "reader-iiif-fallback").children(
+            h.span.class("reader-notice-eyebrow").children(
+              isTimeout
+                ? `Délai de réponse dépassé — ${providerName}`
+                : `Serveur distant indisponible — ${providerName}`
+            ),
+            h.h2.class("reader-notice-title").children(
+              isTimeout
+                ? `${providerName} ne répond pas pour le feuillet ${model.currentPage}`
+                : `Le serveur distant (${providerName}) n'a pas renvoyé le feuillet ${model.currentPage}`
+            ),
+            h.p.class("reader-notice-body").children(
+              isTimeout
+                ? `Le chargement depuis ${providerName} a dépassé le délai de ${Math.round(IIIF_TIMEOUT_MS / 1000)} s (panne ponctuelle ou saturation fréquente de la BnF). La transcription et les métadonnées locales restent disponibles ci-dessous sans attendre le serveur distant.`
+                : `${providerName} est temporairement indisponible ou bloque les requêtes d'image IIIF directes (pare-feu anti-robot BnF). Les éléments archivés localement restent immédiatement consultables ci-dessous.`
+            ),
+            h.div.class("reader-notice-actions").children(
+              h.button
+                .class("btn-secondary")
+                .attrs({ type: "button" })
+                .on("click", PieceReaderMessage.RetriedIiif())
+                .children("Réessayer le chargement"),
+              isHttpUrl(targetPageUrl) &&
+                h.a
+                  .class("btn-primary")
+                  .attrs({
+                    href: targetPageUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children(
+                    `Ouvrir le feuillet ${model.currentPage} sur ${providerName} ↗`
+                  ),
+              isHttpUrl(doc?.secondaryUrl) &&
+                h.a
+                  .class("btn-secondary")
+                  .attrs({
+                    href: doc.secondaryUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer"
+                  })
+                  .children("Miroir / extrait complémentaire ↗"),
+              model.iiifEmbedUrl &&
+                h.button
+                  .class("btn-secondary")
+                  .attrs({ type: "button" })
+                  .on("click", PieceReaderMessage.ToggledIiifEmbed())
+                  .children("Essayer le lecteur intégré"),
+              fallbackLocalIdx >= 0 &&
+                h.button
+                  .class("btn-secondary")
+                  .attrs({ type: "button" })
+                  .on(
+                    "click",
+                    PieceReaderMessage.SelectedMedia({ idx: fallbackLocalIdx })
+                  )
+                  .children("Basculer sur la copie locale archivée")
+            ),
+            excerpts.length > 0 &&
+              h.div.class("reader-normative-sheet").children(
+                ...excerpts.map((ex) =>
+                  h.article.class("reader-normative-article").children(
+                    h.h4.children(
+                      ex.locator && ex.locator !== ex.heading
+                        ? `${ex.heading} — ${ex.locator}`
+                        : ex.heading
+                    ),
+                    h.blockquote.children(ex.quote)
+                  )
+                )
+              ),
+            excerpts.length === 0 &&
+              localSynthesis.length > 0 &&
+              h.div.class("reader-normative-sheet").children(
+                h.article.class("reader-normative-article").children(
+                  h.h4.children("Synthèse locale embarquée"),
+                  h.p.class("reader-prose").children(localSynthesis)
+                )
+              ),
+            h.div.class("reader-notice-grid").children(
+              h.div.class("reader-notice-kv").children(
+                h.span.children("Cote"),
+                h.strong.class("mono").children(cote)
+              ),
+              h.div.class("reader-notice-kv").children(
+                h.span.children("Dépôt"),
+                h.strong.children(depot)
+              )
+            )
+          )
+        }
+
         const transform = `translate(${model.panX}px, ${model.panY}px) scale(${model.zoom}) rotate(${model.rotation}deg)`
         return h.div.style({ display: "contents" }).children(
           h.div
@@ -1005,45 +1334,7 @@ export const PieceReaderView = PieceReaderDef.make({
                     `Chargement du feuillet ${model.currentPage} depuis ${model.iiifProviderLabel || "IIIF"}...`
                   )
                 ),
-              model.iiifStatus === "error" &&
-                h.div.class("reader-stage-status").children(
-                  h.strong.children(
-                    `Le serveur distant (${model.iiifProviderLabel || "IIIF"}) n'a pas renvoyé cette image directement.`
-                  ),
-                  h.span.children(
-                    "Certains dépôts (comme Gallica) appliquent un filtrage anti-robot sur les requêtes d'image directes. Ouvrez le feuillet exact sur le portail d'origine ou basculez sur un support local."
-                  ),
-                  h.div.class("reader-notice-actions").children(
-                    model.iiifPageUrl &&
-                      h.a
-                        .class("btn-primary")
-                        .attrs({
-                          href: model.iiifPageUrl,
-                          target: "_blank",
-                          rel: "noopener noreferrer"
-                        })
-                        .children(
-                          `Ouvrir le feuillet ${model.currentPage} sur ${model.iiifProviderLabel || "le portail"} ↗`
-                        ),
-                    model.iiifEmbedUrl &&
-                      h.button
-                        .class("btn-secondary")
-                        .attrs({ type: "button" })
-                        .on("click", PieceReaderMessage.ToggledIiifEmbed())
-                        .children("Essayer le lecteur intégré"),
-                    fallbackLocalIdx >= 0 &&
-                      h.button
-                        .class("btn-secondary")
-                        .attrs({ type: "button" })
-                        .on(
-                          "click",
-                          PieceReaderMessage.SelectedMedia({ idx: fallbackLocalIdx })
-                        )
-                        .children("Basculer sur le support archivé local")
-                  )
-                ),
               model.iiifImageUrl !== "" &&
-                model.iiifStatus !== "error" &&
                 h.div
                   .class("reader-stage-transform")
                   .style({ transform })
@@ -1080,7 +1371,11 @@ export const PieceReaderView = PieceReaderDef.make({
                     target: "_blank",
                     rel: "noopener noreferrer"
                   })
-                  .children("Feuillet d'origine ↗")
+                  .children(
+                    activeMedia.provider === "gallica"
+                      ? "Référence originale sur Gallica (BnF) ↗"
+                      : "Feuillet d'origine ↗"
+                  )
             )
           )
         )
@@ -1193,10 +1488,6 @@ export const PieceReaderView = PieceReaderDef.make({
         )
       )
     }
-
-    const excerpts = doc?.verbatimExcerpts ?? []
-    const numericNotes = doc?.numericNotes ?? []
-    const citedIn = doc?.citedIn ?? indexEntry?.citedIn ?? []
 
     return h.section
       .class("reader-shell")
@@ -1352,6 +1643,38 @@ export const PieceReaderView = PieceReaderDef.make({
                   ),
 
                   h.div.class("reader-toolbar-group").children(
+                    isMultiLocalFac &&
+                      h.button
+                        .class("reader-tool-btn")
+                        .attrs({
+                          type: "button",
+                          ...(activeLocalFacPos <= 0 ? { disabled: "" } : {}),
+                          title: "Planche précédente (←)"
+                        })
+                        .on(
+                          "click",
+                          PieceReaderMessage.SteppedLocalPlate({ delta: -1 })
+                        )
+                        .children("◀"),
+                    isMultiLocalFac &&
+                      h.span.class("reader-plate-counter").children(
+                        `Planche ${activeLocalFacPos + 1} / ${localFacIndices.length}`
+                      ),
+                    isMultiLocalFac &&
+                      h.button
+                        .class("reader-tool-btn")
+                        .attrs({
+                          type: "button",
+                          ...(activeLocalFacPos >= localFacIndices.length - 1
+                            ? { disabled: "" }
+                            : {}),
+                          title: "Planche suivante (→)"
+                        })
+                        .on(
+                          "click",
+                          PieceReaderMessage.SteppedLocalPlate({ delta: 1 })
+                        )
+                        .children("▶"),
                     isPaged &&
                       h.button
                         .class("reader-tool-btn")
@@ -1411,9 +1734,13 @@ export const PieceReaderView = PieceReaderDef.make({
                           href: externalHref,
                           target: "_blank",
                           rel: "noopener noreferrer",
-                          title: "Ouvrir la source dans un nouvel onglet"
+                          title: isGallicaUrl(externalHref)
+                            ? "Référence originale sur Gallica (BnF)"
+                            : "Ouvrir la source dans un nouvel onglet"
                         })
-                        .children("Source ↗")
+                        .children(
+                          isGallicaUrl(externalHref) ? "Gallica (BnF) ↗" : "Source ↗"
+                        )
                   )
                 ),
 
@@ -1586,7 +1913,17 @@ export const PieceReaderView = PieceReaderDef.make({
                   h.dd.children(nature)
                 ),
                 h.div.class("reader-footer-links").children(
+                  gallicaRefUrl &&
+                    h.a
+                      .class("reader-secondary-link")
+                      .attrs({
+                        href: gallicaRefUrl,
+                        target: "_blank",
+                        rel: "noopener noreferrer"
+                      })
+                      .children("Référence originale sur Gallica (BnF) ↗"),
                   isHttpUrl(doc?.url ?? indexEntry?.url) &&
+                    (doc?.url ?? indexEntry?.url) !== gallicaRefUrl &&
                     h.a
                       .class("reader-secondary-link")
                       .attrs({
@@ -1595,6 +1932,20 @@ export const PieceReaderView = PieceReaderDef.make({
                         rel: "noopener noreferrer"
                       })
                       .children("Lien d'origine externe ↗"),
+                  isHttpUrl(doc?.secondaryUrl) &&
+                    doc.secondaryUrl !== gallicaRefUrl &&
+                    h.a
+                      .class("reader-secondary-link")
+                      .attrs({
+                        href: doc.secondaryUrl,
+                        target: "_blank",
+                        rel: "noopener noreferrer"
+                      })
+                      .children(
+                        isGallicaUrl(doc.secondaryUrl)
+                          ? "Second document sur Gallica (BnF) ↗"
+                          : "Ressource complémentaire ↗"
+                      ),
                   (doc?.mdUrl ?? indexEntry?.mdUrl) &&
                     h.a
                       .class("reader-secondary-link")

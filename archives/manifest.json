@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T22:26:37.331Z",
+  "generatedAt": "2026-12-06T16:34:59.217Z",
   "counts": {
     "dossiers": 3,
     "analyses": 29,
     "bordereauEntries": 81,
     "pieces": 81,
     "series": 19,
-    "facsimiles": 10,
-    "thumbs": 10,
+    "facsimiles": 21,
+    "thumbs": 21,
     "pdfs": 27
   },
   "dossiers": {
@@ -78,7 +78,7 @@
     "bordereauEntries": 81,
     "piecesMd": 81,
     "series": 19,
-    "facsimiles": 10,
+    "facsimiles": 21,
     "pdfs": 27,
     "byStatus": {
       "cite": 0,
@@ -346,6 +346,16 @@
       "sha256": "c450ce1e34eccbe1"
     },
     {
+      "file": "bf-008-mollien-t1-p1.webp",
+      "kb": 154,
+      "sha256": "03ed6f6f552ed2ec"
+    },
+    {
+      "file": "bf-008-mollien-t1-titre.webp",
+      "kb": 74,
+      "sha256": "f9bb8dc7ac6bbc60"
+    },
+    {
       "file": "billet-1000f-germinal.webp",
       "kb": 65,
       "sha256": "47f06f356753efea"
@@ -379,6 +389,51 @@
       "file": "plan-turgot-toulouse.webp",
       "kb": 155,
       "sha256": "8460b8eab577cb63"
+    },
+    {
+      "file": "pre-001-law-1716-p100.webp",
+      "kb": 327,
+      "sha256": "eabe23409f8502ca"
+    },
+    {
+      "file": "pre-001-law-1716-p101.webp",
+      "kb": 328,
+      "sha256": "43c88beebc7dfae8"
+    },
+    {
+      "file": "pre-001-law-1716-p102.webp",
+      "kb": 351,
+      "sha256": "ca0c7aa3c51eddd7"
+    },
+    {
+      "file": "pre-003-barbier-p48.webp",
+      "kb": 237,
+      "sha256": "ede4bc1d020c8e7d"
+    },
+    {
+      "file": "pre-003-barbier-p49.webp",
+      "kb": 293,
+      "sha256": "011a850d034a9a75"
+    },
+    {
+      "file": "pre-003-barbier-titre.webp",
+      "kb": 93,
+      "sha256": "9f53654d36513446"
+    },
+    {
+      "file": "pre-005-ap-1793-p701.webp",
+      "kb": 149,
+      "sha256": "58c68998ba17f387"
+    },
+    {
+      "file": "pre-005-arret-1776-p127.webp",
+      "kb": 170,
+      "sha256": "2f5dd92380b18fd5"
+    },
+    {
+      "file": "pre-005-arret-1776-p128.webp",
+      "kb": 209,
+      "sha256": "bfb446db298dbe76"
     }
   ]
 }
