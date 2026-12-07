@@ -306,7 +306,7 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
       question:
         "Comment l'Eurosystème rachète-t-il 830 milliards de dette française sans lever le veto de Francfort ni éviter le choc comptable de 2023–2025 ?",
       summary:
-        "Le marché secondaire (PSPP/PEPP) porte le bilan BdF à 2 042,8 Mds€ fin 2021 mais maintient la conditionnalité supranationale (2011, 2015), avant que la hausse des taux ne creuse -17,9 Mds€ de résultat ordinaire en 2024.",
+        "Le marché secondaire (rachats PSPP et PEPP) porte le bilan de la Banque de France à 2 042,8 milliards d'euros fin 2021 mais maintient la conditionnalité supranationale (2011, 2015), avant que la hausse des taux ne creuse -17,9 milliards d'euros de résultat ordinaire en 2024.",
       whatChanges:
         "Pour contenir les crises de 2011–2020, la Banque centrale européenne rachète massivement la dette française aux investisseurs, puis subit de lourdes pertes comptables quand les taux remontent en 2023–2025.",
       triggersNext:
@@ -337,7 +337,7 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
       kicker: "Contre-champ synchronisé",
       title: "Bank of England et Federal Reserve",
       summary:
-        "Ways and Means britannique (2020), transferts APF/HMT, Deferred Asset de la Fed ($243,5 Mds fin 2025) et 47 pièces étrangères.",
+        "Découvert souverain Ways and Means britannique (2020), transferts de la Banque d'Angleterre au Trésor, perte comptable différée (Deferred Asset) de la Fed (243,5 milliards de dollars fin 2025) et 47 pièces étrangères.",
       sourceIds: ["MOD-024", "MOD-025", "MOD-026"]
     },
     {
@@ -401,7 +401,7 @@ export const D2_SECTION_1: Dossier02SectionSpec = {
   question:
     "Comment l'État finance-t-il la reconstruction avec un bilan central contenu à 13,2 % du PIB ?",
   answer:
-    "Par un système administré de répression financière plutôt que par la planche à billets : nationalisation du 2 décembre 1945, planchers obligatoires de bons du Trésor (25 % des dépôts dès 1948, 20 % en 1961, supprimés en 1967), contrôle des changes et crédit sélectif du Conseil national du crédit.",
+    "Par un système administré de répression financière (l'État fixe des taux bas et oblige les banques à lui prêter) plutôt que par la planche à billets : nationalisation du 2 décembre 1945, planchers obligatoires de bons du Trésor (25 % des dépôts bancaires immobilisés dès 1948, 20 % en 1961, supprimés en 1967), contrôle des changes et crédit sélectif du Conseil national du crédit.",
   blocks: [
     {
       contextBefore:
@@ -423,7 +423,7 @@ export const D2_SECTION_1: Dossier02SectionSpec = {
     },
     {
       contextBefore:
-        "Même nationalisée à 100 %, la Banque de France conserve une autonomie publique de friction. Face à 17 % d'inflation en 1951 et à la demande de 25 milliards d'anciens francs d'avances formulée par Edgar Faure le 28 février 1952, le gouverneur Wilfrid Baumgartner publie le lendemain une lettre-remontrance retentissante.",
+        "Même nationalisée à 100 %, la Banque de France conserve une autonomie publique de friction. Face à 17 % d'inflation en 1951 et à la demande de 25 milliards d'anciens francs d'avances (250 millions de nouveaux francs après 1960) formulée par Edgar Faure le 28 février 1952, le gouverneur Wilfrid Baumgartner publie le lendemain une lettre-remontrance retentissante.",
       pieceHeading: "Lettre-remontrance de Wilfrid Baumgartner à Edgar Faure (29 février 1952)",
       sourceId: "MOD-019",
       cote: "Paris Match n° 156 (8 mars 1952) · Feiertag (IGPDE 2006, ch. VIII)",
@@ -561,7 +561,7 @@ export const D2_SECTION_3: Dossier02SectionSpec = {
   ],
   chartTitle: "Dévaluations du franc et réserves d'or (1945–1983)",
   chartCaption:
-    "En haut : ampleur des neuf dévaluations du franc entre décembre 1945 et mars 1983 (six sous le Circuit du Trésor, trois sous le SME). En bas : guerre de l'or (+1 485 M$ en 1965–1966) puis revente (-925 M$ en 1968–1969).",
+    "En haut : ampleur des neuf dévaluations du franc entre décembre 1945 et mars 1983 (six sous le Circuit du Trésor, trois sous le Système monétaire européen). En bas : guerre de l'or (+1 485 millions de dollars en 1965–1966) puis revente (-925 millions de dollars en 1968–1969).",
   chartSourceIds: ["MOD-003", "MOD-027", "MOD-028"],
   gap: {
     text:
@@ -599,7 +599,7 @@ export const D2_SECTION_4: Dossier02SectionSpec = {
       pieceSays:
         "ARTICLE 2. — Les concours de trésorerie apportés par la Banque au Trésor public s'élèvent à un montant maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés. À concurrence de 10 milliards de francs, ils sont rémunérés au taux le plus bas pratiqué par la Banque à l'occasion de ses interventions les plus récentes, au jour le jour ou à très court terme, sur le marché monétaire.",
       pieceContext:
-        "L'article 19 de la loi n° 73-7 (MOD-004) prévoit expressément ces conventions d'avances et l'article 24 autorise l'achat de créances sur l'État ; seul l'article 25 reprend la règle de 1936 interdisant au Trésor de présenter lui-même ses effets à l'escompte. Sept ans après la loi, la dette publique reste à 21,1 % du PIB (1980).",
+        "L'article 19 de la loi n° 73-7 (MOD-004) prévoit expressément ces conventions d'avances et l'article 24 autorise l'achat de créances sur l'État ; seul l'article 25 reprend la règle de 1936 interdisant au Trésor de présenter lui-même ses effets à l'escompte (se faire avancer directement du liquide sur ses propres bons par la Banque). Sept ans après la loi, la dette publique reste à 21,1 % du PIB (1980).",
       conclusion:
         "La loi du 3 janvier 1973 ne supprime ni les avances au Trésor (art. 19) ni les achats de titres publics (art. 24) ; elle ne déclenche pas la hausse de la dette publique."
     },
@@ -674,7 +674,7 @@ export const D2_SECTION_5: Dossier02SectionSpec = {
       pieceSays:
         "Détention des titres de la dette négociable de l'État (2e trimestre 2025, en valeur de marché) : Non-résidents 55,4 % · Autres (français, incluant Eurosystème) 23,1 % · Établissements de crédit français 10,3 % · Compagnies d'assurance françaises 9,8 % · OPCVM français 1,7 %.",
       pieceContext:
-        "Sur les bons à court terme (BTF), les non-résidents détiennent 82,5 % au T2 2025 (80,8 % au T3). La dette publique totale au sens de Maastricht atteint 115,7 % du PIB fin 2025 (3 460,1 Mds€) puis 119,0 % au T2 2026 (3 595,5 Mds€, MOD-012).",
+        "Sur les bons à court terme (BTF, émis à moins d'un an), les non-résidents détiennent 82,5 % au T2 2025 (80,8 % au T3). La dette publique totale au sens de Maastricht atteint 115,7 % du PIB fin 2025 (3 460,1 milliards d'euros) puis 119,0 % au T2 2026 (3 595,5 milliards d'euros, MOD-012).",
       conclusion:
         "La mise en marché procure un accès profond à l'épargne mondiale, au prix d'une détention majoritaire de la dette négociable par des investisseurs non-résidents.",
       cannotDraw:
@@ -777,7 +777,7 @@ export const D2_SECTION_7: Dossier02SectionSpec = {
       pieceSays:
         "Dans la mesure où l'arrêt de la Cour de justice du 11 décembre 2018 considère qu'il n'y a pas violation de l'article 123, paragraphe 1, TFUE, cette appréciation suscite de sérieuses objections.",
       pieceContext:
-        "Le bilan de la Banque de France atteint 2 042,8 milliards d'euros fin 2021 (68,2 % du PIB dès juin 2020, soit plus de cinq fois la moyenne du Circuit du Trésor, MOD-016), avant le reflux du resserrement quantitatif (650 Mds€ de titres publics fin 2025, MOD-015).",
+        "Le bilan de la Banque de France atteint 2 042,8 milliards d'euros fin 2021 (68,2 % du PIB dès juin 2020, soit plus de cinq fois la moyenne du Circuit du Trésor, MOD-016), avant le reflux du resserrement quantitatif (650 milliards d'euros de titres publics fin 2025, MOD-015).",
       conclusion:
         "Sous QE européen, le bilan central devient le premier acheteur de dette publique sur le marché secondaire, tout en ouvrant un conflit constitutionnel non résolu."
     },
@@ -810,14 +810,14 @@ export const D2_SECTION_7: Dossier02SectionSpec = {
       pieceSays:
         "Les revenus monétaires nets sont restés fortement déficitaires en 2024 à un montant comparable à celui de 2023 : -15,3 G€ contre -14,9 G€ en 2023. […] Résultat ordinaire : -17,9 G€ après -12,4 G€ en 2023 […] couvert par une reprise du FRG à hauteur de 10,1 G€, soit un résultat net de -7,7 G€.",
       pieceContext:
-        "En 2025, malgré un revenu monétaire encore négatif (-5,2 Mds€), la Banque affiche +8,1 milliards net en reprenant 9,7 milliards sur la réserve RRRODE adossée au stock d'or (257 Mds€ de plus-values latentes), tandis que la charge d'intérêts de la dette publique remonte à 64,7 milliards (2,2 % du PIB).",
+        "En 2025, malgré un revenu monétaire encore négatif (-5,2 milliards d'euros), la Banque affiche +8,1 milliards net en reprenant 9,7 milliards sur la réserve RRRODE adossée au stock d'or (257 milliards d'euros de plus-values latentes), tandis que la charge d'intérêts de la dette publique remonte à 64,7 milliards d'euros (2,2 % du PIB).",
       conclusion:
         "Le retournement des taux transfère des dizaines de milliards vers la rémunération des réserves bancaires, prive l'État de dividendes et mobilise la réserve d'or pour apurer le bilan."
     }
   ],
   chartTitle: "Bilan BdF, achats QE/PEPP et choc comptable (2021–2025)",
   chartCaption:
-    "À gauche : reflux du bilan de la Banque de France (2 042,8 à 1 521 Mds€) et des encours PSPP+PEPP France après le pic de 830 Mds€ en 2022. À droite : résultat ordinaire et résultat net BdF de 2021 à 2025 (apurement 2025 par reprise RRRODE +9,7 Mds€).",
+    "À gauche : reflux du bilan de la Banque de France (2 042,8 à 1 521 milliards d'euros) et des encours PSPP+PEPP France après le pic de 830 milliards d'euros en 2022. À droite : résultat ordinaire et résultat net BdF de 2021 à 2025 (apurement 2025 par reprise sur réserve d'or RRRODE +9,7 milliards d'euros).",
   chartSourceIds: ["MOD-015", "MOD-016", "MOD-017"],
   gap: {
     text:
@@ -855,7 +855,7 @@ export const D2_A1_SCHOOLS: ReadonlyArray<D2SchoolRow> = [
     verdict: "refute",
     verdictLabel: "Réfuté sur 1973, validé sur 1993–1994",
     holds: "Une rupture juridique interdisant le financement direct et cédant la souveraineté monétaire existe bien.",
-    gap: "Déplacée de vingt ans : l'art. 19 maintient les avances, la convention de sept. 1973 consolide 20,5 Mds F (10,5 gratuits) et la dette reste à 21,1 % en 1980.",
+    gap: "Déplacée de vingt ans : l'art. 19 maintient les avances, la convention de sept. 1973 consolide 20,5 milliards de francs (dont 10,5 gratuits) et la dette reste à 21,1 % du PIB en 1980.",
     sourceIds: ["MOD-004", "MOD-005", "MOD-008", "MOD-009", "MOD-012"]
   },
   {
@@ -866,7 +866,7 @@ export const D2_A1_SCHOOLS: ReadonlyArray<D2SchoolRow> = [
     verdict: "tronque",
     verdictLabel: "Confirmé sur les taux, tronqué sur le pouvoir",
     holds: "La crédibilité de l'euro fait reculer le taux apparent de la dette de 6,4 % (1996) à 1,25 % (2020).",
-    gap: "Lisse la censure 93-324 DC, les lettres d'août 2011, le gel ELA grec de juin 2015 et les -30,2 Mds€ de revenu monétaire cumulé en 2023–2024.",
+    gap: "Lisse la censure 93-324 DC, les lettres d'août 2011, le gel ELA grec de juin 2015 et les -30,2 milliards d'euros de revenu monétaire cumulé en 2023–2024.",
     sourceIds: ["MOD-008", "MOD-013", "MOD-017", "MOD-022", "MOD-023"]
   },
   {
