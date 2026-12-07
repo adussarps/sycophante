@@ -650,6 +650,7 @@ export const Dossier02View = Dossier02Def.make({
     return renderDossierShell(h, {
       dossierCode: "02",
       dossierTitle: "Banque de France, 1945–2025",
+      spanLabel: DOSSIER02_TIMELINE.spanLabel,
       items: DOSSIER02_NAV_ITEMS,
       activeId: page,
       onNavigate,

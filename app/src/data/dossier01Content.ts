@@ -156,6 +156,24 @@ export const DOSSIER01_ENTRY: DossierEntrySpec = {
 
 export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
   spanLabel: "1796–1945",
+  storyIn30s: [
+    {
+      period: "1800–1806",
+      text: "Après trois faillites du papier au XVIIIe siècle, sept banquiers ouvrent une banque privée à Paris en 1800. Après la crise de trésorerie de 1805, Napoléon lui impose un gouverneur d'État muni d'un veto absolu."
+    },
+    {
+      period: "1848–1865",
+      text: "La crise de 1848 permet à l'État d'absorber les banques régionales dans la Banque de France : elle obtient le monopole national du billet en échange de prêts au Trésor."
+    },
+    {
+      period: "1871–1913",
+      text: "Pendant la Commune, la Banque verse 16,7 millions à Paris et 257 millions à Versailles, tout en distribuant des dividendes records ; à partir de 1897, la République prélève une redevance croissante."
+    },
+    {
+      period: "1925–1945",
+      text: "En avril 1925, la publication d'un dépassement jusque-là masqué fait chuter le gouvernement Herriot. En juillet 1936, le Front populaire écarte les banquiers du Conseil, avant la nationalisation totale en décembre 1945."
+    }
+  ],
   stripTitle: "Taux d'escompte officiel aux crises clés (1800–1936)",
   stripSubtitle:
     "Courbe des taux officiels vérifiés sur pièces (BF-001, BF-031, Webstat P2-005) : de la baisse impériale à 4 % au pic de 1857 (10 %) puis aux coups de frein de 1925 (7 %) et mai 1935 (6 %).",
@@ -174,6 +192,8 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
   episodes: [
     {
       id: "d1_s1",
+      startYear: 1800,
+      endYear: 1803,
       dateLabel: "1800–1803",
       code: "1",
       title: "Le contrat privé",
@@ -181,6 +201,10 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
         "Qui apporte l'argent, qui tient les clés, et pourquoi l'arrêté du 18 janvier ne crée-t-il rien ?",
       summary:
         "Le 13 février 1800, sept banquiers fondent une société particulière au capital privé mais amorcée par 5 000 actions de la Caisse d'amortissement ; en 1803, l'État leur accorde le monopole parisien contre un plafond de dividende à 6 %.",
+      whatChanges:
+        "Sept banquiers privés fondent une société indépendante pour prêter aux commerçants parisiens ; en 1803, Bonaparte leur accorde le monopole du billet à Paris contre un dividende plafonné.",
+      triggersNext:
+        "En reliant la jeune banque au financement de la Grande Armée, l'État la soumet aussitôt à la pression directe de ses dépenses militaires.",
       quote:
         "On ne voit de ressource que dans l'existence d'une banque formée par une association de particuliers et hors de la dépendance du gouvernement.",
       quoteSourceId: "POL-001",
@@ -193,6 +217,8 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d1_s3",
+      startYear: 1805,
+      endYear: 1806,
       dateLabel: "Sept. 1805 – Janv. 1806",
       code: "2",
       title: "La caisse vide",
@@ -200,6 +226,10 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
         "Quand il ne reste que 1,2 million en cave face à 79 millions de billets, que font les régents ?",
       summary:
         "Épuisée par le papier du Trésor escompté pour la Grande Armée, la Banque rationne ses remboursements le 24 septembre 1805 et demande aux Domaines de bloquer l'enregistrement des protêts.",
+      whatChanges:
+        "Saturée par les reconnaissances de dette du Trésor, la Banque n'a plus que 1,2 million de francs de pièces en cave face à 79 millions de billets et rationne ses guichets.",
+      triggersNext:
+        "Sitôt rentré d'Austerlitz, Napoléon décide de retirer aux banquiers privés la direction quotidienne de l'établissement.",
       quote:
         "Voilà, Sire, pourquoi avec un excédent de plus de Cinquante millions en valeurs de toute solidité, nous n'avons en ce moment qu'environ Douze cent mille francs en numéraire.",
       quoteSourceId: "BF-017",
@@ -209,6 +239,8 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d1_s4",
+      startYear: 1806,
+      endYear: 1814,
       dateLabel: "Avr. 1806 – 1814",
       code: "3",
       title: "La tutelle",
@@ -216,6 +248,10 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
         "L'action chute à 1 077 francs cinq jours avant l'installation de Crétet : que prend Napoléon ?",
       summary:
         "La loi du 22 avril 1806 place un gouverneur assermenté à veto absolu et trois receveurs généraux au Conseil ; le décret de 1808 garantit 6 % aux porteurs, avant la mobilisation fiscale de 1811–1814.",
+      whatChanges:
+        "Un gouverneur nommé par l'Empereur préside désormais le Conseil et peut bloquer toute décision, tandis que les actionnaires reçoivent un dividende garanti d'au moins 6 %.",
+      triggersNext:
+        "Ce compromis hybride — capitaux privés, direction d'État — tient quarante ans à Paris mais reste contesté par les banques régionales.",
       quote:
         "Le Gouverneur présidera le Conseil général de la Banque et tous les Comités ; nulle délibération ne pourra être exécutée si elle n'est revêtue de sa signature.",
       quoteSourceId: "BF-003",
@@ -228,6 +264,8 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d1_s5",
+      startYear: 1848,
+      endYear: 1865,
       dateLabel: "1848–1865",
       code: "4",
       title: "Le monopole national",
@@ -235,6 +273,10 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
         "Comment la révolution de 1848 offre-t-elle en six semaines le monopole national à la « Banque de Paris » ?",
       summary:
         "Face à la panique de mars 1848, le Gouvernement provisoire fusionne les neuf banques départementales dans la Banque de France contre 150 millions de prêts ; le Second Empire double son capital en 1857 puis liquide la Banque de Savoie en 1865.",
+      whatChanges:
+        "La crise de 1848 balaie les neuf banques d'émission de province, fusionnées dans la Banque de France qui devient l'unique émetteur de billets sur tout le territoire.",
+      triggersNext:
+        "Devenue monopole national incontournable, la Banque se retrouve au cœur de la guerre de 1870 et de l'affrontement entre la Commune et Versailles.",
       quote:
         "L'association formée à Paris sous le nom de BANQUE DE FRANCE aura le privilège exclusif d'émettre des billets de Banque aux conditions énoncées par la présente Loi.",
       quoteSourceId: "BF-002",
@@ -245,6 +287,8 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d1_s6",
+      startYear: 1871,
+      endYear: 1913,
       dateLabel: "1871–1913",
       code: "5",
       title: "La Commune et la redevance",
@@ -252,6 +296,10 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
         "Pourquoi la Banque remet-elle 16,7 millions à la Commune, 257 millions à Versailles, et 227 millions de dividendes ?",
       summary:
         "Sous le cours forcé de 1870–1877, le service de trésorerie à 1 % coexiste avec des dividendes records (360,81 F brut en 1873). À partir de 1897, la République reprend un tiers du surplus partagé par redevance et avances gratuites.",
+      whatChanges:
+        "La Banque traverse la Commune sans réquisition puis encaisse des profits records ; à partir de 1897, la République lui impose une redevance fiscale croissante et des avances gratuites.",
+      triggersNext:
+        "La guerre de 1914–1918 fait ensuite exploser les avances à l'État et les billets en circulation jusqu'au plafond légal de 41 milliards.",
       quote:
         "Enlevez la confiance, et le billet de banque n'est plus qu'un assignat.",
       quoteSourceId: "BF-031",
@@ -261,6 +309,8 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d1_s7",
+      startYear: 1925,
+      endYear: 1925,
       dateLabel: "Avr. 1925",
       code: "6",
       title: "Le chiffre",
@@ -268,6 +318,10 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
         "Sans fermer un seul guichet ni relever son taux, comment la Banque précipite-t-elle la chute d'Herriot ?",
       summary:
         "Après treize mois de bilans ajustés, le gouverneur Robineau, Rothschild et Wendel saisissent l'Élysée (6 avril), transmettent leur lettre aux commissions du Parlement (7 avril) et publient le bilan réel à 43 milliards (9 avril).",
+      whatChanges:
+        "Après treize mois de bilans ajustés pour masquer le dépassement du plafond légal de billets, la Banque publie soudain le chiffre réel (43 milliards), exposant le gouvernement devant le Sénat.",
+      triggersNext:
+        "Cet épisode ancre l'image d'un « mur d'argent » et nourrit dix ans de conflit politique autour du pouvoir des régents.",
       quote:
         "la présente lettre doit être portée à la connaissance des Commissions financières du Parlement, en même temps que le texte de cette convention",
       quoteSourceId: "P2-001",
@@ -279,6 +333,8 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
     },
     {
       id: "d1_s8",
+      startYear: 1935,
+      endYear: 1945,
       dateLabel: "1935–1945",
       code: "7",
       title: "La réforme",
@@ -286,6 +342,10 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
         "Pourquoi la Régence bloque-t-elle Flandin en mai 1935, vote-t-elle 24 milliards à Blum en juin 1936, puis perd ses sièges ?",
       summary:
         "Le veto par le taux frappe Flandin en mai 1935 (2,5 % à 6 % en cinq jours). Un an plus tard, la Régence vote à l'unanimité les avances au Front populaire avant que la loi du 24 juillet 1936 n'évince les banquiers du Conseil.",
+      whatChanges:
+        "La Banque hausse brutalement son taux contre Flandin en mai 1935, puis cède devant le Front populaire : la loi du 24 juillet 1936 retire les banquiers du Conseil, avant la nationalisation totale en 1945.",
+      triggersNext:
+        "Vers le Dossier 02 : devenue propriété intégrale de l'État au 1er janvier 1946, la Banque de France entre dans l'ère du Circuit du Trésor.",
       quote:
         "Tous les Effets de la dette flottante émis par le Trésor public et venant à échéance dans un délai de trois mois au maximum sont admis sans limitation au réescompte de l'Institut d'Émission, sauf au profit du Trésor public.",
       quoteSourceId: "P2-003",

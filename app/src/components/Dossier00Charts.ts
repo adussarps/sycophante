@@ -43,10 +43,344 @@ const findDatum = (
 ): InspectedDatum | undefined => items.find((i) => i.key === activeKey)
 
 /**
- * Section 1 — Deux banques qui marchaient avant capture fiscale :
- * Caisse d'Escompte (1777–1785, billets et encaisse) + Banque générale (1716–1718).
+ * Acte I — John Law (mai 1716 – janv. 1721) en 3 panneaux alignés sur temps continu :
+ * Panneau A : billets en circulation · Panneau B : cours de l'action · Panneau C : change Paris–Londres
  */
-export const renderD0Section1Figure = <M>(
+export const renderD0Section3Figure = <M>(
+  h: Html.H<M>,
+  props: {
+    readonly title: string
+    readonly caption: string
+    readonly sourceIds: ReadonlyArray<string>
+    readonly interaction: ChartInteractionHandlers<M>
+  }
+): View.Content<M, never> => {
+  const rows = SERIES_LAW_1716_1720
+  const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
+    key: `d0s3_${r.date}`,
+    dateLabel: r.date,
+    valuesLabel:
+      `Billets ${formatFr(r.notesNetM, 1)} millions de livres` +
+      (r.sharePriceL !== null ? ` · Action ${formatIntFr(r.sharePriceL)} livres` : "") +
+      (r.fxLondonD !== null ? ` · Londres ${formatFr(r.fxLondonD, 2)} deniers` : ""),
+    grade: r.grade,
+    note: r.event,
+    sourceId: r.date >= "1720-05" ? "PRE-004" : r.sharePriceL !== null ? "PRE-003" : "PRE-002"
+  }))
+
+  const W = 720
+  const H = 535
+  const padL = 62
+  const padR = 32
+  const plotW = W - padL - padR
+
+  const xOf = makeTimeScale(
+    dateToDecimalYear("1716-05"),
+    dateToDecimalYear("1721-01"),
+    padL,
+    plotW
+  )
+
+  const p1T = 62
+  const p1H = 114
+  const p2T = 222
+  const p2H = 114
+  const p3T = 382
+  const p3H = 104
+
+  const yNotes = makeLinearYScale(0, 2900, p1T, p1H)
+  const yShare = makeLinearYScale(0, 11500, p2T, p2H)
+  const yFx = makeLinearYScale(0, 56, p3T, p3H)
+
+  const xRoyale = xOf("1718-12")
+  const xPlancher = xOf("1720-03")
+  const xMai = xOf("1720-05")
+
+  const id = "fig-d0-s1"
+  const svg = h.svg
+    .class("chart-svg", "chart-svg-dense")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-labelledby": `${id}-title ${id}-desc`
+    })
+    .children(
+      renderVerticalMarker(h, {
+        x: xRoyale,
+        yTop: p1T - 10,
+        yBottom: p3T + p3H,
+        label: "Déc. 1718 : Banque royale",
+        color: CHART_TOKENS.muted,
+        anchor: "end",
+        level: 0
+      }),
+      renderVerticalMarker(h, {
+        x: xPlancher,
+        yTop: p1T - 10,
+        yBottom: p3T + p3H,
+        label: "5 mars 1720 : prix garanti",
+        color: CHART_TOKENS.series2,
+        anchor: "end",
+        level: 0
+      }),
+      renderVerticalMarker(h, {
+        x: xMai,
+        yTop: p1T - 10,
+        yBottom: p3T + p3H,
+        label: "21 mai (-50 %)",
+        color: CHART_TOKENS.series3,
+        anchor: "start",
+        level: 0
+      }),
+
+      renderPanelTitle(h, {
+        x: padL,
+        y: 20,
+        title: "A. Billets en circulation (millions de livres, origine 0)"
+      }),
+      renderHorizontalGrid(h, {
+        x0: padL,
+        width: plotW,
+        ticks: [0, 1000, 2000, 2900],
+        yOf: yNotes,
+        formatTick: (v) => formatIntFr(v)
+      }),
+      renderSegmentedLine(h, {
+        points: rows.map((r) => ({
+          x: xOf(r.date),
+          y: yNotes(r.notesNetM),
+          grade: r.grade
+        })),
+        color: CHART_TOKENS.series3
+      }),
+      ...rows.map((r) => {
+        const keyId = `d0s3_${r.date}`
+        const show = r.date === "1716-05" || r.date === "1720-06"
+        return interactiveSvgTarget(h, {
+          keyId,
+          ariaLabel: `Law ${r.date} : billets ${formatFr(r.notesNetM, 1)} millions de livres`,
+          activeKey: props.interaction.activeKey,
+          onInspect: props.interaction.onInspect,
+          onActivate: props.interaction.onOpenSource("PRE-002"),
+          children: [
+            renderGradePoint(h, {
+              cx: xOf(r.date),
+              cy: yNotes(r.notesNetM),
+              color: CHART_TOKENS.series3,
+              grade: r.grade,
+              radius: show ? 4.2 : 2.8,
+              active: props.interaction.activeKey === keyId
+            }),
+            show &&
+              h.svgText
+                .attrs({
+                  x: fmt(r.date === "1720-06" ? xOf(r.date) + 7 : xOf(r.date) + 4),
+                  y: fmt(r.date === "1720-06" ? yNotes(r.notesNetM) + 3 : yNotes(r.notesNetM) - 8),
+                  "text-anchor": "start",
+                  fill: CHART_TOKENS.series3,
+                  "font-size": "9.5",
+                  "font-weight": "650",
+                  "font-family": "var(--mono, ui-monospace, monospace)"
+                })
+                .children(r.date === "1716-05" ? "0" : `${formatIntFr(r.notesNetM)} M`)
+          ]
+        })
+      }),
+
+      renderPanelTitle(h, {
+        x: padL,
+        y: p2T - 14,
+        title: "B. Cours de l'action Compagnie des Indes (livres tournois, origine 0)"
+      }),
+      renderHorizontalGrid(h, {
+        x0: padL,
+        width: plotW,
+        ticks: [0, 3000, 6000, 9000, 11000],
+        yOf: yShare,
+        formatTick: (v) => formatIntFr(v)
+      }),
+      renderHorizontalRefLine(h, {
+        x0: padL,
+        width: plotW,
+        y: yShare(9000),
+        label: "Prix garanti : 9 000 livres",
+        color: CHART_TOKENS.series2,
+        labelAlign: "start"
+      }),
+      renderSegmentedLine(h, {
+        points: rows
+          .filter((r) => r.sharePriceL !== null)
+          .map((r) => ({
+            x: xOf(r.date),
+            y: yShare(r.sharePriceL!),
+            grade: r.grade
+          })),
+        color: CHART_TOKENS.series2
+      }),
+      ...rows
+        .filter((r) => r.sharePriceL !== null)
+        .map((r) => {
+          const keyId = `d0s3_${r.date}`
+          const show = r.date === "1719-12" || r.date === "1721-01"
+          return interactiveSvgTarget(h, {
+            keyId,
+            ariaLabel: `Action Compagnie des Indes ${r.date} : ${formatIntFr(r.sharePriceL!)} livres`,
+            activeKey: props.interaction.activeKey,
+            onInspect: props.interaction.onInspect,
+            onActivate: props.interaction.onOpenSource("PRE-003"),
+            children: [
+              renderGradePoint(h, {
+                cx: xOf(r.date),
+                cy: yShare(r.sharePriceL!),
+                color: CHART_TOKENS.series2,
+                grade: r.grade,
+                radius: show ? 4.2 : 3,
+                active: props.interaction.activeKey === keyId
+              }),
+              show &&
+                h.svgText
+                  .attrs({
+                    x: fmt(xOf(r.date)),
+                    y: fmt(yShare(r.sharePriceL!) - 8),
+                    "text-anchor": "end",
+                    fill: CHART_TOKENS.series2,
+                    "font-size": "9.5",
+                    "font-weight": "650",
+                    "font-family": "var(--mono, ui-monospace, monospace)"
+                  })
+                  .children(`${formatIntFr(r.sharePriceL!)} liv.`)
+            ]
+          })
+        }),
+
+      renderPanelTitle(h, {
+        x: padL,
+        y: p3T - 14,
+        title: "C. Valeur d'un écu français à Londres (deniers anglais, origine 0)"
+      }),
+      renderHorizontalGrid(h, {
+        x0: padL,
+        width: plotW,
+        ticks: [0, 15, 30, 45],
+        yOf: yFx,
+        formatTick: (v) => `${v}`
+      }),
+      renderHorizontalRefLine(h, {
+        x0: padL,
+        width: plotW,
+        y: yFx(45.33),
+        label: "Équivalence métal : 45,3 deniers",
+        color: CHART_TOKENS.series4,
+        labelAlign: "end"
+      }),
+      renderSegmentedLine(h, {
+        points: rows
+          .filter((r) => r.fxLondonD !== null)
+          .map((r) => ({
+            x: xOf(r.date),
+            y: yFx(r.fxLondonD!),
+            grade: r.grade
+          })),
+        color: CHART_TOKENS.series1
+      }),
+      ...rows
+        .filter((r) => r.fxLondonD !== null)
+        .map((r) => {
+          const keyId = `d0s3_${r.date}`
+          const show = r.date === "1716-05" || r.date === "1720-09"
+          return interactiveSvgTarget(h, {
+            keyId,
+            ariaLabel: `Change Paris-Londres ${r.date} : ${formatFr(r.fxLondonD!, 2)} deniers anglais`,
+            activeKey: props.interaction.activeKey,
+            onInspect: props.interaction.onInspect,
+            onActivate: props.interaction.onOpenSource("PRE-004"),
+            children: [
+              renderGradePoint(h, {
+                cx: xOf(r.date),
+                cy: yFx(r.fxLondonD!),
+                color: CHART_TOKENS.series1,
+                grade: r.grade,
+                radius: show ? 4.2 : 3.2,
+                active: props.interaction.activeKey === keyId
+              }),
+              show &&
+                h.svgText
+                  .attrs({
+                    x: fmt(r.date === "1720-09" ? xOf(r.date) + 8 : xOf(r.date) + 6),
+                    y: fmt(r.date === "1720-09" ? yFx(r.fxLondonD!) + 4 : yFx(r.fxLondonD!) - 8),
+                    "text-anchor": "start",
+                    fill: CHART_TOKENS.series1,
+                    "font-size": "9.5",
+                    "font-weight": "650",
+                    "font-family": "var(--mono, ui-monospace, monospace)"
+                  })
+                  .children(`${formatFr(r.fxLondonD!, 1)} den.`)
+            ]
+          })
+        }),
+
+      renderXAxisTicks(h, {
+        y: p3T + p3H + 22,
+        ticks: [
+          { label: "1716", x: xOf("1716-05"), anchor: "start" },
+          { label: "1717", x: xOf(1717) },
+          { label: "1718", x: xOf(1718) },
+          { label: "1719", x: xOf(1719) },
+          { label: "1720", x: xOf(1720) },
+          { label: "1721", x: xOf("1721-01"), anchor: "end" }
+        ]
+      })
+    )
+
+  return renderStandardChartFigure(h, {
+    id,
+    kicker: "Figure 00.1",
+    title: props.title,
+    question: "Comment la garantie de cours du 5 mars 1720 fait-elle diverger billets, action et change à Londres ?",
+    unit: "Temps continu 1716–1721 · Origine 0",
+    ariaSummary:
+      "Trois panneaux alignés sur temps continu : billets en circulation de 0 à 2 359 millions de livres, action de la Compagnie des Indes jusqu'à 10 025 livres, et chute de l'écu français à Londres de 48 à 6 deniers anglais.",
+    legend: [
+      { label: "Billets en circulation (millions de livres)", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Action Compagnie des Indes (livres)", color: CHART_TOKENS.series2, kind: "line" },
+      { label: "Change à Londres (deniers anglais)", color: CHART_TOKENS.series1, kind: "line" },
+      { label: "Primaire lu (plein)", color: CHART_TOKENS.ink, kind: "dot-solid" },
+      { label: "Localisé / secondaire (évidé)", color: CHART_TOKENS.ink, kind: "dot-hollow" }
+    ],
+    dense: true,
+    chart: svg,
+    inspectedDatum: findDatum(datums, props.interaction.activeKey),
+    caption: props.caption,
+    sourceIds: props.sourceIds,
+    onOpenSource: props.interaction.onOpenSource,
+    dataTable: {
+      csvFile: "1716-1720-law.csv",
+      columns: [
+        { header: "Date" },
+        { header: "Billets (millions)", numeric: true },
+        { header: "Action (livres)", numeric: true },
+        { header: "Londres (deniers)", numeric: true },
+        { header: "Grade" },
+        { header: "Événement", wrap: true }
+      ],
+      rows: rows.map((r) => [
+        r.date,
+        formatFr(r.notesNetM, 1),
+        r.sharePriceL !== null ? formatIntFr(r.sharePriceL) : "—",
+        r.fxLondonD !== null ? formatFr(r.fxLondonD, 2) : "—",
+        OBSERVATION_GRADE_LABELS[r.grade],
+        r.event
+      ])
+    }
+  })
+}
+
+/**
+ * Acte II — La Caisse d'Escompte (1777–1789) en 2 panneaux :
+ * Panneau A : billets en circulation et réserve de pièces pendant la phase saine (1777–1785)
+ * Panneau B : engagements cumulés sur le Trésor royal (1783–1789)
+ */
+export const renderD0Section4Figure = <M>(
   h: Html.H<M>,
   props: {
     readonly title: string
@@ -58,48 +392,50 @@ export const renderD0Section1Figure = <M>(
   const caisseCommercial = SERIES_CAISSE_ESCOMPTE_1776_1793.filter(
     (r) => r.notesM !== null && r.specieM !== null
   )
-  const lawEarly = SERIES_LAW_1716_1720.filter((r) => r.date <= "1718-12")
-
-  const datums: Array<InspectedDatum> = [
+  const captureRows = SERIES_CAISSE_ESCOMPTE_1776_1793.filter(
+    (r) => r.phase === "Capture" && r.cumTreasuryClaimsM !== null
+  )
+  const datums: ReadonlyArray<InspectedDatum> = [
     ...caisseCommercial.map((r) => ({
-      key: `d0s1_ce_${r.date}`,
-      dateLabel: `Caisse d'Escompte · ${r.date.slice(0, 4)}`,
-      valuesLabel: `Billets ${formatFr(r.notesM!, 1)} M L · Encaisse ${formatFr(r.specieM!, 2)} M L`,
+      key: `d0s4_com_${r.date}`,
+      dateLabel: `Phase commerciale · ${r.date.slice(0, 4)}`,
+      valuesLabel: `Billets ${formatFr(r.notesM!, 1)} millions · Réserve de pièces ${formatFr(r.specieM!, 2)} millions de livres`,
       grade: r.grade,
       note: r.event,
       sourceId: r.sourceIds[0] ?? "PRE-005"
     })),
-    ...lawEarly.map((r) => ({
-      key: `d0s1_bg_${r.date}`,
-      dateLabel: `Banque générale · ${r.date}`,
-      valuesLabel:
-        `Billets nets ${formatFr(r.notesNetM, 1)} M L` +
-        (r.fxLondonD !== null ? ` · Change Londres ${formatFr(r.fxLondonD, 1)} d.` : ""),
+    ...captureRows.map((r) => ({
+      key: `d0s4_${r.date}`,
+      dateLabel: `Ponction royale · ${r.date}`,
+      valuesLabel: `Engagements cumulés sur l'État : ${formatIntFr(r.cumTreasuryClaimsM!)} millions de livres`,
       grade: r.grade,
       note: r.event,
-      sourceId: "PRE-001"
+      sourceId: r.sourceIds[0] ?? "PRE-005"
     }))
   ]
 
   const W = 720
-  const H = 415
-  const padL = 60
-  const padR = 24
+  const H = 430
+  const padL = 62
+  const padR = 32
   const plotW = W - padL - padR
 
-  // Panneau A : Caisse d'Escompte 1777–1785 (billets vs encaisse, origine 0)
-  const topT = 48
-  const topH = 136
+  // Panneau A : phase commerciale 1777–1785
+  const topT = 46
+  const topH = 128
   const bandA = makeBandScale(caisseCommercial.length, padL, plotW, 0.24)
   const yA = makeLinearYScale(0, 80, topT, topH)
 
-  // Panneau B : Banque générale 1716–1718 (billets nets sur temps continu, origine 0)
-  const botT = 260
-  const botH = 114
-  const xB = makeTimeScale(1716.25, 1719.05, padL, plotW)
-  const yB = makeLinearYScale(0, 60, botT, botH)
+  // Panneau B : capture 1783–1789
+  const botT = 248
+  const botH = 136
+  const xOf = makeTimeScale(1783.0, 1790.3, padL, plotW)
+  const yOf = makeLinearYScale(0, 280, botT, botH)
+  const stepD = buildStepPath(
+    captureRows.map((r) => ({ x: xOf(r.date), y: yOf(r.cumTreasuryClaimsM!) }))
+  )
 
-  const id = "fig-d0-s1"
+  const id = "fig-d0-s4"
   const svg = h.svg
     .class("chart-svg")
     .attrs({
@@ -110,9 +446,9 @@ export const renderD0Section1Figure = <M>(
     .children(
       renderPanelTitle(h, {
         x: padL,
-        y: 22,
-        title: "A. Caisse d'Escompte (1777–1785) : billets en circulation et encaisse métallique (M livres)",
-        subtitle: "Origine 0 · Avant la capture du capital en février 1787 (alerte d'août 1783 sur avance secrète de 6 M)"
+        y: 20,
+        title: "A. Phase commerciale (1777–1785) : billets et réserve de pièces (millions de livres)",
+        subtitle: "Origine 0 · Alerte d'août 1783 après un prêt secret de 6 millions au Trésor"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -125,10 +461,10 @@ export const renderD0Section1Figure = <M>(
         const x = bandA.xAt(i)
         const half = (bandA.barWidth - 3) / 2
         const yr = r.date.slice(0, 4)
-        const keyId = `d0s1_ce_${r.date}`
+        const keyId = `d0s4_com_${r.date}`
         return interactiveSvgTarget(h, {
           keyId,
-          ariaLabel: `Caisse d'Escompte ${yr} : billets ${formatFr(r.notesM!, 1)} millions, encaisse ${formatFr(r.specieM!, 2)} millions de livres`,
+          ariaLabel: `Caisse d'Escompte ${yr} : billets ${formatFr(r.notesM!, 1)} millions, réserve ${formatFr(r.specieM!, 2)} millions de livres`,
           activeKey: props.interaction.activeKey,
           onInspect: props.interaction.onInspect,
           onActivate: props.interaction.onOpenSource("PRE-005"),
@@ -176,514 +512,8 @@ export const renderD0Section1Figure = <M>(
 
       renderPanelTitle(h, {
         x: padL,
-        y: botT - 30,
-        title: "B. Banque générale de Law (mai 1716 – déc. 1718) : billets nets en circulation (M livres)",
-        subtitle: "Temps continu, origine 0 · Change Paris–Londres tenu à 47,1–48,0 d. (au-dessus du pair 45,3 d.)"
-      }),
-      renderHorizontalGrid(h, {
-        x0: padL,
-        width: plotW,
-        ticks: [0, 20, 40, 60],
-        yOf: yB,
-        formatTick: (v) => `${v} M`
-      }),
-      renderVerticalMarker(h, {
-        x: xB("1718-12"),
-        yTop: botT,
-        yBottom: botT + botH,
-        label: "4 déc. 1718 : Banque royale",
-        color: CHART_TOKENS.series3,
-        anchor: "end"
-      }),
-      renderSegmentedLine(h, {
-        points: lawEarly.map((r) => ({
-          x: xB(r.date),
-          y: yB(r.notesNetM),
-          grade: r.grade
-        })),
-        color: CHART_TOKENS.series4,
-        strokeWidth: 2.5
-      }),
-      ...lawEarly.map((r) => {
-        const cx = xB(r.date)
-        const cy = yB(r.notesNetM)
-        const keyId = `d0s1_bg_${r.date}`
-        const showLabel = r.date === "1716-05" || r.date === "1718-12"
-        return interactiveSvgTarget(h, {
-          keyId,
-          ariaLabel: `Banque générale ${r.date} : ${formatFr(r.notesNetM, 1)} millions de livres de billets nets`,
-          activeKey: props.interaction.activeKey,
-          onInspect: props.interaction.onInspect,
-          onActivate: props.interaction.onOpenSource("PRE-001"),
-          children: [
-            renderGradePoint(h, {
-              cx,
-              cy,
-              color: CHART_TOKENS.series4,
-              grade: r.grade,
-              radius: 4.5,
-              active: props.interaction.activeKey === keyId
-            }),
-            showLabel &&
-              h.svgText
-                .attrs({
-                  x: fmt(r.date === "1718-12" ? cx - 8 : cx + 6),
-                  y: fmt(r.date === "1718-12" ? cy + 16 : cy - 8),
-                  "text-anchor": r.date === "1718-12" ? "end" : "start",
-                  fill: CHART_TOKENS.ink,
-                  "font-size": "9.5",
-                  "font-weight": "650",
-                  "font-family": "var(--mono, ui-monospace, monospace)"
-                })
-                .children(
-                  `${formatFr(r.notesNetM, 1)} M` +
-                    (r.fxLondonD !== null ? ` (${formatFr(r.fxLondonD, 1)} d.)` : "")
-                )
-          ]
-        })
-      }),
-      renderXAxisTicks(h, {
-        y: botT + botH + 18,
-        ticks: [
-          { label: "Mai 1716", x: xB("1716-05"), anchor: "start" },
-          { label: "1717", x: xB(1717), anchor: "middle" },
-          { label: "1718", x: xB(1718), anchor: "middle" },
-          { label: "Déc. 1718", x: xB("1718-12"), anchor: "end" }
-        ]
-      })
-    )
-
-  return renderStandardChartFigure(h, {
-    id,
-    kicker: "Figure 00.1",
-    title: props.title,
-    question: "Les deux premières banques d'émission françaises fonctionnaient-elles avant la ponction fiscale ?",
-    unit: "Millions de livres · Origine 0",
-    ariaSummary:
-      "Deux panneaux à origine zéro : billets et encaisse métallique de la Caisse d'Escompte de 1777 à 1785, puis circulation nette disciplinée de la Banque générale de 1716 à 1718.",
-    legend: [
-      { label: "Billets Caisse d'Escompte", color: CHART_TOKENS.series1, kind: "bar" },
-      { label: "Encaisse métallique", color: CHART_TOKENS.series4, kind: "bar" },
-      { label: "Billets Banque générale", color: CHART_TOKENS.series4, kind: "line" },
-      { label: "Primaire lu (plein)", color: CHART_TOKENS.ink, kind: "dot-solid" },
-      { label: "Localisé / secondaire (évidé)", color: CHART_TOKENS.ink, kind: "dot-hollow" }
-    ],
-    chart: svg,
-    inspectedDatum: findDatum(datums, props.interaction.activeKey),
-    caption: props.caption,
-    sourceIds: props.sourceIds,
-    onOpenSource: props.interaction.onOpenSource,
-    dataTable: {
-      csvFile: "1776-1793-caisse-escompte.csv",
-      csvNote: "Panneau A issu de 1776-1793-caisse-escompte.csv ; panneau B issu de 1716-1720-law.csv.",
-      columns: [
-        { header: "Date" },
-        { header: "Escomptes (M L)", numeric: true },
-        { header: "Billets (M L)", numeric: true },
-        { header: "Encaisse (M L)", numeric: true },
-        { header: "Grade" }
-      ],
-      rows: caisseCommercial.map((r) => [
-        r.date,
-        r.discountsM !== null ? formatFr(r.discountsM, 1) : "—",
-        formatFr(r.notesM!, 1),
-        formatFr(r.specieM!, 2),
-        OBSERVATION_GRADE_LABELS[r.grade]
-      ])
-    }
-  })
-}
-
-/**
- * Section 3 — Le plancher : Law complet en 3 panneaux alignés sur temps continu (mai 1716 – janv. 1721)
- * Panneau A : billets nets (M L) · Panneau B : action Compagnie des Indes (L) · Panneau C : change Paris–Londres (d.)
- */
-export const renderD0Section3Figure = <M>(
-  h: Html.H<M>,
-  props: {
-    readonly title: string
-    readonly caption: string
-    readonly sourceIds: ReadonlyArray<string>
-    readonly interaction: ChartInteractionHandlers<M>
-  }
-): View.Content<M, never> => {
-  const rows = SERIES_LAW_1716_1720
-  const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
-    key: `d0s3_${r.date}`,
-    dateLabel: r.date,
-    valuesLabel:
-      `Billets ${formatFr(r.notesNetM, 1)} M L` +
-      (r.sharePriceL !== null ? ` · Action ${formatIntFr(r.sharePriceL)} L` : "") +
-      (r.fxLondonD !== null ? ` · Londres ${formatFr(r.fxLondonD, 2)} d.` : ""),
-    grade: r.grade,
-    note: r.event,
-    sourceId: r.date >= "1720-05" ? "PRE-004" : r.sharePriceL !== null ? "PRE-003" : "PRE-002"
-  }))
-
-  const W = 720
-  const H = 535
-  const padL = 62
-  const padR = 32
-  const plotW = W - padL - padR
-
-  const xOf = makeTimeScale(
-    dateToDecimalYear("1716-05"),
-    dateToDecimalYear("1721-01"),
-    padL,
-    plotW
-  )
-
-  const p1T = 62
-  const p1H = 114
-  const p2T = 222
-  const p2H = 114
-  const p3T = 382
-  const p3H = 104
-
-  const yNotes = makeLinearYScale(0, 2900, p1T, p1H)
-  const yShare = makeLinearYScale(0, 11500, p2T, p2H)
-  const yFx = makeLinearYScale(0, 56, p3T, p3H)
-
-  const xRoyale = xOf("1718-12")
-  const xPlancher = xOf("1720-03")
-  const xMai = xOf("1720-05")
-
-  const id = "fig-d0-s3"
-  const svg = h.svg
-    .class("chart-svg", "chart-svg-dense")
-    .attrs({
-      viewBox: `0 0 ${W} ${H}`,
-      role: "img",
-      "aria-labelledby": `${id}-title ${id}-desc`
-    })
-    .children(
-      // Repères verticaux traversant les 3 panneaux (étiquettes au-dessus de p1T, sans toucher la courbe)
-      renderVerticalMarker(h, {
-        x: xRoyale,
-        yTop: p1T - 10,
-        yBottom: p3T + p3H,
-        label: "Déc. 1718 : Banque royale",
-        color: CHART_TOKENS.muted,
-        anchor: "end",
-        level: 0
-      }),
-      renderVerticalMarker(h, {
-        x: xPlancher,
-        yTop: p1T - 10,
-        yBottom: p3T + p3H,
-        label: "5 mars 1720 : plancher",
-        color: CHART_TOKENS.series2,
-        anchor: "end",
-        level: 0
-      }),
-      renderVerticalMarker(h, {
-        x: xMai,
-        yTop: p1T - 10,
-        yBottom: p3T + p3H,
-        label: "21 mai (-50 %)",
-        color: CHART_TOKENS.series3,
-        anchor: "start",
-        level: 0
-      }),
-
-      // Panneau A : Billets nets
-      renderPanelTitle(h, {
-        x: padL,
-        y: 20,
-        title: "A. Stock net de billets en circulation (millions de livres, origine 0)"
-      }),
-      renderHorizontalGrid(h, {
-        x0: padL,
-        width: plotW,
-        ticks: [0, 1000, 2000, 2900],
-        yOf: yNotes,
-        formatTick: (v) => formatIntFr(v)
-      }),
-      renderSegmentedLine(h, {
-        points: rows.map((r) => ({
-          x: xOf(r.date),
-          y: yNotes(r.notesNetM),
-          grade: r.grade
-        })),
-        color: CHART_TOKENS.series3
-      }),
-      ...rows.map((r) => {
-        const keyId = `d0s3_${r.date}`
-        const show = r.date === "1716-05" || r.date === "1720-06"
-        return interactiveSvgTarget(h, {
-          keyId,
-          ariaLabel: `Law ${r.date} : billets ${formatFr(r.notesNetM, 1)} millions de livres`,
-          activeKey: props.interaction.activeKey,
-          onInspect: props.interaction.onInspect,
-          onActivate: props.interaction.onOpenSource("PRE-002"),
-          children: [
-            renderGradePoint(h, {
-              cx: xOf(r.date),
-              cy: yNotes(r.notesNetM),
-              color: CHART_TOKENS.series3,
-              grade: r.grade,
-              radius: show ? 4.2 : 2.8,
-              active: props.interaction.activeKey === keyId
-            }),
-            show &&
-              h.svgText
-                .attrs({
-                  x: fmt(r.date === "1720-06" ? xOf(r.date) + 7 : xOf(r.date) + 4),
-                  y: fmt(r.date === "1720-06" ? yNotes(r.notesNetM) + 3 : yNotes(r.notesNetM) - 8),
-                  "text-anchor": "start",
-                  fill: CHART_TOKENS.series3,
-                  "font-size": "9.5",
-                  "font-weight": "650",
-                  "font-family": "var(--mono, ui-monospace, monospace)"
-                })
-                .children(r.date === "1716-05" ? "0 M" : `${formatIntFr(r.notesNetM)} M`)
-          ]
-        })
-      }),
-
-      // Panneau B : Action Compagnie des Indes
-      renderPanelTitle(h, {
-        x: padL,
-        y: p2T - 14,
-        title: "B. Cours de l'action Compagnie des Indes (livres tournois, origine 0)"
-      }),
-      renderHorizontalGrid(h, {
-        x0: padL,
-        width: plotW,
-        ticks: [0, 3000, 6000, 9000, 11000],
-        yOf: yShare,
-        formatTick: (v) => formatIntFr(v)
-      }),
-      renderHorizontalRefLine(h, {
-        x0: padL,
-        width: plotW,
-        y: yShare(9000),
-        label: "Plancher garanti : 9 000 L",
-        color: CHART_TOKENS.series2,
-        labelAlign: "start"
-      }),
-      renderSegmentedLine(h, {
-        points: rows
-          .filter((r) => r.sharePriceL !== null)
-          .map((r) => ({
-            x: xOf(r.date),
-            y: yShare(r.sharePriceL!),
-            grade: r.grade
-          })),
-        color: CHART_TOKENS.series2
-      }),
-      ...rows
-        .filter((r) => r.sharePriceL !== null)
-        .map((r) => {
-          const keyId = `d0s3_${r.date}`
-          const show = r.date === "1719-12" || r.date === "1721-01"
-          return interactiveSvgTarget(h, {
-            keyId,
-            ariaLabel: `Action Compagnie des Indes ${r.date} : ${formatIntFr(r.sharePriceL!)} livres`,
-            activeKey: props.interaction.activeKey,
-            onInspect: props.interaction.onInspect,
-            onActivate: props.interaction.onOpenSource("PRE-003"),
-            children: [
-              renderGradePoint(h, {
-                cx: xOf(r.date),
-                cy: yShare(r.sharePriceL!),
-                color: CHART_TOKENS.series2,
-                grade: r.grade,
-                radius: show ? 4.2 : 3,
-                active: props.interaction.activeKey === keyId
-              }),
-              show &&
-                h.svgText
-                  .attrs({
-                    x: fmt(xOf(r.date)),
-                    y: fmt(yShare(r.sharePriceL!) - 8),
-                    "text-anchor": "end",
-                    fill: CHART_TOKENS.series2,
-                    "font-size": "9.5",
-                    "font-weight": "650",
-                    "font-family": "var(--mono, ui-monospace, monospace)"
-                  })
-                  .children(`${formatIntFr(r.sharePriceL!)} L`)
-            ]
-          })
-        }),
-
-      // Panneau C : Change Paris–Londres (deniers sterling pour 1 écu)
-      renderPanelTitle(h, {
-        x: padL,
-        y: p3T - 14,
-        title: "C. Change Paris–Londres (deniers sterling pour 1 écu, origine 0)"
-      }),
-      renderHorizontalGrid(h, {
-        x0: padL,
-        width: plotW,
-        ticks: [0, 15, 30, 45],
-        yOf: yFx,
-        formatTick: (v) => `${v} d.`
-      }),
-      renderHorizontalRefLine(h, {
-        x0: padL,
-        width: plotW,
-        y: yFx(45.33),
-        label: "Pair métallique : 45,3 d.",
-        color: CHART_TOKENS.series4,
-        labelAlign: "end"
-      }),
-      renderSegmentedLine(h, {
-        points: rows
-          .filter((r) => r.fxLondonD !== null)
-          .map((r) => ({
-            x: xOf(r.date),
-            y: yFx(r.fxLondonD!),
-            grade: r.grade
-          })),
-        color: CHART_TOKENS.series1
-      }),
-      ...rows
-        .filter((r) => r.fxLondonD !== null)
-        .map((r) => {
-          const keyId = `d0s3_${r.date}`
-          const show = r.date === "1716-05" || r.date === "1720-09"
-          return interactiveSvgTarget(h, {
-            keyId,
-            ariaLabel: `Change Paris-Londres ${r.date} : ${formatFr(r.fxLondonD!, 2)} deniers sterling`,
-            activeKey: props.interaction.activeKey,
-            onInspect: props.interaction.onInspect,
-            onActivate: props.interaction.onOpenSource("PRE-004"),
-            children: [
-              renderGradePoint(h, {
-                cx: xOf(r.date),
-                cy: yFx(r.fxLondonD!),
-                color: CHART_TOKENS.series1,
-                grade: r.grade,
-                radius: show ? 4.2 : 3.2,
-                active: props.interaction.activeKey === keyId
-              }),
-              show &&
-                h.svgText
-                  .attrs({
-                    x: fmt(r.date === "1720-09" ? xOf(r.date) + 8 : xOf(r.date) + 6),
-                    y: fmt(r.date === "1720-09" ? yFx(r.fxLondonD!) + 4 : yFx(r.fxLondonD!) - 8),
-                    "text-anchor": "start",
-                    fill: CHART_TOKENS.series1,
-                    "font-size": "9.5",
-                    "font-weight": "650",
-                    "font-family": "var(--mono, ui-monospace, monospace)"
-                  })
-                  .children(`${formatFr(r.fxLondonD!, 1)} d.`)
-            ]
-          })
-        }),
-
-      renderXAxisTicks(h, {
-        y: p3T + p3H + 22,
-        ticks: [
-          { label: "1716", x: xOf("1716-05"), anchor: "start" },
-          { label: "1717", x: xOf(1717) },
-          { label: "1718", x: xOf(1718) },
-          { label: "1719", x: xOf(1719) },
-          { label: "1720", x: xOf(1720) },
-          { label: "1721", x: xOf("1721-01"), anchor: "end" }
-        ]
-      })
-    )
-
-  return renderStandardChartFigure(h, {
-    id,
-    kicker: "Figure 00.3",
-    title: props.title,
-    question: "Comment la garantie de cours du 5 mars 1720 fait-elle diverger billets, action et change à Londres ?",
-    unit: "Temps continu 1716–1721 · Origine 0",
-    ariaSummary:
-      "Trois panneaux alignés sur temps continu : stock net de billets de 0 à 2 359 millions de livres, action de la Compagnie des Indes jusqu'à 10 025 livres, et chute du change Paris-Londres de 48 à 6 deniers sterling.",
-    legend: [
-      { label: "Billets nets (M L)", color: CHART_TOKENS.series3, kind: "line" },
-      { label: "Action Compagnie des Indes (L)", color: CHART_TOKENS.series2, kind: "line" },
-      { label: "Change Paris–Londres (d.)", color: CHART_TOKENS.series1, kind: "line" },
-      { label: "Primaire lu (plein)", color: CHART_TOKENS.ink, kind: "dot-solid" },
-      { label: "Localisé / secondaire (évidé)", color: CHART_TOKENS.ink, kind: "dot-hollow" }
-    ],
-    dense: true,
-    chart: svg,
-    inspectedDatum: findDatum(datums, props.interaction.activeKey),
-    caption: props.caption,
-    sourceIds: props.sourceIds,
-    onOpenSource: props.interaction.onOpenSource,
-    dataTable: {
-      csvFile: "1716-1720-law.csv",
-      columns: [
-        { header: "Date" },
-        { header: "Billets nets (M L)", numeric: true },
-        { header: "Action (L)", numeric: true },
-        { header: "Londres (d.)", numeric: true },
-        { header: "Grade" },
-        { header: "Événement", wrap: true }
-      ],
-      rows: rows.map((r) => [
-        r.date,
-        formatFr(r.notesNetM, 1),
-        r.sharePriceL !== null ? formatIntFr(r.sharePriceL) : "—",
-        r.fxLondonD !== null ? formatFr(r.fxLondonD, 2) : "—",
-        OBSERVATION_GRADE_LABELS[r.grade],
-        r.event
-      ])
-    }
-  })
-}
-
-/**
- * Section 4 — La saignée : engagements cumulés de la Caisse d'Escompte sur le Trésor royal
- * sur axe temps continu 1783–1790 (origine 0 stricte).
- */
-export const renderD0Section4Figure = <M>(
-  h: Html.H<M>,
-  props: {
-    readonly title: string
-    readonly caption: string
-    readonly sourceIds: ReadonlyArray<string>
-    readonly interaction: ChartInteractionHandlers<M>
-  }
-): View.Content<M, never> => {
-  const captureRows = SERIES_CAISSE_ESCOMPTE_1776_1793.filter(
-    (r) => r.phase === "Capture" && r.cumTreasuryClaimsM !== null
-  )
-  const datums: ReadonlyArray<InspectedDatum> = captureRows.map((r) => ({
-    key: `d0s4_${r.date}`,
-    dateLabel: r.date,
-    valuesLabel: `Engagements cumulés : ${formatIntFr(r.cumTreasuryClaimsM!)} M livres`,
-    grade: r.grade,
-    note: r.event,
-    sourceId: r.sourceIds[0] ?? "PRE-005"
-  }))
-
-  const W = 720
-  const H = 275
-  const padL = 62
-  const padR = 32
-  const padT = 38
-  const padB = 46
-  const plotW = W - padL - padR
-  const plotH = H - padT - padB
-
-  const xOf = makeTimeScale(1783.0, 1790.3, padL, plotW)
-  const yOf = makeLinearYScale(0, 280, padT, plotH)
-  const stepD = buildStepPath(
-    captureRows.map((r) => ({ x: xOf(r.date), y: yOf(r.cumTreasuryClaimsM!) }))
-  )
-
-  const id = "fig-d0-s4"
-  const svg = h.svg
-    .class("chart-svg")
-    .attrs({
-      viewBox: `0 0 ${W} ${H}`,
-      role: "img",
-      "aria-labelledby": `${id}-title ${id}-desc`
-    })
-    .children(
-      renderPanelTitle(h, {
-        x: padL,
-        y: 20,
-        title: "Engagements cumulés de la Caisse d'Escompte sur l'État (millions de livres, temps continu 1783–1789)"
+        y: botT - 26,
+        title: "B. Ponctions cumulées du Trésor royal (millions de livres, 1783–1789)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -694,8 +524,8 @@ export const renderD0Section4Figure = <M>(
       }),
       renderVerticalMarker(h, {
         x: xOf("1788-08"),
-        yTop: padT,
-        yBottom: padT + plotH,
+        yTop: botT,
+        yBottom: botT + botH,
         label: "18 août 1788 : cours forcé",
         color: CHART_TOKENS.series3,
         anchor: "end"
@@ -749,7 +579,7 @@ export const renderD0Section4Figure = <M>(
         })
       }),
       renderXAxisTicks(h, {
-        y: padT + plotH + 22,
+        y: botT + botH + 22,
         ticks: [1783, 1784, 1785, 1786, 1787, 1788, 1789, 1790].map((yr) => ({
           label: String(yr),
           x: xOf(yr)
@@ -759,16 +589,18 @@ export const renderD0Section4Figure = <M>(
 
   return renderStandardChartFigure(h, {
     id,
-    kicker: "Figure 00.4",
+    kicker: "Figure 00.2",
     title: props.title,
-    question: "À quel rythme le Trésor royal absorbe-t-il le bilan de la Caisse d'Escompte entre 1783 et 1789 ?",
-    unit: "Millions de livres · Temps continu · Origine 0",
+    question: "Comment la Caisse d'Escompte passe-t-elle d'une banque commerciale solvable aux ponctions du Trésor royal ?",
+    unit: "Millions de livres · Origine 0",
     ariaSummary:
-      "Progression chronologique réelle des engagements cumulés de la Caisse d'Escompte sur le Trésor : 6 M en août 1783, 70 M en février 1787, 95 M en août 1788, 185 M en avril 1789 et 265 M en décembre 1789.",
+      "Deux panneaux à origine zéro : billets et réserve de pièces de la Caisse d'Escompte de 1777 à 1785, puis montée des engagements sur l'État de 6 millions en 1783 à 265 millions fin 1789.",
     legend: [
-      { label: "Engagements cumulés (M L)", color: CHART_TOKENS.series3, kind: "line" },
-      { label: "Primaire lu (AP t. XV & XIX)", color: CHART_TOKENS.series3, kind: "dot-solid" },
-      { label: "Secondaire à vérifier (1783)", color: CHART_TOKENS.series3, kind: "dot-hollow" }
+      { label: "Billets commerciaux", color: CHART_TOKENS.series1, kind: "bar" },
+      { label: "Réserve de pièces (encaisse)", color: CHART_TOKENS.series4, kind: "bar" },
+      { label: "Engagements cumulés sur l'État", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Primaire lu", color: CHART_TOKENS.series3, kind: "dot-solid" },
+      { label: "Secondaire à vérifier", color: CHART_TOKENS.series3, kind: "dot-hollow" }
     ],
     chart: svg,
     inspectedDatum: findDatum(datums, props.interaction.activeKey),
@@ -779,7 +611,7 @@ export const renderD0Section4Figure = <M>(
       csvFile: "1776-1793-caisse-escompte.csv",
       columns: [
         { header: "Date" },
-        { header: "Engagements cumulés (M L)", numeric: true },
+        { header: "Engagements sur l'État (millions)", numeric: true },
         { header: "Grade" },
         { header: "Fait documenté", wrap: true }
       ],
@@ -815,9 +647,9 @@ export const renderD0Section5Figure = <M>(
     dateLabel: r.date,
     valuesLabel:
       r.rente5PctF !== null
-        ? `Rente 5 % : ${formatFr(r.rente5PctF, 2)} F · Cumul figé ${formatFr(r.cumIssuedBn, 2)} Mds`
-        : `100 l. = ${formatFr(r.seineValue100l, 2)} l. métal · Cumul ${formatFr(r.cumIssuedBn, 2)} Mds` +
-          (r.netCircBn !== null ? ` (circ. nette ${formatFr(r.netCircBn, 2)} Mds)` : ""),
+        ? `Rente 5 % : ${formatFr(r.rente5PctF, 2)} francs · Cumul figé ${formatFr(r.cumIssuedBn, 2)} milliards`
+        : `100 livres = ${formatFr(r.seineValue100l, 2)} livres en pièces · Cumul ${formatFr(r.cumIssuedBn, 2)} milliards` +
+          (r.netCircBn !== null ? ` (circulation nette ${formatFr(r.netCircBn, 2)} milliards)` : ""),
     grade: r.grade,
     note: r.event,
     sourceId: r.date <= "1790-09" ? "PRE-006" : r.date >= "1797-01" ? "PRE-008" : "PRE-007"
@@ -873,11 +705,11 @@ export const renderD0Section5Figure = <M>(
         level: 0
       }),
 
-      // Panneau A : Valeur métal 100 l. assignats (1789–1796) puis Rente 5 % (1797–1799)
+      // Panneau A : Valeur en pièces de 100 livres d'assignats (1789–1796) puis Rente 5 % (1797–1799)
       renderPanelTitle(h, {
         x: padL,
         y: 22,
-        title: "A. Valeur métallique de 100 l. d'assignats (1789–1796), puis cours de la rente 5 % (1797–1799)"
+        title: "A. Valeur en pièces de 100 livres d'assignats (1789–1796), puis cours de la rente 5 % (1797–1799)"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -973,7 +805,7 @@ export const renderD0Section5Figure = <M>(
       renderPanelTitle(h, {
         x: padL,
         y: botT - 14,
-        title: "B. Émissions cumulées autorisées/brutes (Mds F, origine 0) et jalons de circulation nette"
+        title: "B. Émissions cumulées d'assignats (milliards de francs, origine 0) et circulation nette"
       }),
       renderHorizontalGrid(h, {
         x0: padL,
@@ -1048,17 +880,17 @@ export const renderD0Section5Figure = <M>(
 
   return renderStandardChartFigure(h, {
     id,
-    kicker: "Figure 00.5",
+    kicker: "Figure 00.3",
     title: props.title,
     question: "À quelle vitesse 100 livres d'assignats s'effondrent-elles face aux émissions, puis comment évolue la rente 5 % ?",
     unit: "Temps continu 1789–1799 · Origine 0",
     ariaSummary:
-      "Deux panneaux sur temps continu : valeur métallique de 100 livres d'assignats tombant à 0,36 livre en février 1796 suivie de la rente 5 % de 1797 à 1799, et émissions cumulées strictement croissantes jusqu'à 45,58 milliards.",
+      "Deux panneaux sur temps continu : valeur en pièces de 100 livres d'assignats tombant à 0,36 livre en février 1796 suivie de la rente 5 % de 1797 à 1799, et émissions cumulées strictement croissantes jusqu'à 45,58 milliards.",
     legend: [
-      { label: "Valeur métal 100 l. assignats (Seine)", color: CHART_TOKENS.series1, kind: "line" },
-      { label: "Cours rente 5 % métal (1797–1799)", color: CHART_TOKENS.series2, kind: "line" },
-      { label: "Émissions cumulées (Mds F)", color: CHART_TOKENS.series3, kind: "line" },
-      { label: "Jalons circulation nette (séparés)", color: CHART_TOKENS.series4, kind: "dot-hollow" }
+      { label: "Valeur en pièces de 100 livres d'assignats (Seine)", color: CHART_TOKENS.series1, kind: "line" },
+      { label: "Cours de la rente 5 % en pièces (1797–1799)", color: CHART_TOKENS.series2, kind: "line" },
+      { label: "Émissions cumulées (milliards de francs)", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Jalons de circulation nette (séparés)", color: CHART_TOKENS.series4, kind: "dot-hollow" }
     ],
     dense: true,
     chart: svg,
@@ -1070,10 +902,10 @@ export const renderD0Section5Figure = <M>(
       csvFile: "1789-1799-assignats-et-rente.csv",
       columns: [
         { header: "Date" },
-        { header: "Cumul (Mds)", numeric: true },
+        { header: "Cumul (milliards)", numeric: true },
         { header: "Circ. nette", numeric: true },
-        { header: "100 l. Seine", numeric: true },
-        { header: "Rente 5 % (F)", numeric: true },
+        { header: "100 liv. Seine", numeric: true },
+        { header: "Rente 5 % (francs)", numeric: true },
         { header: "Événement", wrap: true }
       ],
       rows: rows.map((r) => [
@@ -1105,12 +937,12 @@ export const renderD0Section6Figure = <M>(
   const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
     key: `d0s6_${r.year}`,
     dateLabel: String(r.year),
-    valuesLabel: `Billets £${formatFr(r.notesM, 2)} M · Or £${formatFr(r.bullionM, 2)} M (${formatFr(r.coverPct, 1)} %) · Dette £${formatFr(r.debtM, 1)} M · Consols ${formatFr(r.consolsPct, 2)} %`,
+    valuesLabel: `Billets ${formatFr(r.notesM, 2)} millions £ · Or ${formatFr(r.bullionM, 2)} millions £ (${formatFr(r.coverPct, 1)} %) · Dette ${formatFr(r.debtM, 1)} millions £ · Consols ${formatFr(r.consolsPct, 2)} %`,
     grade: r.grade,
     note:
       r.year >= 1797 && r.year <= 1821
-        ? "Sous Bank Restriction Act (cours forcé britannique 1797–1821)"
-        : "Convertibilité métallique avant 1797",
+        ? "Sous Bank Restriction Act (suspension de l'échange en or, 1797–1821)"
+        : "Billets échangeables en pièces d'or avant 1797",
     sourceId: r.sourceIds[0] ?? "BF-027"
   }))
 
@@ -1304,18 +1136,18 @@ export const renderD0Section6Figure = <M>(
 
   return renderStandardChartFigure(h, {
     id,
-    kicker: "Figure 00.6",
+    kicker: "Figure 00.4",
     title: props.title,
-    question: "Comment Londres traverse-t-elle 24 ans de cours forcé sans hyperinflation ni défaut souverain ?",
+    question: "Comment Londres traverse-t-elle 24 ans sans paiement en or sans hyperinflation ni défaut souverain ?",
     unit: "Temps continu 1793–1821 · Origine 0",
     ariaSummary:
-      "Trois panneaux sur temps continu de 1793 à 1821 : billets BoE et encaisse-or, dette publique britannique passant de 272 à 889 millions de livres, et rendement des Consols 3 % contenu entre 4 % et 6 %.",
+      "Trois panneaux sur temps continu de 1793 à 1821 : billets de la Banque d'Angleterre et réserve d'or, dette publique britannique passant de 272 à 889 millions de livres sterling, et rendement des emprunts Consols 3 % contenu entre 4 % et 6 %.",
     legend: [
-      { label: "Billets BoE (£M)", color: CHART_TOKENS.series1, kind: "line" },
-      { label: "Encaisse-or (£M)", color: CHART_TOKENS.series2, kind: "line" },
-      { label: "Dette publique UK (£M)", color: CHART_TOKENS.series4, kind: "line" },
-      { label: "Rendement Consols 3 %", color: CHART_TOKENS.series3, kind: "line" },
-      { label: "Bank Restriction Act (1797–1821)", color: CHART_TOKENS.zoneNeutral, kind: "zone" }
+      { label: "Billets de la Banque d'Angleterre (millions £)", color: CHART_TOKENS.series1, kind: "line" },
+      { label: "Réserve d'or en cave (millions £)", color: CHART_TOKENS.series2, kind: "line" },
+      { label: "Dette publique britannique (millions £)", color: CHART_TOKENS.series4, kind: "line" },
+      { label: "Rendement des emprunts Consols 3 %", color: CHART_TOKENS.series3, kind: "line" },
+      { label: "Suspension de l'or (1797–1821)", color: CHART_TOKENS.zoneNeutral, kind: "zone" }
     ],
     dense: true,
     chart: svg,
@@ -1327,10 +1159,10 @@ export const renderD0Section6Figure = <M>(
       csvFile: "1793-1821-boe.csv",
       columns: [
         { header: "Année", numeric: true },
-        { header: "Billets (£M)", numeric: true },
-        { header: "Or (£M)", numeric: true },
+        { header: "Billets (M £)", numeric: true },
+        { header: "Or (M £)", numeric: true },
         { header: "Couv. (%)", numeric: true },
-        { header: "Dette (£M)", numeric: true },
+        { header: "Dette (M £)", numeric: true },
         { header: "Consols (%)", numeric: true }
       ],
       rows: rows.map((r) => [

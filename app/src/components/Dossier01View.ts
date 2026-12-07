@@ -911,6 +911,7 @@ export const Dossier01View = Dossier01Def.make({
     return renderDossierShell(h, {
       dossierCode: "01",
       dossierTitle: "Banque de France, 1796–1945",
+      spanLabel: DOSSIER01_TIMELINE.spanLabel,
       items: DOSSIER01_NAV_ITEMS,
       activeId: page,
       onNavigate,

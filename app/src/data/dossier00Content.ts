@@ -4,6 +4,7 @@ import type {
   DossierTimelineSpec,
   EpisodeCalloutSpec,
   EpisodeSubLink,
+  FiveStepEpisodeSpec,
   PieceEvidenceBlock,
   SectionGapSpec,
   WorkfileLink
@@ -14,7 +15,6 @@ export type Dossier00PageId =
   | "d0_entree"
   | "d0_s1"
   | "d0_s2"
-  | "d0_s3"
   | "d0_s4"
   | "d0_s5"
   | "d0_s6"
@@ -27,38 +27,38 @@ export const DOSSIER00_NAV_ITEMS: ReadonlyArray<DossierNavItem> = [
   {
     id: "d0_s1",
     kind: "section",
-    code: "1",
-    dateLabel: "1716–1783",
-    shortTitle: "Deux banques qui marchaient",
+    code: "I",
+    dateLabel: "1716–1720",
+    shortTitle: "John Law, de l'essai au krach",
     question:
-      "Comment deux banques privées font-elles tomber l'escompte à 4 % et tenir le change tant que le Roi n'y touche pas ?"
-  },
-  {
-    id: "d0_s3",
-    kind: "section",
-    code: "2",
-    dateLabel: "1718–1721",
-    shortTitle: "Le plancher de Law",
-    question:
-      "Pourquoi la garantie de l'action à 9 000 livres transforme-t-elle en trois mois un billet recherché en émeute mortelle rue Vivienne ?"
+      "Comment des billets de papier recherchés en 1716 provoquent-ils seize morts rue Vivienne en juillet 1720 ?"
   },
   {
     id: "d0_s4",
     kind: "section",
-    code: "3",
-    dateLabel: "1783–1793",
-    shortTitle: "La saignée de l'Escompte",
+    code: "II",
+    dateLabel: "1776–1793",
+    shortTitle: "La Caisse d'Escompte",
     question:
-      "Comment une caisse commerciale qui refusait toute aventure coloniale finit-elle vidée par le Trésor royal puis supprimée par la Convention ?"
+      "Comment une banque privée prudente qui fonctionne sept ans finit-elle vidée par le Trésor royal puis supprimée en 1793 ?"
   },
   {
     id: "d0_s5",
     kind: "section",
-    code: "4",
+    code: "III",
     dateLabel: "1789–1797",
-    shortTitle: "Les assignats",
+    shortTitle: "Les assignats et les biens nationaux",
     question:
-      "Pourquoi un bon gagé sur des terres bien réelles perd-il 99,64 % de sa valeur en six ans, et qui achète les biens nationaux à 3 % du nominal ?"
+      "Pourquoi un billet garanti par des terres réelles perd-il 99,64 % de sa valeur en six ans, et qui rachète les domaines à 3 % du prix ?"
+  },
+  {
+    id: "d0_s6",
+    kind: "section",
+    code: "IV",
+    dateLabel: "1797–1821",
+    shortTitle: "Contrepoint : la Banque d'Angleterre",
+    question:
+      "En 1797, Londres cesse aussi de payer ses billets en or : pourquoi son papier tient-il vingt-quatre ans de guerre sans faillite ?"
   },
   {
     id: "d0_s2",
@@ -68,15 +68,6 @@ export const DOSSIER00_NAV_ITEMS: ReadonlyArray<DossierNavItem> = [
     shortTitle: "Ce qui est contesté",
     question:
       "Qu'est-ce que la mémoire du XVIIIe siècle monétaire prête à Law et aux assignats que les pièces démentent ?"
-  },
-  {
-    id: "d0_s6",
-    kind: "transversal",
-    code: "T2",
-    dateLabel: "1797–1815",
-    shortTitle: "Londres, même siècle",
-    question:
-      "En 1797, la Banque d'Angleterre cesse elle aussi de payer en or : pourquoi son billet tient-il pendant vingt-quatre ans de guerre ?"
   },
   {
     id: "d0_a1",
@@ -109,12 +100,12 @@ export const DOSSIER00_ENTRY: DossierEntrySpec = {
   question:
     "Par quel mécanisme la France brûle-t-elle trois fois son papier-monnaie entre 1716 et 1797, alors qu'au même moment Londres suspend l'or pendant vingt-quatre ans sans faire faillite ?",
   answer:
-    "La Banque générale (1716–1718) et la Caisse d'Escompte (1776–1783) fonctionnent tant qu'elles restent séparées du déficit public ; chacune s'effondre dès que cette frontière saute (5 mars 1720, février 1787, 29 septembre 1790). La Banque d'Angleterre traverse vingt-quatre ans d'inconvertibilité (1797–1821) avec 1,61 % d'inflation annuelle moyenne parce que le Parlement vote l'impôt et garantit une dette de marché liquide.",
+    "Par trois fois, des billets français fonctionnent tant qu'ils restent séparés du déficit de l'État, puis s'effondrent dès que le Trésor s'en sert pour payer ses dettes ou sa guerre (1720, 1787–1788, 1790–1796). À Londres, le billet tient vingt-quatre ans sans or (1797–1821) avec 1,61 % d'inflation annuelle moyenne parce que le Parlement vote l'impôt et soutient un emprunt public crédible.",
   contested: [
     {
       label: "Thèse de la malédiction française",
       statement:
-        "attribue les trois faillites à une défiance culturelle contre le billet ; les pièces montrent deux banques convertibles viables avant capture fiscale.",
+        "attribue les trois faillites à une défiance culturelle contre le billet ; les pièces montrent deux banques échangeables en pièces viables avant ponction royale.",
       sourceIds: ["PRE-001", "PRE-005"]
     },
     {
@@ -124,9 +115,9 @@ export const DOSSIER00_ENTRY: DossierEntrySpec = {
       sourceIds: ["PRE-003", "PRE-004"]
     },
     {
-      label: "Loi mécanique de l'inconvertibilité",
+      label: "Loi mécanique de la fin de l'or",
       statement:
-        "affirme que tout billet inconvertible mène à l'hyperinflation ; Londres suspend l'or de 1797 à 1821 tout en finançant 888,7 millions de livres de dette.",
+        "affirme que tout billet non échangeable en pièces mène à l'hyperinflation ; Londres suspend l'or de 1797 à 1821 tout en finançant 888,7 millions de livres sterling de dette.",
       sourceIds: ["BF-027"]
     }
   ],
@@ -134,87 +125,139 @@ export const DOSSIER00_ENTRY: DossierEntrySpec = {
   proofDetail:
     "Dix pièces primaires lues, trois séries chiffrées vérifiées (Law, Assignats, Biens nationaux) et les grands livres de la Banque d'Angleterre (1793–1821) établissent le mécanisme commun. Les brouillons autographes de Law (AN G/7/1628–1629), les dossiers originaux de la série Q/2 et l'annexe C.1 des Lords (1819) restent à ouvrir en salle.",
   firstSectionId: "d0_s1",
-  firstSectionLabel: "Ouvrir l'épisode 1",
+  firstSectionLabel: "Ouvrir l'Acte I : John Law",
   updatedLabel: "Mis à jour déc. 2026"
 }
 
 export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
   spanLabel: "1716–1797",
-  stripTitle: "Tenue du papier-monnaie en France face aux ruptures (1716–1797)",
+  storyIn30s: [
+    {
+      period: "1716–1720",
+      text: "John Law ouvre la première banque de billets en France : succès pendant deux ans, puis le Roi s'en empare pour effacer sa dette. Le billet s'effondre et ruine un demi-million de familles."
+    },
+    {
+      period: "1720–1776",
+      text: "Traumatisé, le royaume reste cinquante-six ans sans aucune banque d'émission. Le mot même de « banque » devient tabou."
+    },
+    {
+      period: "1776–1793",
+      text: "Turgot contourne le tabou en créant la Caisse d'Escompte. Elle fonctionne sept ans pour les marchands, puis le Trésor royal la vide en quatre ponctions avant que la Convention ne la supprime."
+    },
+    {
+      period: "1789–1797",
+      text: "La Révolution imprime ses propres billets gagés sur les terres du clergé — les assignats — mais la guerre fait tourner la planche jusqu'à la ruine. Au même moment, Londres arrête aussi de payer en or en 1797 et tient vingt-quatre ans."
+    }
+  ],
+  stripTitle: "Tenue du papier-monnaie en France (1716–1797) et contrepoint anglais",
   stripSubtitle:
-    "Indice synthétique de tenue du papier au pair (100 = pair métallique) : deux phases privées viables, trois décrochages après capture fiscale, et le contre-champ de Londres en 1797.",
-  stripUnit: "Base 100 = pair métallique · cliquer un jalon",
+    "Indice synthétique de valeur du papier (100 = échange au pair en pièces d'or ou d'argent) : trois expériences françaises séparées par 56 ans sans banque, puis Londres en bloc comparatif détaché.",
+  stripUnit: "Base 100 = valeur pleine en pièces · cliquer un jalon",
   stripPoints: [
     { year: "1716", label: "Banque générale", value: 100, targetId: "d0_s1" },
-    { year: "1720", label: "Plancher 9 000 L", value: 18, targetId: "d0_s3", alert: true },
-    { year: "1776", label: "Caisse d'Escompte", value: 100, targetId: "d0_s1" },
+    { year: "1720", label: "Krach de Law", value: 18, targetId: "d0_s1", alert: true },
+    { year: "1776", label: "Caisse d'Escompte", value: 100, targetId: "d0_s4" },
     { year: "1788", label: "Cours forcé", value: 42, targetId: "d0_s4", alert: true },
     { year: "1790", label: "Assignat forcé", value: 91, targetId: "d0_s5" },
-    { year: "1796", label: "0,36 livre", value: 1, targetId: "d0_s5", alert: true },
-    { year: "1797", label: "Londres tient", value: 86, targetId: "d0_s6" }
+    { year: "1796", label: "0,36 livre", value: 1, targetId: "d0_s5", alert: true }
   ],
+  stripSegments: [
+    {
+      label: "1. John Law",
+      points: [
+        { year: "1716", label: "Banque générale", value: 100, targetId: "d0_s1" },
+        { year: "1718", label: "Banque royale", value: 96, targetId: "d0_s1" },
+        { year: "1720", label: "Krach de Law", value: 18, targetId: "d0_s1", alert: true }
+      ],
+      gapAfterLabel: "1720–1776 · 56 ans sans banque"
+    },
+    {
+      label: "2. Caisse d'Escompte",
+      points: [
+        { year: "1776", label: "Caisse privée", value: 100, targetId: "d0_s4" },
+        { year: "1783", label: "Prêt secret", value: 84, targetId: "d0_s4" },
+        { year: "1788", label: "Cours forcé", value: 42, targetId: "d0_s4", alert: true }
+      ],
+      gapAfterLabel: "1789 · Révolution"
+    },
+    {
+      label: "3. Assignats",
+      points: [
+        { year: "1790", label: "Assignat forcé", value: 91, targetId: "d0_s5" },
+        { year: "1793", label: "Maximum", value: 52, targetId: "d0_s5" },
+        { year: "1796", label: "0,36 livre", value: 1, targetId: "d0_s5", alert: true }
+      ]
+    }
+  ],
+  stripCounterpart: {
+    year: "1797–1821",
+    label: "Londres",
+    detail: "Sans or 24 ans · +1,61 %/an",
+    value: 86,
+    targetId: "d0_s6"
+  },
   episodes: [
     {
       id: "d0_s1",
-      dateLabel: "1716–1718 · 1776–1783",
-      code: "1",
-      title: "Deux banques qui marchaient",
+      startYear: 1716,
+      endYear: 1720,
+      dateLabel: "1716–1720",
+      code: "I",
+      title: "John Law, de l'essai au krach",
       question:
-        "Comment deux banques privées font-elles tomber l'escompte à 4 % et tenir le change tant que le Roi n'y touche pas ?",
+        "Comment des billets de papier recherchés en 1716 provoquent-ils seize morts rue Vivienne en juillet 1720 ?",
       summary:
-        "Avant toute fuite en avant, la Banque générale de Law (1716–1718) puis la Caisse d'Escompte de Turgot et Panchaud (1776–1783) circulent au pair avec un bilan commercial discipliné.",
-      quote:
-        "La Banque promet payer au Porteur à veüe […] Écus d'Espèces du poids & titre de ce jour.",
-      quoteSourceId: "PRE-001",
-      quoteCote: "Lettres patentes du 2 mai 1716 · BnF F-20974 (93)",
-      quoteKind: "statute",
-      depthLabel: "2 pièces lues · 1 graphique · 2 analyses",
-      contestedTargetId: "d0_s2",
-      contestedTag: "Récit confronté"
-    },
-    {
-      id: "d0_s3",
-      dateLabel: "Déc. 1718 – 1721",
-      code: "2",
-      title: "Le plancher de Law",
-      question:
-        "Pourquoi la garantie de l'action à 9 000 livres transforme-t-elle en trois mois un billet recherché en émeute mortelle rue Vivienne ?",
-      summary:
-        "Une fois nationalisée en Banque royale et adossée au rachat illimité des actions à 9 000 livres (5 mars 1720), la banque imprime 792 millions en trente jours avant de laisser seize étouffés rue Vivienne le 17 juillet.",
+        "Pendant deux ans, la banque privée de John Law rassure le commerce avec des billets échangeables en pièces. Dès que le Roi s'en empare et garantit l'action de la Compagnie des Indes à 9 000 livres en billets neufs, l'imprimerie s'emballe et s'effondre.",
+      whatChanges:
+        "La Banque générale privée réussit deux ans (1716–1718) grâce à des billets échangeables en pièces d'argent. Nationalisée par le Roi puis liée à la Bourse, elle promet de racheter chaque action à 9 000 livres en billets neufs : la masse de papier double tout le métal du royaume et provoque seize morts rue Vivienne.",
+      triggersNext:
+        "Traumatisée par la ruine de 511 000 déposants, la France reste cinquante-six ans sans aucune banque d'émission et bannit le mot « banque ».",
       quote:
         "Hier, mercredi 17, la rue Vivienne fut remplie de quinze mille âmes, dès trois heures du matin. La foule fut si considérable, qu'il y eut seize personnes d'étouffées avant cinq heures.",
       quoteSourceId: "PRE-003",
       quoteCote: "Edmond Barbier, Chronique, juil. 1720, t. I, pp. 43–57",
       quoteKind: "archive",
-      depthLabel: "3 actes · 4 pièces lues · 1 graphique · 1 rectification",
+      depthLabel: "5 pièces lues · 1 graphique 3 panneaux · 1 rectification",
       contestedTargetId: "d0_s2",
       contestedTag: "Récit confronté"
     },
     {
       id: "d0_s4",
-      dateLabel: "1783–1793",
-      code: "3",
-      title: "La saignée de l'Escompte",
+      startYear: 1776,
+      endYear: 1793,
+      dateLabel: "1776–1793",
+      code: "II",
+      title: "La Caisse d'Escompte",
       question:
-        "Comment une caisse commerciale qui refusait toute aventure coloniale finit-elle vidée par le Trésor royal puis supprimée par la Convention ?",
+        "Comment une banque privée prudente qui fonctionne sept ans finit-elle vidée par le Trésor royal puis supprimée en 1793 ?",
       summary:
-        "Quatre ponctions successives (6 millions en 1783, 70 millions de capital confisqués par Calonne en 1787, cours forcé en août 1788, 265 millions d'engagements fin 1789) asphyxient la Caisse avant son abolition en août 1793.",
+        "Créée en 1776 sans prononcer le mot « banque », la Caisse d'Escompte finance les commerçants parisiens à 4 % sans incident pendant sept ans, jusqu'à ce que le Trésor royal lui prenne 265 millions de livres en quatre ponctions.",
+      whatChanges:
+        "Turgot autorise une caisse privée dédiée aux crédits courts des marchands, plafonnés à 4 % l'an. Elle fonctionne sept ans sans crise, puis quatre prélèvements du Trésor royal (265 millions de livres fin 1789) la forcent à suspendre les paiements en pièces avant sa suppression en août 1793.",
+      triggersNext:
+        "Lorsque la Révolution éclate en 1789, la Caisse est déjà asphyxiée : les députés décident de se passer de banque et d'imprimer directement leur propre papier.",
       quote:
         "Les associations connues sous le nom de Caisse d'escompte […] sont supprimées, et se libéreront d'ici au 1er janvier prochain.",
       quoteSourceId: "PRE-005",
       quoteCote: "Décret du 24 août 1793, art. 1er · AP t. LXXII, p. 701",
       quoteKind: "statute",
-      depthLabel: "2 pièces lues · 1 graphique · 1 analyse"
+      depthLabel: "3 pièces lues · 1 graphique 2 panneaux · 1 analyse"
     },
     {
       id: "d0_s5",
+      startYear: 1789,
+      endYear: 1797,
       dateLabel: "1789–1797",
-      code: "4",
-      title: "Les assignats",
+      code: "III",
+      title: "Les assignats et les biens nationaux",
       question:
-        "Pourquoi un bon gagé sur des terres bien réelles perd-il 99,64 % de sa valeur en six ans, et qui achète les biens nationaux à 3 % du nominal ?",
+        "Pourquoi un billet garanti par des terres réelles perd-il 99,64 % de sa valeur en six ans, et qui rachète les domaines à 3 % du prix ?",
       summary:
-        "Transformé en monnaie forcée sans intérêt le 29 septembre 1790 puis utilisé pour financer 82 % des dépenses de guerre, l'assignat tombe à 0,3625 livre au bris des planches du 19 février 1796, avant la banqueroute des Deux-Tiers.",
+        "Né fin 1789 comme simple bon d'achat sur les terres du clergé, l'assignat devient une monnaie papier obligatoire en septembre 1790. La guerre et l'effondrement fiscal poussent l'État à imprimer 45,58 milliards de francs, réduisant 100 livres d'assignats à 0,36 livre en pièces.",
+      whatChanges:
+        "D'abord simple bon rémunéré à 5 % pour acheter les terres saisies au clergé, l'assignat devient monnaie obligatoire en septembre 1790. La guerre de 1792 fait imprimer 45,58 milliards de francs : en février 1796, un billet de 100 livres ne vaut plus que 0,36 livre en pièces et certains acquéreurs paient les terres à 3 % du prix affiché.",
+      triggersNext:
+        "En 1799, après trois faillites en quatre-vingts ans, l'État français n'a plus aucun crédit. Avant de voir naître la Banque de France en 1800, un détour par Londres éclaire pourquoi le papier n'est pas condamné par nature.",
       quote:
         "Avec de l'argent on pourra toujours se passer d'assignats, tandis qu'il sera impossible avec des assignats de se passer d'argent.",
       quoteSourceId: "PRE-006",
@@ -224,8 +267,32 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
       depthLabel: "3 pièces lues · fac-similé · 1 graphique · 18 ventes archivées",
       contestedTargetId: "d0_s2",
       contestedTag: "Récit confronté",
-      mirrorTag: "Contre-champ : Londres, 1797–1815",
+      mirrorTag: "Acte IV : Londres tient 24 ans",
       mirrorTargetId: "d0_s6"
+    },
+    {
+      id: "d0_s6",
+      startYear: 1797,
+      endYear: 1821,
+      dateLabel: "1797–1821",
+      code: "IV",
+      title: "Contrepoint : la Banque d'Angleterre",
+      question:
+        "En 1797, Londres cesse aussi de payer ses billets en or : pourquoi son papier tient-il vingt-quatre ans de guerre sans faillite ?",
+      summary:
+        "Un an après la destruction des planches d'assignats à Paris, la Banque d'Angleterre arrête elle aussi de rembourser ses billets en or. Elle tient pourtant vingt-quatre ans avec 1,61 % d'inflation par an grâce à l'impôt voté par le Parlement.",
+      whatChanges:
+        "En février 1797, face à une panique d'invasion, Londres suspend l'échange des billets contre de l'or jusqu'en 1821. Pourtant la livre ne s'effondre pas (+1,61 % d'inflation par an) car le Parlement vote l'impôt sur le revenu (1799) et garantit un emprunt public crédible.",
+      triggersNext:
+        "Vers le Dossier 01 : en 1800, pour sortir des ruines des assignats, sept banquiers privés parisiens tentent à leur tour de fonder la Banque de France.",
+      quote:
+        "It is the unanimous opinion of the Board, that it is indispensably necessary for the public service, that the directors of the Bank of England should forbear issuing any cash in payment, until the sense of parliament can be taken on that subject.",
+      quoteSourceId: "BF-027",
+      quoteCote: "Order in Council, 26 fév. 1797 · 37 Geo. 3 c. 45",
+      quoteKind: "statute",
+      depthLabel: "2 pièces lues · grands livres BoE · 1 graphique 3 panneaux",
+      contestedTargetId: "d0_s2",
+      contestedTag: "Récit confronté"
     }
   ],
   transversals: [
@@ -235,17 +302,8 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
       kicker: "Banc de confrontation",
       title: "Ce qui est contesté",
       summary:
-        "Trois clichés du XVIIIe siècle confrontés aux registres : malédiction française, légende des 18 000 livres de Law et fatalité de l'inconvertibilité.",
+        "Trois clichés du XVIIIe siècle confrontés aux registres : malédiction française, légende des 18 000 livres de Law et fatalité de la fin de l'or.",
       sourceIds: ["PRE-001", "PRE-003", "BF-027"]
-    },
-    {
-      id: "d0_s6",
-      kind: "counterpart",
-      kicker: "Contre-champ synchronisé",
-      title: "Londres, même siècle (1797–1815)",
-      summary:
-        "Un an après le bris des planches d'assignats, la Banque d'Angleterre cesse elle aussi de payer en or — et tient vingt-quatre ans sans hyperinflation.",
-      sourceIds: ["BF-027"]
     },
     {
       id: "d0_a3",
@@ -286,7 +344,7 @@ export const D0_LAW_CALLOUT: EpisodeCalloutSpec = {
   kicker: "Rectification documentaire",
   title: "Non, l'action de Law n'est jamais montée à 18 000 livres",
   text:
-    "À Paris en 1719–1720, les actions de 500 livres nominales étaient cotées en pourcentage du pair (100 = 500 L). Lorsque Marmont du Hautchamp (1739) note un sommet à « dix-huit cents », il s'agit de 1 800 % du pair (9 000 L), recopié en « dix-huit mille » durant deux siècles. Les cours quotidiens attestés (Gazette d'Amsterdam, Leydse Courant, Giraudeau / Yale ICF) culminent à 10 025 livres le 2 décembre 1719 et 10 100 livres le 8 janvier 1720.",
+    "À Paris en 1719–1720, les actions de 500 livres de valeur de départ étaient cotées en pourcentage du prix initial (100 = 500 livres). Lorsque le chroniqueur Marmont du Hautchamp (1739) note un sommet à « dix-huit cents », il s'agit de 1 800 % du prix de départ (9 000 livres), recopié à tort en « dix-huit mille » durant deux siècles. Les cours quotidiens attestés (Gazette d'Amsterdam, Leydse Courant, Giraudeau / Yale ICF) culminent à 10 025 livres le 2 décembre 1719 et 10 100 livres le 8 janvier 1720.",
   sourceIds: ["PRE-002", "PRE-003"]
 }
 
@@ -297,12 +355,12 @@ export const D0_LAW_SUBLINKS: ReadonlyArray<EpisodeSubLink> = [
     detail: "Biens nationaux, quittances vérifiées et cotes AN G/7 à ouvrir en salle"
   },
   {
-    label: "Tabou de 80 ans sur le mot banque",
+    label: "Acte II : cinquante-six ans plus tard, la Caisse d'Escompte",
     targetId: "d0_s4",
-    detail: "Comment Turgot évite le mot en 1776 et comment la Caisse d'Escompte cède à son tour"
+    detail: "Comment Turgot évite le mot « banque » en 1776 et comment la Caisse cède à son tour"
   },
   {
-    label: "Contre-champ : Londres, même siècle",
+    label: "Acte IV : Londres, même siècle",
     targetId: "d0_s6",
     detail: "Pourquoi la Banque d'Angleterre traverse 24 ans sans or avec 1,61 % d'inflation"
   },
@@ -322,7 +380,7 @@ export interface Dossier00SectionSpec {
   readonly answer: string
   readonly contestedTargetId?: string
   readonly contestedTag?: string
-  readonly introParagraphs?: ReadonlyArray<string>
+  readonly fiveSteps: FiveStepEpisodeSpec
   readonly blocks: ReadonlyArray<PieceEvidenceBlock>
   readonly chartTitle?: string
   readonly chartCaption?: string
@@ -334,19 +392,51 @@ export interface Dossier00SectionSpec {
 
 export const D0_SECTION_1: Dossier00SectionSpec = {
   id: "d0_s1",
-  code: "1",
-  dateLabel: "1716–1718 · 1776–1783",
-  title: "Deux banques qui marchaient",
+  code: "I",
+  dateLabel: "1716–1720",
+  title: "John Law, de l'essai au krach",
   question:
-    "Comment deux banques privées font-elles tomber l'escompte à 4 % et tenir le change tant que le Roi n'y touche pas ?",
+    "Comment des billets de papier recherchés en 1716 provoquent-ils seize morts rue Vivienne en juillet 1720 ?",
   answer:
-    "Par deux garde-fous inscrits dans leurs statuts : séparation complète d'avec la dette royale et convertibilité stricte en espèces. Entre 1716 et décembre 1718, la Banque générale de Law tient le change au-dessus du pair ; entre 1776 et 1783, la Caisse d'Escompte escompte à 4 % sans incident.",
+    "La Banque générale privée réussit deux ans grâce à des billets échangeables en pièces d'argent de poids fixe. Nationalisée par le Roi puis engagée à racheter chaque action à 9 000 livres en billets neufs le 5 mars 1720, elle double tout le métal du royaume et s'effondre.",
   contestedTargetId: "d0_s2",
   contestedTag: "Récit confronté",
+  fiveSteps: {
+    problem: [
+      "Lorsque Louis XIV meurt le 1er septembre 1715, la France est financièrement bloquée. Des décennies de guerre ont laissé à l'État une dette de 2,82 milliards de livres — près de dix-sept années entières d'impôts (les recettes royales atteignent 165,6 millions de livres par an). Une fois payées les dépenses courantes du royaume (117,8 millions), il ne reste que 47,7 millions par an alors que les seuls intérêts promis dépassent 86,7 millions.",
+      "Pour tenir, le gouvernement distribue des reconnaissances de dettes impayées qui se revendent à moitié prix et manipule la valeur des pièces : on compte les prix en livres (la livre tournois, ancêtre du franc), mais on paie avec des pièces d'argent (les écus) et d'or (les louis). Par décret, le Roi décide régulièrement qu'un même poids d'argent vaut davantage de livres — en décembre 1715, il refond les pièces pour prélever 20 % au passage. Ceux qui ont des pièces les cachent, le commerce manque de moyens de paiement et personne ne veut plus prêter à l'État.",
+      "Dans cette impasse, un financier écossais installé à Paris, John Law, propose au Régent d'importer une innovation déjà éprouvée à Amsterdam et à Londres : une banque qui émet des billets de papier. Après le refus de treize banquiers parisiens face à un projet de banque d'État (9 voix contre 4 le 24 octobre 1715), Law obtient en mai 1716 l'autorisation d'ouvrir une banque strictement privée : la Banque générale."
+    ],
+    mechanismExample: {
+      title: "Suivons un marchand de Paris en 1716, puis un actionnaire en mars 1720",
+      intro:
+        "Avant d'exploser en 1720, la première banque de Law fonctionne remarquablement bien pendant deux ans et demi :",
+      steps: [
+        "Un marchand vend du drap pour 1 000 livres à un client qui ne peut payer que dans 60 jours et lui signe une promesse de paiement datée (une lettre de change, l'ancêtre du chèque différé). Mais le marchand doit payer ses ouvriers dès cette semaine.",
+        "Il apporte cette promesse au guichet de Law. La banque lui verse aussitôt environ 990 livres en billets de papier et se fera rembourser les 1 000 livres par le client deux mois plus tard. Les 10 livres gardées pour ce service s'appellent l'escompte : grâce à Law, son taux tombe à 4 % à 6 % par an.",
+        "Les commerçants acceptent ces billets pour trois raisons : ils sont échangeables à tout moment contre des pièces d'argent (c'est la convertibilité), la banque garde environ la moitié du montant émis en pièces dans ses coffres (son encaisse, avec seulement 39,5 millions de livres de billets fin 1718), et chaque billet promet un poids d'argent invariable qui protège des coups de force du Roi. À partir d'avril 1717, le Roi les accepte aussi pour payer les impôts.",
+        "La confiance se mesure au taux de change entre Paris et Londres, qui indique combien de deniers anglais (il y a 240 deniers dans une livre sterling) un banquier de Londres donne pour un écu français. À poids d'argent égal, cet écu vaut 45,3 deniers anglais ; entre mai 1716 et juin 1717, Londres en donne 47 à 48,5 deniers : le billet français vaut plus que le métal.",
+        "En mars 1720, le mécanisme s'inverse complètement : un détenteur d'action (une part de propriété de la Compagnie des Indes, qui varie en Bourse et n'est pas un billet à valeur fixe) achetée 500 ou 2 000 livres apprend que la Banque royale lui garantit un rachat à 9 000 livres. Il apporte son action au guichet ; n'ayant pas ces pièces en caisse, la banque imprime 9 000 livres de billets neufs pour le payer, et le vendeur se dépêche de convertir ce papier en terres ou en or expédié à l'étranger."
+      ],
+      takeaway:
+        "Tant que le billet finance le commerce avec une réserve de pièces et un poids d'argent garanti, il tient ; dès qu'il sert à racheter des actions en Bourse à prix garanti, chaque vente déclenche automatiquement la planche à billets."
+    },
+    tippingPoint: [
+      "Fort du succès de 1716–1718, le Régent et Law veulent effacer toute la dette de 1715 en faisant sauter quatre verrous l'un après l'autre. Le 4 décembre 1718, le Roi rachète la banque pour en faire la Banque royale. Le 22 avril 1719, les nouveaux billets ne promettent plus un poids d'argent fixe mais de simples livres dont le Roi peut changer la valeur. Entre août 1719 et février 1720, Law s'appuie sur la Compagnie des Indes pour prêter 1,5 milliard de livres au Roi afin de rembourser ses créanciers — les détenteurs de rentes, c'est-à-dire d'emprunts d'État versant un intérêt annuel — en les poussant à replacer cet argent en actions de la Compagnie. Rue Quincampoix, l'action émise à 500 livres grimpe jusqu'à 10 025 livres le 2 décembre 1719 et 10 100 livres le 8 janvier 1720 (et non 18 000 livres).",
+      "Fin février 1720, quand le cours commence à faiblir, Law fusionne la Banque et la Compagnie, interdit aux particuliers de garder plus de 500 livres en pièces chez eux (27 février), puis ouvre le guichet fatal du 5 mars 1720 : rachat illimité de toute action à 9 000 livres en billets neufs. Entre mars et fin mai, la Compagnie imprime entre 1,21 et 1,32 milliard de livres neuves pour racheter 27 à 28 % de ses propres actions. En un seul mois (mars–avril 1720), la circulation bondit de 792 millions de livres, puis atteint 2,36 milliards de livres en juin — le double de tout l'or et tout l'argent du royaume (environ 1,2 milliard de livres).",
+      "Piégé par ce déluge de papier, Law publie le 21 mai 1720 un arrêt réduisant progressivement de moitié actions et billets. Même annulé six jours plus tard, cet aveu détruit la confiance. Les guichets sont rationnés à un billet de 10 livres par personne ; le 17 juillet 1720, 15 000 Parisiens s'écrasent rue Vivienne et seize personnes meurent étouffées. À Londres, l'écu en papier tombe à 6 deniers anglais le 20 septembre (-80 % depuis avril 1719). Les billets sont démonétisés le 1er novembre et Law fuit Paris le 14 décembre. Lors de la liquidation du Visa (1721–1724, 511 000 déposants), les petits porteurs sont épargnés sur le papier mais leurs certificats ne se revendent qu'à 22 à 25 % en 1722 (17 à 20 livres récupérées pour 100 livres), tandis que des initiés munis d'ordres spéciaux de Law avaient déjà encaissé en pièces."
+    ],
+    bridgeToNext: {
+      text:
+        "Le choc de 1720 ruine un demi-million de foyers et laisse un tabou durable : pendant cinquante-six ans, la France reste sans aucune banque d'émission. Quand le ministre Turgot veut enfin relancer le crédit aux marchands en 1776, il évite jusqu'au mot « banque » et fonde la Caisse d'Escompte.",
+      targetId: "d0_s4",
+      targetLabel: "Ouvrir l'Acte II : la Caisse d'Escompte (1776–1793)"
+    }
+  },
   blocks: [
     {
       contextBefore:
-        "Six mois après que treize banquiers parisiens ont rejeté par 9 voix contre 4 un projet de banque d'État (24 octobre 1715), John Law obtient une banque strictement privée au capital de 6 millions de livres, fermée par trois clés distinctes et soumise à deux interdictions statutaire strictes : aucun commerce (art. XVIII) et aucun emprunt à intérêt (art. XIX). La promesse imprimée sur ses billets fixe un poids d'argent invariable.",
+        "Six mois après le rejet par treize banquiers parisiens d'un projet de banque d'État (24 octobre 1715), John Law obtient une banque strictement privée au capital de 6 millions de livres, fermée par trois clés distinctes et soumise à deux interdictions statutaires strictes : aucun commerce (article XVIII) et aucun emprunt à intérêt (article XIX). La promesse imprimée sur ses billets fixe un poids d'argent invariable.",
       pieceHeading: "Lettres patentes du 2 mai 1716 · Formule des billets de la Banque générale",
       sourceId: "PRE-001",
       cote: "BnF F-20974 (93) · Gallica ark:/12148/bd6t54204102p · AN E//1985",
@@ -356,7 +446,7 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
       pieceSays:
         "La Banque promet payer au Porteur à veüe […] Écus d'Espèces du poids & titre de ce jour.",
       pieceContext:
-        "Admis en paiement de tous les impôts royaux par l'arrêt du 10 avril 1717, ces billets protègent le porteur lors de la refonte monétaire de mai 1718 : le stock net en circulation reste contenu à 39,5 millions de livres fin 1718 pour environ 50 % d'encaisse métallique.",
+        "Admis en paiement de tous les impôts royaux par l'arrêt du 10 avril 1717, ces billets protègent le porteur lors de la refonte monétaire de mai 1718 : le stock net en circulation reste contenu à 39,5 millions de livres fin 1718 pour environ 50 % de réserve en pièces.",
       conclusion:
         "Entre 1716 et décembre 1718, la Banque générale fonctionne comme une banque d'émission privée solvable, soutenue par des règles prudentielles strictes.",
       cannotDraw:
@@ -364,7 +454,7 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
     },
     {
       contextBefore:
-        "L'ancien caissier Nicolas Dutot consigne les cotes mensuelles du change Paris–Londres dès l'ouverture des guichets : alors que le pair métallique s'établit à 45 ⅓ deniers sterling, la cote se hisse entre 47,1 et 48,5 deniers de mai 1716 à juin 1717.",
+        "L'ancien caissier Nicolas Dutot consigne les cotes mensuelles du change Paris–Londres dès l'ouverture des guichets : alors que l'équivalence en métal s'établit à 45,3 deniers anglais pour un écu français, la cote se hisse entre 47,1 et 48,5 deniers anglais de mai 1716 à juin 1717.",
       pieceHeading: "Nicolas Dutot · Réflexions politiques sur les finances et le commerce",
       sourceId: "PRE-002",
       cote: "La Haye, 1738, t. II",
@@ -374,38 +464,71 @@ export const D0_SECTION_1: Dossier00SectionSpec = {
       quoteKind: "archive",
       pieceSays: "La Banque générale soutenoit le Change.",
       conclusion:
-        "Loin d'être rejeté par le public, le billet privé protégé contre les mutations monétaires redresse immédiatement le crédit extérieur de Paris."
+        "Loin d'être rejeté par le public, le billet privé protégé contre les manipulations royales redresse immédiatement le crédit extérieur de Paris."
     },
     {
       contextBefore:
-        "Cinquante-six ans après la chute de Law, Turgot et le banquier genevois Isaac Panchaud évitent jusqu'au mot « banque » pour fonder une caisse d'escompte privée. Pour éviter toute dérive, l'arrêt fondateur encadre étroitement ses opérations et son taux.",
-      pieceHeading: "Arrêt du Conseil du 24 mars 1776 · Caisse d'Escompte",
-      sourceId: "PRE-005",
-      cote: "Gallica btv1b86150360 · Mirabeau, De la Caisse d'escompte (1785)",
-      folio: "Art. II ; Pièces justificatives, p. 128",
-      page: 128,
-      date: "24 mars 1776",
-      quoteKind: "statute",
+        "Malgré l'arrêt du 27 février 1720 qui interdit de détenir plus de 500 livres en espèces sous peine de confiscation et de dénonciation, la fuite vers l'or s'accélère dès l'ouverture du guichet de rachat à 9 000 livres. Depuis Paris, le député britannique William Pulteney décrit l'hémorragie métallique à son ministre James Craggs.",
+      pieceHeading: "Dépêche diplomatique de William Pulteney à James Craggs",
+      sourceId: "PRE-003",
+      cote: "The National Archives (Kew), PRO SP 78/166",
+      folio: "fol. 195 (18 avril 1720)",
+      date: "18 avril 1720",
+      quoteKind: "archive",
       pieceSays:
-        "escompter des lettres de change et autres effets commerçables, à la volonté des administrateurs, à un taux d'intérêt qui ne pourra, dans aucun cas, excéder quatre pour cent l'an",
+        "J'ai avis de Calais que douze millions de livres en or y ont été embarqués le 12 courant pour Londres ; j'ai lieu de croire que ce n'est ni la première ni la dernière cargaison.",
       pieceContext:
-        "Une fois dispensée par l'arrêt du 22 septembre 1776 de déposer 10 millions au Trésor, la Caisse porte sa circulation de 1 million en 1778 à plus de 40 millions en 1783 tout en remboursant ses billets à vue en espèces.",
+        "Entre mars et fin mai 1720, la Compagnie dépense entre 1 213,5 et 1 319,5 millions de livres en billets neufs pour racheter 27 à 28 % de ses propres actions (Dutot 1738, t. II, pp. 363–365 ; Velde 2014). En un seul mois (mars–avril 1720), la circulation nette bondit de 792 millions de livres.",
       conclusion:
-        "Deux banques d'émission françaises distinctes ont fonctionné sans crise monétaire tant que leur bilan est resté séparé du déficit royal."
+        "Le prix garanti de 9 000 livres transforme chaque vendeur d'actions en créateur automatique de monnaie et précipite la fuite du métal hors du royaume."
+    },
+    {
+      contextBefore:
+        "Coincé par l'explosion du papier, Law fait publier le 21 mai 1720 un arrêt réduisant progressivement de moitié actions et billets (brouillon autographe localisé sous AN G/7/1628–1629). Six jours plus tard, le Conseil recule en avouant l'échec, puis rationne les guichets de la rue Vivienne à un seul billet de 10 livres par personne. Deux chroniqueurs notent sur le vif l'émeute du 17 juillet.",
+      pieceHeading: "Edmond Barbier (Chronique) et Mathieu Marais (Journal)",
+      sourceId: "PRE-003",
+      cote: "Barbier, Chronique t. I, pp. 43–57 · Marais, Journal · Hautchamp t. VI, p. 103",
+      folio: "Mercredi 17 juillet 1720",
+      page: 43,
+      date: "17 juillet 1720",
+      quoteKind: "archive",
+      pieceSays:
+        "Hier, mercredi 17, la rue Vivienne fut remplie de quinze mille âmes, dès trois heures du matin. La foule fut si considérable, qu'il y eut seize personnes d'étouffées avant cinq heures. […] à six heures, on en porta trois à la porte du Palais-Royal.",
+      pieceContext:
+        "Le même jour, Mathieu Marais écrit : « On ne veut point ni billets parce qu'ils sont décrédités, ni argent parce qu'il diminue tous les jours. » La Banque suspend ses paiements en espèces le 17 juillet ; le change Paris–Londres touche 6 deniers anglais le 20 septembre (-80 %) ; tous les billets sont démonétisés le 1er novembre et Law quitte Paris le 14 décembre 1720.",
+      conclusion:
+        "L'arrêt du 21 mai brise la promesse de valeur du billet ; la révocation du 27 mai ne rétablit jamais la confiance et ouvre cinq mois d'agonie jusqu'à la démonétisation."
+    },
+    {
+      contextBefore:
+        "Entre 1721 et 1724, les frères Pâris liquident le Système par le Visa (552 362 déclarations dans BnF NAF 2560, fol. 870). Alors que le public ordinaire n'encaisse au marché que 17 à 20 % en 1722, le mémoire de l'inspecteur de la Banque Fénelon documente l'accès privilégié des initiés aux pièces.",
+      pieceHeading: "Mémoire de l'inspecteur Fénelon et bilan du Visa (1721–1724)",
+      sourceId: "PRE-004",
+      cote: "AN G/7/1119 (mémoire Fénelon) · BnF NAF 2560, fol. 870 · Velde (2014, p. 107)",
+      folio: "AN G/7/1119 ; BnF NAF 2560, fol. 870",
+      date: "1720–1724",
+      quoteKind: "archive",
+      pieceSays:
+        "il était d'usage établi à la Banque de payer en espèces les billets aux porteurs d'ordres spéciaux de M. Law",
+      pieceContext:
+        "Au Visa, les créances inférieures à 500 livres ne subissent aucune coupe nominale, mais les certificats de liquidation ne s'échangent qu'à 22 à 25 % en 1722 (récupération réelle de 17 à 20 %). L'État allège surtout sa dette en réduisant de 44 % le poids d'argent contenu dans chaque livre entre 1715 et 1726 (de 28 livres à 49,8 livres taillées dans un marc d'argent).",
+      quoteTierNote: "Cité via Velde (2014, p. 107), cote AN G/7/1119 localisée",
+      conclusion:
+        "La liquidation répartit les pertes de manière asymétrique : les initiés réalisent en pièces et en terres tandis que les porteurs ordinaires perdent environ quatre cinquièmes de leur valeur marchande."
     }
   ],
-  chartTitle: "Deux banques viables avant capture fiscale (1716–1783)",
+  chartTitle: "Billets, action et change sous John Law (1716–1721)",
   chartCaption:
-    "À gauche : change Paris–Londres tenu au-dessus du pair (45,3 d.) et billets disciplinés de la Banque générale (1716–1718). À droite : essor commercial de la Caisse d'Escompte à 4 % avant la ponction de 1783.",
-  chartSourceIds: ["PRE-001", "PRE-002", "PRE-005"],
+    "En haut : billets en circulation (calmes jusqu'en décembre 1718, puis +792 millions de livres en un mois après le 5 mars 1720). Au milieu : cours attesté de l'action (pic à 10 025 livres en décembre 1719, prix garanti à 9 000 livres). En bas : valeur d'un écu français à Londres (en deniers anglais), qui chute de 48 à 6 deniers.",
+  chartSourceIds: ["PRE-001", "PRE-002", "PRE-003", "PRE-004"],
   gap: {
     text:
-      "Les bilans mensuels originaux de la Banque générale (1716–1718) et de la Caisse d'Escompte (1776–1783) ne sont connus qu'à travers les tableaux imprimés par Dutot (1738) et le rapport d'Allarde (1790) ; les registres internes d'escompte n'ont pas survécu.",
-    sourceIds: ["PRE-001", "PRE-002", "PRE-005"]
+      "Les bilans mensuels originaux de la Banque générale (1716–1718), les brouillons autographes de Law (AN G/7/1628–1629) et les cartons nominatifs du Visa (AN V/11) n'ont pas encore été ouverts en salle ; les chiffres proviennent de Dutot (1738), de l'état de synthèse BnF NAF 2560 (fol. 870) et des travaux de Velde.",
+    sourceIds: ["PRE-001", "PRE-002", "PRE-003", "PRE-004"]
   },
   workfiles: [
     W0("01-systeme-de-law-1716-1720.md", "Le Système de Law 1716–1720 (01)"),
-    W0("02-caisse-escompte-et-assignats-1776-1797.md", "Caisse d'Escompte et Assignats (02)")
+    W0("03-biens-nationaux-et-qui-gagne-qui-perd-1720-1799.md", "Transferts patrimoniaux 1720–1799 (03)")
   ]
 }
 
@@ -472,100 +595,66 @@ export const D0_SECTION_2_WORKFILES: ReadonlyArray<WorkfileLink> = [
   W0("04-contre-champ-banque-angleterre-1797-1815.md", "Contre-champ Banque d'Angleterre (04)")
 ]
 
-export const D0_SECTION_3: Dossier00SectionSpec = {
-  id: "d0_s3",
-  code: "2",
-  dateLabel: "Déc. 1718 – 1721",
-  title: "Le plancher de Law",
-  question:
-    "Pourquoi la garantie de l'action à 9 000 livres transforme-t-elle en trois mois un billet recherché en émeute mortelle rue Vivienne ?",
-  answer:
-    "Parce qu'une fois la banque nationalisée (4 décembre 1718) et décrochée de l'écu métallique (22 avril 1719), l'arrêt du 5 mars 1720 engage la Banque royale à racheter toute action à 9 000 livres en billets neufs : en trente jours, la circulation saute de 792 millions de livres, l'or fuit par Calais et l'arrêt de réduction de moitié du 21 mai brise définitivement le crédit.",
-  contestedTargetId: "d0_s2",
-  contestedTag: "Récit confronté",
-  introParagraphs: [
-    "L'effondrement du Système se joue en trois actes datés. Acte I (4 décembre 1718 – 22 avril 1719) : les deux verrous de 1716 sautent — le Roi rachète la Banque générale pour en faire la Banque royale, puis abandonne l'écu de poids fixe pour la livre tournois. Acte II (août 1719 – mars 1720) : pour convertir 1,5 milliard de dette publique en actions de la Compagnie des Indes, Law fusionne Banque et Compagnie (22–24 février 1720), plafonne à 500 livres la détention privée d'espèces (27 février) et fixe par l'arrêt du 5 mars 1720 un guichet de rachat illimité de l'action à 9 000 livres en billets neufs. Acte III (mai – décembre 1720 et Visa 1721) : la circulation bondit de 1 261,5 millions (mars) à 2 054,0 millions (avril) puis 2 359 millions (juin), soit le double du stock métallique du royaume (~1,2 milliard)."
-  ],
-  blocks: [
-    {
-      contextBefore:
-        "Malgré l'arrêt du 27 février 1720 qui interdit de détenir plus de 500 livres en espèces sous peine de confiscation et de dénonciation, la fuite vers l'or s'accélère dès l'ouverture du guichet à 9 000 livres. Depuis Paris, le député britannique William Pulteney décrit l'hémorragie métallique à son ministre James Craggs.",
-      pieceHeading: "Dépêche diplomatique de William Pulteney à James Craggs",
-      sourceId: "PRE-003",
-      cote: "The National Archives (Kew), PRO SP 78/166",
-      folio: "fol. 195 (18 avril 1720)",
-      date: "18 avril 1720",
-      quoteKind: "archive",
-      pieceSays:
-        "J'ai avis de Calais que douze millions de livres en or y ont été embarqués le 12 courant pour Londres ; j'ai lieu de croire que ce n'est ni la première ni la dernière cargaison.",
-      pieceContext:
-        "Entre mars et fin mai 1720, la Compagnie dépense 1 213,5 à 1 319,5 millions de billets neufs pour racheter 27 à 28 % de ses propres actions (Dutot 1738, t. II, pp. 363–365 ; Velde 2014). En un seul mois (mars–avril 1720), la circulation nette bondit de +792 millions de livres.",
-      conclusion:
-        "Le prix plancher de 9 000 livres transforme chaque vendeur d'actions en créateur automatique de monnaie et précipite la fuite du métal hors du royaume."
-    },
-    {
-      contextBefore:
-        "Coincé par l'explosion papier, Law fait publier le 21 mai 1720 un arrêt réduisant progressivement de moitié actions et billets (brouillon autographe localisé sous AN G/7/1628–1629). Six jours plus tard, le Conseil recule en avouant l'échec dans l'arrêt de révocation du 27 mai, puis rationne les guichets de la rue Vivienne à un seul billet de 10 livres par personne. Deux chroniqueurs notent sur le vif l'émeute du 17 juillet.",
-      pieceHeading: "Edmond Barbier (Chronique) et Mathieu Marais (Journal)",
-      sourceId: "PRE-003",
-      cote: "Barbier, Chronique t. I, pp. 43–57 · Marais, Journal · Hautchamp t. VI, p. 103",
-      folio: "Mercredi 17 juillet 1720",
-      page: 43,
-      date: "17 juillet 1720",
-      quoteKind: "archive",
-      pieceSays:
-        "Hier, mercredi 17, la rue Vivienne fut remplie de quinze mille âmes, dès trois heures du matin. La foule fut si considérable, qu'il y eut seize personnes d'étouffées avant cinq heures. […] à six heures, on en porta trois à la porte du Palais-Royal.",
-      pieceContext:
-        "Le même jour, Mathieu Marais écrit : « On ne veut point ni billets parce qu'ils sont décrédités, ni argent parce qu'il diminue tous les jours. » La Banque suspend ses paiements en espèces le 17 juillet ; le change Paris–Londres touche 6,00 deniers le 20 septembre (-80 %) ; tous les billets sont démonétisés le 1er novembre et Law quitte Paris le 14 décembre 1720.",
-      conclusion:
-        "L'arrêt du 21 mai brise la promesse d'invariabilité du billet ; la révocation du 27 mai ne rétablit jamais la confiance et ouvre cinq mois d'agonie jusqu'à la démonétisation."
-    },
-    {
-      contextBefore:
-        "Entre 1721 et 1724, les frères Pâris liquident le Système par le Visa (552 362 déclarations dans BnF NAF 2560, fol. 870). Alors que le public ordinaire n'encaisse au marché que 17 à 20 % en 1722, le mémoire de l'inspecteur de la Banque Fénelon documente l'accès privilégié des initiés aux espèces.",
-      pieceHeading: "Mémoire de l'inspecteur Fénelon et bilan du Visa (1721–1724)",
-      sourceId: "PRE-004",
-      cote: "AN G/7/1119 (mémoire Fénelon) · BnF NAF 2560, fol. 870 · Velde (2014, p. 107)",
-      folio: "AN G/7/1119 ; BnF NAF 2560, fol. 870",
-      date: "1720–1724",
-      quoteKind: "archive",
-      pieceSays:
-        "il était d'usage établi à la Banque de payer en espèces les billets aux porteurs d'ordres spéciaux de M. Law",
-      pieceContext:
-        "Au Visa, les créances inférieures à 500 livres ne subissent aucune coupe nominale, mais les certificats de liquidation ne s'échangent qu'à 22–25 % en 1722 (récupération réelle de 17 à 20 %). L'État allège surtout sa dette par 44 % de dévaluation métallique entre 1715 (28 L/marc) et 1726 (49,8 L/marc).",
-      quoteTierNote: "Cité via Velde (2014, p. 107), cote AN G/7/1119 localisée",
-      conclusion:
-        "La liquidation répartit les pertes de manière asymétrique : les initiés réalisent en espèces et en terres tandis que les porteurs ordinaires perdent environ quatre cinquièmes de leur valeur marchande."
-    }
-  ],
-  chartTitle: "Billets de la Banque royale et cours de l'action (1716–1721)",
-  chartCaption:
-    "En haut : explosion du stock net de billets après la garantie de cours du 5 mars 1720 (+792 M L en un mois). En bas : cours attesté de l'action (pic 10 025–10 100 L), plancher à 9 000 L et chute après l'arrêt du 21 mai.",
-  chartSourceIds: ["PRE-002", "PRE-003", "PRE-004"],
-  gap: {
-    text:
-      "Les brouillons autographes de Law (AN G/7/1628–1629) et les cartons nominatifs du Visa (AN V/11) n'ont pas encore été ouverts en salle ; les chiffres de liquidation proviennent de l'état de synthèse BnF NAF 2560 (fol. 870) et des travaux de Velde.",
-    sourceIds: ["PRE-002", "PRE-003", "PRE-004"]
-  },
-  workfiles: [
-    W0("01-systeme-de-law-1716-1720.md", "Le Système de Law 1716–1720 (01)"),
-    W0("03-biens-nationaux-et-qui-gagne-qui-perd-1720-1799.md", "Transferts patrimoniaux 1720–1799 (03)")
-  ]
-}
-
 export const D0_SECTION_4: Dossier00SectionSpec = {
   id: "d0_s4",
-  code: "3",
-  dateLabel: "1783–1793",
-  title: "La saignée de l'Escompte",
+  code: "II",
+  dateLabel: "1776–1793",
+  title: "La Caisse d'Escompte",
   question:
-    "Comment une caisse commerciale qui refusait toute aventure coloniale finit-elle vidée par le Trésor royal puis supprimée par la Convention ?",
+    "Comment une banque privée prudente qui fonctionne sept ans finit-elle vidée par le Trésor royal puis supprimée en 1793 ?",
   answer:
-    "Par quatre ponctions successives du Trésor royal : une avance secrète de 6 millions déclenche la panique d'août 1783, Calonne capte 70 millions de son capital en février 1787, le cours forcé est imposé le 18 août 1788 et ses engagements sur l'État atteignent 265 millions fin 1789 avant son abolition par décret le 24 août 1793.",
+    "Créée en 1776 pour avancer de l'argent aux marchands à 4 %, la Caisse d'Escompte tourne sans incident jusqu'en 1783. Quatre prélèvements successifs du Trésor royal (265 millions de livres fin 1789) la forcent à suspendre les paiements en pièces avant sa suppression par la Convention le 24 août 1793.",
+  fiveSteps: {
+    problem: [
+      "Pendant cinquante-six ans après la chute de John Law, la France n'a plus aucune banque capable d'émettre des billets. Les marchands et les fabricants de Paris qui veulent transformer leurs factures à échéance en argent disponible doivent passer par des prêteurs privés, souvent à des taux élevés, ce qui freine tout le commerce.",
+      "En mars 1776, le ministre des Finances Turgot et le banquier genevois Isaac Panchaud décident de combler ce vide, mais sans prononcer le mot tabou de « banque ». Ils fondent une société privée au nom volontairement technique : la Caisse d'Escompte. Pour éviter toute dérive comparable à 1720, ses statuts lui interdisent toute aventure coloniale et plafonnent ses frais de crédit à 4 % par an."
+    ],
+    mechanismExample: {
+      title: "Suivons un négociant parisien à la Caisse d'Escompte en 1778, puis en 1787",
+      intro:
+        "Le métier de la Caisse est volontairement simple — et c'est précisément ce qui disparaît quand l'État s'invite dans ses coffres :",
+      steps: [
+        "En 1778, un négociant apporte à la Caisse une promesse de paiement commerciale (une lettre de change) de 10 000 livres payable dans 90 jours. La Caisse la lui rachète aussitôt en billets pour environ 9 900 livres : elle prélève 100 livres d'escompte, soit un intérêt annuel plafonné à 4 %.",
+        "Tant que les billets restent adossés à des factures commerciales solides et à une réserve de pièces (l'encaisse) prête à rembourser tout porteur au guichet (la convertibilité), le public les accepte au pair : la circulation passe de 1 million de livres en 1778 à plus de 40 millions en 1783 sans la moindre crise.",
+        "En 1783, tout se grippe sur un premier prêt secret : le contrôleur général réclame en sous-main 6 millions de livres pour le Trésor royal. Dès que la rumeur court à Paris, les porteurs se ruent aux guichets pour récupérer leurs pièces ; l'encaisse tombe à 138 000 livres en septembre 1783 et la Caisse frôle la fermeture.",
+        "En février 1787, le ministre Calonne fait beaucoup plus fort : il oblige la Caisse à augmenter son capital à 100 millions de livres, puis saisit 70 millions en dépôt forcé au Trésor royal. À la place de factures marchandes remboursées en 90 jours, la Caisse se retrouve remplie de reconnaissances de dettes d'un État incapable de rembourser à temps."
+      ],
+      takeaway:
+        "Une banque commerciale n'a pas besoin de spéculer en Bourse pour tomber : il suffit que l'État remplace ses crédits courts aux marchands par des prêts forcés et illiquides au Trésor."
+    },
+    tippingPoint: [
+      "Au départ, les fondateurs avaient obtenu une garantie essentielle : par l'arrêt du 22 septembre 1776, la Caisse avait été dispensée de déposer 10 millions de livres au Trésor royal. C'est cette muraille entre la caisse des marchands et les déficits du Roi qui assure sept années calmes, même pendant la guerre d'Amérique.",
+      "Mais à partir de 1783, les finances de la monarchie s'enfoncent dans le déficit et les ministres puisent quatre fois dans la Caisse : 6 millions de livres en secret en août 1783, 70 millions prélevés sur le capital en février 1787, puis 25 millions en janvier 1789 suivis de deux nouvelles avances de 90 et 80 millions — soit 265 millions de livres d'engagements cumulés sur l'État fin 1789.",
+      "Dès le 18 août 1788, la Caisse n'a plus assez de pièces pour payer tout le monde : le Roi décrète le cours forcé, c'est-à-dire que les citoyens sont obligés d'accepter les billets sans pouvoir exiger leur échange en pièces d'or ou d'argent au guichet. Dans leurs Observations de février 1790, les administrateurs reconnaissent rétrospectivement qu'en septembre 1788 « la banqueroute était faite ». Écartée par la Révolution, la Caisse ne compte plus que 2,6 millions de billets en mai 1793 avant d'être supprimée par décret de la Convention le 24 août 1793."
+    ],
+    bridgeToNext: {
+      text:
+        "Quand les députés de la Révolution cherchent de l'argent dès l'automne 1789, la Caisse d'Escompte est déjà vidée et déconsidérée. Ils refusent d'en faire une banque nationale et décident d'émettre directement le papier de l'État, garanti sur les terres saisies au clergé : les assignats.",
+      targetId: "d0_s5",
+      targetLabel: "Ouvrir l'Acte III : les assignats et les biens nationaux (1789–1797)"
+    }
+  },
   blocks: [
     {
       contextBefore:
-        "Après la panique de septembre 1783 (encaisse tombée à 138 000 livres) et la ponction de 70 millions sur le nouveau capital de 100 millions imposée par Calonne le 18 février 1787, l'État décrète le cours forcé le 18 août 1788. Dans leurs Observations de février 1790 à la Commune de Paris, les administrateurs rappellent dans quelles conditions ils ont été aspirés par la trésorerie royale.",
+        "Cinquante-six ans après la chute de Law, Turgot et le banquier genevois Isaac Panchaud évitent jusqu'au mot « banque » pour fonder une caisse privée. Pour empêcher tout emballement, l'arrêt fondateur encadre étroitement ses opérations et son taux d'intérêt.",
+      pieceHeading: "Arrêt du Conseil du 24 mars 1776 · Caisse d'Escompte",
+      sourceId: "PRE-005",
+      cote: "Gallica btv1b86150360 · Mirabeau, De la Caisse d'escompte (1785)",
+      folio: "Art. II ; Pièces justificatives, p. 128",
+      page: 128,
+      date: "24 mars 1776",
+      quoteKind: "statute",
+      pieceSays:
+        "escompter des lettres de change et autres effets commerçables, à la volonté des administrateurs, à un taux d'intérêt qui ne pourra, dans aucun cas, excéder quatre pour cent l'an",
+      pieceContext:
+        "Une fois dispensée par l'arrêt du 22 septembre 1776 de déposer 10 millions de livres au Trésor, la Caisse porte sa circulation de 1 million en 1778 à plus de 40 millions en 1783 tout en remboursant ses billets à vue en pièces.",
+      conclusion:
+        "Pendant sept ans, cette seconde expérience privée prouve qu'un billet français fonctionne sans crise tant que le Trésor royal n'y puise pas."
+    },
+    {
+      contextBefore:
+        "Après la panique de septembre 1783 (réserve de pièces tombée à 138 000 livres) et la ponction de 70 millions de livres sur le nouveau capital imposée par Calonne le 18 février 1787, l'État décrète le cours forcé le 18 août 1788. Dans leurs Observations de février 1790, les administrateurs rappellent comment ils ont été aspirés par la trésorerie royale.",
       pieceHeading: "Observations des administrateurs de la Caisse d'escompte et rapport AP t. XIX",
       sourceId: "PRE-005",
       cote: "ARTFL frc/5077 (fév. 1790) · Archives parlementaires t. XV et t. XIX, p. 3",
@@ -576,13 +665,13 @@ export const D0_SECTION_4: Dossier00SectionSpec = {
       pieceSays:
         "En janvier 1789, les actionnaires de la caisse d'escompte voulant venir au secours de l'État qui succombait sous le poids des besoins offrirent au gouvernement de lui prêter 25 millions",
       pieceContext:
-        "Aux 70 millions de 1787 et aux 25 millions de janvier 1789 s'ajoutent deux avances de 90 et 80 millions — soit 265 millions d'engagements cumulés sur le Trésor fin 1789. Dans leurs Observations de février 1790, les administrateurs résument la situation de septembre 1788 en quatre mots : « la banqueroute était faite ».",
+        "Aux 70 millions de 1787 et aux 25 millions de janvier 1789 s'ajoutent deux avances de 90 et 80 millions — soit 265 millions de livres d'engagements cumulés sur le Trésor fin 1789. Dans leurs Observations de février 1790, les administrateurs résument la situation de septembre 1788 en quatre mots : « la banqueroute était faite ».",
       conclusion:
         "La capture fiscale de la Caisse d'Escompte est consommée dès 1787–1789, vidant son assise commerciale avant la création des assignats."
     },
     {
       contextBefore:
-        "Écartée par la Constituante qui préfère émettre directement ses propres assignats, la Caisse ne conserve plus que 2,6 millions de billets en mai 1793. Le 24 août 1793, sur rapport de Joseph Cambon, la Convention vote sa suppression.",
+        "Écartée par la Constituante qui préfère émettre directement ses propres assignats, la Caisse ne conserve plus que 2,6 millions de livres de billets en mai 1793. Le 24 août 1793, sur rapport de Joseph Cambon, la Convention vote sa suppression.",
       pieceHeading: "Décret de la Convention nationale du 24 août 1793, article 1er",
       sourceId: "PRE-005",
       cote: "Archives parlementaires, t. LXXII, p. 701",
@@ -596,13 +685,13 @@ export const D0_SECTION_4: Dossier00SectionSpec = {
         "Le décret de 1793 liquide une institution déjà asphyxiée depuis quatre ans par les avances forcées au Trésor."
     }
   ],
-  chartTitle: "Engagements de la Caisse d'Escompte sur l'État (1783–1789)",
+  chartTitle: "Caisse d'Escompte : phase saine et capture (1777–1789)",
   chartCaption:
-    "Progression des ponctions du Trésor sur le bilan de la Caisse : avance secrète (6 M, 1783), prélèvement sur le capital (70 M, 1787), puis avances de 1788–1789 portant le total à 265 millions de livres.",
+    "En haut : billets en circulation et réserve de pièces pendant la phase commerciale (1777–1785), avec l'alerte d'août 1783 (encaisse tombée à 0,14 million de livres après le prêt secret de 6 millions). En bas : accumulation des prélèvements du Trésor royal, de 6 millions (1783) à 265 millions de livres fin 1789.",
   chartSourceIds: ["PRE-005"],
   gap: {
     text:
-      "Les procès-verbaux manuscrits du conseil d'administration de la Caisse d'Escompte (AN AF/I et série T) restent à dépouiller pour mesurer au mois le mois la part exacte de l'escompte commercial après 1787.",
+      "Les registres internes d'escompte de la période 1776–1783 n'ont pas survécu et les procès-verbaux manuscrits du conseil d'administration (AN AF/I et série T) restent à dépouiller pour mesurer au mois le mois la part exacte du crédit commercial après 1787.",
     sourceIds: ["PRE-005"]
   },
   workfiles: [
@@ -612,15 +701,45 @@ export const D0_SECTION_4: Dossier00SectionSpec = {
 
 export const D0_SECTION_5: Dossier00SectionSpec = {
   id: "d0_s5",
-  code: "4",
+  code: "III",
   dateLabel: "1789–1797",
-  title: "Les assignats",
+  title: "Les assignats et les biens nationaux",
   question:
-    "Pourquoi un bon gagé sur des terres bien réelles perd-il 99,64 % de sa valeur en six ans, et qui achète les biens nationaux à 3 % du nominal ?",
+    "Pourquoi un billet garanti par des terres réelles perd-il 99,64 % de sa valeur en six ans, et qui rachète les domaines à 3 % du prix ?",
   answer:
-    "Parce que le décret du 29 septembre 1790 transforme un bon hypothécaire à 5 % (400 millions) en papier-monnaie forcé sans intérêt (1,2 milliard), puis la guerre de 1792 fait reposer 82 % des dépenses publiques sur la planche : après 45,58 milliards émis, 100 livres d'assignats ne valent plus que 0,3625 livre le 19 février 1796, et les acquéreurs qui étalent leurs annuités paient les biens nationaux entre 3 % et 20 % du nominal.",
+    "Né comme simple bon d'achat rémunéré à 5 % sur les terres du clergé, l'assignat devient monnaie papier obligatoire le 29 septembre 1790. La guerre et l'effondrement des impôts font imprimer 45,58 milliards de francs : en février 1796, 100 livres en papier ne valent plus que 0,36 livre en pièces.",
   contestedTargetId: "d0_s2",
   contestedTag: "Récit confronté",
+  fiveSteps: {
+    problem: [
+      "En 1789, l'État révolutionnaire hérite de la faillite de la monarchie : les caisses sont vides, les anciens impôts ne rentrent presque plus et la Caisse d'Escompte ne peut plus avancer de pièces. Pour payer les dettes pressantes sans augmenter aussitôt les taxes, l'Assemblée nationale saisit les biens immobiliers du clergé (les biens nationaux) le 2 novembre 1789.",
+      "Mais on ne vend pas des centaines de milliers d'hectares d'abbayes et de fermes du jour au lendemain sans faire chuter les prix. En décembre 1789, les députés imaginent donc un reçu provisoire : l'assignat. À l'origine, il ne s'agit pas encore de monnaie courante, mais d'un bon hypothécaire limité à 400 millions de livres, qui rapporte 5 % d'intérêt par an et sert à acheter ces terres avant d'être brûlé une fois rentré dans les caisses."
+    ],
+    mechanismExample: {
+      title: "Suivons un billet de 100 livres d'assignats et un acheteur de terre (1790–1796)",
+      intro:
+        "Pourquoi un papier garanti par des terres réelles a-t-il perdu presque toute sa valeur, et comment certains acheteurs en ont-ils profité ?",
+      steps: [
+        "Le 29 septembre 1790, l'Assemblée change complètement l'outil : elle supprime l'intérêt de 5 %, triple l'émission à 1,2 milliard de livres et impose le cours forcé — chacun est légalement tenu d'accepter l'assignat comme monnaie courante, sans pouvoir l'échanger contre des pièces d'or ou d'argent.",
+        "Comme le souligne aussitôt Talleyrand à la tribune, une pièce d'argent s'accepte partout, y compris à l'étranger et pour de petits achats, alors qu'une terre ne se découpe pas en monnaie de poche. Dès décembre 1791, avant même le début de la guerre, un billet de 100 livres en assignats ne s'échange déjà plus que contre 68,50 livres en pièces.",
+        "À partir d'avril 1792, la guerre contre l'Europe vide les recettes fiscales (qui tombent jusqu'à 6,4 % des dépenses publiques en 1795). Pour payer les armées, l'État imprime sans limite — environ 82 % de ses dépenses réelles passent par la planche à billets entre 1792 et 1795, jusqu'à 45,58 milliards de francs cumulés.",
+        "Regardons un acheteur de bien national à Toulouse en février 1795 (domaine de Las Brugues, archives de Haute-Garonne) : le terrain est adjugé 125 000 livres payables en plusieurs échéances en assignats. Comme la valeur du papier fond entre l'achat et chaque versement, l'acquéreur règle légalement ses 125 000 livres papier pour une valeur réelle en métal de 3 708 livres — soit 2,97 % du prix affiché."
+      ],
+      takeaway:
+        "Un bien immobilier ne stabilise pas une monnaie de papier si l'État imprime bien plus de billets qu'il n'en retire par l'impôt ; et la chute du billet transfère massivement la propriété foncière à ceux qui peuvent étaler leurs paiements."
+    },
+    tippingPoint: [
+      "Pendant un an (fin 1793 – décembre 1794), la Terreur parvient à remonter de force le cours du papier grâce au Maximum général (prix plafonnés par décret et peine de mort pour qui refuse l'assignat) : 100 livres d'assignats remontent de 30 livres en octobre 1793 à 51,50 livres en décembre 1793. Mais dès que le Maximum est aboli le 24 décembre 1794, l'hyperinflation éclate : le billet de 100 livres tombe à 23 livres fin 1794, 4 livres en juin 1795, puis 0,3625 livre le 19 février 1796 (-99,64 %).",
+      "Ce 19 février 1796, le Directoire fait briser solennellement les planches à billets place Vendôme. Une tentative de remplacement — les mandats territoriaux (2,4 milliards) — perd 82 % dès le premier mois et disparaît à 1 % de sa valeur en février 1797. Pour solder la dette publique, l'État proclame le 30 septembre 1797 la banqueroute des Deux-Tiers : il efface deux tiers des dettes de l'État (les rentes qui promettaient 5 % d'intérêt annuel) et ne conserve qu'un « Tiers consolidé », dont un titre de 100 francs se revend à peine 7 francs en septembre 1799.",
+      "Sur environ 4,725 millions d'hectares de biens nationaux vendus entre 1790 et 1799, la bourgeoisie achète environ la moitié des surfaces et la paysannerie 35 à 40 %. Les quittances vérifiées montrent des rabais réels entre 3 % et 20 % du prix affiché pour les paiements étalés en 1795–1796 — comme le rachat des mines d'Anzin par Claude Périer et Jean-Barthélemy Le Couteulx, qui siègent cinq ans plus tard parmi les fondateurs de la Banque de France."
+    ],
+    bridgeToNext: {
+      text:
+        "En 1796–1799, l'échec des assignats semble prouver une loi absolue : dès qu'on ne peut plus échanger un billet contre de l'or, le papier finirait forcément à zéro. Pourtant, un an exactement après le bris des planches à Paris, la Banque d'Angleterre arrête elle aussi de payer en or — et tient vingt-quatre ans.",
+      targetId: "d0_s6",
+      targetLabel: "Ouvrir l'Acte IV : le contrepoint de la Banque d'Angleterre (1797–1821)"
+    }
+  },
   blocks: [
     {
       contextBefore:
@@ -635,13 +754,13 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
       pieceSays:
         "avec de l'argent on pourra toujours se passer d'assignats, tandis qu'il sera impossible avec des assignats de se passer d'argent […] il sera impossible d'obliger les vendeurs à les prendre au pair des espèces",
       pieceContext:
-        "Malgré les mises en garde convergentes de Talleyrand, Dupont de Nemours, Condorcet et Necker, la Constituante porte l'émission à 1,2 milliard sans intérêt le 29 septembre 1790. Avant même l'entrée en guerre d'avril 1792, le papier perd déjà 31,5 % en décembre 1791.",
+        "Malgré les mises en garde convergentes de Talleyrand, Dupont de Nemours, Condorcet et Necker, la Constituante porte l'émission à 1,2 milliard de livres sans intérêt le 29 septembre 1790. Avant même l'entrée en guerre d'avril 1792, le papier perd déjà 31,5 % en décembre 1791.",
       conclusion:
         "Le passage du bon hypothécaire à la monnaie forcée est acté dès septembre 1790 en pleine conscience du risque de dépréciation, dix-huit mois avant la guerre."
     },
     {
       contextBefore:
-        "L'entrée en guerre d'avril 1792 transforme la planche en budget de dernier recours (environ 82 % des dépenses publiques réelles entre avril 1792 et août 1795 selon Sargent et Velde). L'échelle officielle de dépréciation de la Seine et les comptes des émissions consignent le rebond coercitif du Maximum puis la chute finale.",
+        "L'entrée en guerre d'avril 1792 transforme la planche en budget de dernier recours (environ 82 % des dépenses publiques réelles entre avril 1792 et août 1795 selon Sargent et Velde). L'échelle officielle de dépréciation de la Seine et les comptes des émissions consignent le rebond contraint du Maximum puis la chute finale.",
       pieceHeading: "Tableau officiel de dépréciation de la Seine et bilan Salefranque",
       sourceId: "PRE-007",
       cote: "BHVP 28148 · Salefranque, JSFS t. 39 (1898), pp. 97–100",
@@ -652,7 +771,7 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
       pieceSays:
         "Oct. 1793 : 30,00 l. ; déc. 1793 (Maximum et Terreur) : 51,50 l. ; déc. 1794 (abolition du Maximum) : 23,00 l. ; juin 1795 : 4,00 l. ; 19 févr. 1796 (30 pluviôse an IV) : 45 581 412 018 F émis, 100 l. = 0,3625 l. (-99,64 %).",
       pieceContext:
-        "Le 19 février 1796, les planches sont brisées place Vendôme. Les 2,4 milliards de mandats territoriaux lancés ensuite cotent 18 francs dès mars 1796 et sont démonétisés à 1 % le 4 février 1797 ; la banqueroute des Deux-Tiers (30 septembre 1797) ramène le Tiers consolidé 5 % à 7,00 francs en septembre–octobre 1799 (PRE-008).",
+        "Le 19 février 1796, les planches sont brisées place Vendôme. Les 2,4 milliards de mandats territoriaux lancés ensuite cotent 18 francs dès mars 1796 et sont démonétisés à 1 % le 4 février 1797 ; la banqueroute des Deux-Tiers (30 septembre 1797) ramène la rente publique à 5 % jusqu'à 7 francs pour 100 francs de nominal en septembre–octobre 1799 (PRE-008).",
       conclusion:
         "Une fois les recettes fiscales effondrées et le Maximum aboli, l'hyperinflation dissout la valeur du papier et ruine le crédit public jusqu'à la veille de 1800."
     },
@@ -675,7 +794,7 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
   ],
   chartTitle: "Dépréciation de l'assignat et émissions (1789–1799)",
   chartCaption:
-    "En haut : valeur métallique officielle dans la Seine de 100 livres d'assignats (rebond coercitif du Maximum à 51,50 l. en déc. 1793, puis chute à 0,3625 l. en févr. 1796). En bas : stock cumulé émis (45,58 Mds F).",
+    "En haut : valeur en pièces de 100 livres d'assignats selon le tableau officiel de la Seine (rebond contraint sous le Maximum à 51,50 livres fin 1793, puis chute à 0,36 livre en février 1796), suivie du cours de la rente 5 % après 1797. En bas : total cumulé des émissions jusqu'à 45,58 milliards de francs.",
   chartSourceIds: ["PRE-006", "PRE-007", "PRE-008"],
   gap: {
     text:
@@ -690,19 +809,49 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
 
 export const D0_SECTION_6: Dossier00SectionSpec = {
   id: "d0_s6",
-  code: "T2",
-  dateLabel: "1797–1815",
-  title: "Londres, même siècle",
+  code: "IV",
+  dateLabel: "1797–1821",
+  title: "Contrepoint : la Banque d'Angleterre",
   question:
-    "En 1797, la Banque d'Angleterre cesse elle aussi de payer en or : pourquoi son billet tient-il pendant vingt-quatre ans de guerre ?",
+    "En 1797, Londres cesse aussi de payer ses billets en or : pourquoi son papier tient-il vingt-quatre ans de guerre sans faillite ?",
   answer:
-    "Parce que la suspension votée par Westminster s'appuie sur l'impôt sur le revenu (1799), dix années consécutives d'excédents primaires (1802–1812) et le marché liquide des Consols 3 %. Avec seulement 7,9 % de couverture or en 1815, Londres finance 888,7 millions de livres de dette avec 1,61 % d'inflation annuelle moyenne.",
+    "La suspension de l'or votée par le Parlement britannique s'appuie sur un nouvel impôt sur le revenu (1799), dix années d'excédents budgétaires hors intérêts et des emprunts publics liquides. Avec seulement 7,9 % d'or en caisse en 1815, Londres finance 888,7 millions de livres sterling de dette avec 1,61 % d'inflation par an.",
   contestedTargetId: "d0_s2",
   contestedTag: "Récit confronté",
+  fiveSteps: {
+    problem: [
+      "Un an jour pour jour après la destruction des planches d'assignats à Paris, la guerre contre la France révolutionnaire frappe les finances britanniques de plein fouet. En février 1797, un petit débarquement français au pays de Galles (Fishguard) déclenche une panique dans les campagnes : les déposants courent retirer leurs pièces d'or.",
+      "Les réserves d'or de la Banque d'Angleterre (son encaisse) tombent à 1,11 million de livres sterling face à 9,19 millions de billets en circulation. Le 26 février 1797, le gouvernement britannique interdit à la Banque d'Angleterre de rembourser ses billets en pièces d'or — une suspension (le cours forcé) confirmée par le Parlement le 3 mai 1797 et qui durera vingt-quatre ans, jusqu'au 1er mai 1821."
+    ],
+    mechanismExample: {
+      title: "Suivons 100 livres sterling prêtées à l'État britannique pendant la guerre (1797–1815)",
+      intro:
+        "Pourquoi les marchands de Londres continuent-ils d'accepter un billet qu'on ne peut plus échanger contre de l'or pendant vingt-quatre ans ?",
+      steps: [
+        "Dès le 27 février 1797, 4 000 marchands et banquiers de la Cité de Londres signent un engagement public pour continuer à recevoir les billets de la Banque d'Angleterre à leur valeur pleine, parce que l'État les accepte au pair pour payer tous les impôts.",
+        "Au lieu de financer la guerre uniquement par la planche à billets comme Paris en 1793–1795, le Parlement britannique vote en 1799 un nouvel impôt direct — l'impôt sur le revenu (Income Tax) — et dégage dix années consécutives d'excédents budgétaires avant paiement des intérêts entre 1802 et 1812.",
+        "Un épargnant qui dispose de 100 livres sterling peut les prêter à l'État en achetant des emprunts publics perpétuels appelés Consols à 3 % (l'équivalent anglais des rentes d'État), faciles à revendre chaque jour à la Bourse de Londres. Parce que les impôts rentrent, l'État britannique paie rubis sur l'ongle un intérêt régulier de 4,2 % à 5,9 % sur sa dette, qui passe de 410 millions à 888,7 millions de livres sterling (environ 22,4 milliards de francs) entre 1797 et 1815.",
+        "Pendant ce temps, la Banque d'Angleterre laisse ses billets monter modérément de 9,19 millions (1797) à 26,09 millions de livres sterling (1815) — moins d'un triplement en dix-huit ans de guerre totale, alors que Paris avait multiplié ses assignats par plus de cent en cinq ans."
+      ],
+      takeaway:
+        "Ce qui fait tenir un billet sans or n'est pas le métal dans la cave (tombé à 7,9 % des billets en 1815), mais un Parlement capable de voter l'impôt et de limiter l'imprimerie."
+    },
+    tippingPoint: [
+      "Cette stabilité n'est pourtant pas due à la sagesse automatique des banquiers de Londres. Lorsque le prix du lingot d'or monte en 1809–1810, une commission parlementaire convoque les dirigeants de la Banque d'Angleterre pour le célèbre Bullion Report (8 juin 1810). À la stupéfaction des députés, le gouverneur John Whitmore avoue qu'il ne regarde jamais le prix de l'or ni le taux de change lorsqu'il accorde des crédits.",
+      "C'est le débat public au Parlement — nourri par les économistes Henry Thornton (1802) et David Ricardo (1810) — qui oblige la Banque à rendre des comptes. Les Communes refusent de revenir à l'or en pleine guerre en mai 1811 pour ne pas paralyser l'effort militaire, puis organisent la reprise complète des paiements en or le 1er mai 1821 une fois la paix revenue.",
+      "Le bilan comparé clôt le débat du XVIIIe siècle : entre 1797 et 1815, l'inflation annuelle moyenne britannique reste contenue à 1,61 % malgré vingt-quatre ans sans convertibilité métallique. La leçon éclaire rétrospectivement les trois échecs français : la monnaie de papier ne détruit pas le crédit par nature, elle cède quand un État sans impôt voté s'en sert pour boucher son déficit."
+    ],
+    bridgeToNext: {
+      text:
+        "En 1800, au lendemain de ces trois faillites françaises et face au modèle anglais, sept banquiers privés parisiens tentent une quatrième fois de créer une banque d'émission en France : la Banque de France, objet du Dossier 01.",
+      targetId: "d0_a1",
+      targetLabel: "Comparer les quatre expériences en Annexe A1"
+    }
+  },
   blocks: [
     {
       contextBefore:
-        "Un an jour pour jour après le bris des planches d'assignats à Paris, la Banque d'Angleterre voit son encaisse tomber à 1,11 million de livres après le débarquement français de Fishguard. Le 26 février 1797, le Conseil privé suspend les paiements en espèces ; 4 000 marchands de la Cité s'engagent dès le lendemain à accepter le billet, avant confirmation parlementaire le 3 mai.",
+        "Un an jour pour jour après le bris des planches d'assignats à Paris, la Banque d'Angleterre voit sa réserve d'or tomber à 1,11 million de livres sterling après le débarquement français de Fishguard. Le 26 février 1797, le Conseil privé suspend les paiements en pièces ; 4 000 marchands de la Cité s'engagent dès le lendemain à accepter le billet, avant confirmation parlementaire le 3 mai.",
       pieceHeading: "Order in Council (26 février 1797) et Bank Restriction Act (3 mai 1797)",
       sourceId: "BF-027",
       cote: "37 Geo. 3 c. 45, préambule & s. II · Grands livres BoE 1696–2019",
@@ -712,9 +861,9 @@ export const D0_SECTION_6: Dossier00SectionSpec = {
       pieceSays:
         "It is the unanimous opinion of the Board, that it is indispensably necessary for the public service, that the directors of the Bank of England should forbear issuing any cash in payment, until the sense of parliament can be taken on that subject.",
       pieceContext:
-        "L'article II du Bank Restriction Act dispose ensuite qu'« it shall not be lawful for the said Governor and Company to issue any Cash in Payment of any Debt or Demand ». Les billets passent de 9,19 millions de livres (1797) à 26,09 millions (1815) pour 2,05 millions d'encaisse (7,9 %), tandis que l'impôt sur le revenu (1799) et les Consols 3 % financent 888,7 millions de livres de dette avec +1,61 % d'inflation annuelle moyenne.",
+        "L'article II du Bank Restriction Act dispose ensuite qu'« it shall not be lawful for the said Governor and Company to issue any Cash in Payment of any Debt or Demand ». Les billets passent de 9,19 millions de livres sterling (1797) à 26,09 millions (1815) pour 2,05 millions de réserve d'or (7,9 %), tandis que l'impôt sur le revenu (1799) et les emprunts Consols 3 % financent 888,7 millions de livres sterling de dette avec 1,61 % d'inflation annuelle moyenne.",
       conclusion:
-        "L'inconvertibilité ne détruit pas la monnaie lorsque le billet s'adosse à un Parlement qui vote l'impôt et à une dette consolidée liquide."
+        "La suspension de l'or ne détruit pas la monnaie lorsque le billet s'adosse à un Parlement qui vote l'impôt et à une dette consolidée liquide."
     },
     {
       contextBefore:
@@ -729,20 +878,20 @@ export const D0_SECTION_6: Dossier00SectionSpec = {
       pieceSays:
         "jamais juger nécessaire de prêter attention au prix de l'or ou à l'état du change les jours où nous accordons nos avances",
       pieceContext:
-        "Face à cet aveu, Henry Thornton (1802, p. 138 : « The bank is prohibited, by the state of the law, from demanding, even in time of war, an interest of more than five per cent ») et David Ricardo (1810) réfutent la doctrine des effets réels sous cours inconvertible. Les Communes écartent la reprise immédiate en mai 1811 pour gagner la guerre, puis appliquent la doctrine du rapport en 1819–1821.",
+        "Face à cet aveu, Henry Thornton (1802, p. 138 : « The bank is prohibited, by the state of the law, from demanding, even in time of war, an interest of more than five per cent ») et David Ricardo (1810) réfutent l'idée qu'une banque puisse émettre sans surveillance tant qu'elle prête sur factures commerciales. Les Communes écartent la reprise immédiate en mai 1811 pour gagner la guerre, puis appliquent la doctrine du rapport en 1819–1821.",
       conclusion:
         "La stabilité britannique tient à la discipline fiscale et à la transparence parlementaire, pas à la clairvoyance d'un conseil ni à un automatisme métallique.",
       cannotDraw:
         "Ce modèle suppose une assemblée fiscale souveraine et un marché profond de dette perpétuelle, absents en France en 1790 comme en 1800."
     }
   ],
-  chartTitle: "Banque d'Angleterre sous Restriction (1793–1821)",
+  chartTitle: "Banque d'Angleterre sans or (1793–1821)",
   chartCaption:
-    "En haut : billets BoE en circulation et encaisse métallique en millions de livres (couverture tombée à 7,9 % en 1815 puis remontée à 53,9 % en 1821). En bas : dette publique britannique et stabilité du rendement des Consols 3 %.",
+    "En haut : billets de la Banque d'Angleterre et réserve d'or en millions de livres sterling (couverture tombée à 7,9 % en 1815 puis remontée à 53,9 % en 1821). Au milieu : dette publique britannique. En bas : rendement stable des emprunts publics Consols 3 %.",
   chartSourceIds: ["BF-027"],
   gap: {
     text:
-      "L'annexe C.1 du comité des Lords (1819) sur les avances mensuelles exactes de la BoE au Trésor et les procès-verbaux originaux de la Court of Directors (BoE G4/31–32) restent à ouvrir aux archives de Threadneedle Street.",
+      "L'annexe C.1 du comité des Lords (1819) sur les avances mensuelles exactes de la Banque d'Angleterre au Trésor et les procès-verbaux originaux de la Court of Directors (BoE G4/31–32) restent à ouvrir aux archives de Threadneedle Street.",
     sourceIds: ["BF-027"]
   },
   workfiles: [
@@ -831,33 +980,33 @@ export const D0_COMPARATIVE_MATRIX: ReadonlyArray<ThreeExperiencesRow> = [
   {
     institution: "Banque générale puis Banque royale (Law)",
     dates: "1716–1720",
-    whyItWorked: "Billets convertibles en écus invariables, escompte à 4–6 %, circulation contenue (39,5 M L), change au-dessus du pair (48 d.).",
-    trigger: "Nationalisation (4 déc. 1718), reprise de 1,5 Md de dette royale, puis prix plancher à 9 000 L en billets neufs (5 mars 1720) et arrêt du 21 mai.",
-    outcome: "Circulation multipliée par 60 (2,36 Mds L), change tombé à 6 d. (-80 %), 16 morts rue Vivienne, 17 à 20 % récupérés au Visa.",
+    whyItWorked: "Billets échangeables en écus de poids fixe, escompte à 4–6 %, circulation contenue (39,5 millions de livres), change à 48 deniers anglais.",
+    trigger: "Nationalisation (4 déc. 1718), reprise de 1,5 milliard de dette royale, puis prix garanti à 9 000 livres en billets neufs (5 mars 1720) et arrêt du 21 mai.",
+    outcome: "Circulation multipliée par 60 (2,36 milliards de livres), change tombé à 6 deniers (-80 %), 16 morts rue Vivienne, 17 à 20 % récupérés au Visa.",
     sourceIds: ["PRE-001", "PRE-002", "PRE-003", "PRE-004"]
   },
   {
     institution: "Caisse d'Escompte (Turgot et Panchaud)",
     dates: "1776–1793",
-    whyItWorked: "Escompte commercial plafonné à 4 %, aucune spéculation coloniale : circulation de 1 M à plus de 40 M sans incident de 1776 à 1783.",
-    trigger: "Avance secrète de 6 M (août 1783), prélèvement de 70 M sur le capital (fév. 1787), cours forcé (août 1788) et 265 M d'engagements fin 1789.",
-    outcome: "Encaisse réduite à 138 000 l. en sept. 1783 ; suppression votée par la Convention sur rapport de Cambon le 24 août 1793.",
+    whyItWorked: "Crédits commerciaux plafonnés à 4 % l'an, aucune spéculation coloniale : circulation de 1 million à plus de 40 millions sans incident de 1776 à 1783.",
+    trigger: "Avance secrète de 6 millions (août 1783), prélèvement de 70 millions sur le capital (fév. 1787), cours forcé (août 1788) et 265 millions d'engagements fin 1789.",
+    outcome: "Réserve en pièces réduite à 138 000 livres en sept. 1783 ; suppression votée par la Convention sur rapport de Cambon le 24 août 1793.",
     sourceIds: ["PRE-005"]
   },
   {
     institution: "Assignats et Mandats territoriaux",
     dates: "1789–1797",
-    whyItWorked: "Créés en décembre 1789 comme bons hypothécaires à 5 % (400 M) gagés sur les biens du clergé et destinés à être brûlés.",
+    whyItWorked: "Créés en décembre 1789 comme bons hypothécaires à 5 % (400 millions de livres) gagés sur les biens du clergé et destinés à être brûlés.",
     trigger: "Cours forcé sans intérêt (29 sept. 1790), guerre (avril 1792), effondrement fiscal (82 % des dépenses par la planche) et fin du Maximum (déc. 1794).",
-    outcome: "45,58 Mds F émis au 19 fév. 1796, valeur à 0,3625 l. (-99,64 %), mandats à 1 %, Deux-Tiers (30 sept. 1797) et rente à 7 F en sept. 1799.",
+    outcome: "45,58 milliards de francs émis au 19 fév. 1796, valeur tombée à 0,36 livre (-99,64 %), mandats à 1 %, banqueroute des Deux-Tiers (30 sept. 1797) et rente à 7 francs en sept. 1799.",
     sourceIds: ["PRE-006", "PRE-007", "PRE-008"]
   },
   {
-    institution: "Contre-champ : Banque d'Angleterre",
+    institution: "Contrepoint : Banque d'Angleterre",
     dates: "1797–1821",
-    whyItWorked: "Société privée à dirigeants élus depuis 1694, adossée au Parlement fiscal (Income Tax 1799, excédents primaires 1802–1812) et aux Consols 3 %.",
-    trigger: "Panique rurale et débarquement de Fishguard (fév. 1797) entraînant vingt-quatre ans d'inconvertibilité sous contrôle parlementaire.",
-    outcome: "Dette portée à £888,7 M (22,4 Mds F) à 4,2–5,25 %, inflation de +1,61 % par an (1797–1815), retour intégral à l'or le 1er mai 1821.",
+    whyItWorked: "Société privée à dirigeants élus depuis 1694, adossée au Parlement fiscal (impôt sur le revenu 1799, excédents 1802–1812) et aux emprunts Consols 3 %.",
+    trigger: "Panique rurale et débarquement de Fishguard (fév. 1797) entraînant vingt-quatre ans sans échange en or sous contrôle parlementaire.",
+    outcome: "Dette portée à 888,7 millions de livres sterling (22,4 milliards de francs) à 4,2–5,25 %, inflation de 1,61 % par an (1797–1815), retour intégral à l'or le 1er mai 1821.",
     sourceIds: ["BF-027"]
   }
 ]
