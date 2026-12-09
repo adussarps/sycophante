@@ -1,0 +1,31 @@
+date,evenement,objet,acteur,source_ids,statut
+1882,Mission actuelle des souverains : première exposition publique de la Synarchie,Doctrine,Alexandre Saint-Yves d'Alveydre,SYN-001,lu
+1887,La France vraie : synthèse de la doctrine tripartite,Doctrine,Alexandre Saint-Yves d'Alveydre,SYN-002,localise
+1891,Fondation de l'Ordre martiniste,Occultisme,Gérard Encausse (Papus),SYN-003,localise
+1909,Mort de Saint-Yves ; querelle de succession,Occultisme,-,SYN-001,lu
+1916,Mort de Papus,Occultisme,-,SYN-003,localise
+1920-11-03,Déclaration de l'Union générale des Martinistes et des Synarchistes,Occultisme,Victor Blanchard,SYN-003,lu
+1921-03-11,L'Avenir annonce la reprise de l'Ordre martiniste et synarchique,Occultisme,Victor Blanchard,SYN-003,lu
+1922,L'OMS entre en sommeil ; date alléguée de la fondation du MSE,Occultisme / mythe,-,SYN-003;SYN-009,localise
+1931,Fondation d'X-Crise,Technocratie,Jean Coutrot,SYN-013,localise
+1936,Date alléguée de la rédaction du Pacte synarchique,Programme,Jean Coutrot (selon Lacroix-Riz),SYN-004,localise
+1941-03,Vol du Pacte par le beau-frère de Coutrot (selon Kuisel/Tompkins),Événement,-,SYN-004;SYN-014,localise
+1941-05-19,Mort de Jean Coutrot,Événement,-,SYN-004,lu
+1941-05,Note du docteur Henri Martin pour Pétain,Police / politique,Henri Martin,SYN-005,localise
+1941-06/07,Rapport dit « Chavin »,Police / politique,Raoul Husson / Henri Chavin,SYN-006,localise
+1941-06/07,Campagne de la presse collaborationniste,Politique,Marcel Déat / Pierre Costantini,SYN-007,secondaire_a_verifier
+1945-11-16,« Ceux qui dirigent la synarchie » dans Action,Presse,Pierre Hervé,SYN-008,lu
+1945,Note RG « Fondateurs du MSE » (11 noms sur 12),Police,Renseignements généraux,SYN-009,localise
+1946-03-12,Note A/S du Mouvement synarchique d'empire,Police,RGSN / DGRG,SYN-009,localise
+1946-03-28,« Le complot de la synarchie française » dans Europe Amérique,Presse,D.-A. Vernier,SYN-010,lu
+1946,Publication du Pacte par Raoul Husson (Geoffroy de Charnay),Édition,Raoul Husson,SYN-004,localise
+1962,Les Technocrates et la Synarchie,Extrême droite,Henry Coston,SYN-013,secondaire_a_verifier
+1968,Synarchie et pouvoir,Extrême gauche,André Ulmann,SYN-013,secondaire_a_verifier
+1970,« The Legend of the Vichy Synarchy »,Historiographie,Richard Kuisel,SYN-014,secondaire_a_verifier
+1980,« Les mystères de la synarchie » dans Le Monde,Historiographie,Jean-Noël Jeanneney,SYN-015,secondaire_a_verifier
+1998,La Synarchie ou le mythe du complot permanent,Historiographie,Olivier Dard,SYN-013,secondaire_a_verifier
+2006,Le Choix de la défaite,Historiographie,Annie Lacroix-Riz,SYN-012,localise
+2012,Entretien sur la synarchie avec Le Canard républicain,Historiographie,Annie Lacroix-Riz,SYN-011,lu
+2012,Réédition revue de Dard,Historiographie,Olivier Dard,SYN-013,secondaire_a_verifier
+2018,« L'oligarchie française et le fascisme... »,Historiographie,Annie Lacroix-Riz,SYN-012,localise
+2018,Chasing Vichy's Phantasmagoria,Historiographie,Andrew J. Tompkins,SYN-017,lu
