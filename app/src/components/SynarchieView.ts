@@ -38,18 +38,18 @@ export const SynarchieView = SynarchieDef.make({
     const openSource = (sourceId: string) =>
       SynarchieMessage.ClickedSource({ sourceId })
 
-    return h.div.class("page-section").children(
-      h.section.class("wrap", "hero").children(
-        h.div.class("hero-kicker").children(
+    return h.div.class("dossier-section-body").children(
+      h.header.class("dossier-entry-header").children(
+        h.div.class("dossier-entry-kicker").children(
           "Dossier 03 · La synarchie · 1880–2025"
         ),
-        h.h1.class("hero-title").children(
+        h.h1.class("dossier-entry-title").children(
           "La synarchie, ou le complot introuvable"
         ),
-        h.p.class("hero-lead").children(
+        h.p.class("dossier-entry-question").children(
           "Un mot du XIXe siècle, une utopie théocratique publique, un mythe de 1941, des réseaux d'élites bien réels : le dossier sépare quatre objets que le vocabulaire courant confond. La question n'est pas de savoir si les élites avaient de l'influence — elles en avaient — mais si elles formaient une société secrète unifiée, fondée en 1922, dotée d'un programme, d'une direction et d'une capacité d'exécution. Les pièces manquent."
         ),
-        h.div.class("kpi-strip", "mt-16").children(
+        h.div.class("kpi-strip").children(
           h.div.class("kpi").children(
             h.span.class("kpi-label").children("Date alléguée du MSE"),
             h.span.class("kpi-val").children("1922"),
@@ -81,9 +81,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("1. Le mot avant le mythe"),
+          h.div.class("dossier-entry-kicker").children("1. Le mot avant le mythe"),
           h.h2.children(
             "La synarchie est d'abord une doctrine publique, pas une société secrète"
           ),
@@ -133,9 +133,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("2. Chronologie"),
+          h.div.class("dossier-entry-kicker").children("2. Chronologie"),
           h.h2.children("De la doctrine publique au mythe de 1941, puis à sa postérité"),
           h.p.class("section-sub").children(
             "La chronologie ne prouve pas le complot : elle montre comment un mot savant, un petit milieu occultiste, un programme technocratique et une guerre de clans se sont noués en un récit unique."
@@ -173,9 +173,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("3. 1941 : la fabrique du mythe"),
+          h.div.class("dossier-entry-kicker").children("3. 1941 : la fabrique du mythe"),
           h.h2.children("Le Pacte, la note Martin, le rapport Chavin, la presse"),
           h.p.class("section-sub").children(
             "La chaîne documentaire est identifiable. Chaque étape ajoute de la certitude sans ajouter de preuve : le Pacte est un programme ; la note Martin est une dénonciation ; le rapport Chavin est une compilation ; la presse est une caisse de résonance ; les notes des RG sont des reconstructions."
@@ -229,9 +229,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("4. L'audit Annie Lacroix-Riz"),
+          h.div.class("dossier-entry-kicker").children("4. L'audit Annie Lacroix-Riz"),
           h.h2.children("Ce qu'elle affirme, ce qu'elle cite, ce que les pièces établissent"),
           h.p.class("section-sub").children(
             "Annie Lacroix-Riz a lu des archives considérables et elle a raison sur l'importance des réseaux d'élites. Le désaccord porte sur la nature de l'objet : ces réseaux formaient-ils une organisation secrète unifiée ? Le tableau confronte dix affirmations aux pièces qu'elle invoque. La colonne « écart » est le vrai résultat."
@@ -316,9 +316,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("5. Réseaux réels et mythe"),
+          h.div.class("dossier-entry-kicker").children("5. Réseaux réels et mythe"),
           h.h2.children("Ce que le mythe recouvre, et ce qu'il fabrique"),
           h.p.class("section-sub").children(
             "Le mythe n'est pas inventé à partir de rien. Il recouvre des réseaux réels, mais il les unifie après coup et leur prête une intention, une direction et une capacité d'exécution qu'aucune pièce ne montre."
@@ -354,9 +354,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("5bis. Contre-champ étranger (1941–1946)"),
+          h.div.class("dossier-entry-kicker").children("5bis. Contre-champ étranger (1941–1946)"),
           h.h2.children("Ce que les archives américaines, italiennes, allemandes, britanniques, suisses et vaticanes disent du mythe"),
           h.p.class("section-sub").children(
             "Le mythe n'est pas resté français : il passe par l'ambassade américaine à Vichy, l'OSS, la Commission italienne d'armistice, les télégrammes allemands, les légations suisses et la nonciature. Les archives étrangères documentent la circulation et la crédibilité du mythe ; elles ne produisent pas l'acte de fondation, le registre ou les procès-verbaux du MSE."
@@ -399,9 +399,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("6. Qui gagne, qui perd"),
+          h.div.class("dossier-entry-kicker").children("6. Qui gagne, qui perd"),
           h.h2.children("Le mythe comme arme politique et comme marché"),
           h.p.class("section-sub").children(
             "Le mythe n'est pas une erreur innocente. Il a servi des acteurs opposés, il a nommé des personnes à tort, et il a discrédité la critique sérieuse des élites en la confondant avec le complotisme."
@@ -428,9 +428,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("7. Verdict"),
+          h.div.class("dossier-entry-kicker").children("7. Verdict"),
           h.h2.children("Réseaux réels sous un mythe réel"),
           h.p.class("section-sub").children(
             "La formule la plus juste n'est ni « la synarchie existe » ni « la synarchie est une pure invention ». C'est : il y a des réseaux réels sous un mythe réel. Les sources d'Annie Lacroix-Riz sont authentiques, mais elles ne prouvent pas l'organisation qu'elle nomme."
@@ -478,9 +478,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("8. Pièces primaires et interprétations"),
+          h.div.class("dossier-entry-kicker").children("8. Pièces primaires et interprétations"),
           h.h2.children(`${SOURCE_COUNT} pièces (SYN-001 à SYN-028) — cliquables avec miroirs archivés`),
           h.p.class("section-sub").children(
             "Chaque pièce porte sa cote, son dépôt, son statut et ses extraits. Les pièces « trace » documentent le document ; les pièces « interprétation » documentent les lectures ; les pièces « mémoire » documentent la propagande et sa réception."
@@ -504,9 +504,9 @@ export const SynarchieView = SynarchieDef.make({
         )
       ),
 
-      h.section.class("wrap", "section-block").children(
+      h.section.class("dossier-section-body").children(
         h.div.class("section-head").children(
-          h.div.class("kicker").children("9. Ce qui reste à vérifier"),
+          h.div.class("dossier-entry-kicker").children("9. Ce qui reste à vérifier"),
           h.h2.children("Plan de tir pour la salle de lecture"),
           h.p.class("section-sub").children(
             "Le dossier est clos au stade numérique, mais révisable. Les pièces suivantes pourraient nuancer ou infléchir la conclusion — pas l'inverser, sauf découverte d'un acte de fondation ou d'un registre du MSE."

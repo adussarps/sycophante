@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-07T08:44:12.664Z",
+  "generatedAt": "2026-12-09T19:56:24.787Z",
   "counts": {
-    "dossiers": 3,
-    "analyses": 29,
-    "bordereauEntries": 81,
-    "pieces": 81,
+    "dossiers": 4,
+    "analyses": 34,
+    "bordereauEntries": 109,
+    "pieces": 109,
     "series": 19,
     "facsimiles": 27,
     "thumbs": 27,
@@ -70,28 +70,48 @@
         "lu": 11,
         "confronte": 16
       }
+    },
+    "03-synarchie": {
+      "slug": "03-synarchie",
+      "analyses": 5,
+      "bordereauEntries": 28,
+      "piecesMd": 28,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 4,
+        "localise": 17,
+        "lu": 7,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 4,
+        "localise": 17,
+        "lu": 7,
+        "confronte": 0
+      }
     }
   },
   "totals": {
-    "dossiers": 3,
-    "analyses": 29,
-    "bordereauEntries": 81,
-    "piecesMd": 81,
+    "dossiers": 4,
+    "analyses": 34,
+    "bordereauEntries": 109,
+    "piecesMd": 109,
     "series": 19,
     "facsimiles": 27,
     "pdfs": 27,
     "byStatus": {
       "cite": 0,
-      "a_localiser": 0,
-      "localise": 16,
-      "lu": 34,
+      "a_localiser": 4,
+      "localise": 33,
+      "lu": 41,
       "confronte": 31
     },
     "mdByStatus": {
       "cite": 0,
-      "a_localiser": 0,
-      "localise": 16,
-      "lu": 34,
+      "a_localiser": 4,
+      "localise": 33,
+      "lu": 41,
       "confronte": 31
     }
   },

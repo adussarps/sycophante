@@ -4,7 +4,7 @@ import type { CycleTag, DossierCardMeta } from "../framework/dossierTemplate.ts"
  * Ordre éditorial explicite de la bibliothèque (non déduit des identifiants).
  * Le Dossier 01 ouvre le site ; les Dossiers 00 et 02 suivent.
  */
-export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02"] as const
+export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "03"] as const
 
 export const AVAILABLE_CYCLES: ReadonlyArray<CycleTag> = ["Monnaie et État"]
 
@@ -48,6 +48,19 @@ const DOSSIERS_BY_CODE: Readonly<
     proofStatus: "provisoire",
     proofGap:
       "La série annuelle continue des concours directs au Trésor 1945–1993 et les procès-verbaux du Conseil national du crédit restent à ouvrir.",
+    cycle: "Monnaie et État"
+  },
+  "03": {
+    id: "synarchie",
+    code: "03",
+    title: "La synarchie, ou le complot introuvable",
+    question:
+      "La « synarchie » a-t-elle existé comme société secrète unifiée, et les sources d'Annie Lacroix-Riz permettent-elles de l'établir ?",
+    result:
+      "Non : les réseaux d'élites sont réels, mais aucune pièce ne produit l'acte de fondation, le registre ou les procès-verbaux du MSE. Les archives étrangères documentent la circulation du mythe, pas l'organisation.",
+    proofStatus: "provisoire",
+    proofGap:
+      "Les cotes étrangères (NARA RG 84/226, U.S.S.M.E., PA AA/BA-MA, TNA, BAR, AAV) restent à ouvrir ; les originaux américains et italiens n'ont pas été lus.",
     cycle: "Monnaie et État"
   }
 }

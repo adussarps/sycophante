@@ -10,6 +10,7 @@ import { PieceReaderView } from "../views/PieceReaderView.ts"
 import { Dossier00View } from "./Dossier00View.ts"
 import { Dossier01View } from "./Dossier01View.ts"
 import { Dossier02View } from "./Dossier02View.ts"
+import { SynarchieView } from "./SynarchieView.ts"
 import { DossiersView } from "./DossiersView.ts"
 import { MethodeView } from "./MethodeView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
@@ -68,7 +69,9 @@ export const TabId = Schema.Literals([
   "d2_s7",
   "d2_a1",
   "d2_a2",
-  "d2_a3"
+  "d2_a3",
+  // Dossier 03 : La synarchie, 1880–2025
+  "d3_entree"
 ])
 export type TabId = typeof TabId.Type
 
@@ -78,6 +81,7 @@ const isDossier01Tab = (tab: TabId): tab is Dossier01PageId =>
   tab.startsWith("d1_")
 const isDossier02Tab = (tab: TabId): tab is Dossier02PageId =>
   tab.startsWith("d2_")
+const isDossier03Tab = (tab: TabId): boolean => tab === "d3_entree"
 const isSiteTab = (tab: TabId): boolean =>
   tab === "dossiers" || tab === "methode" || tab === "sources"
 
@@ -227,6 +231,12 @@ export const parseHashToTab = (rawHash: string): TabId => {
   if (clean === "d2_a1") return "d2_a1"
   if (clean === "d2_a2") return "d2_a2"
   if (clean === "d2_a3") return "d2_a3"
+  if (clean === "d3_entree") return "d3_entree"
+
+  // Dossier 03 : La synarchie
+  if (clean === "synarchie" || clean === "la-synarchie" || clean.startsWith("dossier/03")) {
+    return "d3_entree"
+  }
 
   // Routes propres, deep links #dossier/02/... et anciens hashes Dossier 02
   if (
@@ -326,6 +336,7 @@ const tabToHash = (tab: TabId): string => {
       ? "#banque-de-france-1796-1945"
       : `#banque-de-france-1796-1945/${sub}`
   }
+  if (isDossier03Tab(tab)) return "#synarchie"
   if (isDossier02Tab(tab)) {
     const sub = D2_SLUG_BY_TAB[tab]
     return sub === ""
@@ -565,19 +576,24 @@ export const App = AppDef.make({
     const inD0 = isDossier00Tab(model.tab)
     const inD1 = isDossier01Tab(model.tab)
     const inD2 = isDossier02Tab(model.tab)
+    const inD3 = isDossier03Tab(model.tab)
     const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
 
     const activeDossierTitle = inD0
       ? "Law, Escompte et Assignats, 1716–1797"
       : inD2
         ? "Banque de France, 1945–2025"
-        : "Banque de France, 1796–1945"
+        : inD3
+          ? "La synarchie, 1880–2025"
+          : "Banque de France, 1796–1945"
 
     const activeDossierHome: TabId = inD0
       ? "d0_entree"
       : inD2
         ? "d2_entree"
-        : "d1_entree"
+        : inD3
+          ? "d3_entree"
+          : "d1_entree"
 
     const drawerContextLabel = inD0
       ? "Dossier 00"
@@ -585,7 +601,9 @@ export const App = AppDef.make({
         ? "Dossier 01"
         : inD2
           ? "Dossier 02"
-          : "Retour"
+          : inD3
+            ? "Dossier 03"
+            : "Retour"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -689,7 +707,9 @@ export const App = AppDef.make({
                       ? "d0_entree"
                       : dossierId === "banque-de-france-1945-2025"
                         ? "d2_entree"
-                        : "d1_entree"
+                        : dossierId === "synarchie"
+                          ? "d3_entree"
+                          : "d1_entree"
                 })
             }
           }),
@@ -726,6 +746,16 @@ export const App = AppDef.make({
                 AppMessage.ClickedTab({ tab: parseHashToTab(page) }),
               RequestedBackHome: () =>
                 AppMessage.ClickedTab({ tab: "dossiers" }),
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Dossier 03 (La synarchie, 1880–2025)
+        model.pieceId === null &&
+          inD3 &&
+          SynarchieView(h, {
+            onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })
             }

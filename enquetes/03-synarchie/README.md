@@ -43,8 +43,8 @@
 
 - **28 pièces** `SYN-001` à `SYN-028` dans `archives/pieces/` : doctrine, occultisme, Pacte, note Martin, rapport Chavin, presse de 1941, article de 1945, notes des RG, article de 1946, entretien et article de Lacroix-Riz, Dard, Kuisel, Jeanneney, Panné, Tompkins, Reichstadt, archives étrangères (NARA, U.S.S.M.E., PA AA, TNA, BAR, AAV, FRUS).
 - **Bordereau d'audit** : [`bordereau-lacroix-riz-synarchie.csv`](bordereau-lacroix-riz-synarchie.csv) — 18 lignes, avec cote, ce que la pièce dit, ce que Lacroix-Riz en tire, statut et écart.
-- **Série chronologique** : `archives/series/synarchie-1880-2025.csv` — 30 jalons de la doctrine et du mythe.
-- **Série de contre-champ étranger** : `archives/series/synarchie-contre-champ-etranger.csv` — 10 cotes (NARA, LoC, U.S.S.M.E., PA AA/BA-MA, TNA, BAR, AAV, FRUS) avec statut et ce qu'elles prouvent.
+- **Série chronologique** : `enquetes/03-synarchie/series/synarchie-1880-2025.csv` — 30 jalons de la doctrine et du mythe.
+- **Série de contre-champ étranger** : `enquetes/03-synarchie/series/synarchie-contre-champ-etranger.csv` — 10 cotes (NARA, LoC, U.S.S.M.E., PA AA/BA-MA, TNA, BAR, AAV, FRUS) avec statut et ce qu'elles prouvent.
 
 ## Verdict
 

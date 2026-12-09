@@ -30,7 +30,7 @@ export type CycleTag = "Monnaie et État"
 
 export interface DossierCardMeta {
   readonly id: string
-  readonly code: "00" | "01" | "02"
+  readonly code: "00" | "01" | "02" | "03"
   readonly title: string
   readonly question: string
   readonly result: string
