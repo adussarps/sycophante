@@ -31,6 +31,7 @@ import {
 } from "../data/dossier01Content.ts"
 import { LACROIX_RIZ_NOTES } from "../data/lacroixRizNotes.ts"
 import { buildWorkfileUrl } from "../framework/dossierTemplate.ts"
+import { annotatePedagogicText } from "../framework/glossaire.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
 import {
   renderD1AuditBarsFigure,
@@ -135,7 +136,7 @@ const renderStandardSection = <M>(
       onNavigate
     }),
     ...(spec.introParagraphs ?? []).map((p) =>
-      h.p.class("annales-prose", "episode-intro").children(p)
+      h.p.class("annales-prose", "episode-intro").children(...annotatePedagogicText(h, p))
     ),
     ...spec.evidenceBlocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
@@ -143,7 +144,7 @@ const renderStandardSection = <M>(
     extraMiddle !== undefined && extraMiddle,
     chartBlock !== undefined && chartBlock,
     ...(spec.closingParagraphs ?? []).map((p) =>
-      h.p.class("annales-prose").children(p)
+      h.p.class("annales-prose").children(...annotatePedagogicText(h, p))
     ),
     renderGapLine(h, spec.gap, onOpenSource),
     renderWorkfileLinks(h, spec.workfiles)
@@ -233,13 +234,13 @@ export const Dossier01View = Dossier01Def.make({
                     h.span
                       .class("contested-part-label")
                       .children("Ce qui tient sur pièces"),
-                    h.p.children(item.bestArgument)
+                    h.p.children(...annotatePedagogicText(h, item.bestArgument))
                   ),
                   h.div.class("contested-part", "contested-limit").children(
                     h.span
                       .class("contested-part-label")
                       .children("Où la pièce limite le récit"),
-                    h.p.children(item.pieceLimit)
+                    h.p.children(...annotatePedagogicText(h, item.pieceLimit))
                   )
                 ),
                 SourceChipRow(h, item.sourceIds, onOpenSource)
@@ -310,7 +311,7 @@ export const Dossier01View = Dossier01Def.make({
             renderD1Section5Figure(h, {
               title: "Capital social, succursales et contreparties au Trésor, 1848–1865",
               caption:
-                "Le capital passe de 67,90 M à 91,25 M par absorption des neuf banques départementales (avril–mai 1848, plafond provisoire de 452 M puis 525 M sous cours forcé jusqu'en 1850), puis double à 182,50 M en juin 1857 contre 100 M de rentes 3 % immobilisées et 60 M d'avance permanente.",
+                "Le capital passe de 67,90 millions à 91,25 millions de francs par absorption des neuf banques départementales (avril–mai 1848, plafond provisoire d'émission de 452 puis 525 millions de francs sous cours forcé jusqu'en 1850), puis double à 182,50 millions de francs en juin 1857 contre 100 millions de rentes 3 % immobilisées et 60 millions d'avance permanente.",
               sourceIds: ["BF-031", "BF-020", "BF-005"],
               interaction: chartInteraction
             })
@@ -326,7 +327,7 @@ export const Dossier01View = Dossier01Def.make({
             renderD1Section6Figure(h, {
               title: "Dividende par action (1815–1913) et prélèvements de l'État (1897–1913)",
               caption:
-                "Panneau A : série annuelle complète DFIH des 99 dividendes bruts en franc-or (pic 1873 à 360,81 F, rupture d'assiette au doublement du capital en 1857). Panneau B : redevance seule (1897–1910) séparée du total fiscal impôts + redevance (18,13 M contre 36,50 M de dividendes nets en 1913).",
+                "Panneau A : série annuelle complète DFIH des 99 dividendes bruts par action en franc-or (pic 1873 à 360,81 francs, changement de base au doublement du capital en 1857). Panneau B : redevance seule (1897–1910) séparée du total fiscal impôts + redevance (18,13 millions de francs contre 36,50 millions de dividendes nets en 1913).",
               sourceIds: ["BF-031", "BF-005", "BF-029"],
               interaction: chartInteraction
             })
@@ -349,7 +350,7 @@ export const Dossier01View = Dossier01Def.make({
                 ...COMMENSURABILITY_CLAUSE.map((row) =>
                   h.li.children(
                     h.strong.children(`${row.axis} : `),
-                    row.text
+                    ...annotatePedagogicText(h, row.text)
                   )
                 )
               )
@@ -357,7 +358,7 @@ export const Dossier01View = Dossier01Def.make({
             renderD1Section7Figure(h, {
               title: "De la guerre de 1914–1918 à la crise du plafond légal (1913–1926)",
               caption:
-                "Maintenu à 41 milliards depuis décembre 1920 après la montée de guerre (5,7 → 41 Mds), le plafond est dépassé en fait dès 1924 (point évidé : chiffre ajusté de 40,6 Mds). La publication du bilan réel (43,0 Mds, écart +2,0 Mds) le 9 avril 1925 précède de vingt-quatre heures la chute d'Édouard Herriot.",
+                "Maintenu à 41 milliards de francs depuis décembre 1920 après la montée de guerre (de 5,7 à 41 milliards), le plafond d'émission est dépassé en fait dès 1924 (point évidé : chiffre ajusté de 40,6 milliards). La publication du bilan réel (43,0 milliards de francs, écart de +2,0 milliards) le 9 avril 1925 précède de vingt-quatre heures la chute d'Édouard Herriot.",
               sourceIds: ["P2-001", "P2-005", "P2-007"],
               interaction: chartInteraction
             })
@@ -373,7 +374,7 @@ export const Dossier01View = Dossier01Def.make({
             renderD1Section8Figure(h, {
               title: "Taux d'escompte officiel (1934–1936) et encaisse-or (1932–1936)",
               caption:
-                "L'escalade du taux officiel de 2,5 % à 6 % en cinq jours (23–28 mai 1935) puis le pic du 6 mai 1936 accompagnent l'hémorragie d'encaisse-or (83,02 Mds fin 1932 → 60,36 Mds fin 1936) jusqu'à la réforme du 24 juillet et la dévaluation du 1er octobre 1936.",
+                "L'escalade du taux d'escompte officiel de 2,5 % à 6 % en cinq jours (23–28 mai 1935) puis le pic du 6 mai 1936 accompagnent l'hémorragie d'encaisse-or (de 83,02 milliards de francs fin 1932 à 60,36 milliards fin 1936) jusqu'à la réforme du 24 juillet et la dévaluation du 1er octobre 1936.",
               sourceIds: ["P2-005", "P2-002", "P2-003"],
               interaction: chartInteraction
             })
@@ -439,7 +440,7 @@ export const Dossier01View = Dossier01Def.make({
                           VerdictBadge(h, c.verdict, c.verdictLabel)
                         ),
                         h.td.children(
-                          h.p.class("cell-p").children(c.ecart),
+                          h.p.class("cell-p").children(...annotatePedagogicText(h, c.ecart)),
                           SourceChipRow(h, c.sourceIds, onOpenSource)
                         )
                       )
@@ -469,10 +470,10 @@ export const Dossier01View = Dossier01Def.make({
                           h.strong.children(s.name),
                           h.div.class("cell-cote").children(s.authors)
                         ),
-                        h.td.children(s.thesis),
-                        h.td.children(s.confirmed),
+                        h.td.children(...annotatePedagogicText(h, s.thesis)),
+                        h.td.children(...annotatePedagogicText(h, s.confirmed)),
                         h.td.children(
-                          h.p.class("cell-p").children(s.limited),
+                          h.p.class("cell-p").children(...annotatePedagogicText(h, s.limited)),
                           SourceChipRow(h, s.sourceIds, onOpenSource)
                         )
                       )

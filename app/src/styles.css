@@ -3789,6 +3789,189 @@ button {
 }
 
 /* ==========================================================================
+   Glossaire contextuel & infobulles pédagogiques (Cahier d'archives)
+   ========================================================================== */
+
+.gloss-tip {
+  display: inline;
+  padding: 0 1px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  vertical-align: baseline;
+  cursor: help;
+  border-radius: 2px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.gloss-tip--unit {
+  border-bottom: 1.5px dotted var(--ochre);
+}
+
+.gloss-tip--term {
+  border-bottom: 1.5px dotted var(--blue);
+}
+
+.gloss-tip--unit:hover,
+.gloss-tip--unit:focus-visible,
+.gloss-tip--unit.is-open {
+  background: var(--ochre-soft);
+}
+
+.gloss-tip--term:hover,
+.gloss-tip--term:focus-visible,
+.gloss-tip--term.is-open {
+  background: var(--blue-soft);
+}
+
+.gloss-popover {
+  position: fixed;
+  z-index: 1200;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 12px 14px 13px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.gloss-popover.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gloss-popover::before {
+  content: "";
+  position: absolute;
+  left: var(--arrow-x, 50%);
+  width: 9px;
+  height: 9px;
+  background: var(--surface);
+  border-left: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line-strong);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.gloss-popover[data-placement="top"]::before {
+  bottom: -5px;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.gloss-popover[data-placement="bottom"]::before {
+  top: -5px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.gloss-popover[data-kind="unit"] {
+  border-top: 2.5px solid var(--ochre);
+}
+
+.gloss-popover[data-kind="term"] {
+  border-top: 2.5px solid var(--blue);
+}
+
+.gloss-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.gloss-popover-badge {
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gloss-popover[data-kind="unit"] .gloss-popover-badge {
+  color: var(--ochre);
+}
+
+.gloss-popover[data-kind="term"] .gloss-popover-badge {
+  color: var(--blue);
+}
+
+.gloss-popover-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.gloss-popover-close:hover,
+.gloss-popover-close:focus-visible {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+.gloss-popover-title {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.gloss-popover-body {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.gloss-popover-extra {
+  margin: 8px 0 0;
+  padding: 7px 9px;
+  background: var(--surface-2);
+  border-left: 2px solid var(--line-strong);
+  border-radius: 0 3px 3px 0;
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.44;
+}
+
+.gloss-popover[data-kind="unit"] .gloss-popover-extra {
+  border-left-color: var(--ochre);
+}
+
+.gloss-popover[data-kind="term"] .gloss-popover-extra {
+  border-left-color: var(--blue);
+}
+
+.pedagogic-hint {
+  margin: 10px 0 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
    @media print — Papier et encre nets (cahier imprimé)
    ========================================================================== */
 
@@ -3863,8 +4046,15 @@ button {
   .rail-open-btn,
   .disputed-anchor-btn,
   .archive-quote-action,
-  .home-card-open {
+  .home-card-open,
+  .gloss-popover {
     display: none !important;
+  }
+
+  .gloss-tip {
+    border-bottom: none;
+    background: transparent;
+    padding: 0;
   }
 
   .timeline-shell,

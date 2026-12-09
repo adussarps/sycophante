@@ -52,6 +52,7 @@ import {
   StatusBadge,
   VerdictBadge
 } from "./SourceChips.ts"
+import { annotatePedagogicText } from "../framework/glossaire.ts"
 
 export const Dossier02PageSchema = Schema.Literals([
   "d2_entree",
@@ -200,11 +201,11 @@ export const Dossier02View = Dossier02Def.make({
                   ),
                   h.p.class("annales-prose").children(
                     h.strong.children("Ce qui tient : "),
-                    b.holds
+                    ...annotatePedagogicText(h, b.holds)
                   ),
                   h.p.class("annales-prose").children(
                     h.strong.children("Ce qui cède devant les pièces : "),
-                    b.breaks
+                    ...annotatePedagogicText(h, b.breaks)
                   ),
                   SourceChipRow(h, b.sourceIds, onOpenSource)
                 )
@@ -261,7 +262,7 @@ export const Dossier02View = Dossier02Def.make({
             renderD2Section5Figure(h, {
               title: "Détenteurs de la dette (T2 2025) et apurement des concours BdF (1983–1993)",
               caption:
-                "Panneau A : détenteurs au T2 2025 en barres horizontales triées sans troncature (55,4 % Investisseurs non-résidents, 80,8 % sur BTF ; total AFT arrondi à 100,3 % ; lacune d'archive 1985–1995 non extrapolée). Panneau B : concours directs en ordre chronologique (0 → 5,76 → 36,03 Md F fin 1992) face à la ligne de référence du plafond initial de 1973 (20,5 Md F).",
+                "Panneau A : détenteurs au T2 2025 en barres horizontales triées sans troncature (55,4 % investisseurs non-résidents, 80,8 % sur BTF court terme ; total AFT arrondi à 100,3 % ; lacune d'archive 1985–1995 non extrapolée). Panneau B : concours directs en ordre chronologique (0 → 5,76 → 36,03 milliards de francs fin 1992) face au plafond initial de 1973 (20,5 milliards de francs).",
               sourceIds: D2_SECTION_5.chartSourceIds ?? [],
               interaction: chartInteraction
             })
@@ -279,7 +280,7 @@ export const Dossier02View = Dossier02Def.make({
             renderD2Section7Figure(h, {
               title: "Compte de résultat (2021–2025) et bilan de la Banque de France par régime",
               caption:
-                "Panneau A : compte de résultat 2021–2025 (2019–2020 non inventés) avec couleur fixe par série quel que soit le signe et marque propre sur zéro exact (perte nette −7,7 Md€ en 2024, redressement +8,1 Md€ en 2025). Panneaux B1 et B2 : paliers de bilan en % du PIB (13,2 % / 27,6 % / 68,2 %) et contraction du bilan de 2 042,8 à 1 521 Md€.",
+                "Panneau A : compte de résultat 2021–2025 (2019–2020 non inventés) avec couleur fixe par série quel que soit le signe et marque propre sur zéro exact (perte nette −7,7 milliards d'euros en 2024, redressement +8,1 milliards d'euros en 2025). Panneaux B1 et B2 : paliers de bilan en % du PIB (13,2 % / 27,6 % / 68,2 %) et contraction du bilan de 2 042,8 à 1 521 milliards d'euros.",
               sourceIds: D2_SECTION_7.chartSourceIds ?? [],
               interaction: chartInteraction
             })
@@ -315,8 +316,8 @@ export const Dossier02View = Dossier02Def.make({
                           LayerBadge(h, sc.layer)
                         ),
                         h.td.children(VerdictBadge(h, sc.verdict, sc.verdictLabel)),
-                        h.td.children(sc.holds),
-                        h.td.children(sc.gap),
+                        h.td.children(...annotatePedagogicText(h, sc.holds)),
+                        h.td.children(...annotatePedagogicText(h, sc.gap)),
                         h.td.children(SourceChipRow(h, sc.sourceIds, onOpenSource))
                       )
                     )
@@ -356,7 +357,7 @@ export const Dossier02View = Dossier02Def.make({
                               : "Réfuté sur texte"
                           )
                         ),
-                        h.td.children(row.gap),
+                        h.td.children(...annotatePedagogicText(h, row.gap)),
                         h.td.children(SourceChipRow(h, row.sourceIds, onOpenSource))
                       )
                     )
@@ -410,8 +411,8 @@ export const Dossier02View = Dossier02Def.make({
                           h.div.class("cell-title").children(c.regime),
                           h.div.class("mono", "cell-cote").children(c.period)
                         ),
-                        h.td.children(c.rules),
-                        h.td.children(c.constraint)
+                        h.td.children(...annotatePedagogicText(h, c.rules)),
+                        h.td.children(...annotatePedagogicText(h, c.constraint))
                       )
                     )
                   )
@@ -488,8 +489,8 @@ export const Dossier02View = Dossier02Def.make({
                     ...MODERN_DOUBTS.map((d) =>
                       h.tr.children(
                         h.td.class("cell-title").children(d.title),
-                        h.td.children(d.explanation),
-                        h.td.children(d.nextStep),
+                        h.td.children(...annotatePedagogicText(h, d.explanation)),
+                        h.td.children(...annotatePedagogicText(h, d.nextStep)),
                         h.td.children(SourceChipRow(h, d.sourceIds, onOpenSource))
                       )
                     )
@@ -532,7 +533,7 @@ export const Dossier02View = Dossier02Def.make({
                       h.tr.children(
                         h.td.class("mono").children(f.period),
                         h.td.children(f.corpus),
-                        h.td.children(f.finding),
+                        h.td.children(...annotatePedagogicText(h, f.finding)),
                         h.td.children(SourceChipRow(h, [f.sourceId], onOpenSource))
                       )
                     )
@@ -559,9 +560,9 @@ export const Dossier02View = Dossier02Def.make({
                     ...CENTRAL_BANK_COMPARISON.map((row) =>
                       h.tr.children(
                         h.td.class("cell-title").children(row.dimension),
-                        h.td.children(row.eurosystem),
-                        h.td.children(row.boe),
-                        h.td.children(row.fed),
+                        h.td.children(...annotatePedagogicText(h, row.eurosystem)),
+                        h.td.children(...annotatePedagogicText(h, row.boe)),
+                        h.td.children(...annotatePedagogicText(h, row.fed)),
                         h.td.children(SourceChipRow(h, row.sourceIds, onOpenSource))
                       )
                     )
@@ -607,8 +608,8 @@ export const Dossier02View = Dossier02Def.make({
                           h.div.class("cell-title").children(a.name),
                           h.div.class("cell-cote").children(a.years)
                         ),
-                        h.td.children(a.decisiveAct),
-                        h.td.children(a.tension),
+                        h.td.children(...annotatePedagogicText(h, a.decisiveAct)),
+                        h.td.children(...annotatePedagogicText(h, a.tension)),
                         h.td.children(SourceChipRow(h, a.sourceIds, onOpenSource))
                       )
                     )

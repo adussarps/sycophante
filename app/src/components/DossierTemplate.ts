@@ -25,6 +25,7 @@ import {
   supportKindShortLabel
 } from "../framework/supportBadge.ts"
 import { PIECES_INDEX } from "../generated/piecesIndex.ts"
+import { annotatePedagogicText } from "../framework/glossaire.ts"
 import { PieceChip, SourceChipRow, TierMark } from "./SourceChips.ts"
 
 const wrapGuillemets = (raw: string): string => {
@@ -60,7 +61,9 @@ const renderStoryIn30s = <M>(
               h.span.class("story-30s-num").children(`0${i + 1}`),
               h.span.class("story-30s-period").children(step.period)
             ),
-            h.p.class("story-30s-text").children(step.text)
+            h.p
+              .class("story-30s-text")
+              .children(...annotatePedagogicText(h, step.text))
           )
         )
       )
@@ -205,7 +208,9 @@ const renderLongTermStrip = <M>(
         ),
         h.span.class("long-term-unit").children(timeline.stripUnit)
       ),
-      h.p.class("long-term-sub").children(timeline.stripSubtitle),
+      h.p
+        .class("long-term-sub")
+        .children(...annotatePedagogicText(h, timeline.stripSubtitle)),
       h.div.class("long-term-canvas").children(
         h.svg
           .class("long-term-svg")
@@ -524,8 +529,21 @@ export const renderDossierTimeline = <M>(
         h.span.class("mono", "muted-text").children(entry.updatedLabel)
       ),
       h.h1.class("dossier-entry-title").children(entry.title),
-      h.p.class("dossier-entry-question").children(entry.question),
-      h.div.class("dossier-entry-answer").children(h.p.children(entry.answer))
+      h.p
+        .class("dossier-entry-question")
+        .children(...annotatePedagogicText(h, entry.question)),
+      h.div
+        .class("dossier-entry-answer")
+        .children(h.p.children(...annotatePedagogicText(h, entry.answer))),
+      h.p
+        .class("pedagogic-hint")
+        .children(
+          "Repères de lecture : survoler ou toucher les ",
+          h.span.class("gloss-tip", "gloss-tip--unit").children("unités soulignées en ocre"),
+          " et les ",
+          h.span.class("gloss-tip", "gloss-tip--term").children("notions soulignées en bleu"),
+          " pour afficher l'ordre de grandeur ou un exemple concret."
+        )
     ),
 
     renderStoryIn30s(h, timeline.storyIn30s),
@@ -638,12 +656,14 @@ export const renderDossierTimeline = <M>(
                               .on("click", onNavigate(ep.contestedTargetId))
                               .children(ep.contestedTag ?? "Récit confronté")
                         ),
-                        h.p.class("timeline-node-question").children(ep.question),
+                        h.p
+                          .class("timeline-node-question")
+                          .children(...annotatePedagogicText(h, ep.question)),
                         h.div.class("timeline-what-changes").children(
                           h.span
                             .class("timeline-field-kicker")
                             .children("Ce qui change ici"),
-                          h.p.children(ep.whatChanges)
+                          h.p.children(...annotatePedagogicText(h, ep.whatChanges))
                         ),
                         h.div.class("timeline-triggers-next").children(
                           h.span.class("timeline-trigger-kicker").children(
@@ -659,7 +679,7 @@ export const renderDossierTimeline = <M>(
                               ? " Ce que ça ouvre"
                               : " Ce que ça déclenche"
                           ),
-                          h.p.children(ep.triggersNext)
+                          h.p.children(...annotatePedagogicText(h, ep.triggersNext))
                         ),
                         ep.mirrorTargetId !== undefined &&
                           ep.mirrorTag !== undefined &&
@@ -717,7 +737,7 @@ export const renderDossierTimeline = <M>(
               h.li.class("rail-contested-item").children(
                 h.div.class("rail-contested-text").children(
                   h.strong.children(`${item.label} : `),
-                  item.statement
+                  ...annotatePedagogicText(h, item.statement)
                 ),
                 h.div.class("contested-chips").children(
                   ...item.sourceIds.map((id) => PieceChip(h, id, onOpenSource))
@@ -746,7 +766,9 @@ export const renderDossierTimeline = <M>(
                     .on("click", onNavigate(panel.id))
                     .children(`${panel.title} →`)
                 ),
-                h.p.class("rail-panel-summary").children(panel.summary),
+                h.p
+                  .class("rail-panel-summary")
+                  .children(...annotatePedagogicText(h, panel.summary)),
                 panel.sourceIds !== undefined &&
                   panel.sourceIds.length > 0 &&
                   h.div.class("contested-chips").children(
@@ -776,7 +798,7 @@ export const renderDossierTimeline = <M>(
             h.div.class("rail-kicker").children("État de la preuve"),
             h.p.class("rail-proof-text").children(
               h.strong.children(`${PROOF_STATUS_LABELS[entry.proofStatus]}. `),
-              entry.proofDetail
+              ...annotatePedagogicText(h, entry.proofDetail)
             )
           )
         )
@@ -1101,8 +1123,12 @@ export const renderSectionHeader = <M>(
           .children(props.contestedTag ?? "Récit confronté")
     ),
     h.h1.class("section-q-title").children(props.title),
-    h.p.class("section-q-question").children(props.question),
-    h.div.class("section-q-answer").children(h.p.children(props.answer))
+    h.p
+      .class("section-q-question")
+      .children(...annotatePedagogicText(h, props.question)),
+    h.div
+      .class("section-q-answer")
+      .children(h.p.children(...annotatePedagogicText(h, props.answer)))
   )
 
 /**
@@ -1153,7 +1179,9 @@ export const renderPieceEvidenceBlock = <M>(
 
   return h.div.class("evidence-unit").children(
     block.contextBefore !== undefined &&
-      h.p.class("evidence-context").children(block.contextBefore),
+      h.p
+        .class("evidence-context")
+        .children(...annotatePedagogicText(h, block.contextBefore)),
 
     h.figure
       .class(
@@ -1218,19 +1246,21 @@ export const renderPieceEvidenceBlock = <M>(
       ),
 
     block.pieceContext !== undefined &&
-      h.p.class("evidence-piece-context").children(block.pieceContext),
+      h.p
+        .class("evidence-piece-context")
+        .children(...annotatePedagogicText(h, block.pieceContext)),
 
     h.div.class("evidence-analysis").children(
       h.div.class("evidence-conclusion").children(
         h.span.class("evidence-tag-conclusion").children("Ce qu'on en conclut"),
-        h.p.children(block.conclusion)
+        h.p.children(...annotatePedagogicText(h, block.conclusion))
       ),
       block.cannotDraw !== undefined &&
         h.div.class("evidence-limit").children(
           h.span
             .class("evidence-tag-limit")
             .children("Ce qu'on ne peut pas en tirer"),
-          h.p.children(block.cannotDraw)
+          h.p.children(...annotatePedagogicText(h, block.cannotDraw))
         )
     )
   )
@@ -1247,7 +1277,9 @@ export const renderEpisodeCallout = <M>(
   h.aside.class("episode-callout").children(
     h.span.class("episode-callout-kicker").children(callout.kicker),
     h.h2.class("episode-callout-title").children(callout.title),
-    h.p.class("episode-callout-text").children(callout.text),
+    h.p
+      .class("episode-callout-text")
+      .children(...annotatePedagogicText(h, callout.text)),
     callout.sourceIds !== undefined &&
       callout.sourceIds.length > 0 &&
       SourceChipRow(h, callout.sourceIds, onOpenSource)
@@ -1296,11 +1328,13 @@ export const renderChartFigure = <M>(
     h.div.class("section-chart-head").children(
       h.h2.class("section-chart-title").children(props.title),
       props.subtitle !== undefined &&
-        h.p.class("section-chart-sub").children(props.subtitle)
+        h.p
+          .class("section-chart-sub")
+          .children(...annotatePedagogicText(h, props.subtitle))
     ),
     h.div.class("section-chart-canvas").children(props.chart),
     h.figcaption.class("section-chart-cap").children(
-      h.p.children(props.caption),
+      h.p.children(...annotatePedagogicText(h, props.caption)),
       SourceChipRow(h, props.sourceIds, onOpenSource)
     )
   )
@@ -1315,7 +1349,9 @@ export const renderGapLine = <M>(
 ): View.Content<M, never> =>
   h.aside.class("section-gap-line").children(
     h.span.class("section-gap-label").children("Lacune du dossier"),
-    h.p.class("section-gap-text").children(gap.text),
+    h.p
+      .class("section-gap-text")
+      .children(...annotatePedagogicText(h, gap.text)),
     gap.sourceIds !== undefined &&
       gap.sourceIds.length > 0 &&
       SourceChipRow(h, gap.sourceIds, onOpenSource)
@@ -1360,7 +1396,9 @@ export const renderAnnexHeader = <M>(
   h.header.class("section-q-header", "annex-header").children(
     h.div.class("section-q-kicker").children(`Annexe ${props.code}`),
     h.h1.class("section-q-title").children(props.title),
-    h.p.class("annex-summary").children(props.summary)
+    h.p
+      .class("annex-summary")
+      .children(...annotatePedagogicText(h, props.summary))
   )
 
 /**
@@ -1410,7 +1448,9 @@ export const renderFiveStepSection = <M>(
     h.section.class("five-step-block", "step-problem").children(
       h.div.class("step-kicker").children("1 · Le problème concret"),
       ...props.fiveSteps.problem.map((p) =>
-        h.p.class("annales-prose", "step-prose").children(p)
+        h.p
+          .class("annales-prose", "step-prose")
+          .children(...annotatePedagogicText(h, p))
       )
     ),
 
@@ -1425,23 +1465,34 @@ export const renderFiveStepSection = <M>(
         props.fiveSteps.mechanismExample.intro !== undefined &&
           h.p
             .class("annales-prose", "mechanism-intro")
-            .children(props.fiveSteps.mechanismExample.intro),
+            .children(
+              ...annotatePedagogicText(h, props.fiveSteps.mechanismExample.intro)
+            ),
         h.ol.class("mechanism-steps").children(
           ...props.fiveSteps.mechanismExample.steps.map((step) =>
-            h.li.class("mechanism-step-item").children(step)
+            h.li
+              .class("mechanism-step-item")
+              .children(...annotatePedagogicText(h, step))
           )
         ),
         props.fiveSteps.mechanismExample.takeaway !== undefined &&
           h.p
             .class("annales-prose", "mechanism-takeaway")
-            .children(props.fiveSteps.mechanismExample.takeaway)
+            .children(
+              ...annotatePedagogicText(
+                h,
+                props.fiveSteps.mechanismExample.takeaway
+              )
+            )
       ),
 
     // Temps 3 — Le point de bascule + graphique principal AVANT les pièces primaires
     h.section.class("five-step-block", "step-tipping").children(
       h.div.class("step-kicker").children("3 · Le point de bascule"),
       ...props.fiveSteps.tippingPoint.map((p) =>
-        h.p.class("annales-prose", "step-prose").children(p)
+        h.p
+          .class("annales-prose", "step-prose")
+          .children(...annotatePedagogicText(h, p))
       ),
       props.figureNode !== undefined &&
         h.div.class("step-figure-wrap").children(props.figureNode)
@@ -1468,7 +1519,7 @@ export const renderFiveStepSection = <M>(
       h.div.class("step-kicker").children("5 · La suite sur la frise"),
       h.p
         .class("annales-prose", "bridge-text")
-        .children(props.fiveSteps.bridgeToNext.text),
+        .children(...annotatePedagogicText(h, props.fiveSteps.bridgeToNext.text)),
       h.button
         .class("btn-secondary", "bridge-next-btn")
         .attrs({ type: "button" })

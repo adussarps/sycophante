@@ -26,6 +26,10 @@ import {
   type InspectedDatum
 } from "../framework/charts/index.ts"
 import {
+  BIENS_NATIONAUX,
+  type BienNationalRow
+} from "../data/dossier00Content.ts"
+import {
   SERIES_ASSIGNATS_1789_1799,
   SERIES_BOE_1793_1821,
   SERIES_CAISSE_ESCOMPTE_1776_1793,
@@ -1159,10 +1163,10 @@ export const renderD0Section6Figure = <M>(
       csvFile: "1793-1821-boe.csv",
       columns: [
         { header: "Année", numeric: true },
-        { header: "Billets (M £)", numeric: true },
-        { header: "Or (M £)", numeric: true },
-        { header: "Couv. (%)", numeric: true },
-        { header: "Dette (M £)", numeric: true },
+        { header: "Billets (millions £)", numeric: true },
+        { header: "Or (millions £)", numeric: true },
+        { header: "Couverture (%)", numeric: true },
+        { header: "Dette (millions £)", numeric: true },
         { header: "Consols (%)", numeric: true }
       ],
       rows: rows.map((r) => [
@@ -1172,6 +1176,203 @@ export const renderD0Section6Figure = <M>(
         formatFr(r.coverPct, 1),
         formatFr(r.debtM, 1),
         formatFr(r.consolsPct, 2)
+      ])
+    }
+  })
+}
+
+/**
+ * Annexe A3 — Biens nationaux (1791–1798) : part réellement payée en métal et gain réel de l'acheteur (%).
+ * Barres empilées à 100 % sur 10 cas représentatifs (dont les 4 calculs directs sur quittances).
+ */
+export const renderD0BiensNationauxFigure = <M>(
+  h: Html.H<M>,
+  props: {
+    readonly title: string
+    readonly caption: string
+    readonly sourceIds: ReadonlyArray<string>
+    readonly interaction: ChartInteractionHandlers<M>
+  }
+): View.Content<M, never> => {
+  const featuredIds = new Set([1, 9, 11, 12, 13, 14, 15, 16, 17, 18])
+  const rows: ReadonlyArray<BienNationalRow> = BIENS_NATIONAUX.filter((b) =>
+    featuredIds.has(b.id)
+  )
+
+  const fmtPaid = (v: number) => formatFr(v, v < 3 ? 2 : 1)
+
+  const datums: ReadonlyArray<InspectedDatum> = rows.map((r) => ({
+    key: `d0a3_${r.id}`,
+    dateLabel: `${r.shortLabel} · ${r.date}`,
+    valuesLabel: `Payé en métal : ${fmtPaid(r.partPayeePct)} % · Gain réel de l'acheteur : ${r.gainReelLabel} · ${r.multipleLabel}`,
+    grade: r.status,
+    note: `${r.acquereur} — Prix nominal : ${r.prixNominal} · Valeur métal : ${r.valeurReelle}. ${r.note}`,
+    sourceId: "PRE-009"
+  }))
+
+  const W = 760
+  const rowH = 34
+  const padL = 198
+  const padR = 178
+  const padT = 54
+  const padB = 34
+  const plotW = W - padL - padR
+  const H = padT + rows.length * rowH + padB
+
+  const xPct = (pct: number) => padL + (Math.max(0, Math.min(100, pct)) / 100) * plotW
+
+  const id = "fig-d0-a3"
+  const svg = h.svg
+    .class("chart-svg", "chart-svg-dense")
+    .attrs({
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-labelledby": `${id}-title ${id}-desc`
+    })
+    .children(
+      renderPanelTitle(h, {
+        x: 12,
+        y: 22,
+        title: "Part payée en métal et gain réel de l'acheteur (% du prix initial, 1791–1798)",
+        subtitle: "★ = calcul direct sur quittances (sommiers des Domaines) · Autres cas : borne haute au cours Seine (gain minimal)"
+      }),
+      // Grille verticale 0 % - 25 % - 50 % - 75 % - 100 %
+      ...[0, 25, 50, 75, 100].map((pct) => {
+        const x = xPct(pct)
+        return h.g.children(
+          h.line.attrs({
+            x1: fmt(x),
+            x2: fmt(x),
+            y1: fmt(padT - 4),
+            y2: fmt(padT + rows.length * rowH),
+            stroke: pct === 0 || pct === 100 ? CHART_TOKENS.axis : CHART_TOKENS.grid,
+            "stroke-width": pct === 0 ? "1.2" : "1",
+            ...(pct > 0 && pct < 100 ? { "stroke-dasharray": "2 3" } : {})
+          }),
+          h.svgText
+            .attrs({
+              x: fmt(x),
+              y: fmt(padT + rows.length * rowH + 18),
+              "text-anchor": pct === 0 ? "start" : pct === 100 ? "end" : "middle",
+              fill: CHART_TOKENS.muted,
+              "font-size": "9.5",
+              "font-family": "var(--mono, ui-monospace, monospace)"
+            })
+            .children(`${pct} %`)
+        )
+      }),
+      ...rows.map((r, idx) => {
+        const y = padT + idx * rowH + 5
+        const barH = 22
+        const paidW = Math.max(2, (r.partPayeePct / 100) * plotW)
+        const gainW = Math.max(0, plotW - paidW)
+        const keyId = `d0a3_${r.id}`
+        const isActive = props.interaction.activeKey === keyId
+        return interactiveSvgTarget(h, {
+          keyId,
+          ariaLabel: `${r.bien} (${r.date}) : ${fmtPaid(r.partPayeePct)} % payé en métal, gain réel de l'acheteur ${r.gainReelLabel} (${r.multipleLabel})`,
+          activeKey: props.interaction.activeKey,
+          onInspect: props.interaction.onInspect,
+          onActivate: props.interaction.onOpenSource("PRE-009"),
+          children: [
+            // Étiquette du bien à gauche
+            h.svgText
+              .attrs({
+                x: fmt(padL - 8),
+                y: fmt(y + 14),
+                "text-anchor": "end",
+                fill: r.isDirectReceipt ? CHART_TOKENS.ink : CHART_TOKENS.muted,
+                "font-size": "10",
+                "font-weight": r.isDirectReceipt || isActive ? "650" : "400",
+                "font-family": "var(--sans, sans-serif)"
+              })
+              .children(`${r.isDirectReceipt ? "★ " : ""}${r.shortLabel}`),
+            // Segment payé en valeur métal
+            h.rect.attrs({
+              x: fmt(padL),
+              y: fmt(y),
+              width: fmt(paidW),
+              height: fmt(barH),
+              rx: "2",
+              fill: CHART_TOKENS.series2,
+              opacity: isActive ? "1" : "0.9"
+            }),
+            // Segment gain réel de l'acheteur (% économisé)
+            h.rect.attrs({
+              x: fmt(padL + paidW),
+              y: fmt(y),
+              width: fmt(gainW),
+              height: fmt(barH),
+              rx: "2",
+              fill: CHART_TOKENS.series4,
+              opacity: r.isDirectReceipt ? (isActive ? "0.98" : "0.88") : (isActive ? "0.82" : "0.66")
+            }),
+            // Annotation gain à l'intérieur si barre assez large
+            gainW >= 82 &&
+              h.svgText
+                .attrs({
+                  x: fmt(padL + paidW + gainW / 2),
+                  y: fmt(y + 14),
+                  "text-anchor": "middle",
+                  fill: r.isDirectReceipt ? "var(--surface, #ffffff)" : "#ffffff",
+                  "font-size": "9.5",
+                  "font-weight": "650",
+                  "font-family": "var(--mono, ui-monospace, monospace)"
+                })
+                .children(`Gain ${r.isDirectReceipt ? "" : "≥ "}${formatFr(r.gainReelPct, 1)} %`),
+            // Résumé chiffré à droite de la barre
+            h.svgText
+              .attrs({
+                x: fmt(padL + plotW + 8),
+                y: fmt(y + 14),
+                "text-anchor": "start",
+                fill: r.isDirectReceipt ? CHART_TOKENS.series4 : CHART_TOKENS.muted,
+                "font-size": "9.5",
+                "font-weight": r.isDirectReceipt ? "650" : "500",
+                "font-family": "var(--mono, ui-monospace, monospace)"
+              })
+              .children(
+                `Payé ${fmtPaid(r.partPayeePct)} % · Gain ${r.isDirectReceipt ? "" : "≥"}${formatFr(r.gainReelPct, 1)} %`
+              )
+          ]
+        })
+      })
+    )
+
+  return renderStandardChartFigure(h, {
+    id,
+    kicker: "Figure 00.7",
+    title: props.title,
+    question: "Quelle part du prix initial les acheteurs de Biens nationaux économisent-ils réellement grâce à la chute du papier ?",
+    unit: "% du prix initial (100 % = part payée en métal + gain réel de l'acheteur)",
+    ariaSummary:
+      "Barres horizontales comparant la part réellement payée en métal et le gain réel de l'acheteur sur dix ventes de Biens nationaux entre 1791 et 1798 : de 8,5 % minimum en 1791 jusqu'à 80,3 % dans le Cher (1793), 88,2 % à Chaumousey (1796) et 97,0 % à Las Brugues (1795).",
+    legend: [
+      { label: "Part réellement payée en valeur métal (%)", color: CHART_TOKENS.series2, kind: "bar" },
+      { label: "Gain réel de l'acheteur (% du prix économisé)", color: CHART_TOKENS.series4, kind: "bar" }
+    ],
+    dense: true,
+    chart: svg,
+    inspectedDatum: findDatum(datums, props.interaction.activeKey),
+    caption: props.caption,
+    sourceIds: props.sourceIds,
+    onOpenSource: props.interaction.onOpenSource,
+    dataTable: {
+      csvFile: "biens-nationaux-1791-1798.csv",
+      csvNote: "Gain réel (%) = 100 % moins la part effectivement payée en valeur métal (les bornes hautes indiquent un gain minimal si l'acheteur a étalé ses annuités).",
+      columns: [
+        { header: "Date" },
+        { header: "Bien" },
+        { header: "Part payée (%)", numeric: true },
+        { header: "Gain réel acheteur", numeric: true },
+        { header: "Équivalent" }
+      ],
+      rows: rows.map((r) => [
+        r.date,
+        r.shortLabel,
+        `${fmtPaid(r.partPayeePct)} %`,
+        r.gainReelLabel,
+        r.multipleLabel
       ])
     }
   })
