@@ -4,6 +4,7 @@ import { Schema } from "effect"
 import { getSourceById } from "../data/banqueDeFrance.ts"
 import { getModernSourceById } from "../data/banqueDeFranceModern.ts"
 import { getPrologueSourceById } from "../data/prologueData.ts"
+import { getSynarchieSourceById } from "../data/synarchieData.ts"
 import { ARCHIVE_MIRRORS } from "../generated/archiveMirrors.ts"
 import { LayerBadge, StatusBadge } from "./SourceChips.ts"
 
@@ -38,7 +39,8 @@ export const SourceDrawer = SourceDrawerDef.make({
     const piece =
       getSourceById(h.props.sourceId) ??
       getModernSourceById(h.props.sourceId) ??
-      getPrologueSourceById(h.props.sourceId)
+      getPrologueSourceById(h.props.sourceId) ??
+      getSynarchieSourceById(h.props.sourceId)
     if (piece === undefined) {
       return h.div.class("drawer-backdrop").on("click", SourceDrawerMessage.ClickedClose()).children()
     }

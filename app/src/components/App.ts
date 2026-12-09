@@ -21,6 +21,7 @@ import { PrologueView } from "./PrologueView.ts"
 import { SeriesView } from "./SeriesView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesView } from "./SourcesView.ts"
+import { SynarchieView } from "./SynarchieView.ts"
 import { SyntheseView } from "./SyntheseView.ts"
 
 export const TabId = Schema.Literals([
@@ -44,12 +45,15 @@ export const TabId = Schema.Literals([
   "m_euro",
   "m_acteurs",
   "m_theses",
-  "m_sources"
+  "m_sources",
+  // Dossier 03 : La synarchie 1880–2025
+  "x_synarchie"
 ])
 export type TabId = typeof TabId.Type
 
 const isModernTab = (tab: TabId): boolean => tab.startsWith("m_")
 const isPrologueTab = (tab: TabId): boolean => tab.startsWith("p_")
+const isSynarchieTab = (tab: TabId): boolean => tab === "x_synarchie"
 
 export const parseHashToTab = (rawHash: string): TabId => {
   const clean = rawHash.replace(/^#/, "").toLowerCase().trim()
@@ -58,6 +62,9 @@ export const parseHashToTab = (rawHash: string): TabId => {
   }
   if (clean.startsWith("prologue") || clean === "p_prologue" || clean === "assignats") {
     return "p_prologue"
+  }
+  if (clean === "synarchie" || clean === "x_synarchie" || clean === "la-synarchie" || clean.startsWith("synarchie/")) {
+    return "x_synarchie"
   }
   if (clean.startsWith("banque-de-france-1945-2025") || clean.startsWith("m_")) {
     const sub = clean.replace(/^banque-de-france-1945-2025\/?/, "").replace(/^m_/, "")
@@ -97,9 +104,11 @@ const SyncHash = Command.make(
           ? "#dossiers"
           : isPrologueTab(tab)
             ? "#prologue-1716-1797"
-            : isModernTab(tab)
-              ? `#banque-de-france-1945-2025/${tab.replace(/^m_/, "")}`
-              : `#banque-de-france-1796-1945/${tab}`
+            : isSynarchieTab(tab)
+              ? "#synarchie"
+              : isModernTab(tab)
+                ? `#banque-de-france-1945-2025/${tab.replace(/^m_/, "")}`
+                : `#banque-de-france-1796-1945/${tab}`
       if (window.location.hash !== target) {
         window.history.replaceState(null, "", target)
       }
@@ -166,6 +175,10 @@ const TABS_BDF2: ReadonlyArray<TabItem> = [
   { id: "m_sources", label: `Sources (${MODERN_SOURCES.length})`, shortLabel: "Sources" }
 ]
 
+const TABS_SYNARCHIE: ReadonlyArray<TabItem> = [
+  { id: "x_synarchie", label: "La synarchie (1880–2025)", shortLabel: "Synarchie" }
+]
+
 export const App = AppDef.make({
   init: ($) => ({
     tab: $.props.initialTab,
@@ -216,18 +229,35 @@ export const App = AppDef.make({
   view: (h, model) => {
     const inModern = isModernTab(model.tab)
     const inPrologue = isPrologueTab(model.tab)
+    const inSynarchie = isSynarchieTab(model.tab)
     const activeTabs: ReadonlyArray<TabItem> = inPrologue
       ? [{ id: "p_prologue", label: "Law, Caisse & Assignats (1716–1797)", shortLabel: "1716–97" }]
       : inModern
         ? TABS_BDF2
-        : TABS_BDF1
+        : inSynarchie
+          ? TABS_SYNARCHIE
+          : TABS_BDF1
     const activeDossierTitle = inPrologue
       ? "Law & Assignats 1716–1797"
       : inModern
         ? "Banque de France 1945–2025"
-        : "Banque de France 1796–1945"
-    const activeDossierHome: TabId = inPrologue ? "p_prologue" : inModern ? "m_synthese" : "synthese"
-    const activeDossierCode = inPrologue ? "Dossier 00" : inModern ? "Dossier 02" : "Dossier 01"
+        : inSynarchie
+          ? "La synarchie (1880–2025)"
+          : "Banque de France 1796–1945"
+    const activeDossierHome: TabId = inPrologue
+      ? "p_prologue"
+      : inModern
+        ? "m_synthese"
+        : inSynarchie
+          ? "x_synarchie"
+          : "synthese"
+    const activeDossierCode = inPrologue
+      ? "Dossier 00"
+      : inModern
+        ? "Dossier 02"
+        : inSynarchie
+          ? "Dossier 03"
+          : "Dossier 01"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -286,7 +316,9 @@ export const App = AppDef.make({
                       ? "p_prologue"
                       : dossierId === "banque-de-france-1945-2025"
                         ? "m_synthese"
-                        : "synthese"
+                        : dossierId === "synarchie"
+                          ? "x_synarchie"
+                          : "synthese"
                 })
             }
           }),
@@ -294,6 +326,15 @@ export const App = AppDef.make({
         // Vue Dossier 00 (Prologue 1716–1797)
         model.tab === "p_prologue" &&
           PrologueView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Vue Dossier 03 (La synarchie 1880–2025)
+        model.tab === "x_synarchie" &&
+          SynarchieView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })

@@ -143,6 +143,41 @@ export const DossiersView = DossiersDef.make({
                 .on("click", DossiersMessage.SelectedDossier({ dossierId: "banque-de-france-1945-2025" }))
                 .children("Ouvrir le dossier « Banque de France 1945–2025 » →")
             )
+          ),
+          h.article.class("dossier-card", "dossier-card-active").children(
+            h.div.class("milestone-head").children(
+              h.span.class("milestone-date").children("Dossier 03 · Clôturé"),
+              h.span.class("badge", "badge-verdict-confirme").children("1880–2025")
+            ),
+            h.h2.class("dossier-title").children("La synarchie, ou le complot introuvable"),
+            h.p.class("essay-p").children(
+              "Un mot du XIXe siècle, une utopie théocratique publique, un mythe de 1941, des réseaux d'élites bien réels : le dossier sépare quatre objets que le vocabulaire courant confond, et confronte les sources d'Annie Lacroix-Riz aux pièces qu'elle invoque."
+            ),
+            h.div.class("kpi-grid").children(
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Analyses"),
+                h.span.class("kpi-val").children("5")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Pièces & bordereau"),
+                h.span.class("kpi-val").children("28 + 18 lignes")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Verdict"),
+                h.span.class("kpi-val").children("Réseaux réels, mythe réel")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Statuts du MSE"),
+                h.span.class("kpi-val").children("0")
+              )
+            ),
+            h.div.class("cta-strip").children(
+              h.button
+                .class("btn-primary")
+                .attrs({ type: "button" })
+                .on("click", DossiersMessage.SelectedDossier({ dossierId: "synarchie" }))
+                .children("Ouvrir le dossier « La synarchie » →")
+            )
           )
         )
       ),

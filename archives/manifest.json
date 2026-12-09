@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-05T11:02:37.659Z",
+  "generatedAt": "2026-12-09T19:53:21.845Z",
   "counts": {
-    "pieces": 75,
-    "series": 10,
+    "pieces": 103,
+    "series": 12,
     "facsimiles": 10,
     "pdfs": 27
   },
@@ -56,6 +56,16 @@
       "file": "biens-nationaux-1791-1798.csv",
       "bytes": 4343,
       "sha256": "081154c83e360aaf"
+    },
+    {
+      "file": "synarchie-1880-2025.csv",
+      "bytes": 3025,
+      "sha256": "33eeddb8294d1eab"
+    },
+    {
+      "file": "synarchie-contre-champ-etranger.csv",
+      "bytes": 1840,
+      "sha256": "33c920028ea64104"
     }
   ],
   "pdfs": [

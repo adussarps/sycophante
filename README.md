@@ -31,7 +31,8 @@ sycophante/
 │   └── manifest.json # Empreintes sha256 & inventaire généré au build
 ├── enquetes/         # Récits, questions falsifiables, bordereaux et analyses
 │   ├── 01-banque-de-france-1796-1945/
-│   └── 02-banque-de-france-1945-2025/
+│   ├── 02-banque-de-france-1945-2025/
+│   └── 03-synarchie/
 ├── scripts/          # build-corpus.ts : contrôle d'intégrité des sourceIds & sync miroirs
 └── app/              # Code pur (@effect/ui + Vite + SVG natifs)
 ```
@@ -45,3 +46,4 @@ sycophante/
 | [`enquetes/00-law-caisse-escompte-assignats-1716-1797/`](enquetes/00-law-caisse-escompte-assignats-1716-1797/) | Pourquoi Law, la Caisse d'Escompte et les Assignats ont-ils tous failli avant 1800 ? | 1716–1797 | Clôturé au stade numérique (2 analyses, 8 pièces, 2 CSV, 2 SVG) |
 | [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | Clôturé au stade numérique (19 analyses, 7 fac-similés, 16 SVG, archives étrangères) |
 | [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | Instruit sur pièces (7 analyses, 47 pièces étrangères déclassifiées FRUS/CIA/FOMC/Bundesbank, contre-champ BoE/Fed) |
+| [`enquetes/03-synarchie/`](enquetes/03-synarchie/) | La « synarchie » est-elle une société secrète réelle, et les sources d'Annie Lacroix-Riz permettent-elles de l'établir ? | 1880–2025 | Clôturé au stade numérique (5 analyses, 28 pièces, 1 bordereau d'audit, 2 CSV) |
