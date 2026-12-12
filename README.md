@@ -55,3 +55,9 @@ sycophante/
 | [`enquetes/03-synarchie/`](enquetes/03-synarchie/) | La « synarchie » est-elle une société secrète réelle, et les sources d'Annie Lacroix-Riz permettent-elles de l'établir ? | 1880–2025 | Clôturé au stade numérique (5 analyses, 28 pièces, 1 bordereau d'audit, 2 CSV) |
 | [`enquetes/04-prix-de-la-monnaie/`](enquetes/04-prix-de-la-monnaie/) | Comment une monnaie répartit-elle les pertes ? Pour chaque épisode daté : quel mécanisme a transféré quoi, de qui vers qui, avec quelle preuve ? | 1716–2025 | Ouvert — pilote 1914–1928 et comparaisons 1924–1928 / 1931–1936 (6 analyses dont synthèse, 23 pièces, 3 CSV, 2 séries) |
 | [`enquetes/05-mystere-moulin/`](enquetes/05-mystere-moulin/) | Jean Moulin a-t-il été livré à la Gestapo par René Hardy avec l'accord des chefs de Combat et sous la supervision d'Allen Dulles, comme l'affirme Annie Lacroix-Riz ? | 1942–2026 | Ouvert — 7 analyses, 33 pièces, 1 bordereau d'audit, contre-champ DE/UK/US (TNA, PA AA, Rapport Ryan DOJ 1983), cartographie des 7 thèses & fabrique du pseudo-mystère ; cote Boissarie localisée (`AN BB/18/7182`, `8 BL 4173`) |
+
+## Licences
+
+- **Code** (`app/`, `scripts/`, `model/engine/`, `model/schema/`) : **MIT** — voir [`LICENSE`](LICENSE).
+- **Enquêtes, analyses, méthode et modèles** (`enquetes/`, `methode.md`, `model/dossiers/`, `archives/pieces/*.md`, `archives/series/*.csv`) : **CC BY-SA 4.0** — voir [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md).
+- **Pièces d'archives tierces** (`archives/pdf/`, `archives/facsimiles/`, extraits verbatim cités) : exclues des licences ci-dessus ; elles conservent leur régime juridique propre (domaine public, documents publics administratifs ou droits d'origine).
