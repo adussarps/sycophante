@@ -1,0 +1,33 @@
+date,evenement,objet,acteur,source_ids,statut
+1942-11-09,Allen Dulles arrive à Berne pour diriger la station OSS suisse,OSS,Dulles,MOU-021,primaire_lu
+1942-12,Rapport Groussard : Moulin présenté comme proche des communistes et possible agent soviétique,Mobile,Groussard,MOU-018,localise
+1943-02,Dulles propose un financement à Combat en échange de renseignements ; début de l'« affaire suisse »,OSS-Combat,Dulles ; Frenay ; Bénouville,MOU-017,primaire_lu
+1943-02,De Gaulle ordonne une enquête de contre-espionnage sur Moulin ; elle le disculpe,Enquête,BCRA,MOU-015,primaire_lu
+1943-06-07,Hardy arrêté dans le train Lyon-Paris à Chalon-sur-Saône,Arrestation,Hardy ; Sipo-SD,MOU-003,localise
+1943-06-09,Le général Delestraint arrêté au métro La Muette,Arrestation,Abwehr ; Delestraint,MOU-001,primaire_lu
+1943-06-10,Hardy ramené à Lyon par Barbie puis relâché,Arrestation,Hardy ; Barbie,MOU-015,primaire_lu
+1943-06-21,Rafle de Caluire chez le docteur Dugoujon ; Moulin et sept autres arrêtés,Arrestation,Sipo-SD ; Barbie ; Moulin,MOU-001,primaire_lu
+1943-06-23,Moulin identifié sous son vrai nom et torturé,Torture,Barbie ; Moulin,MOU-001,primaire_lu
+1943-06-29,Rapport Kaltenbrunner : Hardy retourné a livré le plan SNCF et contribué aux arrestations,Rapport allemand,Kaltenbrunner,MOU-004,localise
+1943-07-08,Mort de Jean Moulin dans un train vers l'Allemagne,Mort,Moulin,MOU-001,primaire_lu
+1943-07-19,Rapport Flora : Hardy désigné comme « contre-agent » du Sipo-SD de Lyon,Rapport allemand,Dunker-Delage,MOU-003,localise
+1943-07,"Rapports du BCRA sur Hardy (Porte, Bouchinet-Serreulles)",Enquête,BCRA,MOU-012,secondaire_a_verifier
+1944-09,Rapport Flora retrouvé dans les locaux du Sipo-SD de Marseille,Découverte,Justice française,MOU-003,primaire_lu
+1944-12-11,Hardy arrêté au ministère des Prisonniers sur ordre de Soustelle,Arrestation,Soustelle ; DGER,MOU-015,primaire_lu
+1946-10,Rapport Kaltenbrunner retrouvé dans les archives des Affaires étrangères de Berlin,Découverte,Justice française,MOU-004,primaire_lu
+1947-01-20,Premier procès Hardy devant la cour de justice de la Seine ; acquittement au bénéfice du doute,Procès,Cour de justice de la Seine ; Garçon,MOU-007,localise
+1947-03-08,Rapport Boissarie au ministre de la Justice sur l'acquittement,Administration,Boissarie,MOU-005,localise
+1947-03,Fiche de wagons-lits : Hardy a bien été arrêté à Chalon ; il admet le mensonge,Preuve,Justice française,MOU-015,primaire_lu
+1950-04-24,Second procès Hardy devant le tribunal militaire de Paris ; acquittement par « minorité de faveur »,Procès,Tribunal militaire de Paris,MOU-008,localise
+1964-12-19,Transfert des cendres de Jean Moulin au Panthéon ; discours de Malraux,Mémoire,Malraux ; de Gaulle,MOU-019,primaire_lu
+1983-02,Arrestation et extradition de Klaus Barbie,Justice,Barbie,MOU-022,primaire_lu
+1987-05-11,Procès Barbie devant la cour d'assises du Rhône ; condamnation à perpétuité,Procès,Cour d'assises du Rhône ; Vergès ; Truche,MOU-022,primaire_lu
+1990,« Testament de Barbie » : accusations contre Raymond et Lucie Aubrac,Mémoire,Vergès ; Barbie,MOU-023,primaire_lu
+1997-03,"Parution d'« Aubrac, Lyon 1943 » de Gérard Chauvy",Historiographie,Chauvy,MOU-023,primaire_lu
+1997-05-17,Table ronde de Libération avec les Aubrac et huit historiens,Mémoire,Libération ; Aubrac ; historiens,MOU-023,primaire_lu
+1998,Procès en diffamation des Aubrac contre Chauvy,Justice,Aubrac ; Chauvy,MOU-023,primaire_lu
+1999,Daniel Cordier publie « Jean Moulin : la République des catacombes »,Historiographie,Cordier,MOU-015,primaire_lu
+2013,Jacques Gelin publie « L'Affaire Jean Moulin : trahison ou complot ? » ; Lacroix-Riz recense Wieviorka,Historiographie,Gelin ; Lacroix-Riz,MOU-015,primaire_lu
+2019,Annie Lacroix-Riz publie « La Non-épuration en France de 1943 aux années 1950 »,Historiographie,Lacroix-Riz,MOU-012,primaire_lu
+2026-10-28,Sortie du film « Moulin » de László Nemes,Mémoire,Nemes ; Lellouche ; Eidinger,MOU-020,primaire_lu
+2026-11-14,Conférence d'Annie Lacroix-Riz : « La vérité sur la livraison de Jean Moulin à Barbie »,Historiographie,Lacroix-Riz,MOU-014,primaire_lu

@@ -1,0 +1,3219 @@
+{
+  "01-banque-de-france-1796-1945": {
+    "slug": "01-banque-de-france-1796-1945",
+    "title": "Banque de France · 1796–1945",
+    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "counts": {
+      "pieces": 38,
+      "events": 19,
+      "actors": 13,
+      "documentedRelations": 13,
+      "claims": 11,
+      "theses": 4,
+      "readTraces": 21,
+      "unopenedPieces": 9,
+      "orgPrimaryProofs": 5
+    },
+    "layerStatusBreakdown": {
+      "traceRead": 21,
+      "traceUnopened": 5,
+      "interpretationRead": 6,
+      "interpretationUnopened": 3,
+      "memoire": 3
+    },
+    "provenanceGraph": {
+      "nodes": [
+        {
+          "id": "ARC-001",
+          "label": "Cartographie des 24 fonds p…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "ARC-004",
+          "label": "Archives étrangères — Axe E…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "BF-001",
+          "label": "Arrêté des Consuls du 28 ni…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-002",
+          "label": "Loi du 24 germinal an XI (1…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-003",
+          "label": "Loi du 22 avril 1806 relati…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-004",
+          "label": "Décret impérial du 16 janvi…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-005",
+          "label": "Assemblées générales des ac…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "BF-008",
+          "label": "Mollien, Mémoires d'un mini…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "BF-017",
+          "label": "Procès-verbal du Conseil gé…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-019",
+          "label": "Compte rendu du gouverneur…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-029",
+          "label": "Registre d'émargements des…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "localise"
+        },
+        {
+          "id": "BF-030",
+          "label": "Comptes rendus annuels 1800…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "BF-031",
+          "label": "Le siècle central (1815–191…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "P2-001",
+          "label": "Procès-verbaux du Conseil g…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "P2-002",
+          "label": "Procès-verbaux du Conseil g…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "P2-003",
+          "label": "Loi du 24 juillet 1936 & Dé…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "P2-005",
+          "label": "Séries statistiques officie…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "P2-007",
+          "label": "Matrice 1911–1924 : Convent…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "POL-001",
+          "label": "Rapports quotidiens de poli…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "POL-002",
+          "label": "Bulletins quotidiens secret…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "ARC-003",
+          "label": "Archives étrangères — Axe L…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "BF-010",
+          "label": "Gabriel Ramon, Histoire de…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "localise"
+        },
+        {
+          "id": "BF-015",
+          "label": "Discours de François Viller…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-016",
+          "label": "Discours d'installation du…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-018",
+          "label": "Procès-verbaux du Conseil g…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "BF-022",
+          "label": "Henri Guillemin, Napoléon t…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-023",
+          "label": "Annie Lacroix-Riz, « Léon B…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "confronte"
+        },
+        {
+          "id": "BF-026",
+          "label": "Débats du Moniteur (avril 1…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "P2-006",
+          "label": "Finance internationale (192…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TH-01",
+          "label": "Mémoire officielle : Bonapa…",
+          "kind": "thesis",
+          "status": "refuted",
+          "hasAnachronism": true
+        },
+        {
+          "id": "TH-02",
+          "label": "Capture unilatérale par la…",
+          "kind": "thesis",
+          "status": "refuted",
+          "hasAnachronism": true,
+          "hasContradiction": true
+        },
+        {
+          "id": "TH-03",
+          "label": "Balancier institutionnel et…",
+          "kind": "thesis",
+          "status": "consensus"
+        },
+        {
+          "id": "TH-04",
+          "label": "Pôle 2 (1924–1936) : combin…",
+          "kind": "thesis",
+          "status": "open_hypothesis"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ARC-001",
+          "to": "ARC-003",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-001",
+          "to": "BF-010",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-001",
+          "to": "BF-015",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-001",
+          "to": "BF-022",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-001",
+          "to": "BF-023",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-002",
+          "to": "BF-010",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-002",
+          "to": "BF-026",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-003",
+          "to": "BF-010",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-003",
+          "to": "BF-015",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-003",
+          "to": "BF-016",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-003",
+          "to": "BF-022",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-003",
+          "to": "BF-026",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-004",
+          "to": "BF-010",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-005",
+          "to": "BF-010",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-008",
+          "to": "BF-022",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-016",
+          "to": "BF-015",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-017",
+          "to": "BF-018",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-029",
+          "to": "ARC-003",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-030",
+          "to": "BF-022",
+          "kind": "cites"
+        },
+        {
+          "from": "P2-001",
+          "to": "BF-023",
+          "kind": "cites"
+        },
+        {
+          "from": "P2-002",
+          "to": "BF-023",
+          "kind": "cites"
+        },
+        {
+          "from": "P2-003",
+          "to": "BF-023",
+          "kind": "cites"
+        },
+        {
+          "from": "P2-005",
+          "to": "P2-006",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-001",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-002",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-003",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-003",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-004",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-017",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-017",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-019",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-023",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "BF-030",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "P2-002",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "P2-003",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "POL-001",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "POL-002",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "POL-002",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "ARC-003",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ARC-004",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-001",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-002",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-003",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-004",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-010",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-015",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-016",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-017",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-018",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-019",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-022",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-023",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-026",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-030",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "BF-031",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-001",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-001",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-001",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-002",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-002",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-003",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-003",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-005",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-005",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-006",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-006",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-007",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "P2-007",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "POL-001",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "POL-002",
+          "to": "TH-03",
+          "kind": "supports"
+        }
+      ]
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Mémoire officielle : Bonaparte crée la Banque d'État le 18 janvier 1800 dans une continuité de gouvernance sur 225 ans",
+        "status": "refuted",
+        "roots": [
+          "BF-001",
+          "BF-002",
+          "BF-003",
+          "BF-004",
+          "BF-005"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Capture unilatérale par la haute banque : dictature continue des « 200 familles » sur tous les régimes (1800–1936)",
+        "status": "refuted",
+        "roots": [
+          "BF-001",
+          "BF-003",
+          "BF-008",
+          "BF-030",
+          "P2-001",
+          "P2-002",
+          "P2-003"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Balancier institutionnel et autonomie relative : pacte rentier mouvant État ↔ Régents ↔ Marchés (1796–1945)",
+        "status": "consensus",
+        "roots": [
+          "ARC-001",
+          "ARC-004",
+          "BF-001",
+          "BF-002",
+          "BF-003",
+          "BF-004",
+          "BF-017",
+          "BF-019",
+          "BF-029",
+          "BF-030",
+          "BF-031",
+          "P2-001",
+          "P2-002",
+          "P2-003",
+          "P2-005",
+          "P2-007",
+          "POL-001",
+          "POL-002"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Pôle 2 (1924–1936) : combinaison d'une contrainte internationale de change/dette (Morgan, or, BoE) et d'un levier politique réel mais réversible des régents",
+        "status": "open_hypothesis",
+        "roots": [
+          "P2-001",
+          "P2-002",
+          "P2-003",
+          "P2-005",
+          "P2-007"
+        ],
+        "hasReadTrace": true
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Mémoire officielle : Bonaparte crée la Banque d'État le 18 janvier 1800 dans une continuité de gouvernance sur 225 ans",
+        "causeEvent": "ev_loi_1806",
+        "causeLabel": "Loi du 22 avril 1806 : capture exécutive impériale (Gouverneur assermenté à veto absolu art. 19, 3 receveurs généraux régents art. 9, Conseil d'État sans recours art. 21)",
+        "causeStart": "1806-04-22",
+        "effectEvent": "ev_arrete_1800",
+        "effectLabel": "Arrêté des Consuls du 28 nivôse an VIII versant les cautionnements de la Caisse d'Amortissement à la Banque (sans la créer)",
+        "effectEnd": "1800-01-18",
+        "note": "Anachronisme institutionnel : la mémoire officielle projette le Gouverneur impérial et la tutelle créés par la loi du 22 avril 1806 sur l'arrêté du 18 janvier 1800 (« toujours un Gouverneur sur 225 ans »)."
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Mémoire officielle : Bonaparte crée la Banque d'État le 18 janvier 1800 dans une continuité de gouvernance sur 225 ans",
+        "causeEvent": "ev_statuts_1800",
+        "causeLabel": "Signature des Statuts primitifs (24 pluviôse an VIII) : contrat privé enregistré au Tribunal de commerce, 0 représentant de l'État",
+        "causeStart": "1800-02-13",
+        "effectEvent": "ev_arrete_1800",
+        "effectLabel": "Arrêté des Consuls du 28 nivôse an VIII versant les cautionnements de la Caisse d'Amortissement à la Banque (sans la créer)",
+        "effectEnd": "1800-01-18",
+        "note": "Attribution rétroactive : la création effective de la société par le contrat privé du 13 février 1800 est rabattue sur l'arrêté consulaire du 18 janvier 1800, qui ne fait qu'y déposer les cautionnements de la Caisse d'Amortissement."
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Capture unilatérale par la haute banque : dictature continue des « 200 familles » sur tous les régimes (1800–1936)",
+        "causeEvent": "ev_faux_bilans_herriot_1925",
+        "causeLabel": "Affaire des faux bilans : démarche à l'Élysée (6 avr.), lettre aux Commissions (7 avr.), publication du bilan réel de 43,00 Mds (8–9 avr.) et chute d'Herriot (10 avr.)",
+        "causeStart": "1925-04-02",
+        "effectEvent": "ev_crise_1805",
+        "effectLabel": "Crise des Négociants réunis (Ouvrard/Desprez) avant Austerlitz : encaisse effondrée à ~1,2 M F (23 sept.), rationnement (24 sept.), arrestation de 2 commissionnaires de Perregaux (28 sept.), faillite Récamier (12 nov.)",
+        "effectEnd": "1805-11-30",
+        "note": "Projection rétroactive : le rapport de force politique exercé par la Régence en avril 1925 contre Herriot est projeté sur le Premier Empire, où la Banque frôle au contraire la faillite sous les avances au Trésor."
+      }
+    ],
+    "allianceContradictions": [
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Capture unilatérale par la haute banque : dictature continue des « 200 familles » sur tous les régimes (1800–1936)",
+        "actorA": "bonaparte_etat",
+        "actorB": "ouvrard_negociants",
+        "kind": "opposes",
+        "docStart": "1805-06-01",
+        "docEnd": "1806-04-06",
+        "pieceId": "POL-002",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Capture unilatérale par la haute banque : dictature continue des « 200 familles » sur tous les régimes (1800–1936)",
+        "actorA": "bonaparte_etat",
+        "actorB": "regents_haute_banque",
+        "kind": "opposes",
+        "docStart": "1806-04-22",
+        "docEnd": "1806-05-08",
+        "pieceId": "BF-003",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Capture unilatérale par la haute banque : dictature continue des « 200 familles » sur tous les régimes (1800–1936)",
+        "actorA": "front_populaire_blum",
+        "actorB": "regents_haute_banque",
+        "kind": "opposes",
+        "docStart": "1936-07-24",
+        "docEnd": "1936-08-13",
+        "pieceId": "P2-003",
+        "timing": "overlap"
+      }
+    ],
+    "weakClaims": [],
+    "readingRoomPivots": [
+      {
+        "pieceId": "BF-005",
+        "title": "Assemblées générales des actionnaires : comptes rendus annuels (1800–1945)",
+        "cote": "BnF / Gallica ark:/12148/cb327033321/date",
+        "depot": "Bibliothèque nationale de France (Gallica)",
+        "status": "localise",
+        "dependentClaims": [
+          "BDF-C05",
+          "BDF-C07"
+        ],
+        "blockedTheses": [
+          "TH-03"
+        ],
+        "priorityScore": 4
+      },
+      {
+        "pieceId": "BF-008",
+        "title": "Mollien, Mémoires d'un ministre du Trésor public (1780–1815)",
+        "cote": "Éd. Ch. Gomel, 1898, t. 1 / Gallica bpt6k39650z",
+        "depot": "BnF Gallica",
+        "status": "localise",
+        "dependentClaims": [
+          "BDF-C04",
+          "BDF-C05"
+        ],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 4
+      },
+      {
+        "pieceId": "BF-021",
+        "title": "Situations générales quotidiennes de la Banque de France",
+        "cote": "1245200215 AR 4 à 469 (et 1245201211 AR 29–30)",
+        "depot": "Archives historiques de la Banque de France (SPAHI, 9 rue Driant)",
+        "status": "localise",
+        "dependentClaims": [],
+        "blockedTheses": [
+          "TH-02",
+          "TH-03"
+        ],
+        "priorityScore": 4
+      },
+      {
+        "pieceId": "BF-011",
+        "title": "Émile Moreau, Souvenirs d'un gouverneur de la Banque de France (1926–1928)",
+        "cote": "Paris, M.-Th. Génin, 1954, 624 p. / Gallica bpt6k922465",
+        "depot": "BnF Gallica",
+        "status": "localise",
+        "dependentClaims": [],
+        "blockedTheses": [
+          "TH-04"
+        ],
+        "priorityScore": 2
+      },
+      {
+        "pieceId": "BF-029",
+        "title": "Registre d'émargements des dividendes (2e semestre 1808) — Actionnaires & part de Napoléon",
+        "cote": "Archives de la Banque de France, registre d'émargements 2e sem. 1808 (cité par L. Bergeron 1978 & A. Plessis 2000)",
+        "depot": "SPAHI — Banque de France (non encore ouvert en salle)",
+        "status": "localise",
+        "dependentClaims": [],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 2
+      },
+      {
+        "pieceId": "CAP-001",
+        "title": "Dossier prosopographique & cotes notariales (Perregaux, Périer, Hottinguer, Delessert, Récamier, Desprez)",
+        "cote": "MC/ET/X/882 (Perregaux) · AP DQ7/5616 (Hottinguer) · AP D11U3 33 (Récamier) · BM Grenoble R 90564 (Périer)",
+        "depot": "Minutier central (AN) / Archives de Paris / Szramkiewicz (1974), Bergeron (1978), Stokle (2020)",
+        "status": "localise",
+        "dependentClaims": [
+          "BDF-C01"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 1
+      }
+    ]
+  },
+  "02-banque-de-france-1945-2025": {
+    "slug": "02-banque-de-france-1945-2025",
+    "title": "La Banque de France (1945–2025) : du Circuit du Trésor à l'Eurosystème",
+    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "counts": {
+      "pieces": 28,
+      "events": 22,
+      "actors": 13,
+      "documentedRelations": 12,
+      "claims": 10,
+      "theses": 4,
+      "readTraces": 26,
+      "unopenedPieces": 1,
+      "orgPrimaryProofs": 0
+    },
+    "layerStatusBreakdown": {
+      "traceRead": 26,
+      "traceUnopened": 1,
+      "interpretationRead": 1,
+      "interpretationUnopened": 0,
+      "memoire": 0
+    },
+    "provenanceGraph": {
+      "nodes": [
+        {
+          "id": "MOD-001",
+          "label": "Loi n° 45-015 du 2 décembre…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-003",
+          "label": "Planchers de bons du Trésor…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-004",
+          "label": "Loi n° 73-7 du 3 janvier 19…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-007",
+          "label": "Traité de Maastricht (7 fév…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-012",
+          "label": "Séries longues dette publiq…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-014",
+          "label": "Détention de la dette négoc…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-015",
+          "label": "Achats cumulés PSPP & PEPP…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-016",
+          "label": "Bilan long terme de la Banq…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-019",
+          "label": "Lettre-ultimatum de Wilfrid…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-020",
+          "label": "Limogeage d'Olivier Wormser…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-022",
+          "label": "Lettres confidentielles BCE…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-023",
+          "label": "Communiqué BCE du 28 juin 2…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-024",
+          "label": "Communiqué conjoint HM Trea…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-025",
+          "label": "Bank of England Asset Purch…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-026",
+          "label": "Federal Reserve Banks — Com…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-027",
+          "label": "Archives américaines déclas…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-028",
+          "label": "Archives étrangères déclass…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-005",
+          "label": "Convention du 17 septembre…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-006",
+          "label": "Loi bancaire du 24 janvier…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-008",
+          "label": "Décision n° 93-324 DC du 3…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-009",
+          "label": "Loi n° 93-980 du 4 août 199…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-010",
+          "label": "TFUE — Article 123 (ex-art.…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-011",
+          "label": "Arrêts CJUE Gauweiler (2015…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-013",
+          "label": "Charge d'intérêts de la det…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOD-017",
+          "label": "Pertes record 2023–2024 & a…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-018",
+          "label": "Travaux historiographiques…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "confronte"
+        },
+        {
+          "id": "MOD-021",
+          "label": "Loi n° 93-944 du 23 juillet…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "confronte"
+        },
+        {
+          "id": "TH-01",
+          "label": "Le mythe souverainiste de l…",
+          "kind": "thesis",
+          "status": "refuted",
+          "isEcho": true,
+          "hasAnachronism": true
+        },
+        {
+          "id": "TH-02",
+          "label": "La thèse orthodoxe de la «…",
+          "kind": "thesis",
+          "status": "refuted",
+          "isEcho": true,
+          "hasContradiction": true
+        },
+        {
+          "id": "TH-03",
+          "label": "Transfert consenti et contr…",
+          "kind": "thesis",
+          "status": "consensus"
+        },
+        {
+          "id": "TH-04",
+          "label": "Comparaison souveraineté na…",
+          "kind": "thesis",
+          "status": "consensus"
+        }
+      ],
+      "edges": [
+        {
+          "from": "MOD-001",
+          "to": "MOD-006",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-001",
+          "to": "MOD-018",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-003",
+          "to": "MOD-018",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-004",
+          "to": "MOD-005",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-004",
+          "to": "MOD-009",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-004",
+          "to": "MOD-018",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-005",
+          "to": "MOD-018",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-005",
+          "to": "MOD-021",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-006",
+          "to": "MOD-018",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-007",
+          "to": "MOD-008",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-007",
+          "to": "MOD-009",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-007",
+          "to": "MOD-010",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-007",
+          "to": "MOD-011",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-008",
+          "to": "MOD-009",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-010",
+          "to": "MOD-011",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-012",
+          "to": "MOD-013",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-015",
+          "to": "MOD-011",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-015",
+          "to": "MOD-017",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-016",
+          "to": "MOD-017",
+          "kind": "cites"
+        },
+        {
+          "from": "MOD-003",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-004",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-005",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-006",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-008",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-009",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-011",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-012",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-014",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-015",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-016",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-017",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-018",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-020",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-021",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-022",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-023",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOD-001",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-003",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-004",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-004",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-005",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-006",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-007",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-008",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-009",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-010",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-010",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-010",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-011",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-011",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-012",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-013",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-014",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-015",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-016",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-017",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-017",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-018",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-019",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-020",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-021",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-022",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-022",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-023",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-023",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-024",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-025",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-026",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-027",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOD-028",
+          "to": "TH-03",
+          "kind": "supports"
+        }
+      ]
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Le mythe souverainiste de la « loi Pompidou-Giscard-Rothschild du 3 janvier 1973 » comme bascule unique vers la dette privée",
+        "singleRootId": "MOD-004",
+        "rootTitle": "Loi n° 73-7 du 3 janvier 1973 sur la Banque de France (art. 6, 17–19, 24–25)",
+        "supportCount": 1
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "La thèse orthodoxe de la « neutralité technique » et de la stricte séparation monétaire-budgétaire de la BCE",
+        "singleRootId": "MOD-007",
+        "rootTitle": "Traité de Maastricht (7 févr. 1992) & proclamation du référendum (20 sept. 1992)",
+        "supportCount": 1
+      }
+    ],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Le mythe souverainiste de la « loi Pompidou-Giscard-Rothschild du 3 janvier 1973 » comme bascule unique vers la dette privée",
+        "status": "refuted",
+        "roots": [
+          "MOD-004"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "La thèse orthodoxe de la « neutralité technique » et de la stricte séparation monétaire-budgétaire de la BCE",
+        "status": "refuted",
+        "roots": [
+          "MOD-007"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Transfert consenti et contradictoire de souveraineté : démontage progressif du Circuit (1967–1987), verrou constitutionnel européen (1992–1993) puis retour massif et asymétrique de la monétisation par le marché secondaire (2015–2025)",
+        "status": "consensus",
+        "roots": [
+          "MOD-001",
+          "MOD-003",
+          "MOD-004",
+          "MOD-007",
+          "MOD-012",
+          "MOD-014",
+          "MOD-015",
+          "MOD-016",
+          "MOD-019",
+          "MOD-020",
+          "MOD-022",
+          "MOD-023",
+          "MOD-027",
+          "MOD-028"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Comparaison souveraineté nationale (Bank of England, Federal Reserve) vs souveraineté partagée sans État fédéral (Eurosystème)",
+        "status": "consensus",
+        "roots": [
+          "MOD-007",
+          "MOD-015",
+          "MOD-016",
+          "MOD-022",
+          "MOD-023",
+          "MOD-024",
+          "MOD-025",
+          "MOD-026"
+        ],
+        "hasReadTrace": true
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Le mythe souverainiste de la « loi Pompidou-Giscard-Rothschild du 3 janvier 1973 » comme bascule unique vers la dette privée",
+        "causeEvent": "ev_big_bang_beregovoy",
+        "causeLabel": "Big Bang financier Bérégovoy–Balladur : loi bancaire du 24 janv. 1984 (art. 94), création des OAT (1985), du MATIF (1986), des SVT (1987) et fin de l'encadrement du crédit",
+        "causeStart": "1984-01-24",
+        "effectEvent": "ev_loi_1973",
+        "effectLabel": "Loi n° 73-7 du 3 janvier 1973 sur la Banque de France : l'art. 25 exclut la présentation directe à l'escompte mais l'art. 19 maintient les avances et prêts directs et l'art. 24 l'acquisition de créances publiques",
+        "effectEnd": "1973-01-03",
+        "note": "Anachronisme financier : la mise en marché de la dette publique (loi bancaire 1984, OAT 1985, MATIF 1986, SVT 1987) pilotée par Bercy est attribuée rétroactivement à la loi du 3 janvier 1973."
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Le mythe souverainiste de la « loi Pompidou-Giscard-Rothschild du 3 janvier 1973 » comme bascule unique vers la dette privée",
+        "causeEvent": "ev_loi_1973",
+        "causeLabel": "Loi n° 73-7 du 3 janvier 1973 sur la Banque de France : l'art. 25 exclut la présentation directe à l'escompte mais l'art. 19 maintient les avances et prêts directs et l'art. 24 l'acquisition de créances publiques",
+        "causeStart": "1973-01-03",
+        "effectEvent": "ev_fin_planchers_debre_1967",
+        "effectLabel": "Suppression définitive des planchers de bons du Trésor par Michel Debré et Jean-Yves Haberer au profit des réserves obligatoires",
+        "effectEnd": "1967-01-21",
+        "note": "Anachronisme institutionnel : la loi du 3 janvier 1973 est accusée d'avoir supprimé le Circuit du Trésor alors que les planchers de bons du Trésor avaient déjà été abrogés six ans plus tôt, le 21 janvier 1967, par Michel Debré et Jean-Yves Haberer."
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Le mythe souverainiste de la « loi Pompidou-Giscard-Rothschild du 3 janvier 1973 » comme bascule unique vers la dette privée",
+        "causeEvent": "ev_maastricht_1992",
+        "causeLabel": "Signature du traité de Maastricht (7 févr. 1992, art. 104 / 123 TFUE, 105 et 107) et ratification par référendum à 51,04 % (20 sept. 1992)",
+        "causeStart": "1992-02-07",
+        "effectEvent": "ev_loi_1973",
+        "effectLabel": "Loi n° 73-7 du 3 janvier 1973 sur la Banque de France : l'art. 25 exclut la présentation directe à l'escompte mais l'art. 19 maintient les avances et prêts directs et l'art. 24 l'acquisition de créances publiques",
+        "effectEnd": "1973-01-03",
+        "note": "Anachronisme juridique : l'interdiction absolue du financement monétaire direct issue du traité de Maastricht (7 févr. 1992, art. 104 / loi du 4 août 1993) est projetée rétroactivement sur la loi du 3 janvier 1973, dont l'art. 19 maintenait explicitement les avances par convention (20,5 Md F dont 10,5 Md F gratuits)."
+      }
+    ],
+    "allianceContradictions": [
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "La thèse orthodoxe de la « neutralité technique » et de la stricte séparation monétaire-budgétaire de la BCE",
+        "actorA": "bce_eurosyst",
+        "actorB": "grece_syriza",
+        "kind": "opposes",
+        "docStart": "2015-06-28",
+        "docEnd": "2015-07-16",
+        "pieceId": "MOD-023",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "La thèse orthodoxe de la « neutralité technique » et de la stricte séparation monétaire-budgétaire de la BCE",
+        "actorA": "bce_eurosyst",
+        "actorB": "bundesbank_karlsruhe",
+        "kind": "opposes",
+        "docStart": "2020-05-05",
+        "docEnd": "2020-05-05",
+        "pieceId": "MOD-011",
+        "timing": "overlap"
+      }
+    ],
+    "weakClaims": [],
+    "readingRoomPivots": [
+      {
+        "pieceId": "MOD-002",
+        "title": "Archives du Conseil national du crédit & projets statutaires (1945–1991)",
+        "cote": "ABF 1201200401 AR 9 ; 1180200501 AR 5–6 ; 1427200301 AR 1–372 ; 1132201501 AR 1266–1740",
+        "depot": "Archives historiques de la Banque de France (SPAHI)",
+        "status": "localise",
+        "dependentClaims": [
+          "MOD-CL-010"
+        ],
+        "blockedTheses": [
+          "TH-01"
+        ],
+        "priorityScore": 3
+      }
+    ]
+  },
+  "03-synarchie": {
+    "slug": "03-synarchie",
+    "title": "La synarchie, ou le complot introuvable",
+    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "counts": {
+      "pieces": 28,
+      "events": 11,
+      "actors": 11,
+      "documentedRelations": 3,
+      "claims": 10,
+      "theses": 3,
+      "readTraces": 2,
+      "unopenedPieces": 21,
+      "orgPrimaryProofs": 0
+    },
+    "layerStatusBreakdown": {
+      "traceRead": 2,
+      "traceUnopened": 13,
+      "interpretationRead": 4,
+      "interpretationUnopened": 7,
+      "memoire": 2
+    },
+    "provenanceGraph": {
+      "nodes": [
+        {
+          "id": "SYN-001",
+          "label": "Académie française, « Synar…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "SYN-003",
+          "label": "Ordre martiniste et synarch…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "SYN-004",
+          "label": "Pacte synarchique révolutio…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-013",
+          "label": "Olivier Dard, La Synarchie…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-014",
+          "label": "Richard Kuisel, « The Legen…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-015",
+          "label": "Jean-Noël Jeanneney, « Les…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-016",
+          "label": "Jean-Louis Panné, « L'organ…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-017",
+          "label": "Andrew J. Tompkins, Chasing…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "SYN-019",
+          "label": "Notice biographique d'Alexa…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-028",
+          "label": "FRUS 1941-1943 : la corresp…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-005",
+          "label": "Note du docteur Henri Marti…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-006",
+          "label": "Rapport dit « Chavin » (25…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-007",
+          "label": "La campagne de presse colla…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-008",
+          "label": "Pierre Hervé, « Ceux qui di…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "lu"
+        },
+        {
+          "id": "SYN-009",
+          "label": "Notes des Renseignements gé…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-010",
+          "label": "D.-A. Vernier, « Le complot…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "SYN-011",
+          "label": "Annie Lacroix-Riz, entretie…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "SYN-012",
+          "label": "Annie Lacroix-Riz, « L'olig…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-018",
+          "label": "Rudy Reichstadt, recension…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "SYN-020",
+          "label": "Leahy à Hull, « Banque Worm…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-021",
+          "label": "« Résumé No. 6 » (27 octobr…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "SYN-023",
+          "label": "Rapport italien sur le « Mo…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "TH-01",
+          "label": "Mythe politique fabriqué en…",
+          "kind": "thesis",
+          "status": "consensus"
+        },
+        {
+          "id": "TH-02",
+          "label": "Société secrète unifiée (MS…",
+          "kind": "thesis",
+          "status": "unproven",
+          "isEcho": true,
+          "hasAnachronism": true
+        },
+        {
+          "id": "TH-03",
+          "label": "Réseaux d'élites réels (Wor…",
+          "kind": "thesis",
+          "status": "consensus"
+        }
+      ],
+      "edges": [
+        {
+          "from": "SYN-004",
+          "to": "SYN-005",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-004",
+          "to": "SYN-006",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-004",
+          "to": "SYN-010",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-004",
+          "to": "SYN-011",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-004",
+          "to": "SYN-012",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-005",
+          "to": "SYN-006",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-007",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-008",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-009",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-010",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-011",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-012",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-020",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-021",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-006",
+          "to": "SYN-023",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-008",
+          "to": "SYN-009",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-008",
+          "to": "SYN-011",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-008",
+          "to": "SYN-012",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-009",
+          "to": "SYN-011",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-009",
+          "to": "SYN-012",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-013",
+          "to": "SYN-018",
+          "kind": "cites"
+        },
+        {
+          "from": "SYN-001",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-003",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-010",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-013",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-014",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-015",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-016",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-017",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-018",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-019",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "SYN-001",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-001",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-003",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-003",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-006",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-007",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-008",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-009",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-010",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-011",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-012",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-013",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-013",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-014",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-014",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-015",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-015",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-016",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-016",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-017",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-017",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-018",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-019",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-020",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-021",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-023",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "SYN-028",
+          "to": "TH-03",
+          "kind": "supports"
+        }
+      ]
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
+        "singleRootId": "SYN-004",
+        "rootTitle": "Pacte synarchique révolutionnaire pour l'Empire français (document, années 1930)",
+        "supportCount": 9
+      }
+    ],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Mythe politique fabriqué en 1941 dans une guerre de clans à Vichy",
+        "status": "consensus",
+        "roots": [
+          "SYN-001",
+          "SYN-003",
+          "SYN-004",
+          "SYN-013",
+          "SYN-014",
+          "SYN-015",
+          "SYN-016",
+          "SYN-017",
+          "SYN-019"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
+        "status": "unproven",
+        "roots": [
+          "SYN-004"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Réseaux d'élites réels (Worms, X-Crise, CGPF, Cagoule) sous un mythe réel, sans état-major secret unifié",
+        "status": "consensus",
+        "roots": [
+          "SYN-001",
+          "SYN-003",
+          "SYN-013",
+          "SYN-014",
+          "SYN-015",
+          "SYN-016",
+          "SYN-017",
+          "SYN-028"
+        ],
+        "hasReadTrace": true
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
+        "causeEvent": "ev_note_rg_1945",
+        "causeLabel": "Notes des Renseignements généraux sur les « fondateurs du MSE » (11 noms sur 12, reconstruction a posteriori)",
+        "causeStart": "1945-01-01",
+        "effectEvent": "ev_mse_alleged_1922",
+        "effectLabel": "Fondation alléguée du Mouvement synarchique d'Empire (MSE) par douze financiers issus des grands corps",
+        "effectEnd": "1922-12-31",
+        "note": "Reconstruction rétrospective de 1945 (note RG listant 11 fondateurs sur 12 d'après une note PP introuvée) invoquée pour attester la fondation alléguée de 1922."
+      }
+    ],
+    "allianceContradictions": [],
+    "weakClaims": [],
+    "readingRoomPivots": [
+      {
+        "pieceId": "SYN-004",
+        "title": "Pacte synarchique révolutionnaire pour l'Empire français (document, années 1930)",
+        "cote": "AN F/7/15343 ; reproduction intégrale dans Raoul Husson (Geoffroy de Charnay), Synarchie, panorama de 25 années d'activité occulte, Paris, Médicis, 1946, XLIII-114 p. ; CCFr notice",
+        "depot": "Archives nationales / CCFr / Le Canard républicain",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 12
+      },
+      {
+        "pieceId": "SYN-006",
+        "title": "Rapport dit « Chavin » (25 juin / juillet 1941)",
+        "cote": "AN F/7/15343 ; EHRI, annexe E ; copies OSS/State Department (RG 226, RG 84), NARA",
+        "depot": "Archives nationales / EHRI / NARA",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 12
+      },
+      {
+        "pieceId": "SYN-009",
+        "title": "Notes des Renseignements généraux sur les « fondateurs du MSE » (1945-1946)",
+        "cote": "AN F/7/15343 : note « Fondateurs du MSE » (1945, 41 p.) ; note A/S du MSE (12 mars 1946, 7 p.) ; W3 192, W3 222",
+        "depot": "Archives nationales",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 11
+      },
+      {
+        "pieceId": "SYN-005",
+        "title": "Note du docteur Henri Martin pour Pétain (mai 1941)",
+        "cote": "AN F/7/15343 ; dossier « Le Dr Martin et la Synarchie » ; description Kuisel 1970 et Tompkins 2018",
+        "depot": "Archives nationales",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 10
+      },
+      {
+        "pieceId": "SYN-012",
+        "title": "Annie Lacroix-Riz, « L'oligarchie française et le fascisme dans l'entre-deux-guerres : la synarchie contre la République, 1922-1940 » (2018)",
+        "cote": "Droits, 2018/2, n° 68, pp. 43-85, DOI 10.3917/droit.068.0043",
+        "depot": "Cairn",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_03_pacte_programme_mse",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 5
+      },
+      {
+        "pieceId": "SYN-013",
+        "title": "Olivier Dard, La Synarchie ou le mythe du complot permanent (1998/2012)",
+        "cote": "Perrin, 1998, 294 p. ; rééd. Tempus, 2012, 384 p.",
+        "depot": "BnF / Perrin",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 2
+      },
+      {
+        "pieceId": "SYN-014",
+        "title": "Richard Kuisel, « The Legend of the Vichy Synarchy » (1970)",
+        "cote": "French Historical Studies, vol. 6, n° 3, printemps 1970, pp. 365-398, JSTOR 286065",
+        "depot": "Duke University Press / JSTOR",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 2
+      },
+      {
+        "pieceId": "SYN-019",
+        "title": "Notice biographique d'Alexandre Saint-Yves d'Alveydre (1842–1909)",
+        "cote": "Notice Wikipédia « Alexandre Saint-Yves d'Alveydre » ; BnF catalogue général, notice cb31285775j",
+        "depot": "Wikipédia / BnF",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_02_saint_yves_polytechnicien"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 1
+      },
+      {
+        "pieceId": "SYN-024",
+        "title": "Archives allemandes : ambassade de Paris et Commission d'armistice",
+        "cote": "Politisches Archiv des Auswärtigen Amts (PA AA), Botschaft Paris / Gesandtschaft Vichy, 1940-1944 ; Bundesarchiv-Militärarchiv (BA-MA), RW 34 (Deutsche Waffenstillstandskommission), 1940-1944",
+        "depot": "PA AA / BA-MA",
+        "status": "a_localiser",
+        "dependentClaims": [
+          "claim_08_archives_allemandes"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 1
+      }
+    ]
+  },
+  "05-mystere-moulin": {
+    "slug": "05-mystere-moulin",
+    "title": "Le mystère Moulin",
+    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "counts": {
+      "pieces": 33,
+      "events": 26,
+      "actors": 17,
+      "documentedRelations": 8,
+      "claims": 12,
+      "theses": 7,
+      "readTraces": 9,
+      "unopenedPieces": 10,
+      "orgPrimaryProofs": 0
+    },
+    "layerStatusBreakdown": {
+      "traceRead": 9,
+      "traceUnopened": 9,
+      "interpretationRead": 9,
+      "interpretationUnopened": 1,
+      "memoire": 5
+    },
+    "provenanceGraph": {
+      "nodes": [
+        {
+          "id": "MOU-003",
+          "label": "Rapport Flora — rapport fin…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-004",
+          "label": "Rapport Kaltenbrunner — rap…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-005",
+          "label": "Rapport Boissarie — rapport…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-007",
+          "label": "La Contemporaine — Cour de…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-008",
+          "label": "Archives nationales — Fonds…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-009",
+          "label": "Dépôt central des archives…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "a_localiser"
+        },
+        {
+          "id": "MOU-010",
+          "label": "Le Monde — « Si vous n'êtes…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-016",
+          "label": "Pierre de Bénouville — Le S…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-018",
+          "label": "Rapport Groussard (fin 1942…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "a_localiser"
+        },
+        {
+          "id": "MOU-021",
+          "label": "NARA / CIA — Allen Dulles,…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-022",
+          "label": "Archives départementales du…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-024",
+          "label": "Rapports Kaltenbrunner I (2…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-025",
+          "label": "Allan A. Ryan Jr. (US Depar…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-026",
+          "label": "The National Archives (TNA,…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "MOU-027",
+          "label": "NARA RG 226 (OSS Berne / Du…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-029",
+          "label": "Sources primaires française…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-002",
+          "label": "Jean-Pierre Azéma & Dominiq…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-012",
+          "label": "Annie Lacroix-Riz — La Non-…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-013",
+          "label": "Annie Lacroix-Riz — compte…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-014",
+          "label": "Annie Lacroix-Riz — « La vé…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-015",
+          "label": "Jacques Gelin — L'Affaire J…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-017",
+          "label": "Robert Belot & Gilbert Karp…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-023",
+          "label": "L'affaire Aubrac (1997) — G…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-030",
+          "label": "Gilles Morin — Compte rendu…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-031",
+          "label": "La bataille des thèses (197…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "MOU-032",
+          "label": "Le verrou juridique — Jugem…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "lu"
+        },
+        {
+          "id": "TH-01",
+          "label": "Infiltration mécanique & im…",
+          "kind": "thesis",
+          "status": "refuted"
+        },
+        {
+          "id": "TH-02",
+          "label": "Trahison individuelle (ou r…",
+          "kind": "thesis",
+          "status": "consensus"
+        },
+        {
+          "id": "TH-03",
+          "label": "Manipulation par Lydie Bast…",
+          "kind": "thesis",
+          "status": "unproven"
+        },
+        {
+          "id": "TH-04",
+          "label": "Complot interne anticommuni…",
+          "kind": "thesis",
+          "status": "unproven",
+          "hasAnachronism": true,
+          "hasContradiction": true
+        },
+        {
+          "id": "TH-05",
+          "label": "Filature américaine en Avig…",
+          "kind": "thesis",
+          "status": "refuted",
+          "hasAnachronism": true
+        },
+        {
+          "id": "TH-06",
+          "label": "Jean Moulin « cryptocommuni…",
+          "kind": "thesis",
+          "status": "refuted",
+          "isEcho": true
+        },
+        {
+          "id": "TH-07",
+          "label": "La piste Raymond et Lucie A…",
+          "kind": "thesis",
+          "status": "refuted",
+          "isEcho": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "MOU-002",
+          "to": "MOU-031",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-003",
+          "to": "MOU-002",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-003",
+          "to": "MOU-012",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-003",
+          "to": "MOU-015",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-004",
+          "to": "MOU-002",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-004",
+          "to": "MOU-012",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-004",
+          "to": "MOU-015",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-005",
+          "to": "MOU-012",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-005",
+          "to": "MOU-014",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-007",
+          "to": "MOU-002",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-007",
+          "to": "MOU-015",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-007",
+          "to": "MOU-032",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-008",
+          "to": "MOU-015",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-008",
+          "to": "MOU-032",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-009",
+          "to": "MOU-002",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-012",
+          "to": "MOU-014",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-012",
+          "to": "MOU-030",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-015",
+          "to": "MOU-031",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-016",
+          "to": "MOU-012",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-016",
+          "to": "MOU-013",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-016",
+          "to": "MOU-017",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-017",
+          "to": "MOU-013",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-018",
+          "to": "MOU-015",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-018",
+          "to": "MOU-031",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-021",
+          "to": "MOU-017",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-022",
+          "to": "MOU-023",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-023",
+          "to": "MOU-032",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-026",
+          "to": "MOU-002",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-027",
+          "to": "MOU-017",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-029",
+          "to": "MOU-002",
+          "kind": "cites"
+        },
+        {
+          "from": "MOU-002",
+          "to": "TH-06",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-003",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-003",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-004",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-015",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-023",
+          "to": "TH-07",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-024",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-024",
+          "to": "TH-03",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-024",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-024",
+          "to": "TH-05",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-024",
+          "to": "TH-07",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-025",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-027",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-029",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-029",
+          "to": "TH-05",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-029",
+          "to": "TH-07",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-030",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-031",
+          "to": "TH-03",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-031",
+          "to": "TH-05",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-031",
+          "to": "TH-06",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-032",
+          "to": "TH-07",
+          "kind": "refutes"
+        },
+        {
+          "from": "MOU-002",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-003",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-005",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-007",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-010",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-012",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-013",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-014",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-015",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-015",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-016",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-018",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-018",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-023",
+          "to": "TH-07",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-024",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-029",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "MOU-031",
+          "to": "TH-05",
+          "kind": "supports"
+        }
+      ]
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [
+      {
+        "thesisId": "TH-06",
+        "thesisTitle": "Jean Moulin « cryptocommuniste » ou « agent soviétique »",
+        "singleRootId": "MOU-018",
+        "rootTitle": "Rapport Groussard (fin 1942) — Moulin présenté comme proche des communistes et possible agent soviétique",
+        "supportCount": 1
+      },
+      {
+        "thesisId": "TH-07",
+        "thesisTitle": "La piste Raymond et Lucie Aubrac (« Testament de Barbie »)",
+        "singleRootId": "MOU-022",
+        "rootTitle": "Archives départementales du Rhône — Cour d'assises du Rhône, le procès de Klaus Barbie (1987)",
+        "supportCount": 1
+      }
+    ],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Infiltration mécanique & imprudences (sans trahison délibérée de Hardy)",
+        "status": "refuted",
+        "roots": [
+          "MOU-007",
+          "MOU-010"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Trahison individuelle (ou responsabilité objective) de René Hardy retourné après Chalon",
+        "status": "consensus",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-007",
+          "MOU-009",
+          "MOU-024",
+          "MOU-026",
+          "MOU-029"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Manipulation par Lydie Bastien (« la diabolique de Caluire »)",
+        "status": "unproven",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-007",
+          "MOU-008",
+          "MOU-018"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "status": "unproven",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-005",
+          "MOU-007",
+          "MOU-008",
+          "MOU-016",
+          "MOU-018",
+          "MOU-021",
+          "MOU-027"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-05",
+        "thesisTitle": "Filature américaine en Avignon (19 juin 1943) et innocence de Hardy (Baynac)",
+        "status": "refuted",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-007",
+          "MOU-008",
+          "MOU-009",
+          "MOU-018",
+          "MOU-026",
+          "MOU-029"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-06",
+        "thesisTitle": "Jean Moulin « cryptocommuniste » ou « agent soviétique »",
+        "status": "refuted",
+        "roots": [
+          "MOU-018"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-07",
+        "thesisTitle": "La piste Raymond et Lucie Aubrac (« Testament de Barbie »)",
+        "status": "refuted",
+        "roots": [
+          "MOU-022"
+        ],
+        "hasReadTrace": false
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "causeEvent": "ev_bcra_inquiries",
+        "causeLabel": "Enquêtes du BCRA sur Caluire et René Hardy (rapports Bouchinet-Serreulles du 27 juillet 1943 et Porte)",
+        "causeStart": "1943-07-27",
+        "effectEvent": "ev_caluire_raid",
+        "effectLabel": "Rafle de Caluire chez le docteur Dugoujon : arrestation de Jean Moulin et de sept responsables ; évasion de Hardy sans menottes",
+        "effectEnd": "1943-06-21",
+        "note": "Décalage chronologique d'un mois : les enquêtes du BCRA sur Hardy (juillet-août 1943) sont projetées sur juin 1943."
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "causeEvent": "ev_cic_recruits_barbie",
+        "causeLabel": "Recrutement de Klaus Barbie par le CIC de l'US Army à Memmingen (~18 avril 1947)",
+        "causeStart": "1947-04-18",
+        "effectEvent": "ev_caluire_raid",
+        "effectLabel": "Rafle de Caluire chez le docteur Dugoujon : arrestation de Jean Moulin et de sept responsables ; évasion de Hardy sans menottes",
+        "effectEnd": "1943-06-21",
+        "note": "Télescopage chronologique entre le recrutement de Klaus Barbie par le CIC de l'US Army (avril 1947) et une collusion américaine alléguée à Caluire (21 juin 1943)."
+      },
+      {
+        "thesisId": "TH-05",
+        "thesisTitle": "Filature américaine en Avignon (19 juin 1943) et innocence de Hardy (Baynac)",
+        "causeEvent": "ev_us_agent_parachute_raf",
+        "causeLabel": "Parachutage effectif par la RAF de l'agent américain supposé rencontré la veille par Moulin (archives RAF / Cordier 1999)",
+        "causeStart": "1943-06-20",
+        "effectEvent": "ev_baynac_alleged_avignon",
+        "effectLabel": "Contact américain supposé de Jean Moulin en Avignon et filature alléguée (thèse Baynac)",
+        "effectEnd": "1943-06-19",
+        "note": "Anachronisme démontré par Daniel Cordier (1999) sur archives RAF : l'agent américain supposé rencontré le 19 juin 1943 en Avignon n'a été parachuté que le 20 juin 1943."
+      }
+    ],
+    "allianceContradictions": [
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "actorA": "rsha_sd",
+        "actorB": "frenay",
+        "kind": "targets_for_arrest",
+        "docStart": "1943-05-27",
+        "docEnd": "1943-06-29",
+        "pieceId": "MOU-024",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "actorA": "sipo_marseille",
+        "actorB": "frenay",
+        "kind": "targets_for_arrest",
+        "docStart": "1943-07-19",
+        "docEnd": "1943-07-19",
+        "pieceId": "MOU-003",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "actorA": "allies_us_uk",
+        "actorB": "barbie",
+        "kind": "hunts",
+        "docStart": "1945-07-01",
+        "docEnd": "1947-02-23",
+        "pieceId": "MOU-025",
+        "timing": "post_alliance"
+      }
+    ],
+    "weakClaims": [
+      {
+        "claimId": "LR-MOU-011",
+        "text": "Les procès Hardy ont été truqués.",
+        "verdict": "confirme"
+      }
+    ],
+    "readingRoomPivots": [
+      {
+        "pieceId": "MOU-007",
+        "title": "La Contemporaine — Cour de justice de la Seine, ministère public c/ René Hardy (1947)",
+        "cote": "F/RES/0334/11 ; F/RES/0335/5 ; F/RES/0335/6",
+        "depot": "La Contemporaine (Nanterre)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-006",
+          "LR-MOU-007",
+          "LR-MOU-011"
+        ],
+        "blockedTheses": [
+          "TH-01",
+          "TH-03",
+          "TH-04"
+        ],
+        "priorityScore": 9
+      },
+      {
+        "pieceId": "MOU-016",
+        "title": "Pierre de Bénouville — Le Sacrifice du matin (1946), le financement américain de Combat",
+        "cote": "Robert Laffont, 1946, pp. 384-385",
+        "depot": "Robert Laffont (cité via Mediapart)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-001",
+          "LR-MOU-003",
+          "LR-MOU-004",
+          "LR-MOU-005",
+          "LR-MOU-007",
+          "LR-MOU-008",
+          "LR-MOU-009",
+          "LR-MOU-010",
+          "LR-MOU-012"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 9
+      },
+      {
+        "pieceId": "MOU-005",
+        "title": "Rapport Boissarie — rapport du procureur général de Paris au ministre de la Justice sur l'acquittement de René Hardy",
+        "cote": "Archives nationales, BB/18/7182, dossier 8 BL 4173",
+        "depot": "Archives nationales (Pierrefitte-sur-Seine)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-001",
+          "LR-MOU-002",
+          "LR-MOU-005",
+          "LR-MOU-007",
+          "LR-MOU-008",
+          "LR-MOU-012"
+        ],
+        "blockedTheses": [
+          "TH-04"
+        ],
+        "priorityScore": 8
+      },
+      {
+        "pieceId": "MOU-003",
+        "title": "Rapport Flora — rapport final de l'enquête du Sipo-SD de Marseille sur l'affaire « Flora »",
+        "cote": "Archives départementales des Bouches-du-Rhône, 56 W 14",
+        "depot": "AD Bouches-du-Rhône",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-001",
+          "LR-MOU-002",
+          "LR-MOU-006",
+          "LR-MOU-007",
+          "LR-MOU-008",
+          "LR-MOU-011",
+          "LR-MOU-012"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 7
+      },
+      {
+        "pieceId": "MOU-018",
+        "title": "Rapport Groussard (fin 1942) — Moulin présenté comme proche des communistes et possible agent soviétique",
+        "cote": "Rapport non localisé ; cité par Jacques Gelin, L'Affaire Jean Moulin, 2013, pp. 16-17",
+        "depot": "Non localisé (archives du BCRA / SHD ?)",
+        "status": "a_localiser",
+        "dependentClaims": [
+          "LR-MOU-004",
+          "LR-MOU-008",
+          "LR-MOU-010",
+          "LR-MOU-011"
+        ],
+        "blockedTheses": [
+          "TH-06"
+        ],
+        "priorityScore": 6
+      },
+      {
+        "pieceId": "MOU-008",
+        "title": "Archives nationales — Fonds Bluet, comptes rendus des procès Hardy (1947 et 1950)",
+        "cote": "334AP/24 (procès janv. 1947) & 334AP/50 (procès avril-mai 1950)",
+        "depot": "Archives nationales (Pierrefitte-sur-Seine)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-011"
+        ],
+        "blockedTheses": [
+          "TH-03"
+        ],
+        "priorityScore": 3
+      },
+      {
+        "pieceId": "MOU-009",
+        "title": "Dépôt central des archives de la justice militaire (Le Blanc) — dossiers du tribunal militaire, procès Hardy de 1950",
+        "cote": "Non coté dans les instruments publics consultés",
+        "depot": "DCAJM, 54 rue de la Guignière, 36300 Le Blanc",
+        "status": "a_localiser",
+        "dependentClaims": [
+          "LR-MOU-007"
+        ],
+        "blockedTheses": [
+          "TH-01"
+        ],
+        "priorityScore": 3
+      },
+      {
+        "pieceId": "MOU-026",
+        "title": "The National Archives (TNA, Kew) — Cotes SOE, MI5, Foreign Office et War Office sur Moulin, Combat et Barbie",
+        "cote": "HS 6/421 ; HS 6/380 ; HS 7/247 & 249 ; HS 8/897/36 ; HS 9/1070/6 (Moulin) ; HS 9/542/8 (Frenay) ; KV 6/17 (Combat) ; KV 6/24 (REX) ; FO 371/36059 ; WO 208/5246 (Barbie 1947)",
+        "depot": "The National Archives (Kew, Royaume-Uni)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-007"
+        ],
+        "blockedTheses": [
+          "TH-04"
+        ],
+        "priorityScore": 3
+      }
+    ]
+  }
+}

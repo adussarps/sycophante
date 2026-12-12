@@ -12,8 +12,11 @@ import { Dossier01View } from "./Dossier01View.ts"
 import { Dossier02View } from "./Dossier02View.ts"
 import { DossiersView } from "./DossiersView.ts"
 import { MethodeView } from "./MethodeView.ts"
+import { MoulinView } from "./MoulinView.ts"
+import { SemanticExplorerView } from "./SemanticExplorerView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesIndexView } from "./SourcesIndexView.ts"
+import { SynarchieView } from "./SynarchieView.ts"
 
 export const ThemeMode = Schema.Literals(["paper", "night"])
 export type ThemeMode = typeof ThemeMode.Type
@@ -34,6 +37,11 @@ export const TabId = Schema.Literals([
   "dossiers",
   "methode",
   "sources",
+  "explorateur",
+  // Dossier 03 : La synarchie, 1880–2025
+  "x_synarchie",
+  // Dossier 05 : Le mystère Moulin, 1942–2026
+  "x_moulin",
   // Dossier 00 : Law, Escompte et Assignats, 1716–1797 (4 actes + 1 transversal + 3 annexes)
   "d0_entree",
   "d0_s1",
@@ -79,7 +87,7 @@ const isDossier01Tab = (tab: TabId): tab is Dossier01PageId =>
 const isDossier02Tab = (tab: TabId): tab is Dossier02PageId =>
   tab.startsWith("d2_")
 const isSiteTab = (tab: TabId): boolean =>
-  tab === "dossiers" || tab === "methode" || tab === "sources"
+  tab === "dossiers" || tab === "methode" || tab === "sources" || tab === "explorateur"
 
 const D0_SLUG_BY_TAB: Readonly<Record<Dossier00PageId, string>> = {
   d0_entree: "",
@@ -164,6 +172,15 @@ export const parseHashToTab = (rawHash: string): TabId => {
   if (clean === "methode" || clean === "méthode") return "methode"
   if (clean === "sources" || clean === "index-des-sources" || clean === "bordereau") {
     return "sources"
+  }
+  if (clean === "explorateur" || clean === "recherche" || clean === "semantique" || clean === "graphe") {
+    return "explorateur"
+  }
+  if (clean === "synarchie" || clean === "x_synarchie" || clean === "03-synarchie" || clean.startsWith("synarchie/")) {
+    return "x_synarchie"
+  }
+  if (clean === "mystere-moulin" || clean === "moulin" || clean === "x_moulin" || clean === "05-mystere-moulin" || clean.startsWith("mystere-moulin/")) {
+    return "x_moulin"
   }
 
   // Identifiants internes directs Dossier 00
@@ -314,6 +331,9 @@ const tabToHash = (tab: TabId): string => {
   if (tab === "dossiers") return "#dossiers"
   if (tab === "methode") return "#methode"
   if (tab === "sources") return "#sources"
+  if (tab === "explorateur") return "#explorateur"
+  if (tab === "x_synarchie") return "#synarchie"
+  if (tab === "x_moulin") return "#mystere-moulin"
   if (isDossier00Tab(tab)) {
     const sub = D0_SLUG_BY_TAB[tab]
     return sub === ""
@@ -565,19 +585,42 @@ export const App = AppDef.make({
     const inD0 = isDossier00Tab(model.tab)
     const inD1 = isDossier01Tab(model.tab)
     const inD2 = isDossier02Tab(model.tab)
+    const inD3 = model.tab === "x_synarchie"
+    const inD5 = model.tab === "x_moulin"
     const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
+
+    const resolveDossierTab = (dossierId: string): TabId => {
+      if (dossierId === "explorateur") return "explorateur"
+      if (dossierId === "law-escompte-assignats-1716-1797" || dossierId === "00-law-caisse-escompte-assignats-1716-1797") {
+        return "d0_entree"
+      }
+      if (dossierId === "banque-de-france-1945-2025" || dossierId === "02-banque-de-france-1945-2025") {
+        return "d2_entree"
+      }
+      if (dossierId === "synarchie" || dossierId === "03-synarchie") return "x_synarchie"
+      if (dossierId === "mystere-moulin" || dossierId === "05-mystere-moulin") return "x_moulin"
+      return "d1_entree"
+    }
 
     const activeDossierTitle = inD0
       ? "Law, Escompte et Assignats, 1716–1797"
       : inD2
         ? "Banque de France, 1945–2025"
-        : "Banque de France, 1796–1945"
+        : inD3
+          ? "La synarchie, 1880–2025"
+          : inD5
+            ? "Le mystère Moulin, 1942–2026"
+            : "Banque de France, 1796–1945"
 
     const activeDossierHome: TabId = inD0
       ? "d0_entree"
       : inD2
         ? "d2_entree"
-        : "d1_entree"
+        : inD3
+          ? "x_synarchie"
+          : inD5
+            ? "x_moulin"
+            : "d1_entree"
 
     const drawerContextLabel = inD0
       ? "Dossier 00"
@@ -585,7 +628,11 @@ export const App = AppDef.make({
         ? "Dossier 01"
         : inD2
           ? "Dossier 02"
-          : "Retour"
+          : inD3
+            ? "Dossier 03"
+            : inD5
+              ? "Dossier 05"
+              : "Retour"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -632,6 +679,17 @@ export const App = AppDef.make({
                   .attrs({ type: "button" })
                   .on("click", AppMessage.ClickedTab({ tab: "sources" }))
                   .children("Index des sources"),
+                h.button
+                  .class(
+                    "site-nav-link",
+                    model.pieceId === null && model.tab === "explorateur" && "is-active"
+                  )
+                  .attrs({
+                    type: "button",
+                    title: "Recherche sémantique inter-dossiers (CUE + Datalog)"
+                  })
+                  .on("click", AppMessage.ClickedTab({ tab: "explorateur" }))
+                  .children("Explorateur"),
                 h.button
                   .class("theme-toggle-btn")
                   .attrs({
@@ -683,14 +741,39 @@ export const App = AppDef.make({
           DossiersView(h, {
             onEmit: {
               RequestedOpenDossier: ({ dossierId }) =>
-                AppMessage.ClickedTab({
-                  tab:
-                    dossierId === "law-escompte-assignats-1716-1797"
-                      ? "d0_entree"
-                      : dossierId === "banque-de-france-1945-2025"
-                        ? "d2_entree"
-                        : "d1_entree"
-                })
+                AppMessage.ClickedTab({ tab: resolveDossierTab(dossierId) })
+            }
+          }),
+
+        // Page transversale Explorateur sémantique (CUE + Datalog)
+        model.pieceId === null &&
+          model.tab === "explorateur" &&
+          SemanticExplorerView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId }),
+              RequestedOpenDossier: ({ dossierId }) =>
+                AppMessage.ClickedTab({ tab: resolveDossierTab(dossierId) })
+            }
+          }),
+
+        // Dossier 03 (La synarchie, 1880–2025)
+        model.pieceId === null &&
+          inD3 &&
+          SynarchieView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Dossier 05 (Le mystère Moulin, 1942–2026)
+        model.pieceId === null &&
+          inD5 &&
+          MoulinView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
             }
           }),
 

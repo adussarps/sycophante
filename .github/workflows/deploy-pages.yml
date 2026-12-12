@@ -37,13 +37,18 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Setup CUE
+        uses: cue-lang/setup-cue@v1
+        with:
+          version: v0.18.0
+
       - name: Install app dependencies
         working-directory: app
         run: bun install --frozen-lockfile
 
-      - name: Validate archives, editorial gate & typecheck
+      - name: Validate archives, CUE + Datalog, editorial gate & typecheck
         working-directory: app
-        run: bun run build:corpus -- --strict-lfs && bun run check:editorial && bun run typecheck
+        run: bun run build:corpus -- --strict-lfs && bun run verify:model && bun run test:model && bun run check:editorial && bun run typecheck
 
       - name: Build static site
         working-directory: app

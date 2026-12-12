@@ -1,0 +1,97 @@
+% Règles Datalog stratifiées — sycophante
+% Détection de circularité (chambres d'écho), racines indépendantes,
+% anachronismes causaux, contradictions relationnelles et points de coupure
+% du plan de tir en salle de lecture.
+%
+% Prédicats EDB (injectés depuis le modèle CUE validé) :
+%   piece(Id, Layer, Status, Role, Country)
+%   cites(FromPiece, ToPiece)
+%   event(Id, Start, End, Certainty)
+%   event_evidence(EventId, PieceId)
+%   documented_relation(Kind, ActorA, ActorB, Start, End, PieceId)
+%   claim(Id, Verdict)
+%   claim_piece(ClaimId, PieceId)
+%   thesis(Id, Status)
+%   thesis_supports(ThesisId, PieceId)
+%   thesis_refutes(ThesisId, PieceId)
+%   alleges_causes(ThesisId, CauseEvent, EffectEvent)
+%   alleges_alliance(ThesisId, ActorA, ActorB, Start, End)
+%   thesis_requires_unopened(ThesisId, PieceId)
+
+% 1. Fermeture transitive du graphe de citation & détection de cycles
+depends_on(A, B) :- cites(A, B).
+depends_on(A, C) :- cites(A, B), depends_on(B, C).
+
+citation_cycle(A, B) :- depends_on(A, B), depends_on(B, A).
+
+% 2. Racines documentaires indépendantes (nœuds sans source en amont dans le dossier)
+has_upstream(P) :- cites(P, _).
+root_piece(P) :- piece(P, _, _, _, _), not has_upstream(P).
+
+piece_root(P, P) :- root_piece(P).
+piece_root(P, R) :- depends_on(P, R), root_piece(R).
+
+% Racines par affirmation et par thèse
+claim_root(C, R) :- claim_piece(C, P), piece_root(P, R).
+claim_has_two_roots(C) :- claim_root(C, R1), claim_root(C, R2), R1 != R2.
+claim_single_root(C, R) :- claim_root(C, R), not claim_has_two_roots(C).
+
+thesis_root(T, R) :- thesis_supports(T, P), piece_root(P, R).
+thesis_has_two_roots(T) :- thesis_root(T, R1), thesis_root(T, R2), R1 != R2.
+thesis_single_root_echo(T, R) :- thesis_root(T, R), not thesis_has_two_roots(T).
+
+% 3. Contrôle de l'étage "trace lue" (règle des trois étages de methode.md)
+read_trace(P) :- piece(P, "trace", "lu", _, _).
+read_trace(P) :- piece(P, "trace", "confronte", _, _).
+
+claim_has_read_trace(C) :- claim_piece(C, P), read_trace(P).
+claim_weak_backing(C) :- claim(C, "confirme"), not claim_has_read_trace(C).
+
+thesis_has_read_trace(T) :- thesis_supports(T, P), read_trace(P).
+thesis_no_read_trace(T) :- thesis(T, _), not thesis_has_read_trace(T).
+
+% 4. Anachronismes causaux : une cause ne peut débuter après la fin de son effet
+causal_anachronism(T, CauseEv, EffectEv, CauseStart, EffectEnd) :-
+  alleges_causes(T, CauseEv, EffectEv),
+  event(CauseEv, CauseStart, _, _),
+  event(EffectEv, _, EffectEnd, _),
+  CauseStart > EffectEnd.
+
+% 5. Contradictions relationnelles : alliance alléguée vs hostilité documentée
+hostile_kind("targets_for_arrest").
+hostile_kind("hunts").
+hostile_kind("opposes").
+
+hostile_relation(A, B, Kind, Start, End, P) :-
+  documented_relation(Kind, A, B, Start, End, P),
+  hostile_kind(Kind).
+hostile_relation(B, A, Kind, Start, End, P) :-
+  documented_relation(Kind, A, B, Start, End, P),
+  hostile_kind(Kind).
+
+% Recouvrement temporel : la relation hostile recoupe la fenêtre de l'alliance alléguée
+alliance_contradiction(T, A, B, Kind, DocStart, DocEnd, P) :-
+  alleges_alliance(T, A, B, AllStart, AllEnd),
+  hostile_relation(A, B, Kind, DocStart, DocEnd, P),
+  DocStart <= AllEnd,
+  DocEnd >= AllStart.
+
+% Tension postérieure : après l'alliance alléguée, les acteurs se traquent encore
+post_alliance_hostility(T, A, B, Kind, DocStart, DocEnd, P) :-
+  alleges_alliance(T, A, B, _, AllEnd),
+  hostile_relation(A, B, Kind, DocStart, DocEnd, P),
+  DocStart > AllEnd.
+
+% 6. Points de coupure du plan de tir (pièces non encore ouvertes portant des thèses/claims)
+unopened_piece(P) :- piece(P, _, "localise", _, _).
+unopened_piece(P) :- piece(P, _, "a_localiser", _, _).
+
+reading_room_claim_dep(P, C) :- claim_piece(C, P), unopened_piece(P).
+reading_room_claim_dep(P, C) :- claim_piece(C, Q), depends_on(Q, P), unopened_piece(P).
+
+reading_room_thesis_blocker(P, T) :- thesis_requires_unopened(T, P), unopened_piece(P).
+
+% 7. Preuves matérielles d'organisation secrète (critères 1-3 du Dossier 03)
+org_primary_proof(P) :- read_trace(P), piece(P, _, _, "founding_act", _).
+org_primary_proof(P) :- read_trace(P), piece(P, _, _, "member_register", _).
+org_primary_proof(P) :- read_trace(P), piece(P, _, _, "minutes", _).

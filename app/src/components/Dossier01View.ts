@@ -1,6 +1,7 @@
 import { UiSchema, type View } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
+import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
 import {
   A1_CLAIMS,
@@ -502,7 +503,8 @@ export const Dossier01View = Dossier01Def.make({
                 repoPath:
                   "enquetes/01-banque-de-france-1796-1945/analyses/08-bulletins-police-fouche-1800-1806.md"
               }
-            ])
+            ]),
+            EpistemicAuditSection(h, "01-banque-de-france-1796-1945", "Audit", onOpenSource)
           )
         }
 

@@ -44,3 +44,12 @@ En histoire, on n'épuise jamais matériellement toutes les sources (un seul fon
 Clore un dossier signifie donc deux choses indissociables :
 - **Acter un état stabilisé** qui répond à la question falsifiable sur pièces ;
 - **Laisser le dossier ouvert et révisable**, assorti d'un **plan de tir chirurgical** (les quelques cotes françaises ou étrangères exactes dont l'ouverture en salle de lecture pourrait encore infléchir ou nuancer le verdict).
+
+## Modélisation formelle (CUE v2 + Datalog stratifié)
+
+`sycophante` double ses récits d'une couche de vérification formelle dans `model/` :
+
+1. **Invariants locaux en CUE (`model/schema/epistemic.cue`)** : règle des trois étages (`confirme`/`refute` exige au moins une pièce lue/confrontée hors `memoire`), lecture effective (`lu`/`confronte` exige extrait verbatim ou miroir local), intervalles datés ISO ordonnés, provenance atomique `#Sourced` (`#source` / `#locator` / `#prev` sur scalaires embarqués), trajectoires temporelles d'acteurs `#ActorPhase` (`since` / `expired`), et contrôle croisé avec `archives/pieces/*.md`.
+2. **Raisonnement sur graphes en Datalog stratifié (`model/schema/rules.dl`)** : fermeture transitive des citations, détection de chambres d'écho mono-racine, anachronismes causaux, contradictions relationnelles documentées, calcul des points de coupure du plan de tir, et génération de l'index sémantique inter-dossiers (`Explorateur`).
+
+Un langage formel ne prouve jamais la vérité historique : il sert de garde-fou vérifiable contre les sur-verdicts, les circularités et les anachronismes.

@@ -3,6 +3,8 @@ import { join, resolve } from "node:path"
 import { SOURCES } from "../app/src/data/banqueDeFrance.ts"
 import { MODERN_SOURCES } from "../app/src/data/banqueDeFranceModern.ts"
 import { DOSSIER00_SOURCES } from "../app/src/data/dossier00Content.ts"
+import { MOULIN_SOURCES } from "../app/src/data/moulinData.ts"
+import { SYNARCHIE_SOURCES } from "../app/src/data/synarchieData.ts"
 
 const ROOT = resolve(import.meta.dir, "..")
 const SERIES_DIR = join(ROOT, "archives", "series")
@@ -98,20 +100,24 @@ const loadKnownSourceIds = (): Set<string> => {
   const ids = new Set<string>([
     ...SOURCES.map((s) => s.id),
     ...MODERN_SOURCES.map((s) => s.id),
-    ...DOSSIER00_SOURCES.map((s) => s.id)
+    ...DOSSIER00_SOURCES.map((s) => s.id),
+    ...SYNARCHIE_SOURCES.map((s) => s.id),
+    ...MOULIN_SOURCES.map((s) => s.id)
   ])
   if (existsSync(ENQUETES_DIR)) {
     for (const dir of readdirSync(ENQUETES_DIR)) {
-      const bordereauPath = join(ENQUETES_DIR, dir, "bordereau-sources.csv")
-      if (!existsSync(bordereauPath)) continue
-      const matrix = parseCsv(readFileSync(bordereauPath, "utf8"))
-      if (matrix.length < 2) continue
-      const hdr = matrix[0]!.map((h) => h.trim())
-      const idIdx = hdr.indexOf("id")
-      if (idIdx < 0) continue
-      for (let i = 1; i < matrix.length; i++) {
-        const id = (matrix[i]![idIdx] ?? "").trim()
-        if (id.length > 0) ids.add(id)
+      for (const fname of ["bordereau.csv", "bordereau-sources.csv"]) {
+        const bordereauPath = join(ENQUETES_DIR, dir, fname)
+        if (!existsSync(bordereauPath)) continue
+        const matrix = parseCsv(readFileSync(bordereauPath, "utf8"))
+        if (matrix.length < 2) continue
+        const hdr = matrix[0]!.map((h) => h.trim())
+        const idIdx = hdr.indexOf("id")
+        if (idIdx < 0) continue
+        for (let i = 1; i < matrix.length; i++) {
+          const id = (matrix[i]![idIdx] ?? "").trim()
+          if (id.length > 0) ids.add(id)
+        }
       }
     }
   }

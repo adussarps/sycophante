@@ -1,6 +1,7 @@
 import { UiSchema, type View } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
+import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import {
   CENTRAL_BANK_COMPARISON,
   LAW_1973_COMPARISON,
@@ -365,7 +366,8 @@ export const Dossier02View = Dossier02Def.make({
                 )
               )
             ),
-            renderWorkfileLinks(h, D2_ALL_WORKFILES)
+            renderWorkfileLinks(h, D2_ALL_WORKFILES),
+            EpistemicAuditSection(h, "02-banque-de-france-1945-2025", "Audit", onOpenSource)
           )
 
         case "d2_a2": {

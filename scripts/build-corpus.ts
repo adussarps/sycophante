@@ -379,7 +379,7 @@ const computeReverseCitations = (): Map<string, Array<PieceCitationRef>> => {
     { file: join(APP_DIR, "src", "data", "dossier02Content.ts"), dossier: "D02", prefix: "d2" }
   ]
 
-  const idRe = /"(PRE-\d{3}|BF-\d{3}|POL-\d{3}|CAP-\d{3}|P2-\d{3}|ARC-\d{3}|MOD-\d{3})"/g
+  const idRe = /"(PRE-\d{3}|BF-\d{3}|POL-\d{3}|CAP-\d{3}|P2-\d{3}|ARC-\d{3}|MOD-\d{3}|SYN-\d{3}|MON-\d{3}|MOU-\d{3})"/g
 
   for (const spec of specs) {
     if (!existsSync(spec.file)) continue
@@ -828,7 +828,7 @@ const walkTs = (dir: string): Array<string> => {
   return out
 }
 
-const idRegex = /"(PRE-\d{3}|BF-\d{3}|POL-\d{3}|CAP-\d{3}|P2-\d{3}|ARC-\d{3}|MOD-\d{3})"/g
+const idRegex = /"(PRE-\d{3}|BF-\d{3}|POL-\d{3}|CAP-\d{3}|P2-\d{3}|ARC-\d{3}|MOD-\d{3}|SYN-\d{3}|MON-\d{3}|MOU-\d{3})"/g
 const referencedIds = new Set<string>()
 for (const file of walkTs(srcRoot)) {
   const text = readFileSync(file, "utf8")
@@ -868,7 +868,8 @@ const sharedPdfMap: Readonly<Record<string, string>> = {
   "P2-003": "BF-001_legislation-bdf-1800-1936.pdf",
   "MOD-001": "BF-001_legislation-bdf-1800-1936.pdf",
   "MOD-004": "BF-001_legislation-bdf-1800-1936.pdf",
-  "MOD-009": "BF-001_legislation-bdf-1800-1936.pdf"
+  "MOD-009": "BF-001_legislation-bdf-1800-1936.pdf",
+  "MOU-004": "MOU-024_berges-uqam-2024-sd-knochen-kaltenbrunner.pdf"
 }
 
 const pdfsBySourceId = new Map<string, Array<{ file: string; kb: number; sha256: string }>>()

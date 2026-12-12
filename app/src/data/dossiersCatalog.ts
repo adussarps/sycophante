@@ -4,9 +4,12 @@ import type { CycleTag, DossierCardMeta } from "../framework/dossierTemplate.ts"
  * Ordre éditorial explicite de la bibliothèque (non déduit des identifiants).
  * Le Dossier 01 ouvre le site ; les Dossiers 00 et 02 suivent.
  */
-export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02"] as const
+export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "03", "05"] as const
 
-export const AVAILABLE_CYCLES: ReadonlyArray<CycleTag> = ["Monnaie et État"]
+export const AVAILABLE_CYCLES: ReadonlyArray<CycleTag> = [
+  "Monnaie et État",
+  "Réseaux et complots"
+]
 
 const DOSSIERS_BY_CODE: Readonly<
   Record<(typeof DOSSIERS_EDITORIAL_ORDER)[number], DossierCardMeta>
@@ -49,6 +52,32 @@ const DOSSIERS_BY_CODE: Readonly<
     proofGap:
       "La série annuelle continue des concours directs au Trésor 1945–1993 et les procès-verbaux du Conseil national du crédit restent à ouvrir.",
     cycle: "Monnaie et État"
+  },
+  "03": {
+    id: "synarchie",
+    code: "03",
+    title: "La synarchie, 1880–2025",
+    question:
+      "Une société secrète unifiée de financiers a-t-elle piloté la défaite de 1940 et Vichy, et les sources d'Annie Lacroix-Riz l'établissent-elles ?",
+    result:
+      "Aucun acte fondateur de 1922, aucun registre ni procès-verbal n'est produit. Les réseaux patronaux et bancaires existent, mais neuf appuis majeurs remontent par chaîne de citations à une matrice unique de 1941 (le Pacte et le rapport Chavin).",
+    proofStatus: "provisoire",
+    proofGap:
+      "Le carton AN F/7/15343 (rapport Chavin original, note Martin, notes RG de 1945–1946) et les dossiers de Haute-Cour 3W restent à ouvrir en salle de lecture.",
+    cycle: "Réseaux et complots"
+  },
+  "05": {
+    id: "mystere-moulin",
+    code: "05",
+    title: "Le mystère Moulin, 1942–2026",
+    question:
+      "Jean Moulin a-t-il été livré à Caluire par René Hardy seul, ou par un accord entre Barbie, Combat et Allen Dulles comme l'affirme Annie Lacroix-Riz ?",
+    result:
+      "La responsabilité opérationnelle de Hardy est étayée par deux rapports allemands indépendants (Kaltenbrunner II lu et Flora) et son mensonge sur Chalon. Les archives allemandes classent Frenay en cible prioritaire, et le rapport Ryan (DOJ 1983) date le lien américain avec Barbie d'avril 1947 (CIC).",
+    proofStatus: "en_cours",
+    proofGap:
+      "Le dossier AN BB/18/7182 (8 BL 4173, rapport Boissarie du 8 mars 1947), les trois cartons de La Contemporaine et le double dossier BCRA de Hardy (SHD GR 28 P 11) restent à lire sur place.",
+    cycle: "Réseaux et complots"
   }
 }
 

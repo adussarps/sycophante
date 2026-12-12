@@ -32,8 +32,15 @@ sycophante/
 ├── enquetes/         # Récits, questions falsifiables, bordereaux CSV et analyses (29 analyses)
 │   ├── 00-law-caisse-escompte-assignats-1716-1797/
 │   ├── 01-banque-de-france-1796-1945/
-│   └── 02-banque-de-france-1945-2025/
-├── scripts/          # build-corpus.ts : contrôle d'intégrité bordereaux/analyses/sourceIds & sync miroirs
+│   ├── 02-banque-de-france-1945-2025/
+│   ├── 03-synarchie/
+│   ├── 04-prix-de-la-monnaie/
+│   └── 05-mystere-moulin/
+├── model/            # Couche épistémique formelle : schéma CUE v2 (#Sourced) + moteur Datalog stratifié
+│   ├── schema/       # epistemic.cue (invariants 3 étages) & rules.dl (circularité, anachronismes, pivots)
+│   ├── dossiers/     # Modèles CUE déclaratifs (01-bdf, 02-bdf, 03-synarchie, 05-mystere-moulin)
+│   └── engine/       # datalog.ts, verify-model.ts, datalog.test.ts
+├── scripts/          # build-corpus.ts, build-series.ts, check-editorial.ts : contrôle d'intégrité & sync miroirs
 └── app/              # Code pur (@effect/ui + Vite + SVG natifs)
 ```
 
@@ -48,3 +55,12 @@ Trois dossiers autonomes rassemblant **29 analyses**, **81 entrées de bordereau
 | [`enquetes/00-law-caisse-escompte-assignats-1716-1797/`](enquetes/00-law-caisse-escompte-assignats-1716-1797/) | Pourquoi Law, la Caisse d'Escompte et les Assignats ont-ils tous failli avant 1800 ? | 1716–1797 | 4 analyses (dont contre-champ BoE `1797–1815`), 10 entrées au bordereau (`PRE-001`–`PRE-009`, `BF-027`), 3 séries CSV | Établi sur pièces |
 | [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | 18 analyses, 43 entrées au bordereau (37 fiches `.md` + 6 cotes `localise`), 7 fac-similés | Instruit — verdict provisoire |
 | [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | 7 analyses (`01`–`03`, `04a`, `04b`, `05a`, `05b`), 28 entrées au bordereau (`MOD-001`–`MOD-028`), contre-champ BoE/Fed | Instruit — verdict provisoire |
+| [`enquetes/03-synarchie/`](enquetes/03-synarchie/) | La « synarchie » est-elle une société secrète réelle, et les sources d'Annie Lacroix-Riz permettent-elles de l'établir ? | 1880–2025 | 5 analyses, 28 entrées au bordereau (`SYN-001`–`SYN-028`), modèle CUE + Datalog, 2 séries CSV | Instruit — verdict provisoire |
+| [`enquetes/04-prix-de-la-monnaie/`](enquetes/04-prix-de-la-monnaie/) | Comment une monnaie répartit-elle les pertes ? Pour chaque épisode daté : quel mécanisme a transféré quoi, de qui vers qui, avec quelle preuve ? | 1716–2025 | 5 analyses + synthèse, 23 entrées au bordereau (`MON-001`–`MON-023`), 2 séries CSV | En cours |
+| [`enquetes/05-mystere-moulin/`](enquetes/05-mystere-moulin/) | Jean Moulin a-t-il été livré à Caluire par René Hardy seul, ou par un accord entre Barbie, Combat et Allen Dulles comme l'affirme Annie Lacroix-Riz ? | 1942–2026 | 7 analyses, 33 entrées au bordereau (`MOU-001`–`MOU-033`), 11 PDF LFS, contre-champ DE/UK/US (TNA, PA AA, Rapport Ryan DOJ 1983), modèle CUE + Datalog | En cours (`AN BB/18/7182` localisé) |
+
+## Licences
+
+- **Code** (`app/`, `scripts/`, `model/engine/`, `model/schema/`) : **MIT** — voir [`LICENSE`](LICENSE).
+- **Enquêtes, analyses, méthode et modèles** (`enquetes/`, `methode.md`, `model/dossiers/`, `archives/pieces/*.md`, `archives/series/*.csv`) : **CC BY-SA 4.0** — voir [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md).
+- **Pièces d'archives tierces** (`archives/pdf/`, `archives/facsimiles/`, extraits verbatim cités) : exclues des licences ci-dessus ; elles conservent leur régime juridique propre (domaine public, documents publics administratifs ou droits d'origine).

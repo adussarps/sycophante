@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-07T08:44:12.664Z",
+  "generatedAt": "2026-12-12T21:58:45.435Z",
   "counts": {
-    "dossiers": 3,
-    "analyses": 29,
-    "bordereauEntries": 81,
-    "pieces": 81,
-    "series": 19,
+    "dossiers": 6,
+    "analyses": 46,
+    "bordereauEntries": 165,
+    "pieces": 165,
+    "series": 24,
     "facsimiles": 27,
     "thumbs": 27,
-    "pdfs": 27
+    "pdfs": 38
   },
   "dossiers": {
     "00-law-caisse-escompte-assignats-1716-1797": {
@@ -70,28 +70,88 @@
         "lu": 11,
         "confronte": 16
       }
+    },
+    "03-synarchie": {
+      "slug": "03-synarchie",
+      "analyses": 5,
+      "bordereauEntries": 28,
+      "piecesMd": 28,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 4,
+        "localise": 17,
+        "lu": 7,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 4,
+        "localise": 17,
+        "lu": 7,
+        "confronte": 0
+      }
+    },
+    "04-prix-de-la-monnaie": {
+      "slug": "04-prix-de-la-monnaie",
+      "analyses": 5,
+      "bordereauEntries": 23,
+      "piecesMd": 23,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 18,
+        "lu": 5,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 18,
+        "lu": 5,
+        "confronte": 0
+      }
+    },
+    "05-mystere-moulin": {
+      "slug": "05-mystere-moulin",
+      "analyses": 7,
+      "bordereauEntries": 33,
+      "piecesMd": 33,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 2,
+        "localise": 8,
+        "lu": 23,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 2,
+        "localise": 8,
+        "lu": 23,
+        "confronte": 0
+      }
     }
   },
   "totals": {
-    "dossiers": 3,
-    "analyses": 29,
-    "bordereauEntries": 81,
-    "piecesMd": 81,
-    "series": 19,
+    "dossiers": 6,
+    "analyses": 46,
+    "bordereauEntries": 165,
+    "piecesMd": 165,
+    "series": 24,
     "facsimiles": 27,
-    "pdfs": 27,
+    "pdfs": 38,
     "byStatus": {
       "cite": 0,
-      "a_localiser": 0,
-      "localise": 16,
-      "lu": 34,
+      "a_localiser": 6,
+      "localise": 59,
+      "lu": 69,
       "confronte": 31
     },
     "mdByStatus": {
       "cite": 0,
-      "a_localiser": 0,
-      "localise": 16,
-      "lu": 34,
+      "a_localiser": 6,
+      "localise": 59,
+      "lu": 69,
       "confronte": 31
     }
   },
@@ -147,9 +207,19 @@
       "sha256": "e8bfcd5a991d2050"
     },
     {
+      "file": "1913-1936-prix-de-gros-sgf.csv",
+      "bytes": 730,
+      "sha256": "fe0e780c3340bc20"
+    },
+    {
       "file": "1924-1936-bdf.csv",
       "bytes": 1373,
       "sha256": "2bea620ef48f76d6"
+    },
+    {
+      "file": "1929-1935-production-industrielle-sdn.csv",
+      "bytes": 672,
+      "sha256": "268029c58d1f2ea3"
     },
     {
       "file": "1934-1936-taux-escompte-bdf.csv",
@@ -190,6 +260,21 @@
       "file": "biens-nationaux-1791-1798.csv",
       "bytes": 4731,
       "sha256": "6ffbb63638878139"
+    },
+    {
+      "file": "moulin-1942-2026.csv",
+      "bytes": 4228,
+      "sha256": "1a860c8e9fcdc7f2"
+    },
+    {
+      "file": "synarchie-1880-2025.csv",
+      "bytes": 3131,
+      "sha256": "b3cc35a5dfb8145d"
+    },
+    {
+      "file": "synarchie-contre-champ-etranger.csv",
+      "bytes": 1822,
+      "sha256": "538228690c5188e1"
     }
   ],
   "pdfs": [
@@ -307,6 +392,61 @@
       "file": "MOD-026_fed-combined-finstmt-2025.pdf",
       "kb": 4150,
       "sha256": "3989982bc83546f1"
+    },
+    {
+      "file": "MOU-019_malraux-pantheon-1964.pdf",
+      "kb": 117,
+      "sha256": "f2e7a8b7cc12598f"
+    },
+    {
+      "file": "MOU-022_ad-rhone-4544w-proces-barbie.pdf",
+      "kb": 1690,
+      "sha256": "0726ffc6727979ae"
+    },
+    {
+      "file": "MOU-022_ad-rhone-5225w-proces-barbie-audience.pdf",
+      "kb": 319,
+      "sha256": "f5568f7eb8d5c9d5"
+    },
+    {
+      "file": "MOU-024_berges-uqam-2024-sd-knochen-kaltenbrunner.pdf",
+      "kb": 7138,
+      "sha256": "271854592957d810"
+    },
+    {
+      "file": "MOU-025_ryan-report-doj-1983.pdf",
+      "kb": 6680,
+      "sha256": "f4ab3d10c48b3c98"
+    },
+    {
+      "file": "MOU-027_breitman-iwg-2001-cia-name-files.pdf",
+      "kb": 150,
+      "sha256": "bec320d23e2d2b48"
+    },
+    {
+      "file": "MOU-028_shd-gr28p11-bcra-agents-reseaux.pdf",
+      "kb": 4847,
+      "sha256": "5022f3100843294c"
+    },
+    {
+      "file": "MOU-028_shd-gr28p2-bcra-ce.pdf",
+      "kb": 86,
+      "sha256": "de8e5debe87eb0ee"
+    },
+    {
+      "file": "MOU-028_shd-gr28p3-bcra-missions-reseaux.pdf",
+      "kb": 163,
+      "sha256": "1f83a33ad1baa01b"
+    },
+    {
+      "file": "MOU-028_shd-gr28p5-bcra-messages.pdf",
+      "kb": 137,
+      "sha256": "ece4849b38e8d108"
+    },
+    {
+      "file": "MOU-032_cassation-2000-chauvy-aubrac.pdf",
+      "kb": 36,
+      "sha256": "e4ff8f3aa0d91713"
     },
     {
       "file": "P2-005_duchaussoy-monnet-2019.pdf",
