@@ -44,3 +44,23 @@ En histoire, on n'épuise jamais matériellement toutes les sources (un seul fon
 Clore un dossier signifie donc deux choses indissociables :
 - **Acter un état stabilisé** qui répond à la question falsifiable sur pièces ;
 - **Laisser le dossier ouvert et révisable**, assorti d'un **plan de tir chirurgical** (les quelques cotes françaises ou étrangères exactes dont l'ouverture en salle de lecture pourrait encore infléchir ou nuancer le verdict).
+
+## Modélisation formelle (CUE + Datalog) : le « type-checker » de la méthode
+
+Pour éviter que les règles ci-dessus restent des vœux pieux — surtout lorsqu'un humain et des agents IA travaillent vite sur des dizaines de pièces — `sycophante` double ses récits d'une **couche de vérification formelle** en deux étages dans `model/` :
+
+1. **Invariants locaux en CUE (`model/schema/epistemic.cue`)** — unifie données et contraintes de méthode avant tout build (`cue vet`) :
+   - **Règle des trois étages** : aucune affirmation ne peut porter un verdict `confirme` ou `refute` si elle ne s'appuie pas sur au moins une pièce de `layer: "trace"` au palier `lu` ou `confronte` ; une pièce `memoire` seule ne prouve jamais un fait matériel.
+   - **Règle de lecture effective** : le statut `lu` ou `confronte` exige au moins un extrait verbatim attesté ou un miroir local vérifié (`pdf` / `facsimile`).
+   - **Règle de datation bornée** : chaque événement porte un intervalle `[start, end]` ISO (`YYYY-MM-DD`) explicitant la marge d'incertitude chronologique.
+   - **Règle d'intégrité** : chaque référence (`pieceId`, `eventId`, `actorId`) est résolue et cohérente entre le modèle déclaratif et le corpus `archives/pieces/`.
+
+2. **Raisonnement sur graphes en Datalog stratifié (`model/schema/rules.dl`)** — détecte les structures invisibles à la lecture linéaire :
+   - **Circularité et chambres d'écho** : fermeture transitive du graphe `cites(A, B)` pour calculer le nombre de **racines indépendantes** derrière chaque affirmation ou thèse (`independent_root`, `echo_chamber`). Douze articles recopiant un même rapport de police ne valent qu'une seule source.
+   - **Anachronismes causaux** : détection automatique de tout lien causal allégué `alleges_causes(T, E1, E2)` où `start(E1) > end(E2)` (une cause ne peut être postérieure à son effet).
+   - **Contradictions relationnelles documentées** : confrontation des alliances alléguées par une thèse (`alleges_alliance`) aux relations hostiles documentées sur pièces primaires (`documented_relation` de type `targets_for_arrest`, `hunts`, `opposes`) sur la même fenêtre temporelle.
+   - **Points de coupure du plan de tir** : identification automatique des pièces `localise` ou `a_localiser` dont dépendent le plus grand nombre d'affirmations ou de thèses non tranchées (`reading_room_pivot`), afin d'ordonner mathématiquement les cartons à ouvrir en salle de lecture.
+
+### Garde-fou épistémique de la couche formelle
+
+Un langage formel **ne prouve jamais la vérité historique** : il ne lit ni l'ironie, ni la mauvaise foi d'un témoin, ni le poids qualitatif d'un indice. Son rôle est négatif et hygiénique : **détecter les sur-verdicts, les corroborations circulaires, les anachronismes et les angles morts archivistiques** avant publication. Toute formalisation simplificatrice doit rester transparente, inspectable et subordonnée aux pièces brutes.

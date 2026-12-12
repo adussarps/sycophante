@@ -9,6 +9,7 @@ import {
   SYNARCHIE_TIMELINE,
   SYNARCHIE_USES
 } from "../data/synarchieData.ts"
+import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import { SourceChipRow, StatusBadge, VerdictBadge } from "./SourceChips.ts"
 
 export const SynarchieMessage = UiSchema.TaggedEnum({
@@ -477,6 +478,8 @@ export const SynarchieView = SynarchieDef.make({
           )
         )
       ),
+
+      EpistemicAuditSection(h, "03-synarchie", "7bis", openSource),
 
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(

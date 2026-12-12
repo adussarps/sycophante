@@ -11,6 +11,7 @@ import {
   MOULIN_THESES,
   MOULIN_TIMELINE
 } from "../data/moulinData.ts"
+import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import { SourceChipRow, StatusBadge, VerdictBadge } from "./SourceChips.ts"
 
 export const MoulinMessage = UiSchema.TaggedEnum({
@@ -654,6 +655,8 @@ export const MoulinView = MoulinDef.make({
           )
         )
       ),
+
+      EpistemicAuditSection(h, "05-mystere-moulin", "12bis", openSource),
 
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(

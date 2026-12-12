@@ -1,0 +1,581 @@
+{
+  "03-synarchie": {
+    "slug": "03-synarchie",
+    "title": "La synarchie, ou le complot introuvable",
+    "generatedAt": "2026-12-12T15:13:59.257Z",
+    "counts": {
+      "pieces": 28,
+      "events": 11,
+      "actors": 11,
+      "documentedRelations": 3,
+      "claims": 10,
+      "theses": 3,
+      "readTraces": 2,
+      "unopenedPieces": 21,
+      "orgPrimaryProofs": 0
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
+        "singleRootId": "SYN-004",
+        "rootTitle": "Pacte synarchique révolutionnaire pour l'Empire français (document, années 1930)",
+        "supportCount": 9
+      }
+    ],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Mythe politique fabriqué en 1941 dans une guerre de clans à Vichy",
+        "status": "consensus",
+        "roots": [
+          "SYN-001",
+          "SYN-003",
+          "SYN-004",
+          "SYN-013",
+          "SYN-014",
+          "SYN-015",
+          "SYN-016",
+          "SYN-017",
+          "SYN-019"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
+        "status": "unproven",
+        "roots": [
+          "SYN-004"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Réseaux d'élites réels (Worms, X-Crise, CGPF, Cagoule) sous un mythe réel, sans état-major secret unifié",
+        "status": "consensus",
+        "roots": [
+          "SYN-001",
+          "SYN-003",
+          "SYN-013",
+          "SYN-014",
+          "SYN-015",
+          "SYN-016",
+          "SYN-017",
+          "SYN-028"
+        ],
+        "hasReadTrace": true
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
+        "causeEvent": "ev_note_rg_1945",
+        "causeLabel": "Notes des Renseignements généraux sur les « fondateurs du MSE » (11 noms sur 12, reconstruction a posteriori)",
+        "causeStart": "1945-01-01",
+        "effectEvent": "ev_mse_alleged_1922",
+        "effectLabel": "Fondation alléguée du Mouvement synarchique d'Empire (MSE) par douze financiers issus des grands corps",
+        "effectEnd": "1922-12-31",
+        "note": "Reconstruction rétrospective de 1945 (note RG listant 11 fondateurs sur 12 d'après une note PP introuvée) invoquée pour attester la fondation alléguée de 1922."
+      }
+    ],
+    "allianceContradictions": [],
+    "weakClaims": [],
+    "readingRoomPivots": [
+      {
+        "pieceId": "SYN-004",
+        "title": "Pacte synarchique révolutionnaire pour l'Empire français (document, années 1930)",
+        "cote": "AN F/7/15343 ; reproduction intégrale dans Raoul Husson (Geoffroy de Charnay), Synarchie, panorama de 25 années d'activité occulte, Paris, Médicis, 1946, XLIII-114 p. ; CCFr notice",
+        "depot": "Archives nationales / CCFr / Le Canard républicain",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 12
+      },
+      {
+        "pieceId": "SYN-006",
+        "title": "Rapport dit « Chavin » (25 juin / juillet 1941)",
+        "cote": "AN F/7/15343 ; EHRI, annexe E ; copies OSS/State Department (RG 226, RG 84), NARA",
+        "depot": "Archives nationales / EHRI / NARA",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 12
+      },
+      {
+        "pieceId": "SYN-009",
+        "title": "Notes des Renseignements généraux sur les « fondateurs du MSE » (1945-1946)",
+        "cote": "AN F/7/15343 : note « Fondateurs du MSE » (1945, 41 p.) ; note A/S du MSE (12 mars 1946, 7 p.) ; W3 192, W3 222",
+        "depot": "Archives nationales",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [
+          "TH-02"
+        ],
+        "priorityScore": 11
+      },
+      {
+        "pieceId": "SYN-005",
+        "title": "Note du docteur Henri Martin pour Pétain (mai 1941)",
+        "cote": "AN F/7/15343 ; dossier « Le Dr Martin et la Synarchie » ; description Kuisel 1970 et Tompkins 2018",
+        "depot": "Archives nationales",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_01_fondation_1922",
+          "claim_02_saint_yves_polytechnicien",
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse",
+          "claim_05_liste_46_membres",
+          "claim_06_cagoule_bras_arme",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 10
+      },
+      {
+        "pieceId": "SYN-012",
+        "title": "Annie Lacroix-Riz, « L'oligarchie française et le fascisme dans l'entre-deux-guerres : la synarchie contre la République, 1922-1940 » (2018)",
+        "cote": "Droits, 2018/2, n° 68, pp. 43-85, DOI 10.3917/droit.068.0043",
+        "depot": "Cairn",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_03_pacte_programme_mse",
+          "claim_07_infiltration_resistance",
+          "claim_08_archives_allemandes",
+          "claim_09_200_familles_noyau",
+          "claim_10_comite_secret_30_membres"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 5
+      },
+      {
+        "pieceId": "SYN-013",
+        "title": "Olivier Dard, La Synarchie ou le mythe du complot permanent (1998/2012)",
+        "cote": "Perrin, 1998, 294 p. ; rééd. Tempus, 2012, 384 p.",
+        "depot": "BnF / Perrin",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 2
+      },
+      {
+        "pieceId": "SYN-014",
+        "title": "Richard Kuisel, « The Legend of the Vichy Synarchy » (1970)",
+        "cote": "French Historical Studies, vol. 6, n° 3, printemps 1970, pp. 365-398, JSTOR 286065",
+        "depot": "Duke University Press / JSTOR",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_03_pacte_programme_mse",
+          "claim_04_chavin_preuve_mse"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 2
+      },
+      {
+        "pieceId": "SYN-019",
+        "title": "Notice biographique d'Alexandre Saint-Yves d'Alveydre (1842–1909)",
+        "cote": "Notice Wikipédia « Alexandre Saint-Yves d'Alveydre » ; BnF catalogue général, notice cb31285775j",
+        "depot": "Wikipédia / BnF",
+        "status": "localise",
+        "dependentClaims": [
+          "claim_02_saint_yves_polytechnicien"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 1
+      },
+      {
+        "pieceId": "SYN-024",
+        "title": "Archives allemandes : ambassade de Paris et Commission d'armistice",
+        "cote": "Politisches Archiv des Auswärtigen Amts (PA AA), Botschaft Paris / Gesandtschaft Vichy, 1940-1944 ; Bundesarchiv-Militärarchiv (BA-MA), RW 34 (Deutsche Waffenstillstandskommission), 1940-1944",
+        "depot": "PA AA / BA-MA",
+        "status": "a_localiser",
+        "dependentClaims": [
+          "claim_08_archives_allemandes"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 1
+      }
+    ]
+  },
+  "05-mystere-moulin": {
+    "slug": "05-mystere-moulin",
+    "title": "Le mystère Moulin",
+    "generatedAt": "2026-12-12T15:13:59.257Z",
+    "counts": {
+      "pieces": 33,
+      "events": 26,
+      "actors": 17,
+      "documentedRelations": 8,
+      "claims": 12,
+      "theses": 7,
+      "readTraces": 9,
+      "unopenedPieces": 10,
+      "orgPrimaryProofs": 0
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [
+      {
+        "thesisId": "TH-06",
+        "thesisTitle": "Jean Moulin « cryptocommuniste » ou « agent soviétique »",
+        "singleRootId": "MOU-018",
+        "rootTitle": "Rapport Groussard (fin 1942) — Moulin présenté comme proche des communistes et possible agent soviétique",
+        "supportCount": 1
+      },
+      {
+        "thesisId": "TH-07",
+        "thesisTitle": "La piste Raymond et Lucie Aubrac (« Testament de Barbie »)",
+        "singleRootId": "MOU-022",
+        "rootTitle": "Archives départementales du Rhône — Cour d'assises du Rhône, le procès de Klaus Barbie (1987)",
+        "supportCount": 1
+      }
+    ],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Infiltration mécanique & imprudences (sans trahison délibérée de Hardy)",
+        "status": "refuted",
+        "roots": [
+          "MOU-007",
+          "MOU-010"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Trahison individuelle (ou responsabilité objective) de René Hardy retourné après Chalon",
+        "status": "consensus",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-007",
+          "MOU-009",
+          "MOU-024",
+          "MOU-026",
+          "MOU-029"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Manipulation par Lydie Bastien (« la diabolique de Caluire »)",
+        "status": "unproven",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-007",
+          "MOU-008",
+          "MOU-018"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "status": "unproven",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-005",
+          "MOU-007",
+          "MOU-008",
+          "MOU-016",
+          "MOU-018",
+          "MOU-021",
+          "MOU-027"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-05",
+        "thesisTitle": "Filature américaine en Avignon (19 juin 1943) et innocence de Hardy (Baynac)",
+        "status": "refuted",
+        "roots": [
+          "MOU-003",
+          "MOU-004",
+          "MOU-007",
+          "MOU-008",
+          "MOU-009",
+          "MOU-018",
+          "MOU-026",
+          "MOU-029"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-06",
+        "thesisTitle": "Jean Moulin « cryptocommuniste » ou « agent soviétique »",
+        "status": "refuted",
+        "roots": [
+          "MOU-018"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-07",
+        "thesisTitle": "La piste Raymond et Lucie Aubrac (« Testament de Barbie »)",
+        "status": "refuted",
+        "roots": [
+          "MOU-022"
+        ],
+        "hasReadTrace": false
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "causeEvent": "ev_bcra_inquiries",
+        "causeLabel": "Enquêtes du BCRA sur Caluire et René Hardy (rapports Bouchinet-Serreulles du 27 juillet 1943 et Porte)",
+        "causeStart": "1943-07-27",
+        "effectEvent": "ev_caluire_raid",
+        "effectLabel": "Rafle de Caluire chez le docteur Dugoujon : arrestation de Jean Moulin et de sept responsables ; évasion de Hardy sans menottes",
+        "effectEnd": "1943-06-21",
+        "note": "Décalage chronologique d'un mois : les enquêtes du BCRA sur Hardy (juillet-août 1943) sont projetées sur juin 1943."
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "causeEvent": "ev_cic_recruits_barbie",
+        "causeLabel": "Recrutement de Klaus Barbie par le CIC de l'US Army à Memmingen (~18 avril 1947)",
+        "causeStart": "1947-04-18",
+        "effectEvent": "ev_caluire_raid",
+        "effectLabel": "Rafle de Caluire chez le docteur Dugoujon : arrestation de Jean Moulin et de sept responsables ; évasion de Hardy sans menottes",
+        "effectEnd": "1943-06-21",
+        "note": "Télescopage chronologique entre le recrutement de Klaus Barbie par le CIC de l'US Army (avril 1947) et une collusion américaine alléguée à Caluire (21 juin 1943)."
+      },
+      {
+        "thesisId": "TH-05",
+        "thesisTitle": "Filature américaine en Avignon (19 juin 1943) et innocence de Hardy (Baynac)",
+        "causeEvent": "ev_us_agent_parachute_raf",
+        "causeLabel": "Parachutage effectif par la RAF de l'agent américain supposé rencontré la veille par Moulin (archives RAF / Cordier 1999)",
+        "causeStart": "1943-06-20",
+        "effectEvent": "ev_baynac_alleged_avignon",
+        "effectLabel": "Contact américain supposé de Jean Moulin en Avignon et filature alléguée (thèse Baynac)",
+        "effectEnd": "1943-06-19",
+        "note": "Anachronisme démontré par Daniel Cordier (1999) sur archives RAF : l'agent américain supposé rencontré le 19 juin 1943 en Avignon n'a été parachuté que le 20 juin 1943."
+      }
+    ],
+    "allianceContradictions": [
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "actorA": "rsha_sd",
+        "actorB": "frenay",
+        "kind": "targets_for_arrest",
+        "docStart": "1943-05-27",
+        "docEnd": "1943-06-29",
+        "pieceId": "MOU-024",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "actorA": "sipo_marseille",
+        "actorB": "frenay",
+        "kind": "targets_for_arrest",
+        "docStart": "1943-07-19",
+        "docEnd": "1943-07-19",
+        "pieceId": "MOU-003",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Complot interne anticommuniste (Combat + Barbie + OSS/Dulles)",
+        "actorA": "allies_us_uk",
+        "actorB": "barbie",
+        "kind": "hunts",
+        "docStart": "1945-07-01",
+        "docEnd": "1947-02-23",
+        "pieceId": "MOU-025",
+        "timing": "post_alliance"
+      }
+    ],
+    "weakClaims": [
+      {
+        "claimId": "LR-MOU-011",
+        "text": "Les procès Hardy ont été truqués.",
+        "verdict": "confirme"
+      }
+    ],
+    "readingRoomPivots": [
+      {
+        "pieceId": "MOU-007",
+        "title": "La Contemporaine — Cour de justice de la Seine, ministère public c/ René Hardy (1947)",
+        "cote": "F/RES/0334/11 ; F/RES/0335/5 ; F/RES/0335/6",
+        "depot": "La Contemporaine (Nanterre)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-006",
+          "LR-MOU-007",
+          "LR-MOU-011"
+        ],
+        "blockedTheses": [
+          "TH-01",
+          "TH-03",
+          "TH-04"
+        ],
+        "priorityScore": 9
+      },
+      {
+        "pieceId": "MOU-016",
+        "title": "Pierre de Bénouville — Le Sacrifice du matin (1946), le financement américain de Combat",
+        "cote": "Robert Laffont, 1946, pp. 384-385",
+        "depot": "Robert Laffont (cité via Mediapart)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-001",
+          "LR-MOU-003",
+          "LR-MOU-004",
+          "LR-MOU-005",
+          "LR-MOU-007",
+          "LR-MOU-008",
+          "LR-MOU-009",
+          "LR-MOU-010",
+          "LR-MOU-012"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 9
+      },
+      {
+        "pieceId": "MOU-005",
+        "title": "Rapport Boissarie — rapport du procureur général de Paris au ministre de la Justice sur l'acquittement de René Hardy",
+        "cote": "Archives nationales, BB/18/7182, dossier 8 BL 4173",
+        "depot": "Archives nationales (Pierrefitte-sur-Seine)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-001",
+          "LR-MOU-002",
+          "LR-MOU-005",
+          "LR-MOU-007",
+          "LR-MOU-008",
+          "LR-MOU-012"
+        ],
+        "blockedTheses": [
+          "TH-04"
+        ],
+        "priorityScore": 8
+      },
+      {
+        "pieceId": "MOU-003",
+        "title": "Rapport Flora — rapport final de l'enquête du Sipo-SD de Marseille sur l'affaire « Flora »",
+        "cote": "Archives départementales des Bouches-du-Rhône, 56 W 14",
+        "depot": "AD Bouches-du-Rhône",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-001",
+          "LR-MOU-002",
+          "LR-MOU-006",
+          "LR-MOU-007",
+          "LR-MOU-008",
+          "LR-MOU-011",
+          "LR-MOU-012"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 7
+      },
+      {
+        "pieceId": "MOU-018",
+        "title": "Rapport Groussard (fin 1942) — Moulin présenté comme proche des communistes et possible agent soviétique",
+        "cote": "Rapport non localisé ; cité par Jacques Gelin, L'Affaire Jean Moulin, 2013, pp. 16-17",
+        "depot": "Non localisé (archives du BCRA / SHD ?)",
+        "status": "a_localiser",
+        "dependentClaims": [
+          "LR-MOU-004",
+          "LR-MOU-008",
+          "LR-MOU-010",
+          "LR-MOU-011"
+        ],
+        "blockedTheses": [
+          "TH-06"
+        ],
+        "priorityScore": 6
+      },
+      {
+        "pieceId": "MOU-008",
+        "title": "Archives nationales — Fonds Bluet, comptes rendus des procès Hardy (1947 et 1950)",
+        "cote": "334AP/24 (procès janv. 1947) & 334AP/50 (procès avril-mai 1950)",
+        "depot": "Archives nationales (Pierrefitte-sur-Seine)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-011"
+        ],
+        "blockedTheses": [
+          "TH-03"
+        ],
+        "priorityScore": 3
+      },
+      {
+        "pieceId": "MOU-009",
+        "title": "Dépôt central des archives de la justice militaire (Le Blanc) — dossiers du tribunal militaire, procès Hardy de 1950",
+        "cote": "Non coté dans les instruments publics consultés",
+        "depot": "DCAJM, 54 rue de la Guignière, 36300 Le Blanc",
+        "status": "a_localiser",
+        "dependentClaims": [
+          "LR-MOU-007"
+        ],
+        "blockedTheses": [
+          "TH-01"
+        ],
+        "priorityScore": 3
+      },
+      {
+        "pieceId": "MOU-026",
+        "title": "The National Archives (TNA, Kew) — Cotes SOE, MI5, Foreign Office et War Office sur Moulin, Combat et Barbie",
+        "cote": "HS 6/421 ; HS 6/380 ; HS 7/247 & 249 ; HS 8/897/36 ; HS 9/1070/6 (Moulin) ; HS 9/542/8 (Frenay) ; KV 6/17 (Combat) ; KV 6/24 (REX) ; FO 371/36059 ; WO 208/5246 (Barbie 1947)",
+        "depot": "The National Archives (Kew, Royaume-Uni)",
+        "status": "localise",
+        "dependentClaims": [
+          "LR-MOU-007"
+        ],
+        "blockedTheses": [
+          "TH-04"
+        ],
+        "priorityScore": 3
+      }
+    ]
+  }
+}

@@ -26,6 +26,11 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Setup CUE
+        uses: cue-lang/setup-cue@v1
+        with:
+          version: v0.18.0
+
       - name: Install app dependencies
         working-directory: app
         run: bun install --frozen-lockfile
