@@ -4,6 +4,7 @@ import { Schema } from "effect"
 import { SOURCES } from "../data/banqueDeFrance.ts"
 import { MODERN_SOURCES } from "../data/banqueDeFranceModern.ts"
 import { PROLOGUE_SOURCES } from "../data/prologueData.ts"
+import { SEMANTIC_INDEX } from "../generated/semanticIndex.ts"
 
 export const DossiersMessage = UiSchema.TaggedEnum({
   SelectedDossier: { dossierId: Schema.String }
@@ -212,6 +213,41 @@ export const DossiersView = DossiersDef.make({
                 .attrs({ type: "button" })
                 .on("click", DossiersMessage.SelectedDossier({ dossierId: "mystere-moulin" }))
                 .children("Ouvrir le dossier « Le mystère Moulin » →")
+            )
+          ),
+          h.article.class("dossier-card", "dossier-card-active").children(
+            h.div.class("milestone-head").children(
+              h.span.class("milestone-date").children("Transversal · CUE + Datalog"),
+              h.span.class("badge", "badge-verdict-confirme").children("Recherche sémantique")
+            ),
+            h.h2.class("dossier-title").children("Explorateur sémantique inter-dossiers"),
+            h.p.class("essay-p").children(
+              "Interrogez l'ensemble du graphe CUE + Datalog par personnage ou institution (avec trajectoires temporelles #Sourced), par date précise (qui faisait quoi en 1800, 1943 ou 1947 ?), par type de relation documentée ou par rectifications #prev."
+            ),
+            h.div.class("kpi-grid").children(
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Acteurs unifiés"),
+                h.span.class("kpi-val").children(`${SEMANTIC_INDEX.actors.length}`)
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Événements datés"),
+                h.span.class("kpi-val").children(`${SEMANTIC_INDEX.events.length}`)
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Relations"),
+                h.span.class("kpi-val").children(`${SEMANTIC_INDEX.relations.length}`)
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Rectifications #prev"),
+                h.span.class("kpi-val").children(`${SEMANTIC_INDEX.revisions.length}`)
+              )
+            ),
+            h.div.class("cta-strip").children(
+              h.button
+                .class("btn-primary")
+                .attrs({ type: "button" })
+                .on("click", DossiersMessage.SelectedDossier({ dossierId: "explorateur" }))
+                .children("Ouvrir l'explorateur sémantique →")
             )
           )
         )

@@ -386,16 +386,55 @@ dossier: schema.#DossierModel & {
 			label: "Alexandre Saint-Yves d'Alveydre (1842–1909)"
 			kind:  "person"
 			camp:  "doctrine_xixe"
+			phases: [
+				{
+					role: {
+						"érudit, écrivain et théoricien public de la synarchie"
+						#source:  "SYN-001"
+						#locator: "Mission actuelle des souverains (1882) ; cf. SYN-019"
+						#prev: {
+							"polytechnicien fondateur d'une société secrète (erreur factuelle)"
+							#source: "SYN-011"
+						}
+					}
+					camp:    "doctrine_xixe"
+					since:   "1882-01-01"
+					expired: "1909-02-05"
+				},
+			]
 		}
 		blanchard_oms: {
 			label: "Victor Blanchard / Ordre martiniste et synarchique (OMS)"
 			kind:  "organisation"
 			camp:  "occultisme"
+			phases: [
+				{
+					role: {
+						"fondateur de l'Ordre martiniste et synarchique, petit groupe occultiste en sommeil dès 1922"
+						#source:  "SYN-003"
+						#locator: "Journal officiel, 11 novembre 1920, p. 18103"
+					}
+					camp:    "occultisme"
+					since:   "1920-11-03"
+					expired: "1922-12-31"
+				},
+			]
 		}
 		coutrot: {
 			label: "Jean Coutrot (1895–1941, animateur d'X-Crise)"
 			kind:  "person"
 			camp:  "technocratie_xcrise"
+			phases: [
+				{
+					role: {
+						"polytechnicien animateur d'X-Crise"
+						#source: "SYN-013"
+					}
+					camp:    "technocratie_xcrise"
+					since:   "1931-01-01"
+					expired: "1941-05-19"
+				},
+			]
 		}
 		docteur_martin: {
 			label: "Docteur Henri Martin (ancien dirigeant de la Cagoule, renseignement Vichy)"
@@ -406,6 +445,18 @@ dossier: schema.#DossierModel & {
 			label: "Henri Chavin et Raoul Husson (Sûreté nationale / Vichy)"
 			kind:  "state_service"
 			camp:  "surete_vichy"
+			phases: [
+				{
+					role: {
+						"rédacteur réel (Raoul Husson) et signataire policier (Chavin) du rapport de 1941"
+						#source:  "SYN-006"
+						#locator: "AN F/7/15343"
+					}
+					camp:    "surete_vichy"
+					since:   "1941-06-25"
+					expired: "1946-12-31"
+				},
+			]
 		}
 		presse_collabo_1941: {
 			label: "Presse collaborationniste parisienne de 1941 (L'Appel, Au Pilori, L'Œuvre, Aujourd'hui, Les Nouveaux Temps)"
@@ -421,6 +472,21 @@ dossier: schema.#DossierModel & {
 			label: "Banque Worms & Cie"
 			kind:  "organisation"
 			camp:  "finance_patronat"
+			phases: [
+				{
+					role: {
+						"banque d'affaires réelle influente dans les comités d'organisation"
+						#source: "SYN-013"
+						#prev: {
+							"état-major secret du MSE (surinterprétation)"
+							#source: "SYN-011"
+						}
+					}
+					camp:    "finance_patronat"
+					since:   "1928-01-01"
+					expired: "1944-08-31"
+				},
+			]
 		}
 		cagoule: {
 			label: "La Cagoule (CSAR — Comité secret d'action révolutionnaire)"
@@ -446,6 +512,7 @@ dossier: schema.#DossierModel & {
 			end:              "1882-12-31"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-001"]
+			actorIds: ["saint_yves"]
 		}
 		ev_oms_1920: {
 			label:            "Déclaration de l'Union générale des Martinistes et des Synarchistes (OMS) par Victor Blanchard"
@@ -453,6 +520,7 @@ dossier: schema.#DossierModel & {
 			end:              "1922-12-31"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-003"]
+			actorIds: ["blanchard_oms"]
 		}
 		ev_mse_alleged_1922: {
 			label:            "Fondation alléguée du Mouvement synarchique d'Empire (MSE) par douze financiers issus des grands corps"
@@ -460,13 +528,24 @@ dossier: schema.#DossierModel & {
 			end:              "1922-12-31"
 			certainty:        "alleged"
 			evidencePieceIds: ["SYN-008", "SYN-009"]
+			actorIds: ["mse_alleged", "banque_worms"]
 		}
 		ev_pacte_1936: {
-			label:            "Rédaction alléguée du Pacte synarchique révolutionnaire pour l'Empire français (13 principes, 598 propositions)"
-			start:            "1936-01-01"
+			label: "Rédaction alléguée du Pacte synarchique révolutionnaire pour l'Empire français (13 principes, 598 propositions)"
+			start: {
+				"1936-01-01"
+				#source:  "SYN-012"
+				#locator: "Droits, 2018/2, n° 68 (attribution à Coutrot en 1936)"
+				#prev: {
+					"1922-01-01"
+					#source:  "SYN-008"
+					#locator: "Action, 16 nov. 1945 (datation rétroactive à 1922)"
+				}
+			}
 			end:              "1936-12-31"
 			certainty:        "alleged"
 			evidencePieceIds: ["SYN-004", "SYN-012"]
+			actorIds: ["coutrot", "mse_alleged"]
 		}
 		ev_coutrot_death: {
 			label:            "Suicide de Jean Coutrot (défenestration), déclencheur public de la campagne sur la synarchie"
@@ -474,6 +553,7 @@ dossier: schema.#DossierModel & {
 			end:              "1941-05-19"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-004", "SYN-013"]
+			actorIds: ["coutrot"]
 		}
 		ev_note_martin_1941: {
 			label:            "Remise à Pétain de la note du docteur Henri Martin dénonçant l'existence du MSE"
@@ -481,13 +561,24 @@ dossier: schema.#DossierModel & {
 			end:              "1941-05-31"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-005", "SYN-014", "SYN-017"]
+			actorIds: ["docteur_martin", "mse_alleged", "technocrates_darlan", "cagoule"]
 		}
 		ev_rapport_chavin_1941: {
-			label:            "Diffusion du rapport dit « Chavin » (22 p., rédigé par Raoul Husson et approprié par Henri Chavin)"
-			start:            "1941-06-25"
+			label: "Diffusion du rapport dit « Chavin » (22 p., rédigé par Raoul Husson et approprié par Henri Chavin)"
+			start: {
+				"1941-06-25"
+				#source:  "SYN-006"
+				#locator: "AN F/7/15343 (version initiale Husson, 25 juin 1941)"
+				#prev: {
+					"1941-07-01"
+					#source:  "SYN-017"
+					#locator: "diffusion signée Chavin (juillet 1941)"
+				}
+			}
 			end:              "1941-07-31"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-006", "SYN-017"]
+			actorIds: ["chavin_husson", "docteur_martin", "technocrates_darlan", "banque_worms", "mse_alleged"]
 		}
 		ev_presse_collabo_1941: {
 			label:            "Campagne de la presse collaborationniste parisienne (L'Appel, Au Pilori, L'Œuvre) contre les technocrates de Darlan"
@@ -495,6 +586,7 @@ dossier: schema.#DossierModel & {
 			end:              "1941-12-31"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-007", "SYN-013", "SYN-015"]
+			actorIds: ["presse_collabo_1941", "technocrates_darlan", "banque_worms", "mse_alleged"]
 		}
 		ev_note_rg_1945: {
 			label:            "Notes des Renseignements généraux sur les « fondateurs du MSE » (11 noms sur 12, reconstruction a posteriori)"
@@ -502,6 +594,7 @@ dossier: schema.#DossierModel & {
 			end:              "1946-03-12"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-009"]
+			actorIds: ["rg_1945", "mse_alleged", "banque_worms", "cagoule"]
 		}
 		ev_action_1945: {
 			label:            "Publication par Pierre Hervé de « Ceux qui dirigent la synarchie » dans Action, fixant la date de 1922"
@@ -509,6 +602,7 @@ dossier: schema.#DossierModel & {
 			end:              "1945-11-16"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-008"]
+			actorIds: ["mse_alleged", "banque_worms", "chavin_husson"]
 		}
 		ev_husson_1946: {
 			label:            "Publication intégrale du Pacte par Raoul Husson (Geoffroy de Charnay) et critique de la date de 1922 dans Europe Amérique"
@@ -516,6 +610,7 @@ dossier: schema.#DossierModel & {
 			end:              "1946-12-31"
 			certainty:        "established"
 			evidencePieceIds: ["SYN-004", "SYN-010"]
+			actorIds: ["chavin_husson", "mse_alleged"]
 		}
 	}
 

@@ -478,30 +478,155 @@ dossier: schema.#DossierModel & {
 			label: "Jean Moulin (alias Rex / Max / Régis)"
 			kind:  "person"
 			camp:  "France libre / CNR"
+			phases: [
+				{
+					role: {
+						"délégué général du général de Gaulle et président du CNR"
+						#source: "MOU-001"
+						#prev: {
+							"agent soviétique / cryptocommuniste (réfuté)"
+							#source: "MOU-018"
+						}
+					}
+					camp:    "France libre / CNR"
+					since:   "1942-01-01"
+					expired: "1943-06-21"
+				},
+			]
 		}
 		hardy: {
 			id:    "hardy"
 			label: "René Hardy (alias Didot / André Legat)"
 			kind:  "person"
 			camp:  "Combat / MUR"
+			phases: [
+				{
+					role: {
+						"responsable NAP-Fer de Combat"
+						#source: "MOU-001"
+					}
+					camp:    "Combat / MUR"
+					since:   "1942-12-01"
+					expired: "1943-06-07"
+				},
+				{
+					role: {
+						"relâché par Barbie, suspect de jeu d'agents (Spiel)"
+						#source:  "MOU-024"
+						#locator: "Kaltenbrunner II (29 juin 1943)"
+					}
+					camp:    "Combat / suspect de jeu d'agents (Sipo-SD)"
+					since:   "1943-06-10"
+					expired: "1943-06-21"
+				},
+				{
+					role: {
+						"deux fois acquitté (bénéfice du doute puis minorité de faveur 4-3)"
+						#source: "MOU-007"
+					}
+					camp:    "Justiciable acquitté (1947 & 1950)"
+					since:   "1947-01-24"
+					expired: "1950-05-08"
+				},
+			]
 		}
 		barbie: {
 			id:    "barbie"
 			label: "Klaus Barbie (chef de la section IV du KdS de Lyon)"
 			kind:  "person"
 			camp:  "Allemagne nazie (Sipo-SD)"
+			phases: [
+				{
+					role: {
+						"chef de la section IV (Gestapo) du KdS de Lyon"
+						#source: "MOU-001"
+					}
+					camp:    "Allemagne nazie (Sipo-SD)"
+					since:   "1942-11-11"
+					expired: "1944-08-24"
+				},
+				{
+					role: {
+						"fugitif SS traqué par US/UK (CROWCASS & Operation Selection Board)"
+						#source: "MOU-025"
+					}
+					camp:    "Fugitif SS (zones US/UK)"
+					since:   "1945-07-01"
+					expired: "1947-02-23"
+				},
+				{
+					role: {
+						"agent du CIC US Army protégé puis exfiltré en Bolivie"
+						#source:  "MOU-025"
+						#locator: "Rapport Ryan, pp. 38-39 et 193-210"
+						#prev: {
+							"agent OSS dès 1943 (télescopage allégué)"
+							#source: "MOU-014"
+						}
+					}
+					camp:    "Alliés (informateur CIC US Army)"
+					since:   "1947-04-18"
+					expired: "1951-03-23"
+				},
+			]
 		}
 		frenay: {
 			id:    "frenay"
 			label: "Henri Frenay (chef de Combat)"
 			kind:  "person"
 			camp:  "Combat / MUR"
+			phases: [
+				{
+					role: {
+						"fondateur de Combat, cible prioritaire n° 1 de la répression allemande"
+						#source:  "MOU-024"
+						#locator: "Kaltenbrunner I (27 mai 1943)"
+						#prev: {
+							"allié supposé du SD de Lyon"
+							#source: "MOU-014"
+						}
+					}
+					camp:    "Combat / MUR"
+					since:   "1940-08-15"
+					expired: "1943-06-21"
+				},
+				{
+					role: {
+						"commissaire puis ministre des Prisonniers, Déportés et Réfugiés"
+						#source: "MOU-015"
+					}
+					camp:    "CFLN / GPRF"
+					since:   "1943-11-09"
+					expired: "1945-11-21"
+				},
+			]
 		}
 		benouville: {
 			id:    "benouville"
 			label: "Pierre de Bénouville (alias Fabri)"
 			kind:  "person"
 			camp:  "Combat / MUR"
+			phases: [
+				{
+					role: {
+						"militant d'extrême droite / maréchaliste puis réseau Carte"
+						#source: "MOU-015"
+					}
+					camp:    "Extrême droite / maréchalisme puis réseau Carte"
+					since:   "1940-07-01"
+					expired: "1942-10-31"
+				},
+				{
+					role: {
+						"dirigeant de Combat et intermédiaire OSS à Berne"
+						#source:  "MOU-016"
+						#locator: "Le Sacrifice du matin, pp. 384-385 ; confirmé par MOU-017"
+					}
+					camp:    "Combat / MUR"
+					since:   "1942-11-01"
+					expired: "1944-08-31"
+				},
+			]
 		}
 		aubry: {
 			id:    "aubry"
@@ -520,6 +645,21 @@ dossier: schema.#DossierModel & {
 			label: "Raymond et Lucie Aubrac"
 			kind:  "person"
 			camp:  "Libération-Sud / MUR"
+			phases: [
+				{
+					role: {
+						"chef paramilitaire de Libération-Sud, lavé de la calomnie Barbie/Chauvy"
+						#source: "MOU-023"
+						#prev: {
+							"agent double accusé dans le Testament de Barbie (réfuté CEDH 2004)"
+							#source: "MOU-032"
+						}
+					}
+					camp:    "Libération-Sud / MUR"
+					since:   "1941-07-01"
+					expired: "1944-08-31"
+				},
+			]
 		}
 		lydie_bastien: {
 			id:    "lydie_bastien"
@@ -544,6 +684,22 @@ dossier: schema.#DossierModel & {
 			label: "Allen Dulles & station OSS de Berne"
 			kind:  "state_service"
 			camp:  "Alliés (États-Unis / OSS)"
+			phases: [
+				{
+					role: {
+						"chef de la station OSS de Berne"
+						#source:  "MOU-021"
+						#locator: "NARA RG 84 & RG 226"
+						#prev: {
+							"chef de l'OSS-Europe (titre anachronique)"
+							#source: "MOU-014"
+						}
+					}
+					camp:    "Alliés (États-Unis / OSS)"
+					since:   "1942-11-09"
+					expired: "1945-05-08"
+				},
+			]
 		}
 		cic_us_army: {
 			id:    "cic_us_army"
@@ -585,6 +741,7 @@ dossier: schema.#DossierModel & {
 			end:              "1942-11-09"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-021"]
+			actorIds: ["dulles_oss"]
 		}
 		ev_groussard_report: {
 			id:               "ev_groussard_report"
@@ -593,6 +750,7 @@ dossier: schema.#DossierModel & {
 			end:              "1942-12-31"
 			certainty:        "probable"
 			evidencePieceIds: ["MOU-018", "MOU-015"]
+			actorIds: ["groussard", "moulin"]
 		}
 		ev_as_files_seized: {
 			id:               "ev_as_files_seized"
@@ -601,6 +759,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-03-13"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-024"]
+			actorIds: ["delestraint", "frenay", "rsha_sd"]
 		}
 		ev_oss_combat_deal: {
 			id:               "ev_oss_combat_deal"
@@ -609,6 +768,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-04-04"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-016", "MOU-017", "MOU-027"]
+			actorIds: ["dulles_oss", "benouville", "frenay"]
 		}
 		ev_kaltenbrunner_1: {
 			id:               "ev_kaltenbrunner_1"
@@ -617,14 +777,24 @@ dossier: schema.#DossierModel & {
 			end:              "1943-05-27"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-024"]
+			actorIds: ["rsha_sd", "frenay"]
 		}
 		ev_hardy_chalon: {
-			id:               "ev_hardy_chalon"
-			label:            "Arrestation de René Hardy à Chalon-sur-Saône dans le train Lyon-Paris"
-			start:            "1943-06-07"
+			id:    "ev_hardy_chalon"
+			label: "Arrestation de René Hardy à Chalon-sur-Saône dans le train Lyon-Paris"
+			start: {
+				"1943-06-07"
+				#source: "MOU-015"
+				#prev: {
+					"1943-06-09"
+					#source:  "MOU-003"
+					#locator: "Rapport Flora"
+				}
+			}
 			end:              "1943-06-08"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-003", "MOU-015", "MOU-024"]
+			actorIds: ["hardy", "multon_moog", "barbie", "rsha_sd"]
 		}
 		ev_delestraint_arrest: {
 			id:               "ev_delestraint_arrest"
@@ -633,6 +803,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-06-09"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-001"]
+			actorIds: ["delestraint", "multon_moog", "rsha_sd"]
 		}
 		ev_hardy_released: {
 			id:               "ev_hardy_released"
@@ -641,6 +812,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-06-11"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-015", "MOU-024", "MOU-029"]
+			actorIds: ["hardy", "barbie", "rsha_sd"]
 		}
 		ev_baynac_alleged_avignon: {
 			id:               "ev_baynac_alleged_avignon"
@@ -649,6 +821,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-06-19"
 			certainty:        "alleged"
 			evidencePieceIds: ["MOU-031"]
+			actorIds: ["moulin", "dulles_oss"]
 		}
 		ev_us_agent_parachute_raf: {
 			id:               "ev_us_agent_parachute_raf"
@@ -657,14 +830,24 @@ dossier: schema.#DossierModel & {
 			end:              "1943-06-20"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-031"]
+			actorIds: ["allies_us_uk", "moulin"]
 		}
 		ev_caluire_raid: {
-			id:               "ev_caluire_raid"
-			label:            "Rafle de Caluire chez le docteur Dugoujon : arrestation de Jean Moulin et de sept responsables ; évasion de Hardy sans menottes"
-			start:            "1943-06-21"
+			id:    "ev_caluire_raid"
+			label: "Rafle de Caluire chez le docteur Dugoujon : arrestation de Jean Moulin et de sept responsables ; évasion de Hardy sans menottes"
+			start: {
+				"1943-06-21"
+				#source: "MOU-001"
+				#prev: {
+					"1943-06-25"
+					#source:  "MOU-003"
+					#locator: "liste 4, n° 106 (erreur Flora)"
+				}
+			}
 			end:              "1943-06-21"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-001", "MOU-002", "MOU-029"]
+			actorIds: ["moulin", "hardy", "barbie", "aubrac", "aubry", "rsha_sd"]
 		}
 		ev_kaltenbrunner_2: {
 			id:               "ev_kaltenbrunner_2"
@@ -673,6 +856,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-06-29"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-004", "MOU-024"]
+			actorIds: ["rsha_sd", "hardy", "barbie", "moulin"]
 		}
 		ev_moulin_death: {
 			id:               "ev_moulin_death"
@@ -681,6 +865,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-07-08"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-001"]
+			actorIds: ["moulin", "barbie", "rsha_sd"]
 		}
 		ev_flora_report: {
 			id:               "ev_flora_report"
@@ -689,14 +874,24 @@ dossier: schema.#DossierModel & {
 			end:              "1943-07-19"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-003"]
+			actorIds: ["sipo_marseille", "hardy", "frenay", "multon_moog"]
 		}
 		ev_bcra_inquiries: {
-			id:               "ev_bcra_inquiries"
-			label:            "Enquêtes du BCRA sur Caluire et René Hardy (rapports Bouchinet-Serreulles du 27 juillet 1943 et Porte)"
-			start:            "1943-07-27"
+			id:    "ev_bcra_inquiries"
+			label: "Enquêtes du BCRA sur Caluire et René Hardy (rapports Bouchinet-Serreulles du 27 juillet 1943 et Porte)"
+			start: {
+				"1943-07-27"
+				#source: "MOU-028"
+				#prev: {
+					"1943-06-21"
+					#source:  "MOU-014"
+					#locator: "conférence 2026 (dès juin)"
+				}
+			}
 			end:              "1943-08-31"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-002", "MOU-028"]
+			actorIds: ["hardy", "moulin", "aubry", "frenay"]
 		}
 		ev_allied_hunt_barbie: {
 			id:               "ev_allied_hunt_barbie"
@@ -705,6 +900,7 @@ dossier: schema.#DossierModel & {
 			end:              "1947-02-23"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-025", "MOU-026"]
+			actorIds: ["allies_us_uk", "barbie"]
 		}
 		ev_hardy_trial_1: {
 			id:               "ev_hardy_trial_1"
@@ -713,6 +909,7 @@ dossier: schema.#DossierModel & {
 			end:              "1947-01-24"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-007", "MOU-008", "MOU-010"]
+			actorIds: ["hardy", "boissarie", "benouville", "frenay", "aubry", "lydie_bastien"]
 		}
 		ev_boissarie_report: {
 			id:               "ev_boissarie_report"
@@ -721,6 +918,7 @@ dossier: schema.#DossierModel & {
 			end:              "1947-03-08"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-005", "MOU-006"]
+			actorIds: ["boissarie", "hardy"]
 		}
 		ev_wagons_lits_proof: {
 			id:               "ev_wagons_lits_proof"
@@ -729,6 +927,7 @@ dossier: schema.#DossierModel & {
 			end:              "1947-03-24"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-015", "MOU-028", "MOU-029"]
+			actorIds: ["hardy", "boissarie", "lydie_bastien"]
 		}
 		ev_cic_recruits_barbie: {
 			id:               "ev_cic_recruits_barbie"
@@ -737,6 +936,7 @@ dossier: schema.#DossierModel & {
 			end:              "1947-04-18"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-025", "MOU-027"]
+			actorIds: ["cic_us_army", "barbie"]
 		}
 		ev_hardy_trial_2: {
 			id:               "ev_hardy_trial_2"
@@ -745,6 +945,7 @@ dossier: schema.#DossierModel & {
 			end:              "1950-05-08"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-008", "MOU-009", "MOU-029"]
+			actorIds: ["hardy", "aubrac", "aubry", "benouville", "frenay", "lydie_bastien"]
 		}
 		ev_cic_blocks_extradition: {
 			id:               "ev_cic_blocks_extradition"
@@ -753,6 +954,7 @@ dossier: schema.#DossierModel & {
 			end:              "1950-05-04"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-025"]
+			actorIds: ["cic_us_army", "barbie"]
 		}
 		ev_barbie_ratline: {
 			id:               "ev_barbie_ratline"
@@ -761,6 +963,7 @@ dossier: schema.#DossierModel & {
 			end:              "1951-04-03"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-025"]
+			actorIds: ["cic_us_army", "barbie"]
 		}
 		ev_berri_ruling: {
 			id:               "ev_berri_ruling"
@@ -769,6 +972,7 @@ dossier: schema.#DossierModel & {
 			end:              "1999-06-30"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-032"]
+			actorIds: ["hardy", "aubrac"]
 		}
 		ev_cedh_chauvy: {
 			id:               "ev_cedh_chauvy"
@@ -777,6 +981,7 @@ dossier: schema.#DossierModel & {
 			end:              "2004-06-29"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-023", "MOU-032"]
+			actorIds: ["aubrac", "barbie"]
 		}
 		ev_nemes_film: {
 			id:               "ev_nemes_film"
@@ -785,6 +990,7 @@ dossier: schema.#DossierModel & {
 			end:              "2026-10-28"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-020", "MOU-033"]
+			actorIds: ["moulin", "barbie", "hardy"]
 		}
 	}
 

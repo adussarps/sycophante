@@ -53,6 +53,7 @@ Pour éviter que les règles ci-dessus restent des vœux pieux — surtout lorsq
    - **Règle des trois étages** : aucune affirmation ne peut porter un verdict `confirme` ou `refute` si elle ne s'appuie pas sur au moins une pièce de `layer: "trace"` au palier `lu` ou `confronte` ; une pièce `memoire` seule ne prouve jamais un fait matériel.
    - **Règle de lecture effective** : le statut `lu` ou `confronte` exige au moins un extrait verbatim attesté ou un miroir local vérifié (`pdf` / `facsimile`).
    - **Règle de datation bornée** : chaque événement porte un intervalle `[start, end]` ISO (`YYYY-MM-DD`) explicitant la marge d'incertitude chronologique.
+   - **Provenance atomique (`#Sourced`) & trajectoires temporelles (`#ActorPhase`)** : les scalaires critiques (dates, rôles) embarquent leurs champs de définition `#source`, `#locator` et `#prev` (invisibles à l'export JSON mais validés entre packages par `cue vet` et projetés vers l'index sémantique), tandis que les acteurs portent des phases datées `[since, expired]` évitant les étiquettes anachroniques.
    - **Règle d'intégrité** : chaque référence (`pieceId`, `eventId`, `actorId`) est résolue et cohérente entre le modèle déclaratif et le corpus `archives/pieces/`.
 
 2. **Raisonnement sur graphes en Datalog stratifié (`model/schema/rules.dl`)** — détecte les structures invisibles à la lecture linéaire :

@@ -414,6 +414,43 @@ dossier: schema.#DossierModel & {
 			label: "Banque de France (nationalisée 1945, indépendante 1994, BCN Eurosystème 1999)"
 			kind:  "state_service"
 			camp:  "Banque centrale nationale (FR)"
+			phases: [
+				{
+					role: {
+						"Banque centrale nationalisée au cœur du Circuit du Trésor"
+						#source:  "MOD-001"
+						#locator: "loi n° 45-015 du 2 décembre 1945"
+					}
+					camp:    "Banque centrale nationalisée (Circuit du Trésor)"
+					since:   "1945-12-02"
+					expired: "1973-01-02"
+				},
+				{
+					role: {
+						"Statut modernisé maintenant les concours au Trésor via l'art. 19 (20,5 Md F dont 10,5 Md F gratuits)"
+						#source:  "MOD-005"
+						#locator: "convention du 17 septembre 1973 (Rapport Sénat n° 90)"
+						#prev: {
+							"Interdiction totale du financement de l'État dès 1973 (mythe souverainiste)"
+							#source:  "MOD-018"
+							#locator: "historiographie critique du mythe de la loi de 1973"
+						}
+					}
+					camp:    "Banque centrale sous tutelle exécutive (1973–1993)"
+					since:   "1973-01-03"
+					expired: "1993-08-03"
+				},
+				{
+					role: {
+						"Banque centrale indépendante intégrée à l'Eurosystème"
+						#source:  "MOD-009"
+						#locator: "lois n° 93-980 (art. 3) & n° 93-1444 (art. 1)"
+					}
+					camp:    "Banque centrale nationale indépendante / Eurosystème"
+					since:   "1994-01-01"
+					expired: "2025-12-31"
+				},
+			]
 		}
 		gouvernement_pompidou_giscard: {
 			id:    "gouvernement_pompidou_giscard"
@@ -438,6 +475,33 @@ dossier: schema.#DossierModel & {
 			label: "Banque centrale européenne & Eurosystème"
 			kind:  "organisation"
 			camp:  "Union économique et monétaire (Zone euro)"
+			phases: [
+				{
+					role: {
+						"Gardienne de l'art. 123 TFUE intervenant politiquement en crise (lettres 2011, SMP)"
+						#source:  "MOD-022"
+						#locator: "lettres confidentielles du 5 août 2011 (Zapatero & Berlusconi)"
+					}
+					camp:    "Union économique et monétaire (Zone euro)"
+					since:   "1999-01-01"
+					expired: "2014-12-31"
+				},
+				{
+					role: {
+						"Acheteuse massive de dette publique (~830 Md€ sur la France) puis exposée aux pertes post-QE"
+						#source:  "MOD-015"
+						#locator: "BCE PSPP & PEPP breakdown history (2015–2025)"
+						#prev: {
+							"Séparation stricte et neutre entre monétaire et budgétaire"
+							#source:  "MOD-007"
+							#locator: "traité de Maastricht (art. 104 / 123 TFUE)"
+						}
+					}
+					camp:    "Union économique et monétaire (QE & normalisation)"
+					since:   "2015-03-09"
+					expired: "2025-12-31"
+				},
+			]
 		}
 		bundesbank_karlsruhe: {
 			id:    "bundesbank_karlsruhe"
@@ -456,12 +520,36 @@ dossier: schema.#DossierModel & {
 			label: "Bank of England (Ways and Means Facility & Asset Purchase Facility)"
 			kind:  "state_service"
 			camp:  "Royaume-Uni (Banque centrale souveraine)"
+			phases: [
+				{
+					role: {
+						"Souveraineté nationale coordonnée avec HM Treasury (Ways & Means 2020, indemnité cash APF ~£100 Md)"
+						#source:  "MOD-025"
+						#locator: "BoE APF Annual Report 2025 & Q4 2025"
+					}
+					camp:    "Royaume-Uni (Banque centrale souveraine)"
+					since:   "1997-05-06"
+					expired: "2025-12-31"
+				},
+			]
 		}
 		federal_reserve: {
 			id:    "federal_reserve"
 			label: "Federal Reserve System (FOMC & Réserves fédérales)"
 			kind:  "state_service"
 			camp:  "États-Unis (Banque centrale fédérale)"
+			phases: [
+				{
+					role: {
+						"Souveraineté fédérale complète, pertes post-QE comptabilisées en Deferred Asset sans chèque du Trésor"
+						#source:  "MOD-026"
+						#locator: "Federal Reserve Banks Combined Financial Statements, Note 12"
+					}
+					camp:    "États-Unis (Banque centrale fédérale)"
+					since:   "2008-09-15"
+					expired: "2025-12-31"
+				},
+			]
 		}
 		marches_obligataires: {
 			id:    "marches_obligataires"
@@ -491,6 +579,7 @@ dossier: schema.#DossierModel & {
 			end:              "1946-01-01"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-001", "MOD-002"]
+			actorIds: ["etat_francais_tresor", "banque_de_france"]
 		}
 		ev_planchers_circuit_1948: {
 			id:               "ev_planchers_circuit_1948"
@@ -499,6 +588,7 @@ dossier: schema.#DossierModel & {
 			end:              "1967-01-21"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-003"]
+			actorIds: ["etat_francais_tresor", "banque_de_france"]
 		}
 		ev_remontrance_baumgartner_1952: {
 			id:               "ev_remontrance_baumgartner_1952"
@@ -507,6 +597,7 @@ dossier: schema.#DossierModel & {
 			end:              "1952-02-29"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-019"]
+			actorIds: ["banque_de_france", "etat_francais_tresor"]
 		}
 		ev_guerre_or_1965_1966: {
 			id:               "ev_guerre_or_1965_1966"
@@ -515,14 +606,24 @@ dossier: schema.#DossierModel & {
 			end:              "1969-12-31"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-027"]
+			actorIds: ["etat_francais_tresor", "banque_de_france", "federal_reserve"]
 		}
 		ev_fin_planchers_debre_1967: {
-			id:               "ev_fin_planchers_debre_1967"
-			label:            "Suppression définitive des planchers de bons du Trésor par Michel Debré et Jean-Yves Haberer au profit des réserves obligatoires"
-			start:            "1967-01-21"
+			id:    "ev_fin_planchers_debre_1967"
+			label: "Suppression définitive des planchers de bons du Trésor par Michel Debré et Jean-Yves Haberer au profit des réserves obligatoires"
+			start: {
+				"1967-01-21"
+				#source: "MOD-003"
+				#prev: {
+					"1973-01-03"
+					#source:  "MOD-018"
+					#locator: "confusion fréquente avec la loi n° 73-7"
+				}
+			}
 			end:              "1967-01-21"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-003", "MOD-018"]
+			actorIds: ["etat_francais_tresor", "banque_de_france"]
 		}
 		ev_loi_1973: {
 			id:               "ev_loi_1973"
@@ -531,6 +632,7 @@ dossier: schema.#DossierModel & {
 			end:              "1973-01-03"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-004", "MOD-018"]
+			actorIds: ["gouvernement_pompidou_giscard", "banque_de_france", "etat_francais_tresor"]
 		}
 		ev_convention_sept_1973: {
 			id:               "ev_convention_sept_1973"
@@ -539,6 +641,7 @@ dossier: schema.#DossierModel & {
 			end:              "1973-12-21"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-005"]
+			actorIds: ["gouvernement_pompidou_giscard", "banque_de_france", "etat_francais_tresor"]
 		}
 		ev_limogeage_wormser_1974: {
 			id:               "ev_limogeage_wormser_1974"
@@ -547,6 +650,7 @@ dossier: schema.#DossierModel & {
 			end:              "1974-06-14"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-020"]
+			actorIds: ["gouvernement_pompidou_giscard", "banque_de_france"]
 		}
 		ev_choc_volcker_rigueur_1983: {
 			id:               "ev_choc_volcker_rigueur_1983"
@@ -555,6 +659,7 @@ dossier: schema.#DossierModel & {
 			end:              "1983-03-21"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-012", "MOD-028"]
+			actorIds: ["federal_reserve", "etat_francais_tresor", "banque_de_france", "marches_obligataires"]
 		}
 		ev_big_bang_beregovoy: {
 			id:               "ev_big_bang_beregovoy"
@@ -563,14 +668,24 @@ dossier: schema.#DossierModel & {
 			end:              "1987-12-31"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-006", "MOD-018"]
+			actorIds: ["beregovoy_tresor", "etat_francais_tresor", "marches_obligataires"]
 		}
 		ev_maastricht_1992: {
-			id:               "ev_maastricht_1992"
-			label:            "Signature du traité de Maastricht (7 févr. 1992, art. 104 / 123 TFUE, 105 et 107) et ratification par référendum à 51,04 % (20 sept. 1992)"
-			start:            "1992-02-07"
+			id:    "ev_maastricht_1992"
+			label: "Signature du traité de Maastricht (7 févr. 1992, art. 104 / 123 TFUE, 105 et 107) et ratification par référendum à 51,04 % (20 sept. 1992)"
+			start: {
+				"1992-02-07"
+				#source: "MOD-007"
+				#prev: {
+					"1973-01-03"
+					#source:  "MOD-005"
+					#locator: "antidatation de l'interdiction absolue à 1973"
+				}
+			}
 			end:              "1992-09-20"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-007", "MOD-010", "MOD-028"]
+			actorIds: ["etat_francais_tresor", "bce_eurosyst", "bundesbank_karlsruhe"]
 		}
 		ev_apurement_36mdf_1993: {
 			id:               "ev_apurement_36mdf_1993"
@@ -579,6 +694,7 @@ dossier: schema.#DossierModel & {
 			end:              "1993-07-23"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-021"]
+			actorIds: ["etat_francais_tresor", "banque_de_france"]
 		}
 		ev_censure_cc_1993: {
 			id:               "ev_censure_cc_1993"
@@ -587,6 +703,7 @@ dossier: schema.#DossierModel & {
 			end:              "1993-08-03"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-008"]
+			actorIds: ["conseil_constitutionnel", "banque_de_france", "etat_francais_tresor"]
 		}
 		ev_loi_independance_1993: {
 			id:               "ev_loi_independance_1993"
@@ -595,6 +712,7 @@ dossier: schema.#DossierModel & {
 			end:              "1994-01-01"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-009"]
+			actorIds: ["etat_francais_tresor", "banque_de_france"]
 		}
 		ev_naissance_euro_1999: {
 			id:               "ev_naissance_euro_1999"
@@ -603,6 +721,7 @@ dossier: schema.#DossierModel & {
 			end:              "1999-01-01"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-010", "MOD-012", "MOD-013"]
+			actorIds: ["banque_de_france", "bce_eurosyst", "etat_francais_tresor"]
 		}
 		ev_lettres_trichet_2011: {
 			id:               "ev_lettres_trichet_2011"
@@ -611,6 +730,7 @@ dossier: schema.#DossierModel & {
 			end:              "2011-08-07"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-022"]
+			actorIds: ["bce_eurosyst", "gouvernements_espagne_italie"]
 		}
 		ev_lancement_pspp_qe_2015: {
 			id:               "ev_lancement_pspp_qe_2015"
@@ -619,6 +739,7 @@ dossier: schema.#DossierModel & {
 			end:              "2022-06-30"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-015", "MOD-016"]
+			actorIds: ["bce_eurosyst", "banque_de_france", "etat_francais_tresor", "marches_obligataires"]
 		}
 		ev_gel_ela_grece_2015: {
 			id:               "ev_gel_ela_grece_2015"
@@ -627,6 +748,7 @@ dossier: schema.#DossierModel & {
 			end:              "2015-07-16"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-023"]
+			actorIds: ["bce_eurosyst", "grece_syriza"]
 		}
 		ev_ways_and_means_boe_2020: {
 			id:               "ev_ways_and_means_boe_2020"
@@ -635,6 +757,7 @@ dossier: schema.#DossierModel & {
 			end:              "2020-04-09"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-024"]
+			actorIds: ["bank_of_england", "hm_treasury"]
 		}
 		ev_arret_karlsruhe_2020: {
 			id:               "ev_arret_karlsruhe_2020"
@@ -643,6 +766,7 @@ dossier: schema.#DossierModel & {
 			end:              "2020-05-05"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-011"]
+			actorIds: ["bundesbank_karlsruhe", "bce_eurosyst"]
 		}
 		ev_intervention_boe_gilts_2022: {
 			id:               "ev_intervention_boe_gilts_2022"
@@ -651,6 +775,7 @@ dossier: schema.#DossierModel & {
 			end:              "2022-10-14"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-025"]
+			actorIds: ["bank_of_england", "hm_treasury", "marches_obligataires"]
 		}
 		ev_pertes_post_qe_2023_2025: {
 			id:               "ev_pertes_post_qe_2023_2025"
@@ -659,6 +784,7 @@ dossier: schema.#DossierModel & {
 			end:              "2025-12-31"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-017", "MOD-025", "MOD-026"]
+			actorIds: ["banque_de_france", "bce_eurosyst", "bank_of_england", "hm_treasury", "federal_reserve"]
 		}
 	}
 

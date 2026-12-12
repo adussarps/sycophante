@@ -36,6 +36,7 @@ export interface CueEvent {
   readonly end: string;
   readonly certainty: "established" | "probable" | "alleged";
   readonly evidencePieceIds: ReadonlyArray<string>;
+  readonly actorIds?: ReadonlyArray<string>;
 }
 
 export interface CueActor {
@@ -43,6 +44,29 @@ export interface CueActor {
   readonly label: string;
   readonly kind: "person" | "organisation" | "state_service";
   readonly camp: string;
+}
+
+export interface CueExportedActorPhase {
+  readonly actorId: string;
+  readonly role: string;
+  readonly camp: string;
+  readonly since: string;
+  readonly expired?: string;
+  readonly sourcePieceId: string;
+  readonly locator?: string;
+  readonly previousRole?: string;
+  readonly previousSource?: string;
+}
+
+export interface CueExportedFieldRevision {
+  readonly entityKind: "event" | "actor";
+  readonly entityId: string;
+  readonly field: string;
+  readonly currentValue: string;
+  readonly currentSource: string;
+  readonly locator?: string;
+  readonly previousValue: string;
+  readonly previousSource: string;
 }
 
 export interface CueDocumentedRelation {
@@ -101,6 +125,100 @@ export interface CueDossier {
   readonly documentedRelations: ReadonlyArray<CueDocumentedRelation>;
   readonly claims: Readonly<Record<string, CueClaim>>;
   readonly theses: Readonly<Record<string, CueThesis>>;
+  readonly exportedActorPhases?: ReadonlyArray<CueExportedActorPhase>;
+  readonly exportedRevisions?: ReadonlyArray<CueExportedFieldRevision>;
+}
+
+// ---------------------------------------------------------------------------
+// Semantic cross-dossier index types (mirrored in app/src/generated/semanticIndex.ts)
+// ---------------------------------------------------------------------------
+
+export interface SemanticActorPhase {
+  readonly dossierSlug: string;
+  readonly role: string;
+  readonly camp: string;
+  readonly since: string;
+  readonly expired?: string;
+  readonly sourcePieceId: string;
+  readonly locator?: string;
+  readonly previousRole?: string;
+  readonly previousSource?: string;
+}
+
+export interface SemanticActor {
+  readonly key: string;
+  readonly label: string;
+  readonly kind: "person" | "organisation" | "state_service";
+  readonly camps: ReadonlyArray<string>;
+  readonly dossiers: ReadonlyArray<string>;
+  readonly phases: ReadonlyArray<SemanticActorPhase>;
+  readonly pieceIds: ReadonlyArray<string>;
+  readonly eventKeys: ReadonlyArray<string>;
+  readonly relationIds: ReadonlyArray<string>;
+}
+
+export interface SemanticEvent {
+  readonly key: string;
+  readonly id: string;
+  readonly dossierSlug: string;
+  readonly dossierTitle: string;
+  readonly label: string;
+  readonly start: string;
+  readonly end: string;
+  readonly certainty: "established" | "probable" | "alleged";
+  readonly actorIds: ReadonlyArray<string>;
+  readonly evidencePieceIds: ReadonlyArray<string>;
+}
+
+export interface SemanticRelation {
+  readonly id: string;
+  readonly dossierSlug: string;
+  readonly dossierTitle: string;
+  readonly kind: string;
+  readonly fromActor: string;
+  readonly fromLabel: string;
+  readonly toActor: string;
+  readonly toLabel: string;
+  readonly start: string;
+  readonly end: string;
+  readonly pieceId: string;
+  readonly note: string;
+}
+
+export interface SemanticRevision {
+  readonly dossierSlug: string;
+  readonly dossierTitle: string;
+  readonly entityKind: "event" | "actor";
+  readonly entityId: string;
+  readonly entityLabel: string;
+  readonly field: string;
+  readonly currentValue: string;
+  readonly currentSource: string;
+  readonly locator?: string;
+  readonly previousValue: string;
+  readonly previousSource: string;
+}
+
+export interface SemanticPieceRef {
+  readonly id: string;
+  readonly dossierSlug: string;
+  readonly title: string;
+  readonly cote: string;
+  readonly depot: string;
+  readonly date: string;
+  readonly layer: "trace" | "interpretation" | "memoire";
+  readonly status: "a_localiser" | "localise" | "lu" | "confronte";
+  readonly role: string;
+  readonly country: string;
+}
+
+export interface SemanticIndex {
+  readonly generatedAt: string;
+  readonly actors: ReadonlyArray<SemanticActor>;
+  readonly events: ReadonlyArray<SemanticEvent>;
+  readonly relations: ReadonlyArray<SemanticRelation>;
+  readonly revisions: ReadonlyArray<SemanticRevision>;
+  readonly pieces: Readonly<Record<string, SemanticPieceRef>>;
 }
 
 // ---------------------------------------------------------------------------
@@ -935,6 +1053,352 @@ export const EPISTEMIC_REPORTS: Readonly<Record<string, DossierEpistemicReport>>
 `;
 }
 
+export function buildSemanticIndex(
+  dossiers: ReadonlyArray<CueDossier>,
+  generatedAt: string,
+): SemanticIndex {
+  const sortedDossiers = [...dossiers].sort((a, b) => compareStrings(a.slug, b.slug));
+
+  interface ActorAccumulator {
+    readonly key: string;
+    readonly label: string;
+    readonly kind: "person" | "organisation" | "state_service";
+    readonly camps: Set<string>;
+    readonly dossiers: Set<string>;
+    readonly phases: Array<SemanticActorPhase>;
+    readonly pieceIds: Set<string>;
+    readonly eventKeys: Set<string>;
+    readonly relationIds: Set<string>;
+  }
+
+  const actorMap = new Map<string, ActorAccumulator>();
+  const allPiecesUnsorted: Array<SemanticPieceRef> = [];
+  const allEvents: Array<SemanticEvent> = [];
+  const eventByKey = new Map<string, SemanticEvent>();
+  const allRelations: Array<SemanticRelation> = [];
+  const allRevisions: Array<SemanticRevision> = [];
+
+  for (const dossier of sortedDossiers) {
+    // 1. Pieces
+    for (const pid of Object.keys(dossier.pieces).sort(compareStrings)) {
+      const p = dossier.pieces[pid]!;
+      allPiecesUnsorted.push({
+        id: p.id,
+        dossierSlug: dossier.slug,
+        title: p.title,
+        cote: p.cote,
+        depot: p.depot,
+        date: p.date,
+        layer: p.layer,
+        status: p.status,
+        role: p.role,
+        country: p.country,
+      });
+    }
+
+    // 2. Actors (merged across dossiers by actorId)
+    for (const aid of Object.keys(dossier.actors).sort(compareStrings)) {
+      const ac = dossier.actors[aid]!;
+      let acc = actorMap.get(aid);
+      if (!acc) {
+        acc = {
+          key: aid,
+          label: ac.label,
+          kind: ac.kind,
+          camps: new Set<string>(),
+          dossiers: new Set<string>(),
+          phases: [],
+          pieceIds: new Set<string>(),
+          eventKeys: new Set<string>(),
+          relationIds: new Set<string>(),
+        };
+        actorMap.set(aid, acc);
+      }
+      acc.camps.add(ac.camp);
+      acc.dossiers.add(dossier.slug);
+    }
+
+    // 3. Exported actor phases (#Sourced)
+    for (const ph of dossier.exportedActorPhases ?? []) {
+      const acc = actorMap.get(ph.actorId);
+      if (!acc) continue;
+      const phase: SemanticActorPhase = {
+        dossierSlug: dossier.slug,
+        role: ph.role,
+        camp: ph.camp,
+        since: ph.since,
+        ...(ph.expired !== undefined ? { expired: ph.expired } : {}),
+        sourcePieceId: ph.sourcePieceId,
+        ...(ph.locator !== undefined ? { locator: ph.locator } : {}),
+        ...(ph.previousRole !== undefined ? { previousRole: ph.previousRole } : {}),
+        ...(ph.previousSource !== undefined ? { previousSource: ph.previousSource } : {}),
+      };
+      acc.phases.push(phase);
+      acc.camps.add(ph.camp);
+      acc.pieceIds.add(ph.sourcePieceId);
+      if (ph.previousSource !== undefined) {
+        acc.pieceIds.add(ph.previousSource);
+      }
+    }
+
+    // 4. Events
+    for (const eid of Object.keys(dossier.events).sort(compareStrings)) {
+      const ev = dossier.events[eid]!;
+      const key = `${dossier.slug}:${ev.id}`;
+      const actorIds = Array.from(new Set(ev.actorIds ?? []));
+      const evidencePieceIds = Array.from(new Set(ev.evidencePieceIds ?? []));
+      const semEv: SemanticEvent = {
+        key,
+        id: ev.id,
+        dossierSlug: dossier.slug,
+        dossierTitle: dossier.title,
+        label: ev.label,
+        start: ev.start,
+        end: ev.end,
+        certainty: ev.certainty,
+        actorIds,
+        evidencePieceIds,
+      };
+      allEvents.push(semEv);
+      eventByKey.set(key, semEv);
+
+      for (const aid of actorIds) {
+        const acc = actorMap.get(aid);
+        if (!acc) continue;
+        acc.eventKeys.add(key);
+        for (const pid of evidencePieceIds) {
+          acc.pieceIds.add(pid);
+        }
+      }
+    }
+
+    // 5. Documented relations
+    for (const rel of dossier.documentedRelations ?? []) {
+      const fromLabel = dossier.actors[rel.fromActor]?.label ?? rel.fromActor;
+      const toLabel = dossier.actors[rel.toActor]?.label ?? rel.toActor;
+      allRelations.push({
+        id: rel.id,
+        dossierSlug: dossier.slug,
+        dossierTitle: dossier.title,
+        kind: rel.kind,
+        fromActor: rel.fromActor,
+        fromLabel,
+        toActor: rel.toActor,
+        toLabel,
+        start: rel.start,
+        end: rel.end,
+        pieceId: rel.pieceId,
+        note: rel.note,
+      });
+
+      const fromAcc = actorMap.get(rel.fromActor);
+      if (fromAcc) {
+        fromAcc.relationIds.add(rel.id);
+        fromAcc.pieceIds.add(rel.pieceId);
+      }
+      const toAcc = actorMap.get(rel.toActor);
+      if (toAcc) {
+        toAcc.relationIds.add(rel.id);
+        toAcc.pieceIds.add(rel.pieceId);
+      }
+    }
+
+    // 6. Exported field revisions (#Sourced / _prev)
+    for (const rev of dossier.exportedRevisions ?? []) {
+      const entityLabel =
+        rev.entityKind === "event"
+          ? (dossier.events[rev.entityId]?.label ?? rev.entityId)
+          : (dossier.actors[rev.entityId]?.label ?? rev.entityId);
+      allRevisions.push({
+        dossierSlug: dossier.slug,
+        dossierTitle: dossier.title,
+        entityKind: rev.entityKind,
+        entityId: rev.entityId,
+        entityLabel,
+        field: rev.field,
+        currentValue: rev.currentValue,
+        currentSource: rev.currentSource,
+        ...(rev.locator !== undefined ? { locator: rev.locator } : {}),
+        previousValue: rev.previousValue,
+        previousSource: rev.previousSource,
+      });
+    }
+  }
+
+  // Deterministic ordering
+  allPiecesUnsorted.sort(
+    (a, b) => compareStrings(a.id, b.id) || compareStrings(a.dossierSlug, b.dossierSlug),
+  );
+  const pieces: Record<string, SemanticPieceRef> = {};
+  for (const p of allPiecesUnsorted) {
+    pieces[p.id] = p;
+  }
+
+  allEvents.sort(
+    (a, b) =>
+      compareStrings(a.start, b.start) ||
+      compareStrings(a.end, b.end) ||
+      compareStrings(a.key, b.key),
+  );
+
+  allRelations.sort(
+    (a, b) =>
+      compareStrings(a.start, b.start) ||
+      compareStrings(a.end, b.end) ||
+      compareStrings(a.dossierSlug, b.dossierSlug) ||
+      compareStrings(a.id, b.id),
+  );
+
+  allRevisions.sort(
+    (a, b) =>
+      compareStrings(a.dossierSlug, b.dossierSlug) ||
+      compareStrings(a.entityKind, b.entityKind) ||
+      compareStrings(a.entityId, b.entityId) ||
+      compareStrings(a.field, b.field) ||
+      compareStrings(a.currentValue, b.currentValue),
+  );
+
+  const actors: Array<SemanticActor> = Array.from(actorMap.values())
+    .sort((a, b) => compareStrings(a.key, b.key))
+    .map((acc) => {
+      const sortedPhases = [...acc.phases].sort(
+        (a, b) =>
+          compareStrings(a.since, b.since) ||
+          compareStrings(a.expired ?? "9999-12-31", b.expired ?? "9999-12-31") ||
+          compareStrings(a.dossierSlug, b.dossierSlug) ||
+          compareStrings(a.role, b.role),
+      );
+      const sortedEventKeys = Array.from(acc.eventKeys).sort((ka, kb) => {
+        const ea = eventByKey.get(ka);
+        const eb = eventByKey.get(kb);
+        if (ea && eb) {
+          return (
+            compareStrings(ea.start, eb.start) ||
+            compareStrings(ea.end, eb.end) ||
+            compareStrings(ka, kb)
+          );
+        }
+        return compareStrings(ka, kb);
+      });
+      return {
+        key: acc.key,
+        label: acc.label,
+        kind: acc.kind,
+        camps: Array.from(acc.camps).sort(compareStrings),
+        dossiers: Array.from(acc.dossiers).sort(compareStrings),
+        phases: sortedPhases,
+        pieceIds: Array.from(acc.pieceIds).sort(compareStrings),
+        eventKeys: sortedEventKeys,
+        relationIds: Array.from(acc.relationIds).sort(compareStrings),
+      };
+    });
+
+  return {
+    generatedAt,
+    actors,
+    events: allEvents,
+    relations: allRelations,
+    revisions: allRevisions,
+    pieces,
+  };
+}
+
+export function renderSemanticIndexTs(index: SemanticIndex): string {
+  const serialized = JSON.stringify(index, null, 2);
+  return `// AUTO-GENERATED by model/engine/verify-model.ts — DO NOT EDIT MANUALLY.
+
+export interface SemanticActorPhase {
+  readonly dossierSlug: string;
+  readonly role: string;
+  readonly camp: string;
+  readonly since: string;
+  readonly expired?: string;
+  readonly sourcePieceId: string;
+  readonly locator?: string;
+  readonly previousRole?: string;
+  readonly previousSource?: string;
+}
+
+export interface SemanticActor {
+  readonly key: string;
+  readonly label: string;
+  readonly kind: "person" | "organisation" | "state_service";
+  readonly camps: ReadonlyArray<string>;
+  readonly dossiers: ReadonlyArray<string>;
+  readonly phases: ReadonlyArray<SemanticActorPhase>;
+  readonly pieceIds: ReadonlyArray<string>;
+  readonly eventKeys: ReadonlyArray<string>;
+  readonly relationIds: ReadonlyArray<string>;
+}
+
+export interface SemanticEvent {
+  readonly key: string;
+  readonly id: string;
+  readonly dossierSlug: string;
+  readonly dossierTitle: string;
+  readonly label: string;
+  readonly start: string;
+  readonly end: string;
+  readonly certainty: "established" | "probable" | "alleged";
+  readonly actorIds: ReadonlyArray<string>;
+  readonly evidencePieceIds: ReadonlyArray<string>;
+}
+
+export interface SemanticRelation {
+  readonly id: string;
+  readonly dossierSlug: string;
+  readonly dossierTitle: string;
+  readonly kind: string;
+  readonly fromActor: string;
+  readonly fromLabel: string;
+  readonly toActor: string;
+  readonly toLabel: string;
+  readonly start: string;
+  readonly end: string;
+  readonly pieceId: string;
+  readonly note: string;
+}
+
+export interface SemanticRevision {
+  readonly dossierSlug: string;
+  readonly dossierTitle: string;
+  readonly entityKind: "event" | "actor";
+  readonly entityId: string;
+  readonly entityLabel: string;
+  readonly field: string;
+  readonly currentValue: string;
+  readonly currentSource: string;
+  readonly locator?: string;
+  readonly previousValue: string;
+  readonly previousSource: string;
+}
+
+export interface SemanticPieceRef {
+  readonly id: string;
+  readonly dossierSlug: string;
+  readonly title: string;
+  readonly cote: string;
+  readonly depot: string;
+  readonly date: string;
+  readonly layer: "trace" | "interpretation" | "memoire";
+  readonly status: "a_localiser" | "localise" | "lu" | "confronte";
+  readonly role: string;
+  readonly country: string;
+}
+
+export interface SemanticIndex {
+  readonly generatedAt: string;
+  readonly actors: ReadonlyArray<SemanticActor>;
+  readonly events: ReadonlyArray<SemanticEvent>;
+  readonly relations: ReadonlyArray<SemanticRelation>;
+  readonly revisions: ReadonlyArray<SemanticRevision>;
+  readonly pieces: Readonly<Record<string, SemanticPieceRef>>;
+}
+
+export const SEMANTIC_INDEX: SemanticIndex = ${serialized} as const;
+`;
+}
+
 function printDossierSummary(report: DossierEpistemicReport): void {
   const c = report.counts;
   console.log(`\n=== ${report.slug} — ${report.title} ===`);
@@ -981,6 +1445,7 @@ function printDossierSummary(report: DossierEpistemicReport): void {
 export interface VerifyOptions {
   readonly modelDir?: string;
   readonly repoRoot?: string;
+  readonly semanticIndexOutPath?: string;
   readonly writeOutputs?: boolean;
   readonly silent?: boolean;
 }
@@ -995,6 +1460,9 @@ export function verifyAllDossiers(
   const rulesPath = path.join(modelDir, "schema", "rules.dl");
   const piecesDir = path.join(repoRoot, "archives", "pieces");
   const generatedTsPath = path.join(repoRoot, "app", "src", "generated", "epistemicReport.ts");
+  const semanticIndexPath =
+    options.semanticIndexOutPath ??
+    path.join(repoRoot, "app", "src", "generated", "semanticIndex.ts");
   const reportJsonPath = path.join(modelDir, "report.json");
   const writeOutputs = options.writeOutputs ?? true;
   const silent = options.silent ?? false;
@@ -1008,6 +1476,7 @@ export function verifyAllDossiers(
         .sort(compareStrings)
     : [];
 
+  const verifiedDossiers: Array<CueDossier> = [];
   const reportsUnsorted: Array<DossierEpistemicReport> = [];
   const fatalErrors: Array<string> = [];
   const generatedAt = new Date().toISOString();
@@ -1060,8 +1529,9 @@ export function verifyAllDossiers(
       // e) Evaluate stratified Datalog rules
       const derived = evaluateDatalog(program, edbFacts);
 
-      // f) Build typed report
+      // f) Build typed report & retain verified dossier for semantic index
       const report = buildDossierReport(dossier, derived, generatedAt);
+      verifiedDossiers.push(dossier);
       reportsUnsorted.push(report);
     }
   }
@@ -1078,9 +1548,13 @@ export function verifyAllDossiers(
     reports[r.slug] = r;
   }
 
+  const semanticIndex = buildSemanticIndex(verifiedDossiers, generatedAt);
+
   if (writeOutputs) {
     mkdirSync(path.dirname(generatedTsPath), { recursive: true });
     writeFileSync(generatedTsPath, renderEpistemicReportTs(reports), "utf8");
+    mkdirSync(path.dirname(semanticIndexPath), { recursive: true });
+    writeFileSync(semanticIndexPath, renderSemanticIndexTs(semanticIndex), "utf8");
     writeFileSync(reportJsonPath, `${JSON.stringify(reports, null, 2)}\n`, "utf8");
   }
 
@@ -1090,7 +1564,11 @@ export function verifyAllDossiers(
     }
     if (writeOutputs) {
       console.log(`\nOK: ${reportsUnsorted.length} dossier(s) vérifié(s).`);
+      console.log(
+        `  Index sémantique : ${semanticIndex.actors.length} acteurs, ${semanticIndex.events.length} événements, ${semanticIndex.relations.length} relations, ${semanticIndex.revisions.length} rectification(s) #Sourced`,
+      );
       console.log(`  -> ${generatedTsPath}`);
+      console.log(`  -> ${semanticIndexPath}`);
       console.log(`  -> ${reportJsonPath}`);
     }
   }

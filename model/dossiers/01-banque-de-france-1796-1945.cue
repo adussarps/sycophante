@@ -555,18 +555,99 @@ dossier: schema.#DossierModel & {
 			label: "Napoléon Bonaparte & l'État consulaire / impérial"
 			kind:  "state_service"
 			camp:  "État (Consulat & Premier Empire)"
+			phases: [
+				{
+					role: {
+						"Premier Consul puis Empereur partenaire financier des régents (apports Caisse d'Amortissement, monopole 1803)"
+						#source:  "BF-001"
+						#locator: "arrêté du 28 nivôse an VIII"
+					}
+					camp:    "État (Consulat & début Empire)"
+					since:   "1800-01-18"
+					expired: "1805-11-30"
+				},
+				{
+					role: {
+						"Tuteur impérial imposant le gouverneur à veto absolu et captant les avances de guerre"
+						#source:  "BF-003"
+						#locator: "loi du 22 avril 1806, art. 10 & 19"
+					}
+					camp:    "État (Premier Empire — tutelle exécutive)"
+					since:   "1806-04-22"
+					expired: "1814-04-14"
+				},
+			]
 		}
 		banque_de_france: {
 			id:    "banque_de_france"
 			label: "Banque de France (Gouverneur, Conseil général & institution d'émission)"
 			kind:  "organisation"
 			camp:  "Banque centrale / Émission"
+			phases: [
+				{
+					role: {
+						"Société privée par actions fondée par contrat enregistré au Tribunal de commerce (0 représentant de l'État)"
+						#source:  "BF-001"
+						#locator: "statuts primitifs, 24 pluviôse an VIII"
+						#prev: {
+							"Banque d'État créée par Bonaparte le 18 janvier 1800 (mémoire officielle)"
+							#source:  "BF-015"
+							#locator: "discours « Une masse de granit », 20 mars 2025"
+						}
+					}
+					camp:    "Banque privée d'escompte & d'émission"
+					since:   "1800-02-13"
+					expired: "1806-04-21"
+				},
+				{
+					role: {
+						"Institut d'émission sous tutelle d'un Gouverneur nommé par l'État face au Conseil de régence"
+						#source:  "BF-003"
+						#locator: "loi du 22 avril 1806, art. 9, 10, 19 & 21"
+					}
+					camp:    "Banque centrale / Tutelle exécutive & Régence"
+					since:   "1806-04-22"
+					expired: "1936-07-23"
+				},
+				{
+					role: {
+						"Conseil général réformé mettant fin au monopole des 200 actionnaires et excluant les banquiers"
+						#source:  "P2-003"
+						#locator: "loi du 24 juillet 1936 & décret du 13 août 1936"
+					}
+					camp:    "Banque centrale / Réforme Front populaire"
+					since:   "1936-07-24"
+					expired: "1945-12-01"
+				},
+			]
 		}
 		regents_haute_banque: {
 			id:    "regents_haute_banque"
 			label: "Conseil de régence & Haute banque (« 200 familles » : Mallet, Delessert, Hottinguer, Rothschild, Wendel)"
 			kind:  "organisation"
 			camp:  "Haute banque privée / Régence"
+			phases: [
+				{
+					role: {
+						"Direction 100 % privée du Conseil de régence et du Comité central élu"
+						#source:  "BF-001"
+						#locator: "statuts primitifs, 13 février 1800"
+					}
+					camp:    "Haute banque privée / Régence"
+					since:   "1800-02-13"
+					expired: "1806-04-21"
+				},
+				{
+					role: {
+						"Contre-pouvoir monétaire en conflit avec le Cartel des gauches puis le Front populaire"
+						#source:  "P2-001"
+						#locator: "PVCG 2, 7 & 8 avril 1925 (Reg. 113)"
+					}
+					camp:    "Haute banque privée / Régence"
+					since:   "1924-03-01"
+					expired: "1936-07-23"
+				},
+			]
 		}
 		perregaux: {
 			id:    "perregaux"
@@ -579,6 +660,18 @@ dossier: schema.#DossierModel & {
 			label: "Gabriel-Julien Ouvrard & Compagnie des Négociants réunis (Desprez, Vanlerberghe)"
 			kind:  "organisation"
 			camp:  "Munitionnaires & spéculateurs"
+			phases: [
+				{
+					role: {
+						"Munitionnaires en crise de liquidité, saisis par ordre impérial"
+						#source:  "POL-002"
+						#locator: "bulletins secrets de Fouché (juil. 1805 – avr. 1806)"
+					}
+					camp:    "Munitionnaires & spéculateurs"
+					since:   "1804-01-01"
+					expired: "1806-04-06"
+				},
+			]
 		}
 		fouche_police: {
 			id:    "fouche_police"
@@ -609,6 +702,18 @@ dossier: schema.#DossierModel & {
 			label: "Gouvernement du Front populaire (Léon Blum & Vincent Auriol, 1936)"
 			kind:  "state_service"
 			camp:  "Gouvernement républicain (Front populaire)"
+			phases: [
+				{
+					role: {
+						"Gouvernement réformant les statuts de la Banque de France (fin des « 200 familles »)"
+						#source:  "P2-003"
+						#locator: "loi du 24 juillet 1936 & décret du 13 août 1936"
+					}
+					camp:    "Gouvernement républicain (Front populaire)"
+					since:   "1936-05-22"
+					expired: "1937-06-21"
+				},
+			]
 		}
 		morgan_wall_street: {
 			id:    "morgan_wall_street"
@@ -638,6 +743,7 @@ dossier: schema.#DossierModel & {
 			end:              "1796-06-29"
 			certainty:        "established"
 			evidencePieceIds: ["CAP-001", "BF-001"]
+			actorIds: ["perregaux", "regents_haute_banque"]
 		}
 		ev_arrete_1800: {
 			id:               "ev_arrete_1800"
@@ -646,14 +752,25 @@ dossier: schema.#DossierModel & {
 			end:              "1800-01-18"
 			certainty:        "established"
 			evidencePieceIds: ["BF-001", "POL-001"]
+			actorIds: ["bonaparte_etat", "banque_de_france", "perregaux"]
 		}
 		ev_statuts_1800: {
-			id:               "ev_statuts_1800"
-			label:            "Signature des Statuts primitifs (24 pluviôse an VIII) : contrat privé enregistré au Tribunal de commerce, 0 représentant de l'État"
-			start:            "1800-02-13"
+			id:    "ev_statuts_1800"
+			label: "Signature des Statuts primitifs (24 pluviôse an VIII) : contrat privé enregistré au Tribunal de commerce, 0 représentant de l'État"
+			start: {
+				"1800-02-13"
+				#source:  "BF-001"
+				#locator: "statuts primitifs, art. 26"
+				#prev: {
+					"1800-01-18"
+					#source:  "BF-015"
+					#locator: "mémoire officielle (arrêté du 28 nivôse)"
+				}
+			}
 			end:              "1800-02-13"
 			certainty:        "established"
 			evidencePieceIds: ["BF-001", "POL-001"]
+			actorIds: ["banque_de_france", "regents_haute_banque", "perregaux"]
 		}
 		ev_fermeture_caisse_escompte: {
 			id:               "ev_fermeture_caisse_escompte"
@@ -662,6 +779,7 @@ dossier: schema.#DossierModel & {
 			end:              "1802-12-27"
 			certainty:        "established"
 			evidencePieceIds: ["ARC-002"]
+			actorIds: ["bonaparte_etat", "banque_de_france"]
 		}
 		ev_loi_1803: {
 			id:               "ev_loi_1803"
@@ -670,6 +788,7 @@ dossier: schema.#DossierModel & {
 			end:              "1803-04-14"
 			certainty:        "established"
 			evidencePieceIds: ["BF-002", "BF-026", "ARC-002"]
+			actorIds: ["bonaparte_etat", "banque_de_france", "regents_haute_banque"]
 		}
 		ev_crise_1805: {
 			id:               "ev_crise_1805"
@@ -678,14 +797,25 @@ dossier: schema.#DossierModel & {
 			end:              "1805-11-30"
 			certainty:        "established"
 			evidencePieceIds: ["BF-017", "POL-002", "BF-020"]
+			actorIds: ["banque_de_france", "ouvrard_negociants", "perregaux", "fouche_police", "bonaparte_etat"]
 		}
 		ev_loi_1806: {
-			id:               "ev_loi_1806"
-			label:            "Loi du 22 avril 1806 : capture exécutive impériale (Gouverneur assermenté à veto absolu art. 19, 3 receveurs généraux régents art. 9, Conseil d'État sans recours art. 21)"
-			start:            "1806-04-22"
+			id:    "ev_loi_1806"
+			label: "Loi du 22 avril 1806 : capture exécutive impériale (Gouverneur assermenté à veto absolu art. 19, 3 receveurs généraux régents art. 9, Conseil d'État sans recours art. 21)"
+			start: {
+				"1806-04-22"
+				#source:  "BF-003"
+				#locator: "loi du 22 avril 1806, art. 10 & 19"
+				#prev: {
+					"1800-01-18"
+					#source:  "BF-015"
+					#locator: "mémoire officielle (« toujours un Gouverneur sur 225 ans »)"
+				}
+			}
 			end:              "1806-04-22"
 			certainty:        "established"
 			evidencePieceIds: ["BF-003", "BF-016", "BF-026", "POL-002"]
+			actorIds: ["bonaparte_etat", "banque_de_france", "regents_haute_banque"]
 		}
 		ev_decret_1808: {
 			id:               "ev_decret_1808"
@@ -694,6 +824,7 @@ dossier: schema.#DossierModel & {
 			end:              "1808-01-16"
 			certainty:        "established"
 			evidencePieceIds: ["BF-004", "BF-019"]
+			actorIds: ["bonaparte_etat", "banque_de_france", "regents_haute_banque"]
 		}
 		ev_pic_avances_1813_1814: {
 			id:               "ev_pic_avances_1813_1814"
@@ -702,6 +833,7 @@ dossier: schema.#DossierModel & {
 			end:              "1814-04-14"
 			certainty:        "established"
 			evidencePieceIds: ["BF-020", "BF-030"]
+			actorIds: ["bonaparte_etat", "banque_de_france"]
 		}
 		ev_cours_force_1848: {
 			id:               "ev_cours_force_1848"
@@ -710,6 +842,7 @@ dossier: schema.#DossierModel & {
 			end:              "1848-05-02"
 			certainty:        "established"
 			evidencePieceIds: ["BF-031"]
+			actorIds: ["banque_de_france", "regents_haute_banque"]
 		}
 		ev_commune_1871: {
 			id:               "ev_commune_1871"
@@ -718,6 +851,7 @@ dossier: schema.#DossierModel & {
 			end:              "1871-05-28"
 			certainty:        "established"
 			evidencePieceIds: ["BF-031"]
+			actorIds: ["banque_de_france", "commune_paris"]
 		}
 		ev_cours_force_1914: {
 			id:               "ev_cours_force_1914"
@@ -726,6 +860,7 @@ dossier: schema.#DossierModel & {
 			end:              "1914-08-05"
 			certainty:        "established"
 			evidencePieceIds: ["P2-007"]
+			actorIds: ["banque_de_france", "regents_haute_banque"]
 		}
 		ev_crise_franc_morgan_1924: {
 			id:               "ev_crise_franc_morgan_1924"
@@ -734,6 +869,7 @@ dossier: schema.#DossierModel & {
 			end:              "1924-03-31"
 			certainty:        "established"
 			evidencePieceIds: ["P2-006", "P2-007"]
+			actorIds: ["banque_de_france", "morgan_wall_street", "poincare"]
 		}
 		ev_faux_bilans_herriot_1925: {
 			id:               "ev_faux_bilans_herriot_1925"
@@ -742,6 +878,7 @@ dossier: schema.#DossierModel & {
 			end:              "1925-04-10"
 			certainty:        "established"
 			evidencePieceIds: ["P2-001", "P2-005"]
+			actorIds: ["banque_de_france", "regents_haute_banque", "cartel_gauches"]
 		}
 		ev_poincare_1926: {
 			id:               "ev_poincare_1926"
@@ -750,6 +887,7 @@ dossier: schema.#DossierModel & {
 			end:              "1928-06-25"
 			certainty:        "established"
 			evidencePieceIds: ["P2-005", "BF-011", "P2-006"]
+			actorIds: ["poincare", "banque_de_france", "montagu_norman_boe"]
 		}
 		ev_crise_flandin_1935: {
 			id:               "ev_crise_flandin_1935"
@@ -758,6 +896,7 @@ dossier: schema.#DossierModel & {
 			end:              "1935-05-28"
 			certainty:        "established"
 			evidencePieceIds: ["P2-005"]
+			actorIds: ["banque_de_france", "regents_haute_banque"]
 		}
 		ev_avances_front_populaire_1936: {
 			id:               "ev_avances_front_populaire_1936"
@@ -766,14 +905,20 @@ dossier: schema.#DossierModel & {
 			end:              "1936-06-18"
 			certainty:        "established"
 			evidencePieceIds: ["P2-002"]
+			actorIds: ["banque_de_france", "regents_haute_banque", "front_populaire_blum"]
 		}
 		ev_loi_1936: {
-			id:               "ev_loi_1936"
-			label:            "Loi du 24 juillet 1936 & décret du 13 août 1936 : abolition des « 200 familles » à l'AG (sans procuration) et exclusion des banquiers du Conseil général"
-			start:            "1936-07-24"
+			id:    "ev_loi_1936"
+			label: "Loi du 24 juillet 1936 & décret du 13 août 1936 : abolition des « 200 familles » à l'AG (sans procuration) et exclusion des banquiers du Conseil général"
+			start: {
+				"1936-07-24"
+				#source:  "P2-003"
+				#locator: "JORF 25 juil. 1936"
+			}
 			end:              "1936-08-13"
 			certainty:        "established"
 			evidencePieceIds: ["P2-003", "P2-002"]
+			actorIds: ["front_populaire_blum", "banque_de_france", "regents_haute_banque"]
 		}
 		ev_nationalisation_1945: {
 			id:               "ev_nationalisation_1945"
@@ -782,6 +927,7 @@ dossier: schema.#DossierModel & {
 			end:              "1945-12-02"
 			certainty:        "established"
 			evidencePieceIds: ["P2-003"]
+			actorIds: ["banque_de_france"]
 		}
 	}
 
