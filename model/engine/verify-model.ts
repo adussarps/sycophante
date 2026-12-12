@@ -181,11 +181,43 @@ export interface ReadingRoomPivotEntry {
   readonly priorityScore: number;
 }
 
+export interface LayerStatusBreakdown {
+  readonly traceRead: number;
+  readonly traceUnopened: number;
+  readonly interpretationRead: number;
+  readonly interpretationUnopened: number;
+  readonly memoire: number;
+}
+
+export interface EpistemicGraphNode {
+  readonly id: string;
+  readonly label: string;
+  readonly kind: "root" | "derived" | "thesis";
+  readonly layer?: "trace" | "interpretation" | "memoire";
+  readonly status: string;
+  readonly isEcho?: boolean;
+  readonly hasAnachronism?: boolean;
+  readonly hasContradiction?: boolean;
+}
+
+export interface EpistemicGraphEdge {
+  readonly from: string;
+  readonly to: string;
+  readonly kind: "cites" | "supports" | "refutes";
+}
+
+export interface EpistemicProvenanceGraph {
+  readonly nodes: ReadonlyArray<EpistemicGraphNode>;
+  readonly edges: ReadonlyArray<EpistemicGraphEdge>;
+}
+
 export interface DossierEpistemicReport {
   readonly slug: string;
   readonly title: string;
   readonly generatedAt: string;
   readonly counts: DossierEpistemicCounts;
+  readonly layerStatusBreakdown: LayerStatusBreakdown;
+  readonly provenanceGraph: EpistemicProvenanceGraph;
   readonly citationCycles: ReadonlyArray<CitationCycleEntry>;
   readonly echoChamberTheses: ReadonlyArray<EchoChamberThesisEntry>;
   readonly thesisRoots: ReadonlyArray<ThesisRootEntry>;
@@ -203,6 +235,12 @@ function compareStrings(a: string, b: string): number {
   if (a < b) return -1;
   if (a > b) return 1;
   return 0;
+}
+
+function shortenLabel(text: string, maxLen = 28): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  return `${clean.slice(0, maxLen - 1).trimEnd()}…`;
 }
 
 function unquoteYamlScalar(raw: string): string {
@@ -597,11 +635,150 @@ export function buildDossierReport(
     return compareStrings(x.pieceId, y.pieceId);
   });
 
+  // Layer × status breakdown
+  let traceRead = 0;
+  let traceUnopened = 0;
+  let interpretationRead = 0;
+  let interpretationUnopened = 0;
+  let memoire = 0;
+  for (const piece of Object.values(dossier.pieces)) {
+    const isRead = piece.status === "lu" || piece.status === "confronte";
+    if (piece.layer === "trace") {
+      if (isRead) traceRead++;
+      else traceUnopened++;
+    } else if (piece.layer === "interpretation") {
+      if (isRead) interpretationRead++;
+      else interpretationUnopened++;
+    } else {
+      memoire++;
+    }
+  }
+  const layerStatusBreakdown: LayerStatusBreakdown = {
+    traceRead,
+    traceUnopened,
+    interpretationRead,
+    interpretationUnopened,
+    memoire,
+  };
+
+  // Provenance graph (3 columns: root -> derived -> thesis)
+  const rootPieceIds = new Set<string>();
+  for (const [pid] of get("root_piece")) {
+    if (pid !== undefined) rootPieceIds.add(pid);
+  }
+  const echoThesisIds = new Set(echoChamberTheses.map((e) => e.thesisId));
+  const anachronismThesisIds = new Set(causalAnachronisms.map((a) => a.thesisId));
+  const contradictionThesisIds = new Set(allianceContradictions.map((c) => c.thesisId));
+
+  const includedPieceIds = new Set<string>();
+  const queue: Array<string> = [];
+  const enqueuePiece = (pid: string): void => {
+    if (dossier.pieces[pid] !== undefined && !includedPieceIds.has(pid)) {
+      includedPieceIds.add(pid);
+      queue.push(pid);
+    }
+  };
+
+  const sortedThesisIds = Object.keys(dossier.theses).sort(compareStrings);
+  for (const tid of sortedThesisIds) {
+    const thesis = dossier.theses[tid]!;
+    for (const pid of thesis.supportingPieceIds ?? []) enqueuePiece(pid);
+    for (const pid of thesis.refutingPieceIds ?? []) enqueuePiece(pid);
+  }
+
+  while (queue.length > 0) {
+    const curId = queue.shift()!;
+    const piece = dossier.pieces[curId];
+    if (!piece) continue;
+    for (const citedId of piece.cites ?? []) {
+      enqueuePiece(citedId);
+    }
+  }
+
+  const sortedIncludedPieceIds = Array.from(includedPieceIds).sort(compareStrings);
+  const rootNodes: Array<EpistemicGraphNode> = [];
+  const derivedNodes: Array<EpistemicGraphNode> = [];
+  for (const pid of sortedIncludedPieceIds) {
+    const piece = dossier.pieces[pid]!;
+    const node: EpistemicGraphNode = {
+      id: piece.id,
+      label: shortenLabel(piece.title),
+      kind: rootPieceIds.has(pid) ? "root" : "derived",
+      layer: piece.layer,
+      status: piece.status,
+    };
+    if (node.kind === "root") {
+      rootNodes.push(node);
+    } else {
+      derivedNodes.push(node);
+    }
+  }
+
+  const thesisNodes: Array<EpistemicGraphNode> = sortedThesisIds.map((tid) => {
+    const thesis = dossier.theses[tid]!;
+    return {
+      id: thesis.id,
+      label: shortenLabel(thesis.title),
+      kind: "thesis",
+      status: thesis.status,
+      ...(echoThesisIds.has(thesis.id) ? { isEcho: true } : {}),
+      ...(anachronismThesisIds.has(thesis.id) ? { hasAnachronism: true } : {}),
+      ...(contradictionThesisIds.has(thesis.id) ? { hasContradiction: true } : {}),
+    };
+  });
+
+  const graphEdges: Array<EpistemicGraphEdge> = [];
+  const seenEdges = new Set<string>();
+  const addEdge = (from: string, to: string, kind: EpistemicGraphEdge["kind"]): void => {
+    const key = `${kind}|${from}|${to}`;
+    if (seenEdges.has(key)) return;
+    seenEdges.add(key);
+    graphEdges.push({ from, to, kind });
+  };
+
+  // Orient cites left-to-right: upstream cited root/source -> downstream citing piece
+  for (const citingId of sortedIncludedPieceIds) {
+    const piece = dossier.pieces[citingId]!;
+    for (const citedId of piece.cites ?? []) {
+      if (includedPieceIds.has(citedId)) {
+        addEdge(citedId, citingId, "cites");
+      }
+    }
+  }
+
+  for (const tid of sortedThesisIds) {
+    const thesis = dossier.theses[tid]!;
+    for (const pid of thesis.supportingPieceIds ?? []) {
+      if (includedPieceIds.has(pid)) {
+        addEdge(pid, thesis.id, "supports");
+      }
+    }
+    for (const pid of thesis.refutingPieceIds ?? []) {
+      if (includedPieceIds.has(pid)) {
+        addEdge(pid, thesis.id, "refutes");
+      }
+    }
+  }
+
+  graphEdges.sort(
+    (a, b) =>
+      compareStrings(a.kind, b.kind) ||
+      compareStrings(a.from, b.from) ||
+      compareStrings(a.to, b.to),
+  );
+
+  const provenanceGraph: EpistemicProvenanceGraph = {
+    nodes: [...rootNodes, ...derivedNodes, ...thesisNodes],
+    edges: graphEdges,
+  };
+
   return {
     slug: dossier.slug,
     title: dossier.title,
     generatedAt,
     counts,
+    layerStatusBreakdown,
+    provenanceGraph,
     citationCycles,
     echoChamberTheses,
     thesisRoots,
@@ -708,11 +885,43 @@ export interface ReadingRoomPivotEntry {
   readonly priorityScore: number;
 }
 
+export interface LayerStatusBreakdown {
+  readonly traceRead: number;
+  readonly traceUnopened: number;
+  readonly interpretationRead: number;
+  readonly interpretationUnopened: number;
+  readonly memoire: number;
+}
+
+export interface EpistemicGraphNode {
+  readonly id: string;
+  readonly label: string;
+  readonly kind: "root" | "derived" | "thesis";
+  readonly layer?: "trace" | "interpretation" | "memoire";
+  readonly status: string;
+  readonly isEcho?: boolean;
+  readonly hasAnachronism?: boolean;
+  readonly hasContradiction?: boolean;
+}
+
+export interface EpistemicGraphEdge {
+  readonly from: string;
+  readonly to: string;
+  readonly kind: "cites" | "supports" | "refutes";
+}
+
+export interface EpistemicProvenanceGraph {
+  readonly nodes: ReadonlyArray<EpistemicGraphNode>;
+  readonly edges: ReadonlyArray<EpistemicGraphEdge>;
+}
+
 export interface DossierEpistemicReport {
   readonly slug: string;
   readonly title: string;
   readonly generatedAt: string;
   readonly counts: DossierEpistemicCounts;
+  readonly layerStatusBreakdown: LayerStatusBreakdown;
+  readonly provenanceGraph: EpistemicProvenanceGraph;
   readonly citationCycles: ReadonlyArray<CitationCycleEntry>;
   readonly echoChamberTheses: ReadonlyArray<EchoChamberThesisEntry>;
   readonly thesisRoots: ReadonlyArray<ThesisRootEntry>;

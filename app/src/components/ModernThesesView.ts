@@ -2,6 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { MODERN_SCHOOLS } from "../data/banqueDeFranceModern.ts"
+import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import { LayerBadge, SourceChipRow, VerdictBadge } from "./SourceChips.ts"
 
 export const ModernThesesMessage = UiSchema.TaggedEnum({
@@ -65,7 +66,8 @@ export const ModernThesesView = ModernThesesDef.make({
             )
           )
         )
-      )
+      ),
+      EpistemicAuditSection(h, "02-banque-de-france-1945-2025", "Audit", openSource)
     )
   }
 })

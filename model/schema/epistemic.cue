@@ -16,6 +16,10 @@ import "list"
 
 #ArchiveRole:
 	"primary_record" |
+	"law" |
+	"court_decision" |
+	"financial_statement" |
+	"diplomatic_cable" |
 	"police_report" |
 	"court_file" |
 	"intelligence_report" |
@@ -30,7 +34,7 @@ import "list"
 	"member_register" |
 	"minutes"
 
-#Country: "FR" | "DE" | "UK" | "US" | "CH" | "IT" | "VA" | "INT"
+#Country: "FR" | "DE" | "UK" | "US" | "CH" | "IT" | "VA" | "EU" | "INT"
 
 #Piece: {
 	id:             string & =~"^[A-Z0-9]+-[0-9]{3}$"

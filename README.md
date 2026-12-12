@@ -37,7 +37,7 @@ sycophante/
 │   └── 05-mystere-moulin/
 ├── model/            # Couche épistémique formelle : schéma CUE + moteur Datalog stratifié
 │   ├── schema/       # epistemic.cue (invariants 3 étages) & rules.dl (circularité, anachronismes, pivots)
-│   ├── dossiers/     # Modèles CUE déclaratifs (03-synarchie.cue, 05-mystere-moulin.cue)
+│   ├── dossiers/     # Modèles CUE déclaratifs (01-bdf, 02-bdf, 03-synarchie, 05-mystere-moulin)
 │   └── engine/       # datalog.ts, verify-model.ts, datalog.test.ts
 ├── scripts/          # build-corpus.ts : contrôle d'intégrité des sourceIds & sync miroirs
 └── app/              # Code pur (@effect/ui + Vite + SVG natifs)

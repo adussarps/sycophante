@@ -3,6 +3,7 @@ import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
 import { HISTORIOGRAPHICAL_SCHOOLS } from "../data/historiography.ts"
+import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import {
   LayerBadge,
   SourceChipRow,
@@ -195,7 +196,8 @@ export const DissectionView = DissectionDef.make({
             )
           )
         )
-      )
+      ),
+      EpistemicAuditSection(h, "01-banque-de-france-1796-1945", "Audit", openSource)
     )
   }
 })
