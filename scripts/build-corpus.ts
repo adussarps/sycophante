@@ -41,7 +41,8 @@ const sharedPdfMap: Readonly<Record<string, string>> = {
   "BF-002": "BF-001_legislation-bdf-1800-1936.pdf",
   "BF-003": "BF-001_legislation-bdf-1800-1936.pdf",
   "BF-004": "BF-001_legislation-bdf-1800-1936.pdf",
-  "P2-003": "BF-001_legislation-bdf-1800-1936.pdf"
+  "P2-003": "BF-001_legislation-bdf-1800-1936.pdf",
+  "MOU-004": "MOU-024_berges-uqam-2024-sd-knochen-kaltenbrunner.pdf"
 }
 
 const pdfsBySourceId = new Map<string, Array<{ file: string; kb: number; sha256: string }>>()
