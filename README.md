@@ -32,7 +32,9 @@ sycophante/
 ├── enquetes/         # Récits, questions falsifiables, bordereaux et analyses
 │   ├── 01-banque-de-france-1796-1945/
 │   ├── 02-banque-de-france-1945-2025/
-│   └── 03-synarchie/
+│   ├── 03-synarchie/
+│   ├── 04-prix-de-la-monnaie/
+│   └── 05-mystere-moulin/
 ├── scripts/          # build-corpus.ts : contrôle d'intégrité des sourceIds & sync miroirs
 └── app/              # Code pur (@effect/ui + Vite + SVG natifs)
 ```
@@ -47,3 +49,5 @@ sycophante/
 | [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | Clôturé au stade numérique (19 analyses, 7 fac-similés, 16 SVG, archives étrangères) |
 | [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | Instruit sur pièces (7 analyses, 47 pièces étrangères déclassifiées FRUS/CIA/FOMC/Bundesbank, contre-champ BoE/Fed) |
 | [`enquetes/03-synarchie/`](enquetes/03-synarchie/) | La « synarchie » est-elle une société secrète réelle, et les sources d'Annie Lacroix-Riz permettent-elles de l'établir ? | 1880–2025 | Clôturé au stade numérique (5 analyses, 28 pièces, 1 bordereau d'audit, 2 CSV) |
+| [`enquetes/04-prix-de-la-monnaie/`](enquetes/04-prix-de-la-monnaie/) | Comment une monnaie répartit-elle les pertes ? Pour chaque épisode daté : quel mécanisme a transféré quoi, de qui vers qui, avec quelle preuve ? | 1716–2025 | Ouvert — pilote 1914–1928 et comparaisons 1924–1928 / 1931–1936 (6 analyses dont synthèse, 23 pièces, 3 CSV, 2 séries) |
+| [`enquetes/05-mystere-moulin/`](enquetes/05-mystere-moulin/) | Jean Moulin a-t-il été livré à la Gestapo par René Hardy avec l'accord des chefs de Combat et sous la supervision d'Allen Dulles, comme l'affirme Annie Lacroix-Riz ? | 1942–2026 | Ouvert — 7 analyses, 33 pièces, 1 bordereau d'audit, contre-champ DE/UK/US (TNA, PA AA, Rapport Ryan DOJ 1983), cartographie des 7 thèses & fabrique du pseudo-mystère ; cote Boissarie localisée (`AN BB/18/7182`, `8 BL 4173`) |

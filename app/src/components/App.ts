@@ -14,6 +14,7 @@ import { ModernEuroView } from "./ModernEuroView.ts"
 import { ModernSourcesView } from "./ModernSourcesView.ts"
 import { ModernSyntheseView } from "./ModernSyntheseView.ts"
 import { ModernThesesView } from "./ModernThesesView.ts"
+import { MoulinView } from "./MoulinView.ts"
 import { Pole2View } from "./Pole2View.ts"
 import { PoliceView } from "./PoliceView.ts"
 import { PrincipeView } from "./PrincipeView.ts"
@@ -47,13 +48,16 @@ export const TabId = Schema.Literals([
   "m_theses",
   "m_sources",
   // Dossier 03 : La synarchie 1880–2025
-  "x_synarchie"
+  "x_synarchie",
+  // Dossier 05 : Le mystère Moulin 1942–2026
+  "x_moulin"
 ])
 export type TabId = typeof TabId.Type
 
 const isModernTab = (tab: TabId): boolean => tab.startsWith("m_")
 const isPrologueTab = (tab: TabId): boolean => tab.startsWith("p_")
 const isSynarchieTab = (tab: TabId): boolean => tab === "x_synarchie"
+const isMoulinTab = (tab: TabId): boolean => tab === "x_moulin"
 
 export const parseHashToTab = (rawHash: string): TabId => {
   const clean = rawHash.replace(/^#/, "").toLowerCase().trim()
@@ -65,6 +69,9 @@ export const parseHashToTab = (rawHash: string): TabId => {
   }
   if (clean === "synarchie" || clean === "x_synarchie" || clean === "la-synarchie" || clean.startsWith("synarchie/")) {
     return "x_synarchie"
+  }
+  if (clean === "mystere-moulin" || clean === "moulin" || clean === "x_moulin" || clean.startsWith("mystere-moulin/")) {
+    return "x_moulin"
   }
   if (clean.startsWith("banque-de-france-1945-2025") || clean.startsWith("m_")) {
     const sub = clean.replace(/^banque-de-france-1945-2025\/?/, "").replace(/^m_/, "")
@@ -104,9 +111,11 @@ const SyncHash = Command.make(
           ? "#dossiers"
           : isPrologueTab(tab)
             ? "#prologue-1716-1797"
-            : isSynarchieTab(tab)
-              ? "#synarchie"
-              : isModernTab(tab)
+            : isMoulinTab(tab)
+              ? "#mystere-moulin"
+              : isSynarchieTab(tab)
+                ? "#synarchie"
+                : isModernTab(tab)
                 ? `#banque-de-france-1945-2025/${tab.replace(/^m_/, "")}`
                 : `#banque-de-france-1796-1945/${tab}`
       if (window.location.hash !== target) {
@@ -179,6 +188,10 @@ const TABS_SYNARCHIE: ReadonlyArray<TabItem> = [
   { id: "x_synarchie", label: "La synarchie (1880–2025)", shortLabel: "Synarchie" }
 ]
 
+const TABS_MOULIN: ReadonlyArray<TabItem> = [
+  { id: "x_moulin", label: "Le mystère Moulin (1942–2026)", shortLabel: "Moulin" }
+]
+
 export const App = AppDef.make({
   init: ($) => ({
     tab: $.props.initialTab,
@@ -230,34 +243,43 @@ export const App = AppDef.make({
     const inModern = isModernTab(model.tab)
     const inPrologue = isPrologueTab(model.tab)
     const inSynarchie = isSynarchieTab(model.tab)
+    const inMoulin = isMoulinTab(model.tab)
     const activeTabs: ReadonlyArray<TabItem> = inPrologue
       ? [{ id: "p_prologue", label: "Law, Caisse & Assignats (1716–1797)", shortLabel: "1716–97" }]
       : inModern
         ? TABS_BDF2
-        : inSynarchie
-          ? TABS_SYNARCHIE
-          : TABS_BDF1
+        : inMoulin
+          ? TABS_MOULIN
+          : inSynarchie
+            ? TABS_SYNARCHIE
+            : TABS_BDF1
     const activeDossierTitle = inPrologue
       ? "Law & Assignats 1716–1797"
       : inModern
         ? "Banque de France 1945–2025"
-        : inSynarchie
-          ? "La synarchie (1880–2025)"
-          : "Banque de France 1796–1945"
+        : inMoulin
+          ? "Le mystère Moulin (1942–2026)"
+          : inSynarchie
+            ? "La synarchie (1880–2025)"
+            : "Banque de France 1796–1945"
     const activeDossierHome: TabId = inPrologue
       ? "p_prologue"
       : inModern
         ? "m_synthese"
-        : inSynarchie
-          ? "x_synarchie"
-          : "synthese"
+        : inMoulin
+          ? "x_moulin"
+          : inSynarchie
+            ? "x_synarchie"
+            : "synthese"
     const activeDossierCode = inPrologue
       ? "Dossier 00"
       : inModern
         ? "Dossier 02"
-        : inSynarchie
-          ? "Dossier 03"
-          : "Dossier 01"
+        : inMoulin
+          ? "Dossier 05"
+          : inSynarchie
+            ? "Dossier 03"
+            : "Dossier 01"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -318,7 +340,9 @@ export const App = AppDef.make({
                         ? "m_synthese"
                         : dossierId === "synarchie"
                           ? "x_synarchie"
-                          : "synthese"
+                          : dossierId === "mystere-moulin"
+                            ? "x_moulin"
+                            : "synthese"
                 })
             }
           }),
@@ -335,6 +359,15 @@ export const App = AppDef.make({
         // Vue Dossier 03 (La synarchie 1880–2025)
         model.tab === "x_synarchie" &&
           SynarchieView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Vue Dossier 05 (Le mystère Moulin 1942–2026)
+        model.tab === "x_moulin" &&
+          MoulinView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })

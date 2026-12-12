@@ -178,6 +178,41 @@ export const DossiersView = DossiersDef.make({
                 .on("click", DossiersMessage.SelectedDossier({ dossierId: "synarchie" }))
                 .children("Ouvrir le dossier « La synarchie » →")
             )
+          ),
+          h.article.class("dossier-card", "dossier-card-active").children(
+            h.div.class("milestone-head").children(
+              h.span.class("milestone-date").children("Dossier 05 · Ouvert"),
+              h.span.class("badge", "badge-verdict-confirme").children("1942–2026")
+            ),
+            h.h2.class("dossier-title").children("Le mystère Moulin"),
+            h.p.class("essay-p").children(
+              "Le 21 juin 1943, Jean Moulin est arrêté à Caluire. Qui a livré la réunion ? Hardy, probablement. A-t-il agi seul, ou avec l'accord des chefs de Combat et de Dulles ? Le dossier sépare l'arrestation, la trahison et le complot, et localise l'archive qui pourrait trancher : AN BB/18/7182, dossier 8 BL 4173."
+            ),
+            h.div.class("kpi-grid").children(
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Analyses"),
+                h.span.class("kpi-val").children("7")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Pièces & bordereau"),
+                h.span.class("kpi-val").children("33 + 12 lignes")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Verdict"),
+                h.span.class("kpi-val").children("Complot non établi")
+              ),
+              h.div.class("kpi").children(
+                h.span.class("kpi-label").children("Cote à ouvrir"),
+                h.span.class("kpi-val").children("8 BL 4173")
+              )
+            ),
+            h.div.class("cta-strip").children(
+              h.button
+                .class("btn-primary")
+                .attrs({ type: "button" })
+                .on("click", DossiersMessage.SelectedDossier({ dossierId: "mystere-moulin" }))
+                .children("Ouvrir le dossier « Le mystère Moulin » →")
+            )
           )
         )
       ),
