@@ -35,10 +35,11 @@ sycophante/
 │   ├── 02-banque-de-france-1945-2025/
 │   ├── 03-synarchie/
 │   ├── 04-prix-de-la-monnaie/
-│   └── 05-mystere-moulin/
+│   ├── 05-mystere-moulin/
+│   └── 06-art-moderne/
 ├── model/            # Couche épistémique formelle : schéma CUE v2 (#Sourced) + moteur Datalog stratifié
 │   ├── schema/       # epistemic.cue (invariants 3 étages) & rules.dl (circularité, anachronismes, pivots)
-│   ├── dossiers/     # Modèles CUE déclaratifs (01-bdf, 02-bdf, 03-synarchie, 05-mystere-moulin)
+│   ├── dossiers/     # Modèles CUE déclaratifs (01-bdf, 02-bdf, 03-synarchie, 05-mystere-moulin, 06-art-moderne)
 │   └── engine/       # datalog.ts, verify-model.ts, datalog.test.ts
 ├── scripts/          # build-corpus.ts, build-series.ts, check-editorial.ts : contrôle d'intégrité & sync miroirs
 └── app/              # Code pur (@effect/ui + Vite + SVG natifs)
@@ -58,6 +59,7 @@ Trois dossiers autonomes rassemblant **29 analyses**, **81 entrées de bordereau
 | [`enquetes/03-synarchie/`](enquetes/03-synarchie/) | La « synarchie » est-elle une société secrète réelle, et les sources d'Annie Lacroix-Riz permettent-elles de l'établir ? | 1880–2025 | 5 analyses, 28 entrées au bordereau (`SYN-001`–`SYN-028`), modèle CUE + Datalog, 2 séries CSV | Instruit — verdict provisoire |
 | [`enquetes/04-prix-de-la-monnaie/`](enquetes/04-prix-de-la-monnaie/) | Comment une monnaie répartit-elle les pertes ? Pour chaque épisode daté : quel mécanisme a transféré quoi, de qui vers qui, avec quelle preuve ? | 1716–2025 | 5 analyses + synthèse, 23 entrées au bordereau (`MON-001`–`MON-023`), 2 séries CSV | En cours |
 | [`enquetes/05-mystere-moulin/`](enquetes/05-mystere-moulin/) | Jean Moulin a-t-il été livré à Caluire par René Hardy seul, ou par un accord entre Barbie, Combat et Allen Dulles comme l'affirme Annie Lacroix-Riz ? | 1942–2026 | 7 analyses, 33 entrées au bordereau (`MOU-001`–`MOU-033`), 11 PDF LFS, contre-champ DE/UK/US (TNA, PA AA, Rapport Ryan DOJ 1983), modèle CUE + Datalog | En cours (`AN BB/18/7182` localisé) |
+| [`enquetes/06-art-moderne/`](enquetes/06-art-moderne/) | L'art moderne américain est-il une création de l'État et de la CIA, et comment un prix élevé en vient-il à fabriquer de la valeur ? | 1870–2025 | 5 analyses, 24 entrées au bordereau (`ART-001`–`ART-024`), 2 séries CSV, 6 thèses (dont thèses contrariennes et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
 
 ## Licences
 

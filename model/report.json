@@ -2,7 +2,7 @@
   "01-banque-de-france-1796-1945": {
     "slug": "01-banque-de-france-1796-1945",
     "title": "Banque de France · 1796–1945",
-    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "generatedAt": "2026-12-14T16:02:30.839Z",
     "counts": {
       "pieces": 38,
       "events": 19,
@@ -834,7 +834,7 @@
   "02-banque-de-france-1945-2025": {
     "slug": "02-banque-de-france-1945-2025",
     "title": "La Banque de France (1945–2025) : du Circuit du Trésor à l'Eurosystème",
-    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "generatedAt": "2026-12-14T16:02:30.839Z",
     "counts": {
       "pieces": 28,
       "events": 22,
@@ -1581,7 +1581,7 @@
   "03-synarchie": {
     "slug": "03-synarchie",
     "title": "La synarchie, ou le complot introuvable",
-    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "generatedAt": "2026-12-14T16:02:30.839Z",
     "counts": {
       "pieces": 28,
       "events": 11,
@@ -2300,7 +2300,7 @@
   "05-mystere-moulin": {
     "slug": "05-mystere-moulin",
     "title": "Le mystère Moulin",
-    "generatedAt": "2026-12-12T21:58:45.479Z",
+    "generatedAt": "2026-12-14T16:02:30.839Z",
     "counts": {
       "pieces": 33,
       "events": 26,
@@ -3211,6 +3211,734 @@
         ],
         "blockedTheses": [
           "TH-04"
+        ],
+        "priorityScore": 3
+      }
+    ]
+  },
+  "06-art-moderne": {
+    "slug": "06-art-moderne",
+    "title": "Art moderne : État américain, guerre froide et fabrique de la valeur",
+    "generatedAt": "2026-12-14T16:02:30.839Z",
+    "counts": {
+      "pieces": 24,
+      "events": 13,
+      "actors": 14,
+      "documentedRelations": 8,
+      "claims": 10,
+      "theses": 6,
+      "readTraces": 11,
+      "unopenedPieces": 3,
+      "orgPrimaryProofs": 0
+    },
+    "layerStatusBreakdown": {
+      "traceRead": 11,
+      "traceUnopened": 3,
+      "interpretationRead": 9,
+      "interpretationUnopened": 0,
+      "memoire": 1
+    },
+    "provenanceGraph": {
+      "nodes": [
+        {
+          "id": "ART-001",
+          "label": "Marcel Duchamp (anonyme), «…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-002",
+          "label": "Harrison & Cynthia White, C…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-003",
+          "label": "Federal Art Project (WPA, 1…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-004",
+          "label": "Peggy Guggenheim, Art of Th…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-005",
+          "label": "Affaire Advancing American…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-006",
+          "label": "George A. Dondero, « Modern…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-007",
+          "label": "National Security Act (26 j…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-011",
+          "label": "Rapport du Comité Katzenbac…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-016",
+          "label": "Droit fiscal américain — Re…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-017",
+          "label": "Vente Robert & Ethel Scull…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-018",
+          "label": "William N. Goetzmann, Luc R…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-019",
+          "label": "Pierre Bourdieu, « La produ…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-022",
+          "label": "MoMA Archives — Internation…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "ART-008",
+          "label": "Congrès pour la liberté de…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-009",
+          "label": "MoMA International Program…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "ART-010",
+          "label": "Thomas W. Braden, « I'm Gla…",
+          "kind": "derived",
+          "layer": "memoire",
+          "status": "lu"
+        },
+        {
+          "id": "ART-012",
+          "label": "Eva Cockcroft, « Abstract E…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-013",
+          "label": "Serge Guilbaut, How New Yor…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-014",
+          "label": "Frances Stonor Saunders, «…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-015",
+          "label": "Contre-argumentation histor…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-020",
+          "label": "Raymonde Moulin, L'Artiste,…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "ART-021",
+          "label": "Olav Velthuis, « Symbolic m…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TH-01",
+          "label": "Complot CIA maximaliste : l…",
+          "kind": "thesis",
+          "status": "refuted",
+          "hasAnachronism": true,
+          "hasContradiction": true
+        },
+        {
+          "id": "TH-02",
+          "label": "Thèse contrarienne formalis…",
+          "kind": "thesis",
+          "status": "refuted"
+        },
+        {
+          "id": "TH-03",
+          "label": "Instrumentalisme de guerre…",
+          "kind": "thesis",
+          "status": "open_hypothesis"
+        },
+        {
+          "id": "TH-04",
+          "label": "Thèse contrarienne du pur b…",
+          "kind": "thesis",
+          "status": "unproven",
+          "isEcho": true
+        },
+        {
+          "id": "TH-05",
+          "label": "Capture américaine par trip…",
+          "kind": "thesis",
+          "status": "consensus"
+        },
+        {
+          "id": "TH-06",
+          "label": "Économie des singularités e…",
+          "kind": "thesis",
+          "status": "consensus"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ART-003",
+          "to": "ART-013",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-004",
+          "to": "ART-013",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-005",
+          "to": "ART-012",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-005",
+          "to": "ART-013",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-005",
+          "to": "ART-015",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-007",
+          "to": "ART-008",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-008",
+          "to": "ART-010",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-008",
+          "to": "ART-014",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-009",
+          "to": "ART-012",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-009",
+          "to": "ART-015",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-010",
+          "to": "ART-012",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-010",
+          "to": "ART-014",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-011",
+          "to": "ART-010",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-011",
+          "to": "ART-012",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-011",
+          "to": "ART-014",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-012",
+          "to": "ART-013",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-012",
+          "to": "ART-014",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-012",
+          "to": "ART-015",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-013",
+          "to": "ART-015",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-019",
+          "to": "ART-020",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-019",
+          "to": "ART-021",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-020",
+          "to": "ART-021",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-022",
+          "to": "ART-009",
+          "kind": "cites"
+        },
+        {
+          "from": "ART-001",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-003",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-004",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-005",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-006",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-007",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-008",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-011",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-014",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-015",
+          "to": "TH-03",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-016",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-019",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-020",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "ART-001",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-001",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-002",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-003",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-004",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-004",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-005",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-007",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-008",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-008",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-009",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-009",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-010",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-010",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-011",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-011",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-012",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-013",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-014",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-015",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-016",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-017",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-018",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-019",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-020",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-021",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "ART-021",
+          "to": "TH-06",
+          "kind": "supports"
+        }
+      ]
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Thèse contrarienne du pur bluff social : seul un prix arbitraire suffit à créer durablement la valeur",
+        "singleRootId": "ART-019",
+        "rootTitle": "Pierre Bourdieu, « La production de la croyance : contribution à une économie des biens symboliques », Actes de la recherche en sciences sociales (février 1977)",
+        "supportCount": 1
+      }
+    ],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot CIA maximaliste : la CIA et l'État américain ont créé l'art moderne et imposé Pollock",
+        "status": "refuted",
+        "roots": [
+          "ART-007",
+          "ART-011"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Thèse contrarienne formaliste : pur génie artistique et libre marché sans État",
+        "status": "refuted",
+        "roots": [
+          "ART-003",
+          "ART-004",
+          "ART-005",
+          "ART-007",
+          "ART-011",
+          "ART-022"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Instrumentalisme de guerre froide : la CIA et les Rockefeller ont piloté le MoMA pour imposer l'abstraction en Europe",
+        "status": "open_hypothesis",
+        "roots": [
+          "ART-003",
+          "ART-004",
+          "ART-005",
+          "ART-007",
+          "ART-011",
+          "ART-022"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Thèse contrarienne du pur bluff social : seul un prix arbitraire suffit à créer durablement la valeur",
+        "status": "unproven",
+        "roots": [
+          "ART-019"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-05",
+        "thesisTitle": "Capture américaine par triple levier (WPA 1935–1943, diplomatie privée/CIA 1950–1967, niche fiscale IRC § 170) sur une avant-garde née en Europe",
+        "status": "consensus",
+        "roots": [
+          "ART-001",
+          "ART-002",
+          "ART-003",
+          "ART-004",
+          "ART-005",
+          "ART-007",
+          "ART-011",
+          "ART-016",
+          "ART-022"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-06",
+        "thesisTitle": "Économie des singularités et concentration patrimoniale : prix-signal, tabou sur la baisse, couplage marché/musée et top 0,1 %",
+        "status": "consensus",
+        "roots": [
+          "ART-001",
+          "ART-017",
+          "ART-018",
+          "ART-019"
+        ],
+        "hasReadTrace": true
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot CIA maximaliste : la CIA et l'État américain ont créé l'art moderne et imposé Pollock",
+        "causeEvent": "ev_ccf_founded",
+        "causeLabel": "Fondation à Berlin-Ouest du Congrès pour la liberté de la culture (CCF), financé via la Farfield Foundation",
+        "causeStart": "1950-06-26",
+        "effectEvent": "ev_guggenheim_pollock",
+        "effectLabel": "Contrat mensuel (150 $/mois), commande de Mural et première exposition personnelle de Pollock à Art of This Century",
+        "effectEnd": "1943-11-27",
+        "note": "Anachronisme de 7 ans : le CCF (juin 1950) ne peut causer le contrat Guggenheim et la première exposition de Pollock (1943)."
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot CIA maximaliste : la CIA et l'État américain ont créé l'art moderne et imposé Pollock",
+        "causeEvent": "ev_cia_created",
+        "causeLabel": "Création juridique de la CIA (National Security Act) et directives secrètes NSC 4-A / NSC 10/2",
+        "causeStart": "1947-09-18",
+        "effectEvent": "ev_duchamp_fountain",
+        "effectLabel": "Refus de Fountain et publication de « The Richard Mutt Case » dans The Blind Man n° 2",
+        "effectEnd": "1917-05-31",
+        "note": "Anachronisme de 30 ans : la création de la CIA (sept. 1947) ne peut causer la rupture conceptuelle de 1917."
+      }
+    ],
+    "allianceContradictions": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot CIA maximaliste : la CIA et l'État américain ont créé l'art moderne et imposé Pollock",
+        "actorA": "us_congress_truman",
+        "actorB": "us_modernist_artists",
+        "kind": "opposes",
+        "docStart": "1947-06-01",
+        "docEnd": "1948-12-31",
+        "pieceId": "ART-005",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot CIA maximaliste : la CIA et l'État américain ont créé l'art moderne et imposé Pollock",
+        "actorA": "us_congress_truman",
+        "actorB": "us_modernist_artists",
+        "kind": "opposes",
+        "docStart": "1949-08-16",
+        "docEnd": "1949-08-16",
+        "pieceId": "ART-006",
+        "timing": "overlap"
+      }
+    ],
+    "weakClaims": [
+      {
+        "claimId": "CL-08",
+        "text": "Sur le marché primaire contemporain, les galeries appliquent un tabou sur la baisse des prix pour préserver la croyance sur la qualité.",
+        "verdict": "confirme"
+      }
+    ],
+    "readingRoomPivots": [
+      {
+        "pieceId": "ART-022",
+        "title": "MoMA Archives — International Council and International Program Records (Subseries I.A ICE-F & Series VI, 1952–1967)",
+        "cote": "MoMA Archives, New York, ICIP Series I.A (ICE-F Exhibition Files, 336,4 pieds linéaires, 786 boîtes) & Series VI",
+        "depot": "The Museum of Modern Art Archives (New York)",
+        "status": "localise",
+        "dependentClaims": [
+          "CL-01",
+          "CL-04",
+          "CL-05"
+        ],
+        "blockedTheses": [
+          "TH-03",
+          "TH-05"
+        ],
+        "priorityScore": 7
+      },
+      {
+        "pieceId": "ART-023",
+        "title": "Archives du Congress for Cultural Freedom / IACF — dossiers financiers Farfield Foundation (University of Chicago Library, 1950–1967)",
+        "cote": "University of Chicago Library, Special Collections, ICU.SPCL.IACF (349 pieds linéaires, 674 boîtes)",
+        "depot": "University of Chicago Library (Special Collections)",
+        "status": "localise",
+        "dependentClaims": [
+          "CL-05"
+        ],
+        "blockedTheses": [
+          "TH-03",
+          "TH-05"
+        ],
+        "priorityScore": 5
+      },
+      {
+        "pieceId": "ART-024",
+        "title": "IRS Art Advisory Panel (créé en 1968) et statistiques fiscales fédérales sur les dons d'œuvres d'art (IRC § 170, NARA RG 56)",
+        "cote": "IRS Art Appraisal Services / Art Advisory Panel (IRM 4.48.2.1–4.48.2.4, depuis 1968) ; NARA RG 56 (Office of Tax Analysis)",
+        "depot": "Internal Revenue Service / NARA (College Park) / Center for Art Law",
+        "status": "localise",
+        "dependentClaims": [
+          "CL-06"
+        ],
+        "blockedTheses": [
+          "TH-05"
         ],
         "priorityScore": 3
       }

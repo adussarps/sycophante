@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path"
+import { ART_MODERNE_SOURCES } from "../app/src/data/artModerneData.ts"
 import { SOURCES } from "../app/src/data/banqueDeFrance.ts"
 import { MODERN_SOURCES } from "../app/src/data/banqueDeFranceModern.ts"
 import { DOSSIER00_SOURCES } from "../app/src/data/dossier00Content.ts"
@@ -102,7 +103,8 @@ const loadKnownSourceIds = (): Set<string> => {
     ...MODERN_SOURCES.map((s) => s.id),
     ...DOSSIER00_SOURCES.map((s) => s.id),
     ...SYNARCHIE_SOURCES.map((s) => s.id),
-    ...MOULIN_SOURCES.map((s) => s.id)
+    ...MOULIN_SOURCES.map((s) => s.id),
+    ...ART_MODERNE_SOURCES.map((s) => s.id)
   ])
   if (existsSync(ENQUETES_DIR)) {
     for (const dir of readdirSync(ENQUETES_DIR)) {

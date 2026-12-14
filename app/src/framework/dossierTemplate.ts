@@ -26,11 +26,14 @@ export const PROOF_STATUS_LABELS: Readonly<Record<ProofStatusKind, string>> = {
   en_cours: "En cours"
 }
 
-export type CycleTag = "Monnaie et État" | "Réseaux et complots"
+export type CycleTag =
+  | "Monnaie et État"
+  | "Réseaux et complots"
+  | "Culture, marché et État"
 
 export interface DossierCardMeta {
   readonly id: string
-  readonly code: "00" | "01" | "02" | "03" | "05"
+  readonly code: "00" | "01" | "02" | "03" | "05" | "06"
   readonly title: string
   readonly question: string
   readonly result: string

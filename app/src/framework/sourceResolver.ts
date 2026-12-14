@@ -1,3 +1,4 @@
+import { ART_MODERNE_SOURCES, getArtModerneSourceById } from "../data/artModerneData.ts"
 import { getSourceById, SOURCES } from "../data/banqueDeFrance.ts"
 import { getModernSourceById, MODERN_SOURCES } from "../data/banqueDeFranceModern.ts"
 import { DOSSIER00_SOURCES, getDossier00SourceById } from "../data/dossier00Content.ts"
@@ -28,7 +29,8 @@ const PIECE_BY_ID: ReadonlyMap<string, SourcePiece> = new Map([
   ...DOSSIER00_SOURCES.map((s) => [s.id, s] as const),
   ...MODERN_SOURCES.map((s) => [s.id, s] as const),
   ...SYNARCHIE_SOURCES.map((s) => [s.id, s] as const),
-  ...MOULIN_SOURCES.map((s) => [s.id, s] as const)
+  ...MOULIN_SOURCES.map((s) => [s.id, s] as const),
+  ...ART_MODERNE_SOURCES.map((s) => [s.id, s] as const)
 ])
 
 const bordereauToPiece = (entry: BordereauEntry): SourcePiece => ({
@@ -87,7 +89,8 @@ export const resolveSourceById = (id: string): SourcePiece | undefined => {
     getModernSourceById(id) ??
     getDossier00SourceById(id) ??
     getSynarchieSourceById(id) ??
-    getMoulinSourceById(id)
+    getMoulinSourceById(id) ??
+    getArtModerneSourceById(id)
   if (direct !== undefined) return direct
   const bordereau = BORDEREAU_BY_ID.get(id)
   if (bordereau !== undefined) return bordereauToPiece(bordereau)

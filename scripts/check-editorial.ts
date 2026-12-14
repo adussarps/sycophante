@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
+import * as D6 from "../app/src/data/artModerneData.ts"
 import { SOURCES } from "../app/src/data/banqueDeFrance.ts"
 import {
   CENTRAL_BANK_COMPARISON,
@@ -154,6 +155,7 @@ const KNOWN_SOURCE_IDS = new Set<string>([
   ...SOURCES.map((s) => s.id),
   ...D0.DOSSIER00_SOURCES.map((s) => s.id),
   ...MODERN_SOURCES.map((s) => s.id),
+  ...D6.ART_MODERNE_SOURCES.map((s) => s.id),
   ...LACROIX_RIZ_NOTES.map((n) => n.id)
 ])
 
@@ -500,6 +502,38 @@ const checkTimelineSpec = (
 checkTimelineSpec("DOSSIER00_TIMELINE", D0.DOSSIER00_TIMELINE, D0.DOSSIER00_NAV_ITEMS, true)
 checkTimelineSpec("DOSSIER01_TIMELINE", D1.DOSSIER01_TIMELINE, D1.DOSSIER01_NAV_ITEMS, false)
 checkTimelineSpec("DOSSIER02_TIMELINE", D2.DOSSIER02_TIMELINE, D2.DOSSIER02_NAV_ITEMS, false)
+
+// Contrôle éditorial du Dossier 06 (Art moderne)
+for (const lever of D6.ART_MODERNE_LEVERS) {
+  checkEditorialProse(`D6.LEVERS[${lever.title}].mechanism`, lever.mechanism)
+  checkEditorialProse(`D6.LEVERS[${lever.title}].limit`, lever.limit)
+  checkSourceIds(`D6.LEVERS[${lever.title}].sourceIds`, lever.sourceIds)
+}
+for (const mech of D6.ART_MODERNE_PRICE_MECHANISMS) {
+  checkEditorialProse(`D6.MECHANISMS[${mech.step}].detail`, mech.detail)
+  checkSourceIds(`D6.MECHANISMS[${mech.step}].sourceIds`, mech.sourceIds)
+}
+for (const item of D6.ART_MODERNE_TIMELINE) {
+  checkEditorialProse(`D6.TIMELINE[${item.date}].detail`, item.detail)
+  checkSourceIds(`D6.TIMELINE[${item.date}].sourceIds`, item.sourceIds)
+}
+for (const cl of D6.ART_MODERNE_CLAIMS) {
+  checkEditorialProse(`D6.CLAIMS[${cl.id}].claim`, cl.claim)
+  checkEditorialProse(`D6.CLAIMS[${cl.id}].whatItSays`, cl.whatItSays)
+  checkEditorialProse(`D6.CLAIMS[${cl.id}].gap`, cl.gap)
+  checkSourceIds(`D6.CLAIMS[${cl.id}].sourceIds`, cl.sourceIds)
+}
+for (const th of D6.ART_MODERNE_THESES) {
+  checkEditorialProse(`D6.THESES[${th.id}].title`, th.title)
+  checkEditorialProse(`D6.THESES[${th.id}].mechanism`, th.mechanism)
+  checkEditorialProse(`D6.THESES[${th.id}].strengths`, th.strengths)
+  checkEditorialProse(`D6.THESES[${th.id}].invalidation`, th.invalidation)
+  checkSourceIds(`D6.THESES[${th.id}].sourceIds`, th.sourceIds)
+}
+for (const arch of D6.ART_MODERNE_ARCHIVES) {
+  checkEditorialProse(`D6.ARCHIVES[${arch.archive}].what`, arch.what)
+  checkSourceIds(`D6.ARCHIVES[${arch.archive}].sourceIds`, arch.sourceIds)
+}
 
 const D0_TARGETS = new Set(D0.DOSSIER00_NAV_ITEMS.map((n) => n.id))
 for (const [name, spec] of [

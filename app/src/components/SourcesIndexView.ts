@@ -45,9 +45,11 @@ const SourcesIndexDef = Html.component({
   events: SourcesIndexEvents
 })
 
+type DossierCode = "00" | "01" | "02" | "03" | "04" | "05" | "06"
+
 interface IndexedRow {
   readonly id: string
-  readonly dossierCode: "00" | "01" | "02"
+  readonly dossierCode: DossierCode
   readonly dossierLabel: string
   readonly title: string
   readonly cote: string
@@ -60,16 +62,24 @@ interface IndexedRow {
   readonly kind: "bordereau" | "note_lr"
 }
 
-const dossierCodeFromSlug = (slug: string): "00" | "01" | "02" => {
+const dossierCodeFromSlug = (slug: string): DossierCode => {
   if (slug.startsWith("00-")) return "00"
   if (slug.startsWith("02-")) return "02"
+  if (slug.startsWith("03-")) return "03"
+  if (slug.startsWith("04-")) return "04"
+  if (slug.startsWith("05-")) return "05"
+  if (slug.startsWith("06-")) return "06"
   return "01"
 }
 
-const DOSSIER_SHORT_LABELS: Readonly<Record<"00" | "01" | "02", string>> = {
+const DOSSIER_SHORT_LABELS: Readonly<Record<DossierCode, string>> = {
   "00": "Dossier 00 (1716–1797)",
   "01": "Dossier 01 (1796–1945)",
-  "02": "Dossier 02 (1945–2025)"
+  "02": "Dossier 02 (1945–2025)",
+  "03": "Dossier 03 · Synarchie",
+  "04": "Dossier 04 · Prix de la monnaie",
+  "05": "Dossier 05 · Mystère Moulin",
+  "06": "Dossier 06 · Art moderne"
 }
 
 const ALL_INDEXED_ROWS: ReadonlyArray<IndexedRow> = [
@@ -128,7 +138,11 @@ const DOSSIER_FILTERS: ReadonlyArray<{
   { id: "all", label: "Tous les dossiers" },
   { id: "01", label: "Dossier 01" },
   { id: "00", label: "Dossier 00" },
-  { id: "02", label: "Dossier 02" }
+  { id: "02", label: "Dossier 02" },
+  { id: "03", label: "Dossier 03" },
+  { id: "04", label: "Dossier 04" },
+  { id: "05", label: "Dossier 05" },
+  { id: "06", label: "Dossier 06" }
 ]
 
 const SUPPORT_FILTERS: ReadonlyArray<{

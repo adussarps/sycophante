@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-12T21:58:45.435Z",
+  "generatedAt": "2026-12-14T16:02:30.793Z",
   "counts": {
-    "dossiers": 6,
-    "analyses": 46,
-    "bordereauEntries": 165,
-    "pieces": 165,
-    "series": 24,
+    "dossiers": 7,
+    "analyses": 51,
+    "bordereauEntries": 189,
+    "pieces": 189,
+    "series": 26,
     "facsimiles": 27,
     "thumbs": 27,
-    "pdfs": 38
+    "pdfs": 47
   },
   "dossiers": {
     "00-law-caisse-escompte-assignats-1716-1797": {
@@ -130,28 +130,48 @@
         "lu": 23,
         "confronte": 0
       }
+    },
+    "06-art-moderne": {
+      "slug": "06-art-moderne",
+      "analyses": 5,
+      "bordereauEntries": 24,
+      "piecesMd": 24,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 3,
+        "lu": 21,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 3,
+        "lu": 21,
+        "confronte": 0
+      }
     }
   },
   "totals": {
-    "dossiers": 6,
-    "analyses": 46,
-    "bordereauEntries": 165,
-    "piecesMd": 165,
-    "series": 24,
+    "dossiers": 7,
+    "analyses": 51,
+    "bordereauEntries": 189,
+    "piecesMd": 189,
+    "series": 26,
     "facsimiles": 27,
-    "pdfs": 38,
+    "pdfs": 47,
     "byStatus": {
       "cite": 0,
       "a_localiser": 6,
-      "localise": 59,
-      "lu": 69,
+      "localise": 62,
+      "lu": 90,
       "confronte": 31
     },
     "mdByStatus": {
       "cite": 0,
       "a_localiser": 6,
-      "localise": 59,
-      "lu": 69,
+      "localise": 62,
+      "lu": 90,
       "confronte": 31
     }
   },
@@ -257,6 +277,16 @@
       "sha256": "100ea12167f9ba90"
     },
     {
+      "file": "art-moderne-1917-2011.csv",
+      "bytes": 6172,
+      "sha256": "401b4a4e94014c6d"
+    },
+    {
+      "file": "art-moderne-ventes-et-budget-1935-1973.csv",
+      "bytes": 1478,
+      "sha256": "e449a2fa35fd1c53"
+    },
+    {
       "file": "biens-nationaux-1791-1798.csv",
       "bytes": 4731,
       "sha256": "6ffbb63638878139"
@@ -282,6 +312,51 @@
       "file": "ARC-002_Rouanet2019_Article_TheInterestGroupOriginsOfThe.pdf",
       "kb": 770,
       "sha256": "9b647f818a471dad"
+    },
+    {
+      "file": "ART-001_the-blind-man-2-may-1917.pdf",
+      "kb": 18269,
+      "sha256": "756ac638e87c5259"
+    },
+    {
+      "file": "ART-002_saint-raymond-2019-paris-auctions.pdf",
+      "kb": 7838,
+      "sha256": "bdea2487c65ff61d"
+    },
+    {
+      "file": "ART-003_federal-art-programs-1933-1943.pdf",
+      "kb": 98,
+      "sha256": "216319870b660cf0"
+    },
+    {
+      "file": "ART-006_dondero-1949-08-16-congressional-record.pdf",
+      "kb": 9255,
+      "sha256": "744b82bbe26867c3"
+    },
+    {
+      "file": "ART-007_national-security-act-1947-pl80-253.pdf",
+      "kb": 2825,
+      "sha256": "88da9e23bdd99005"
+    },
+    {
+      "file": "ART-009_moma-press-release-1959-new-american-painting.pdf",
+      "kb": 3874,
+      "sha256": "822766e35ddc5fd0"
+    },
+    {
+      "file": "ART-013_jstage-2003-guilbaut-abex.pdf",
+      "kb": 3254,
+      "sha256": "8d804acd8cd7ebba"
+    },
+    {
+      "file": "ART-016_revenue-act-1917-pl65-50.pdf",
+      "kb": 9758,
+      "sha256": "87fcc4ee8d5b6a14"
+    },
+    {
+      "file": "ART-021_velthuis-2003-symbolic-meanings-of-prices.pdf",
+      "kb": 230,
+      "sha256": "b13a25b120e299b8"
     },
     {
       "file": "BF-001_legislation-bdf-1800-1936.pdf",

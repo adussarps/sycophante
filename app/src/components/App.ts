@@ -7,6 +7,7 @@ import type { Dossier02PageId } from "../data/dossier02Content.ts"
 import { resolveSourceById } from "../framework/sourceResolver.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 import { PieceReaderView } from "../views/PieceReaderView.ts"
+import { ArtModerneView } from "./ArtModerneView.ts"
 import { Dossier00View } from "./Dossier00View.ts"
 import { Dossier01View } from "./Dossier01View.ts"
 import { Dossier02View } from "./Dossier02View.ts"
@@ -42,6 +43,8 @@ export const TabId = Schema.Literals([
   "x_synarchie",
   // Dossier 05 : Le mystère Moulin, 1942–2026
   "x_moulin",
+  // Dossier 06 : Art moderne, 1870–2025
+  "x_art_moderne",
   // Dossier 00 : Law, Escompte et Assignats, 1716–1797 (4 actes + 1 transversal + 3 annexes)
   "d0_entree",
   "d0_s1",
@@ -181,6 +184,9 @@ export const parseHashToTab = (rawHash: string): TabId => {
   }
   if (clean === "mystere-moulin" || clean === "moulin" || clean === "x_moulin" || clean === "05-mystere-moulin" || clean.startsWith("mystere-moulin/")) {
     return "x_moulin"
+  }
+  if (clean === "art-moderne" || clean === "x_art_moderne" || clean === "06-art-moderne" || clean.startsWith("art-moderne/")) {
+    return "x_art_moderne"
   }
 
   // Identifiants internes directs Dossier 00
@@ -334,6 +340,7 @@ const tabToHash = (tab: TabId): string => {
   if (tab === "explorateur") return "#explorateur"
   if (tab === "x_synarchie") return "#synarchie"
   if (tab === "x_moulin") return "#mystere-moulin"
+  if (tab === "x_art_moderne") return "#art-moderne"
   if (isDossier00Tab(tab)) {
     const sub = D0_SLUG_BY_TAB[tab]
     return sub === ""
@@ -587,6 +594,7 @@ export const App = AppDef.make({
     const inD2 = isDossier02Tab(model.tab)
     const inD3 = model.tab === "x_synarchie"
     const inD5 = model.tab === "x_moulin"
+    const inD6 = model.tab === "x_art_moderne"
     const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
 
     const resolveDossierTab = (dossierId: string): TabId => {
@@ -599,6 +607,7 @@ export const App = AppDef.make({
       }
       if (dossierId === "synarchie" || dossierId === "03-synarchie") return "x_synarchie"
       if (dossierId === "mystere-moulin" || dossierId === "05-mystere-moulin") return "x_moulin"
+      if (dossierId === "art-moderne" || dossierId === "06-art-moderne") return "x_art_moderne"
       return "d1_entree"
     }
 
@@ -610,7 +619,9 @@ export const App = AppDef.make({
           ? "La synarchie, 1880–2025"
           : inD5
             ? "Le mystère Moulin, 1942–2026"
-            : "Banque de France, 1796–1945"
+            : inD6
+              ? "Art moderne, 1870–2025"
+              : "Banque de France, 1796–1945"
 
     const activeDossierHome: TabId = inD0
       ? "d0_entree"
@@ -620,7 +631,9 @@ export const App = AppDef.make({
           ? "x_synarchie"
           : inD5
             ? "x_moulin"
-            : "d1_entree"
+            : inD6
+              ? "x_art_moderne"
+              : "d1_entree"
 
     const drawerContextLabel = inD0
       ? "Dossier 00"
@@ -632,7 +645,9 @@ export const App = AppDef.make({
             ? "Dossier 03"
             : inD5
               ? "Dossier 05"
-              : "Retour"
+              : inD6
+                ? "Dossier 06"
+                : "Retour"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -771,6 +786,16 @@ export const App = AppDef.make({
         model.pieceId === null &&
           inD5 &&
           MoulinView(h, {
+            onEmit: {
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Dossier 06 (Art moderne, 1870–2025)
+        model.pieceId === null &&
+          inD6 &&
+          ArtModerneView(h, {
             onEmit: {
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })

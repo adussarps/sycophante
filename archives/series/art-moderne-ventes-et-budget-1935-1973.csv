@@ -1,0 +1,8 @@
+date,operation,montant_usd,categorie,note,source_ids,statut
+1935,Budget total Federal Art Project WPA (1935-1943),35000000,financement_public,Estimation cumulée McKinzie (1975) pour jusqu'à 5 300 artistes employés fin 1936,ART-003,primaire_lu
+1943,Salaires cumulés de Jackson Pollock sur le Federal Art Project (1935-1943),7800,financement_public,Environ 95 à 103 USD/mois sur huit ans (catalogue MoMA O'Connor 1967),ART-003,primaire_lu
+1943-07,Avance mensuelle de Peggy Guggenheim à Jackson Pollock,150,mecenat_prive,Contrat d'un an pour Art of This Century (doublé en 1945),ART-004,primaire_lu
+1948,Produit total de la liquidation d'Advancing American Art (117 œuvres),5544,hostilite_officielle,Vente comme surplus de guerre par la War Assets Administration (une O'Keeffe à 50 USD),ART-005,primaire_lu
+1952,Subvention du Rockefeller Brothers Fund au Programme international du MoMA (5 ans),625000,diplomatie_privee,Financement initial quinquennal dirigé par Porter McCray,ART-009;ART-012,primaire_lu
+1967,Flux annuel reconnu de la CIA vers le Congrès pour la liberté de la culture,1000000,financement_clandestin,Ordre de grandeur annuel reconnu par Michael Josselson en mai 1967 (tous programmes confondus),ART-008,primaire_lu
+1973-10-18,Adjudication totale de la vente Robert et Ethel Scull (50 œuvres contemporaines),2200000,marche_speculatif,Sotheby Parke Bernet New York ; dont Thaw de Rauschenberg à 85 000 USD (acheté 900 USD en 1958),ART-017,primaire_lu

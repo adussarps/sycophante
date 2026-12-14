@@ -1,0 +1,31 @@
+date,evenement,objet,acteur,source_ids,statut
+1917-05,"Publication de « The Richard Mutt Case » dans The Blind Man n° 2 après le refus de Fountain : le choix remplace la fabrication manuelle",Rupture conceptuelle,Marcel Duchamp,ART-001,primaire_lu
+1917-10-03,"War Income Tax Revenue Act (P.L. 65-50) : création de la déduction fiscale des dons d'œuvres à la Fair Market Value (taux marginal supérieur porté à 67 %)",Fiscalité,Congrès des États-Unis,ART-016,primaire_lu
+1935-08-01,"Jackson Pollock rejoint le Federal Art Project de la WPA (103,40 $/mois puis 95,44 $ par période de 4 semaines ; ~7 800 $ sur 8 ans)",Financement public,WPA-FAP ; Jackson Pollock,ART-003,primaire_lu
+1936-12,"Pic d'emploi du Federal Art Project : environ 5 300 artistes salariés par l'État fédéral (budget total estimé à 35 M$ sur 1935-1943)",Financement public,WPA-FAP,ART-003,primaire_lu
+1938,"Le Sénat américain rejette la proposition H.R. 9682 visant à plafonner la déduction fiscale des dons au coût d'achat et confirme la Fair Market Value",Fiscalité,Sénat des États-Unis,ART-016,primaire_lu
+1943-07,"Peggy Guggenheim commande Mural à Pollock et lui verse 150 $/mois d'avance sur recommandation de Mondrian et Duchamp",Mécénat privé,Peggy Guggenheim ; Jackson Pollock,ART-004,primaire_lu
+1943-11,"Première exposition personnelle de Jackson Pollock à la galerie Art of This Century (New York)",Marché privé,Peggy Guggenheim ; Jackson Pollock,ART-004,primaire_lu
+1946,"Le Département d'État constitue la tournée diplomatique Advancing American Art (117 peintures et aquarelles modernistes)",Diplomatie officielle,Département d'État,ART-005,primaire_lu
+1947-06,"Sous la pression du Congrès et après les attaques de Truman (« ham-and-eggs art »), George Marshall rappelle Advancing American Art",Hostilité officielle,Harry Truman ; George Marshall ; John Taber,ART-005,primaire_lu
+1947-07-26,"Signature du National Security Act créant la CIA (entrée en vigueur le 18 septembre 1947)",Renseignement,Congrès ; Harry Truman,ART-007,primaire_lu
+1947-12-17,"Directive secrète NSC 4-A confiant à la CIA les opérations psychologiques couvertes à l'étranger",Renseignement,National Security Council ; CIA,ART-007,primaire_lu
+1948,"Liquidation des 117 œuvres d'Advancing American Art comme surplus de guerre par la War Assets Administration pour 5 544 $ au total",Hostilité officielle,War Assets Administration,ART-005,primaire_lu
+1948-06-18,"Directive NSC 10/2 créant l'Office of Special Projects (futur OPC) au sein de la CIA pour les opérations couvertes",Renseignement,National Security Council ; CIA,ART-007,primaire_lu
+1949-08-16,"Discours du représentant George Dondero au Congrès : « Modern Art Shackled to Communism »",Hostilité officielle,George Dondero ; Congrès des États-Unis,ART-006,primaire_lu
+1950-06-26,"Fondation à Berlin-Ouest du Congrès pour la liberté de la culture (CCF), financé secrètement par la CIA via la Farfield Foundation",Guerre froide culturelle,CIA ; CCF ; Farfield Foundation,ART-008,primaire_lu
+1952,"Lancement du Programme international du MoMA (subvention de 625 000 $ sur 5 ans du Rockefeller Brothers Fund) dirigé par Porter McCray",Diplomatie privée,MoMA ; Rockefeller Brothers Fund ; Porter McCray,ART-009;ART-012,primaire_lu
+1958-04-19,"Ouverture à Bâle de la tournée européenne The New American Painting (8 pays, 81 œuvres de 17 expressionnistes abstraits) jusqu'à Londres en mars 1959",Consécration européenne,MoMA International Program ; Dorothy C. Miller,ART-009,primaire_lu
+1965,"Publication de Canvases and Careers (Harrison & Cynthia White) sur la naissance du système marchand-critique à Paris au XIXe siècle",Sociologie historique,Harrison White ; Cynthia White,ART-002,mixte
+1967-03-29,"Rapport Katzenbach et directive de Lyndon B. Johnson interdisant tout financement secret fédéral d'organisations privées américaines",Révélation et arrêt,Lyndon B. Johnson ; Nicholas Katzenbach ; CIA,ART-011,primaire_lu
+1967-05-20,"Article de Thomas W. Braden (« I'm Glad the CIA Is 'Immoral' ») confirmant le contournement du Congrès pour les programmes culturels",Mémoire,Thomas W. Braden,ART-010,primaire_lu
+1968,"Création de l'IRS Art Advisory Panel à huis clos pour contrôler les évaluations fiscales d'œuvres d'art (IRC § 170)",Contrôle fiscal,IRS,ART-024,localise
+1969,"Tax Reform Act (IRC § 170(e)(1)(A)) : les artistes ne déduisent plus que le coût des matériaux, tandis que les collectionneurs gardent la déduction à la Fair Market Value",Fiscalité,Congrès des États-Unis,ART-016,primaire_lu
+1973-10-18,"Vente Robert et Ethel Scull chez Sotheby Parke Bernet : 50 œuvres contemporaines adjugées 2,2 M$ (Thaw de Rauschenberg passe de 900 $ à 85 000 $)",Financiarisation,Robert Scull ; Robert Rauschenberg ; Sotheby Parke Bernet,ART-017,primaire_lu
+1974-06,"Article fondateur d'Eva Cockcroft dans Artforum (« Abstract Expressionism, Weapon of the Cold War »)",Historiographie,Eva Cockcroft,ART-012,mixte
+1977-02,"Publication par Pierre Bourdieu de « La production de la croyance » (Actes de la recherche en sciences sociales)",Sociologie,Pierre Bourdieu,ART-019,mixte
+1983,"Publication par Serge Guilbaut de How New York Stole the Idea of Modern Art",Historiographie,Serge Guilbaut,ART-013,mixte
+1992,"Publication par Raymonde Moulin de L'Artiste, l'institution et le marché (couplage marché et musée)",Sociologie,Raymonde Moulin,ART-020,mixte
+1995-10-22,"Entretien de l'ex-officier CIA Donald Jameson par Frances Stonor Saunders : la CIA n'a pas inventé l'expressionnisme abstrait mais a exploité son contraste avec Moscou",Témoignage,Donald Jameson ; Frances Stonor Saunders,ART-014,mixte
+2005,"Publication de Talking Prices (Olav Velthuis) documentant le tabou sur la baisse des prix dans les galeries de New York et Amsterdam",Micro-économie,Olav Velthuis,ART-021,mixte
+2011-05,"Publication de « Art and Money » (Goetzmann, Renneboog & Spaenjers, AER) : +1 point de part de revenu du top 0,1 % correspond à +15 % sur les prix de l'art",Économétrie,William Goetzmann ; Luc Renneboog ; Christophe Spaenjers,ART-018,mixte

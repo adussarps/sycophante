@@ -4,11 +4,12 @@ import type { CycleTag, DossierCardMeta } from "../framework/dossierTemplate.ts"
  * Ordre éditorial explicite de la bibliothèque (non déduit des identifiants).
  * Le Dossier 01 ouvre le site ; les Dossiers 00 et 02 suivent.
  */
-export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "03", "05"] as const
+export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "03", "05", "06"] as const
 
 export const AVAILABLE_CYCLES: ReadonlyArray<CycleTag> = [
   "Monnaie et État",
-  "Réseaux et complots"
+  "Réseaux et complots",
+  "Culture, marché et État"
 ]
 
 const DOSSIERS_BY_CODE: Readonly<
@@ -78,6 +79,19 @@ const DOSSIERS_BY_CODE: Readonly<
     proofGap:
       "Le dossier AN BB/18/7182 (8 BL 4173, rapport Boissarie du 8 mars 1947), les trois cartons de La Contemporaine et le double dossier BCRA de Hardy (SHD GR 28 P 11) restent à lire sur place.",
     cycle: "Réseaux et complots"
+  },
+  "06": {
+    id: "art-moderne",
+    code: "06",
+    title: "Art moderne, 1870–2025",
+    question:
+      "L'art moderne américain est-il une création de l'État et de la CIA, et par quels mécanismes un prix élevé en vient-il à fabriquer de la valeur ?",
+    result:
+      "Non inventé par la CIA (Duchamp 1917 et Guggenheim-Pollock 1943 la précèdent ; Congrès et Truman combattent l'art moderne en 1947–1949), mais capté par New York via trois leviers cumulés : salariat WPA (35 M$), diplomatie MoMA/CCF (1950–1967) et niche fiscale IRC § 170. En incertitude radicale, prix-signal, tabou sur la baisse, musées et top 0,1 % (+15 % par point) fabriquent la valeur.",
+    proofStatus: "provisoire",
+    proofGap:
+      "Les bilans internes du MoMA (786 boîtes ICIP), les comptes Farfield/CCF (674 boîtes à Chicago) et les séries fiscales NARA RG 56 sur l'IRC § 170 restent à dépouiller sur place.",
+    cycle: "Culture, marché et État"
   }
 }
 
