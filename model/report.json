@@ -2,7 +2,7 @@
   "01-banque-de-france-1796-1945": {
     "slug": "01-banque-de-france-1796-1945",
     "title": "Banque de France · 1796–1945",
-    "generatedAt": "2026-12-15T09:05:26.301Z",
+    "generatedAt": "2026-12-15T17:13:43.132Z",
     "counts": {
       "pieces": 38,
       "events": 19,
@@ -834,7 +834,7 @@
   "02-banque-de-france-1945-2025": {
     "slug": "02-banque-de-france-1945-2025",
     "title": "La Banque de France (1945–2025) : du Circuit du Trésor à l'Eurosystème",
-    "generatedAt": "2026-12-15T09:05:26.301Z",
+    "generatedAt": "2026-12-15T17:13:43.132Z",
     "counts": {
       "pieces": 28,
       "events": 22,
@@ -1581,7 +1581,7 @@
   "03-synarchie": {
     "slug": "03-synarchie",
     "title": "La synarchie, ou le complot introuvable",
-    "generatedAt": "2026-12-15T09:05:26.301Z",
+    "generatedAt": "2026-12-15T17:13:43.132Z",
     "counts": {
       "pieces": 28,
       "events": 11,
@@ -2300,7 +2300,7 @@
   "05-mystere-moulin": {
     "slug": "05-mystere-moulin",
     "title": "Le mystère Moulin",
-    "generatedAt": "2026-12-15T09:05:26.301Z",
+    "generatedAt": "2026-12-15T17:13:43.132Z",
     "counts": {
       "pieces": 33,
       "events": 26,
@@ -3219,7 +3219,7 @@
   "06-art-moderne": {
     "slug": "06-art-moderne",
     "title": "Art moderne : État américain, guerre froide et fabrique de la valeur",
-    "generatedAt": "2026-12-15T09:05:26.301Z",
+    "generatedAt": "2026-12-15T17:13:43.132Z",
     "counts": {
       "pieces": 24,
       "events": 13,
@@ -3941,6 +3941,620 @@
           "TH-05"
         ],
         "priorityScore": 3
+      }
+    ]
+  },
+  "07-architecture-transatlantique": {
+    "slug": "07-architecture-transatlantique",
+    "title": "Architecture transatlantique d'après-guerre : Plan Marshall, Blum-Byrnes, ACUE/CIA et guerre froide culturelle",
+    "generatedAt": "2026-12-15T17:13:43.132Z",
+    "counts": {
+      "pieces": 22,
+      "events": 12,
+      "actors": 12,
+      "documentedRelations": 8,
+      "claims": 10,
+      "theses": 5,
+      "readTraces": 11,
+      "unopenedPieces": 3,
+      "orgPrimaryProofs": 0
+    },
+    "layerStatusBreakdown": {
+      "traceRead": 11,
+      "traceUnopened": 3,
+      "interpretationRead": 7,
+      "interpretationUnopened": 0,
+      "memoire": 1
+    },
+    "provenanceGraph": {
+      "nodes": [
+        {
+          "id": "TRN-001",
+          "label": "Déclaration d'union franco-…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-002",
+          "label": "Accords Blum-Byrnes du 28 m…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-003",
+          "label": "Loi n° 48-1474 du 23 septem…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-004",
+          "label": "Smith-Mundt Act (Public Law…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-005",
+          "label": "Economic Cooperation Act of…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-006",
+          "label": "Directive secrète NSC 10/2…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-007",
+          "label": "Dérogation agricole américa…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-008",
+          "label": "Traité instituant la Commun…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-009",
+          "label": "Loi sur la Deutsche Bundesb…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-010",
+          "label": "Proclamation 3564 du présid…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-011",
+          "label": "Rapport du Comité Katzenbac…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-019",
+          "label": "Thomas W. Braden (20 mai 19…",
+          "kind": "root",
+          "layer": "memoire",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-020",
+          "label": "Georgetown University Libra…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "TRN-021",
+          "label": "Fondation Jean Monnet pour…",
+          "kind": "root",
+          "layer": "trace",
+          "status": "localise"
+        },
+        {
+          "id": "TRN-012",
+          "label": "Richard J. Aldrich (1997),…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-013",
+          "label": "Geir Lundestad (1986), « Em…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-014",
+          "label": "Pascaline Winand (2001), 20…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-015",
+          "label": "Philippe Mioche (2007), « J…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-017",
+          "label": "Ivan Bernier (1993), « Comm…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TH-01",
+          "label": "Complot maximaliste : l'Eur…",
+          "kind": "thesis",
+          "status": "refuted",
+          "isEcho": true,
+          "hasAnachronism": true,
+          "hasContradiction": true
+        },
+        {
+          "id": "TH-02",
+          "label": "Thèse contrarienne irénique…",
+          "kind": "thesis",
+          "status": "refuted"
+        },
+        {
+          "id": "TH-03",
+          "label": "Hégémonie sollicitée et asy…",
+          "kind": "thesis",
+          "status": "open_hypothesis"
+        },
+        {
+          "id": "TH-04",
+          "label": "Thèse contrarienne du seul…",
+          "kind": "thesis",
+          "status": "refuted"
+        },
+        {
+          "id": "TH-05",
+          "label": "Continuum transatlantique à…",
+          "kind": "thesis",
+          "status": "consensus"
+        }
+      ],
+      "edges": [
+        {
+          "from": "TRN-001",
+          "to": "TRN-015",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-002",
+          "to": "TRN-013",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-003",
+          "to": "TRN-017",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-005",
+          "to": "TRN-013",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-006",
+          "to": "TRN-012",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-020",
+          "to": "TRN-012",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-021",
+          "to": "TRN-014",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-001",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-002",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-003",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-005",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-006",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-007",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-008",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-008",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-009",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-009",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-010",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-010",
+          "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-011",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-012",
+          "to": "TH-02",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-015",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-017",
+          "to": "TH-01",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-001",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-002",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-002",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-002",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-003",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-004",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-005",
+          "to": "TH-04",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-005",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-006",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-007",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-008",
+          "to": "TH-02",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-008",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-009",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-010",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-011",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-012",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-012",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-013",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-014",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-015",
+          "to": "TH-03",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-017",
+          "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-019",
+          "to": "TH-01",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-019",
+          "to": "TH-05",
+          "kind": "supports"
+        }
+      ]
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
+        "singleRootId": "TRN-019",
+        "rootTitle": "Thomas W. Braden (20 mai 1967), « I'm Glad the CIA Is 'Immoral' » — passerelle entre ACUE, syndicats européens et guerre froide culturelle",
+        "supportCount": 1
+      }
+    ],
+    "thesisRoots": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
+        "status": "refuted",
+        "roots": [
+          "TRN-019"
+        ],
+        "hasReadTrace": false
+      },
+      {
+        "thesisId": "TH-02",
+        "thesisTitle": "Thèse contrarienne irénique : réconciliation européenne spontanée et libre-échange neutre sans ingérence ni asymétrie américaine",
+        "status": "refuted",
+        "roots": [
+          "TRN-001",
+          "TRN-008"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-03",
+        "thesisTitle": "Hégémonie sollicitée et asymétrique (« Empire by Invitation ») : financements ACUE/Ford et convergence d'élites à doser sur archives comptables",
+        "status": "open_hypothesis",
+        "roots": [
+          "TRN-001",
+          "TRN-002",
+          "TRN-005",
+          "TRN-006",
+          "TRN-020",
+          "TRN-021"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-04",
+        "thesisTitle": "Thèse contrarienne du seul déterminisme américain sur le libre-échange européen (en omettant l'ordolibéralisme allemand et le compromis de 1957)",
+        "status": "refuted",
+        "roots": [
+          "TRN-002",
+          "TRN-005"
+        ],
+        "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-05",
+        "thesisTitle": "Continuum transatlantique à trois étages (Commercial/Blum-Byrnes/IMG + Public/Smith-Mundt + Clandestin/NSC 10-2/ACUE/CCF) englobant le Dossier 06 Art moderne",
+        "status": "consensus",
+        "roots": [
+          "TRN-002",
+          "TRN-003",
+          "TRN-004",
+          "TRN-005",
+          "TRN-006",
+          "TRN-007",
+          "TRN-008",
+          "TRN-009",
+          "TRN-010",
+          "TRN-011",
+          "TRN-019",
+          "TRN-020"
+        ],
+        "hasReadTrace": true
+      }
+    ],
+    "causalAnachronisms": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
+        "causeEvent": "ev_acue_founded",
+        "causeLabel": "Organisation de l'American Committee on United Europe (ACUE) par William Donovan et Allen Dulles",
+        "causeStart": "1948-07-01",
+        "effectEvent": "ev_monnet_union_1940",
+        "effectLabel": "Déclaration d'union franco-britannique portée par Jean Monnet et le cabinet Churchill",
+        "effectEnd": "1940-06-16",
+        "note": "Anachronisme de 8 ans : l'ACUE (été 1948) est postérieure au supranationalisme documenté de Jean Monnet (1940)."
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
+        "causeEvent": "ev_nsc10_2",
+        "causeLabel": "Directive Top Secret NSC 10/2 créant l'Office of Special Projects (CIA/OPC) après NSC 4-A",
+        "causeStart": "1947-12-19",
+        "effectEvent": "ev_monnet_union_1940",
+        "effectLabel": "Déclaration d'union franco-britannique portée par Jean Monnet et le cabinet Churchill",
+        "effectEnd": "1940-06-16",
+        "note": "Anachronisme de 8 ans : la directive CIA NSC 10/2 (juin 1948) ne peut causer le projet fédéraliste d'union franco-britannique porté par Monnet le 16 juin 1940."
+      }
+    ],
+    "allianceContradictions": [
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
+        "actorA": "french_state_cnc",
+        "actorB": "hollywood_mpaa",
+        "kind": "opposes",
+        "docStart": "1948-09-23",
+        "docEnd": "1959-06-16",
+        "pieceId": "TRN-003",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
+        "actorA": "us_state_trade",
+        "actorB": "eec_six",
+        "kind": "opposes",
+        "docStart": "1962-07-30",
+        "docEnd": "1963-12-04",
+        "pieceId": "TRN-010",
+        "timing": "overlap"
+      },
+      {
+        "thesisId": "TH-01",
+        "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
+        "actorA": "us_state_trade",
+        "actorB": "eec_six",
+        "kind": "opposes",
+        "docStart": "1993-09-29",
+        "docEnd": "1993-12-15",
+        "pieceId": "TRN-017",
+        "timing": "overlap"
+      }
+    ],
+    "weakClaims": [
+      {
+        "claimId": "CL-05",
+        "text": "Entre 1949 et 1960, la CIA a financé plus de la moitié du budget du Mouvement européen via l'American Committee on United Europe (Donovan / Allen Dulles).",
+        "verdict": "confirme"
+      }
+    ],
+    "readingRoomPivots": [
+      {
+        "pieceId": "TRN-020",
+        "title": "Georgetown University Library — American Committee on United Europe (ACUE) Collection (1948–1960)",
+        "cote": "Georgetown University Library, Booth Family Center for Special Collections, American Committee on United Europe Collection (1948–1960), Boxes 1–2 (3 linear feet, don J. Allan Hovey Jr.)",
+        "depot": "Georgetown University Library (Washington, D.C.)",
+        "status": "localise",
+        "dependentClaims": [
+          "CL-01",
+          "CL-02",
+          "CL-05",
+          "CL-08"
+        ],
+        "blockedTheses": [
+          "TH-03",
+          "TH-05"
+        ],
+        "priorityScore": 8
+      },
+      {
+        "pieceId": "TRN-022",
+        "title": "Archives diplomatiques & NARA RG 59 / RG 469 — Négociations Blum-Byrnes (sous-commission cinéma 1946) et bilans de l'Informational Media Guaranty (1948–1962)",
+        "cote": "NARA College Park RG 59 (French Financial Negotiations 1946) & RG 469 (ECA/MSA Informational Media Guaranty records 1948–1962) ; Archives diplomatiques (La Courneuve), série Amérique 1944–1952",
+        "depot": "NARA (College Park) / Archives diplomatiques françaises (La Courneuve)",
+        "status": "localise",
+        "dependentClaims": [
+          "CL-04"
+        ],
+        "blockedTheses": [
+          "TH-03",
+          "TH-05"
+        ],
+        "priorityScore": 5
+      },
+      {
+        "pieceId": "TRN-021",
+        "title": "Fondation Jean Monnet pour l'Europe (Lausanne) — Fonds AMK, AMKC 23 (États-Unis : Gouvernement) et AMW (Comptes)",
+        "cote": "Fondation Jean Monnet pour l'Europe (Ferme de Dorigny, Lausanne), Fonds Jean Monnet : AMK (53 571 pièces), AMKC 23 (États-Unis : Gouvernement, 1941–1968, 3 168 pièces) et AMW (Comptes)",
+        "depot": "Fondation Jean Monnet pour l'Europe (Lausanne)",
+        "status": "localise",
+        "dependentClaims": [],
+        "blockedTheses": [
+          "TH-03",
+          "TH-05"
+        ],
+        "priorityScore": 4
       }
     ]
   }

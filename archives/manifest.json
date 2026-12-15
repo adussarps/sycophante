@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-15T09:05:26.250Z",
+  "generatedAt": "2026-12-15T17:13:35.205Z",
   "counts": {
-    "dossiers": 7,
-    "analyses": 51,
-    "bordereauEntries": 189,
-    "pieces": 189,
-    "series": 26,
+    "dossiers": 8,
+    "analyses": 56,
+    "bordereauEntries": 211,
+    "pieces": 211,
+    "series": 28,
     "facsimiles": 27,
     "thumbs": 27,
-    "pdfs": 47
+    "pdfs": 55
   },
   "dossiers": {
     "00-law-caisse-escompte-assignats-1716-1797": {
@@ -150,28 +150,48 @@
         "lu": 21,
         "confronte": 0
       }
+    },
+    "07-architecture-transatlantique": {
+      "slug": "07-architecture-transatlantique",
+      "analyses": 5,
+      "bordereauEntries": 22,
+      "piecesMd": 22,
+      "byStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 3,
+        "lu": 19,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 0,
+        "a_localiser": 0,
+        "localise": 3,
+        "lu": 19,
+        "confronte": 0
+      }
     }
   },
   "totals": {
-    "dossiers": 7,
-    "analyses": 51,
-    "bordereauEntries": 189,
-    "piecesMd": 189,
-    "series": 26,
+    "dossiers": 8,
+    "analyses": 56,
+    "bordereauEntries": 211,
+    "piecesMd": 211,
+    "series": 28,
     "facsimiles": 27,
-    "pdfs": 47,
+    "pdfs": 55,
     "byStatus": {
       "cite": 0,
       "a_localiser": 6,
-      "localise": 62,
-      "lu": 90,
+      "localise": 65,
+      "lu": 109,
       "confronte": 31
     },
     "mdByStatus": {
       "cite": 0,
       "a_localiser": 6,
-      "localise": 62,
-      "lu": 90,
+      "localise": 65,
+      "lu": 109,
       "confronte": 31
     }
   },
@@ -305,6 +325,16 @@
       "file": "synarchie-contre-champ-etranger.csv",
       "bytes": 1822,
       "sha256": "538228690c5188e1"
+    },
+    {
+      "file": "transatlantique-1940-1995.csv",
+      "bytes": 3425,
+      "sha256": "ab3bf91b6d44ebfa"
+    },
+    {
+      "file": "transatlantique-budgets-et-cinema-1946-1974.csv",
+      "bytes": 1751,
+      "sha256": "4da7d1d75390937c"
     }
   ],
   "pdfs": [
@@ -542,6 +572,46 @@
       "file": "PRE-008_courtois-1877-cours-bourse.pdf",
       "kb": 1579,
       "sha256": "d23f374e23b3a733"
+    },
+    {
+      "file": "TRN-003_senat-cnc-2012-loi-1948.pdf",
+      "kb": 1317,
+      "sha256": "65977126783e0c20"
+    },
+    {
+      "file": "TRN-004_smith-mundt-act-1948-pl80-402.pdf",
+      "kb": 2039,
+      "sha256": "905d1983f5056b15"
+    },
+    {
+      "file": "TRN-005_economic-cooperation-act-1948-pl80-472.pdf",
+      "kb": 5570,
+      "sha256": "ea8388c0f3c263ca"
+    },
+    {
+      "file": "TRN-007_gatt-1955-us-waiver-section22.pdf",
+      "kb": 961,
+      "sha256": "93303881cbaecd1c"
+    },
+    {
+      "file": "TRN-010_proclamation-3564-chicken-war-1963.pdf",
+      "kb": 418,
+      "sha256": "69a27247a83ef4d8"
+    },
+    {
+      "file": "TRN-012_aldrich-1997-oss-cia-acue.pdf",
+      "kb": 2408,
+      "sha256": "5f0d5656abf5f425"
+    },
+    {
+      "file": "TRN-014_winand-2001-comite-jean-monnet.pdf",
+      "kb": 385,
+      "sha256": "f1e2a578308d6d72"
+    },
+    {
+      "file": "TRN-017_bernier-1993-exception-culturelle-gatt.pdf",
+      "kb": 1142,
+      "sha256": "ca41b888d3036ba7"
     }
   ],
   "facsimiles": [

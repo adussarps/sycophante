@@ -1,0 +1,18 @@
+date,jalon,etage,note,source_ids,statut
+1940-06-16,Déclaration d'union franco-britannique portée par Jean Monnet et Churchill,europe,Antériorité fédéraliste de Monnet 7 ans avant la CIA (fonds AME 8/2 Lausanne),TRN-001,primaire_lu
+1946-01-20,Démission du général de Gaulle et crise française de liquidités en dollars,commercial,Contexte de la mission Blum-Monnet à Washington pour refinancer la reconstruction,TRN-002,primaire_lu
+1946-05-28,Signature des accords Blum-Byrnes (prêt-bail 650 M$ Eximbank et quota cinéma 4 sem./trim.),commercial,Clause de liaison explicite exigée par le National Advisory Council (FRUS doc. 307),TRN-002,primaire_lu
+1947-12-19,Directive secrète NSC 4-A autorisant les opérations politiques clandestines,clandestin,Premier mandat formel d'action couverte confié au DCI (note CIA fév. 1967),TRN-006,primaire_lu
+1948-01-27,Promulgation du Smith-Mundt Act (P.L. 80-402),public,Base légale permanente de la diplomatie publique officielle US en temps de paix,TRN-004,primaire_lu
+1948-04-03,Promulgation du Plan Marshall (P.L. 80-472) et de l'Informational Media Guaranty (sec. 111(b)(3)),commercial,15 M$ la 1re année pour convertir en dollars les recettes bloquées des médias US en Europe,TRN-005,primaire_lu
+1948-06-18,Directive Top Secret NSC 10/2 créant l'Office of Special Projects (CIA/OPC),clandestin,Acte fondateur des opérations politiques et culturelles clandestines de guerre froide,TRN-006,primaire_lu
+1948-07,Fondation de l'American Committee on United Europe (ACUE) par Donovan et Allen Dulles,clandestin,Relais secret alimentant le Mouvement européen (>3 M$ entre 1949 et 1960),TRN-012,mixte
+1948-09-23,Loi française n° 48-1474 instituant la taxe sur chaque billet de cinéma (TSA / CNC),riposte,La France renégocie Blum-Byrnes (5 sem./trim.) et finance son cinéma via les billets US,TRN-003;TRN-016,primaire_lu
+1950-06-26,Fondation du Congrès pour la liberté de la culture (CCF) à Berlin-Ouest,clandestin,Volet intellectuel et artistique de la même architecture (voir Dossier 06 Art moderne),TRN-019;ART-008,primaire_lu
+1955-03-05,Dérogation agricole américaine au GATT (US Waiver Section 22 AAA),commercial,Preuve juridique du libre-échange asymétrique : ouverture industrielle dehors protection agricole dedans,TRN-007,primaire_lu
+1955-10,Création du Comité d'action pour les États-Unis d'Europe par Jean Monnet,europe,Réseau transnational d'élites pro-européennes connecté à Washington (siège Lausanne),TRN-014,mixte
+1957-03-25,Signature du Traité de Rome (CEE),europe,Union douanière hybride : marché commun interne mais tarif extérieur commun et PAC,TRN-008,primaire_lu
+1957-07-26,Loi sur la Deutsche Bundesbank (BGBl. I S. 745),europe,Ancrage de la matrice ordolibérale allemande indépendante de Washington,TRN-009,primaire_lu
+1963-12-04,Proclamation 3564 de Lyndon B. Johnson (Guerre du poulet contre la CEE),riposte,Surtaxe US de 25 % contre le protectionnisme PAC européen (exports volaille US -98 %),TRN-010;TRN-018,primaire_lu
+1967-03-29,Rapport Katzenbach et directive Johnson interdisant les financements secrets CIA,clandestin,Clôture officielle de l'étage clandestin ACUE/CCF/NSA après le scandale Ramparts,TRN-011,primaire_lu
+1993-12,Refus de libéralisation audiovisuelle au GATT/GATS (exception culturelle),riposte,Prolongement direct de la loi de 1948 face au 2e poste d'exportation américain,TRN-017,mixte
