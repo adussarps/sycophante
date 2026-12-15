@@ -85,12 +85,12 @@ const DOSSIERS_BY_CODE: Readonly<
     code: "06",
     title: "Art moderne, 1870–2025",
     question:
-      "L'art moderne américain est-il une création de l'État et de la CIA, et par quels mécanismes un prix élevé en vient-il à fabriquer de la valeur ?",
+      "Un urinoir refusé en 1917, des peintres payés 23,60 dollars par semaine sous le New Deal et 117 toiles fédérales bradées 5 544 dollars en 1948 : l'État américain a-t-il fabriqué l'art moderne, et pourquoi ce qui est cher finit-il par valoir ?",
     result:
-      "Non inventé par la CIA (Duchamp 1917 et Guggenheim-Pollock 1943 la précèdent ; Congrès et Truman combattent l'art moderne en 1947–1949), mais capté par New York via trois leviers cumulés : salariat WPA (35 M$), diplomatie MoMA/CCF (1950–1967) et niche fiscale IRC § 170. En incertitude radicale, prix-signal, tabou sur la baisse, musées et top 0,1 % (+15 % par point) fabriquent la valeur.",
+      "La CIA n'a pas inventé l'art moderne (Duchamp 1917 et Guggenheim-Pollock 1943 la précèdent, et le Congrès le combat en 1947–1949), mais New York capte le marché par trois leviers : salariat WPA (35 millions de dollars), relais MoMA/CCF (1950–1967) et niche fiscale IRC § 170. En incertitude radicale, prix-signal, tabou sur la baisse et top 0,1 % (+15 % par point) fabriquent la valeur.",
     proofStatus: "provisoire",
     proofGap:
-      "Les bilans internes du MoMA (786 boîtes ICIP), les comptes Farfield/CCF (674 boîtes à Chicago) et les séries fiscales NARA RG 56 sur l'IRC § 170 restent à dépouiller sur place.",
+      "Les 786 boîtes MoMA ICIP, les 674 boîtes CCF/Farfield à Chicago et les séries fiscales NARA RG 56 sur l'IRC § 170 restent à dépouiller sur place.",
     cycle: "Culture, marché et État"
   }
 }

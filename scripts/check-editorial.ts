@@ -12,6 +12,7 @@ import {
 import * as D0 from "../app/src/data/dossier00Content.ts"
 import * as D1 from "../app/src/data/dossier01Content.ts"
 import * as D2 from "../app/src/data/dossier02Content.ts"
+import * as D6C from "../app/src/data/dossier06Content.ts"
 import { DOSSIERS_CATALOG } from "../app/src/data/dossiersCatalog.ts"
 import { LACROIX_RIZ_NOTES } from "../app/src/data/lacroixRizNotes.ts"
 import type {
@@ -502,6 +503,7 @@ const checkTimelineSpec = (
 checkTimelineSpec("DOSSIER00_TIMELINE", D0.DOSSIER00_TIMELINE, D0.DOSSIER00_NAV_ITEMS, true)
 checkTimelineSpec("DOSSIER01_TIMELINE", D1.DOSSIER01_TIMELINE, D1.DOSSIER01_NAV_ITEMS, false)
 checkTimelineSpec("DOSSIER02_TIMELINE", D2.DOSSIER02_TIMELINE, D2.DOSSIER02_NAV_ITEMS, false)
+checkTimelineSpec("DOSSIER06_TIMELINE", D6C.DOSSIER06_TIMELINE, D6C.DOSSIER06_NAV_ITEMS, false)
 
 // Contrôle éditorial du Dossier 06 (Art moderne)
 for (const lever of D6.ART_MODERNE_LEVERS) {
@@ -568,6 +570,16 @@ for (const [name, spec] of [
   checkSectionSpec(name, spec, false)
 }
 
+const D6_TARGETS = new Set(D6C.DOSSIER06_NAV_ITEMS.map((n) => n.id))
+for (const [name, spec] of [
+  ["D6_SECTION_1", D6C.D6_SECTION_1],
+  ["D6_SECTION_3", D6C.D6_SECTION_3],
+  ["D6_SECTION_4", D6C.D6_SECTION_4],
+  ["D6_SECTION_5", D6C.D6_SECTION_5]
+] as const) {
+  checkSectionSpec(name, spec, false, D6_TARGETS)
+}
+
 // Sections 2 "Ce qui est contesté"
 for (const [name, header, blocks, gap, workfiles, forbidPrologue] of [
   [
@@ -592,6 +604,14 @@ for (const [name, header, blocks, gap, workfiles, forbidPrologue] of [
     D2.D2_SECTION_2_BLOCKS,
     D2.D2_SECTION_2_GAP,
     D2.D2_SECTION_2_WORKFILES,
+    false
+  ],
+  [
+    "D6_SECTION_2",
+    D6C.D6_SECTION_2_HEADER,
+    D6C.D6_SECTION_2_BLOCKS,
+    D6C.D6_SECTION_2_GAP,
+    D6C.D6_SECTION_2_WORKFILES,
     false
   ]
 ] as const) {

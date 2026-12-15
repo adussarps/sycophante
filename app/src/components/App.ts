@@ -4,6 +4,7 @@ import { Effect, Schema } from "effect"
 import type { Dossier00PageId } from "../data/dossier00Content.ts"
 import type { Dossier01PageId } from "../data/dossier01Content.ts"
 import type { Dossier02PageId } from "../data/dossier02Content.ts"
+import type { Dossier06PageId } from "../data/dossier06Content.ts"
 import { resolveSourceById } from "../framework/sourceResolver.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 import { PieceReaderView } from "../views/PieceReaderView.ts"
@@ -43,8 +44,16 @@ export const TabId = Schema.Literals([
   "x_synarchie",
   // Dossier 05 : Le mystère Moulin, 1942–2026
   "x_moulin",
-  // Dossier 06 : Art moderne, 1870–2025
-  "x_art_moderne",
+  // Dossier 06 : Art moderne, 1870–2025 (4 actes + 1 transversal + 3 annexes)
+  "d6_entree",
+  "d6_s1",
+  "d6_s2",
+  "d6_s3",
+  "d6_s4",
+  "d6_s5",
+  "d6_a1",
+  "d6_a2",
+  "d6_a3",
   // Dossier 00 : Law, Escompte et Assignats, 1716–1797 (4 actes + 1 transversal + 3 annexes)
   "d0_entree",
   "d0_s1",
@@ -89,6 +98,8 @@ const isDossier01Tab = (tab: TabId): tab is Dossier01PageId =>
   tab.startsWith("d1_")
 const isDossier02Tab = (tab: TabId): tab is Dossier02PageId =>
   tab.startsWith("d2_")
+const isDossier06Tab = (tab: TabId): tab is Dossier06PageId =>
+  tab.startsWith("d6_")
 const isSiteTab = (tab: TabId): boolean =>
   tab === "dossiers" || tab === "methode" || tab === "sources" || tab === "explorateur"
 
@@ -131,6 +142,18 @@ const D2_SLUG_BY_TAB: Readonly<Record<Dossier02PageId, string>> = {
   d2_a1: "a1",
   d2_a2: "a2",
   d2_a3: "a3"
+}
+
+const D6_SLUG_BY_TAB: Readonly<Record<Dossier06PageId, string>> = {
+  d6_entree: "",
+  d6_s1: "episode/paris-new-deal",
+  d6_s2: "transversal/conteste",
+  d6_s3: "episode/congres-cia-moma",
+  d6_s4: "episode/levier-fiscal-170",
+  d6_s5: "episode/vente-scull-prix-signal",
+  d6_a1: "a1",
+  d6_a2: "a2",
+  d6_a3: "a3"
 }
 
 export interface PieceRoute {
@@ -185,8 +208,39 @@ export const parseHashToTab = (rawHash: string): TabId => {
   if (clean === "mystere-moulin" || clean === "moulin" || clean === "x_moulin" || clean === "05-mystere-moulin" || clean.startsWith("mystere-moulin/")) {
     return "x_moulin"
   }
-  if (clean === "art-moderne" || clean === "x_art_moderne" || clean === "06-art-moderne" || clean.startsWith("art-moderne/")) {
-    return "x_art_moderne"
+  // Identifiants internes directs et routes propres Dossier 06 (Art moderne)
+  if (clean === "d6_entree") return "d6_entree"
+  if (clean === "d6_s1") return "d6_s1"
+  if (clean === "d6_s2") return "d6_s2"
+  if (clean === "d6_s3") return "d6_s3"
+  if (clean === "d6_s4") return "d6_s4"
+  if (clean === "d6_s5") return "d6_s5"
+  if (clean === "d6_a1") return "d6_a1"
+  if (clean === "d6_a2") return "d6_a2"
+  if (clean === "d6_a3") return "d6_a3"
+  if (
+    clean === "art-moderne" ||
+    clean === "x_art_moderne" ||
+    clean === "06-art-moderne" ||
+    clean.startsWith("art-moderne/") ||
+    clean.startsWith("dossier/06")
+  ) {
+    const sub = stripSubPrefix(
+      clean
+        .replace(/^art-moderne\/?/, "")
+        .replace(/^dossier\/06\/?/, "")
+        .replace(/^06-art-moderne\/?/, "")
+    )
+    if (sub === "" || sub === "entree" || sub === "d6_entree" || sub === "x_art_moderne") return "d6_entree"
+    if (sub === "d6_s1" || sub === "paris-new-deal" || sub === "new-deal" || sub === "wpa") return "d6_s1"
+    if (sub === "d6_s2" || sub === "conteste") return "d6_s2"
+    if (sub === "d6_s3" || sub === "congres-cia-moma" || sub === "cia" || sub === "moma") return "d6_s3"
+    if (sub === "d6_s4" || sub === "levier-fiscal-170" || sub === "fiscal" || sub === "170") return "d6_s4"
+    if (sub === "d6_s5" || sub === "vente-scull-prix-signal" || sub === "scull" || sub === "prix") return "d6_s5"
+    if (sub === "d6_a1" || sub === "a1" || sub === "theses" || sub === "datalog") return "d6_a1"
+    if (sub === "d6_a2" || sub === "a2" || sub === "bordereau") return "d6_a2"
+    if (sub === "d6_a3" || sub === "a3" || sub === "archives") return "d6_a3"
+    return "d6_entree"
   }
 
   // Identifiants internes directs Dossier 00
@@ -340,7 +394,10 @@ const tabToHash = (tab: TabId): string => {
   if (tab === "explorateur") return "#explorateur"
   if (tab === "x_synarchie") return "#synarchie"
   if (tab === "x_moulin") return "#mystere-moulin"
-  if (tab === "x_art_moderne") return "#art-moderne"
+  if (isDossier06Tab(tab)) {
+    const slug = D6_SLUG_BY_TAB[tab]
+    return slug.length > 0 ? `#art-moderne/${slug}` : "#art-moderne"
+  }
   if (isDossier00Tab(tab)) {
     const sub = D0_SLUG_BY_TAB[tab]
     return sub === ""
@@ -594,7 +651,7 @@ export const App = AppDef.make({
     const inD2 = isDossier02Tab(model.tab)
     const inD3 = model.tab === "x_synarchie"
     const inD5 = model.tab === "x_moulin"
-    const inD6 = model.tab === "x_art_moderne"
+    const inD6 = isDossier06Tab(model.tab)
     const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
 
     const resolveDossierTab = (dossierId: string): TabId => {
@@ -607,7 +664,7 @@ export const App = AppDef.make({
       }
       if (dossierId === "synarchie" || dossierId === "03-synarchie") return "x_synarchie"
       if (dossierId === "mystere-moulin" || dossierId === "05-mystere-moulin") return "x_moulin"
-      if (dossierId === "art-moderne" || dossierId === "06-art-moderne") return "x_art_moderne"
+      if (dossierId === "art-moderne" || dossierId === "06-art-moderne") return "d6_entree"
       return "d1_entree"
     }
 
@@ -632,7 +689,7 @@ export const App = AppDef.make({
           : inD5
             ? "x_moulin"
             : inD6
-              ? "x_art_moderne"
+              ? "d6_entree"
               : "d1_entree"
 
     const drawerContextLabel = inD0
@@ -792,11 +849,16 @@ export const App = AppDef.make({
             }
           }),
 
-        // Dossier 06 (Art moderne, 1870–2025)
+        // Dossier 06 (Art moderne, 1870–2025 — Grande frise + 4 actes + T1 + A1–A3)
         model.pieceId === null &&
           inD6 &&
           ArtModerneView(h, {
+            props: { page: model.tab },
             onEmit: {
+              RequestedNavigate: ({ page }) =>
+                AppMessage.ClickedTab({ tab: parseHashToTab(page) }),
+              RequestedBackHome: () =>
+                AppMessage.ClickedTab({ tab: "dossiers" }),
               RequestedOpenSource: ({ sourceId }) =>
                 AppMessage.OpenedSource({ sourceId })
             }

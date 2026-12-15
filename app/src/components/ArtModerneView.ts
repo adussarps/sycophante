@@ -1,412 +1,486 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema, type View } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import {
   ART_MODERNE_ARCHIVES,
   ART_MODERNE_CLAIMS,
-  ART_MODERNE_LEVERS,
-  ART_MODERNE_PRICE_MECHANISMS,
-  ART_MODERNE_SOURCES,
-  ART_MODERNE_THESES,
-  ART_MODERNE_TIMELINE
+  ART_MODERNE_THESES
 } from "../data/artModerneData.ts"
+import {
+  D6_ACT2_SUBLINKS,
+  D6_ALL_WORKFILES,
+  D6_CIA_CALLOUT,
+  D6_CSV_SERIES,
+  D6_SECTION_1,
+  D6_SECTION_2_BLOCKS,
+  D6_SECTION_2_GAP,
+  D6_SECTION_2_HEADER,
+  D6_SECTION_2_WORKFILES,
+  D6_SECTION_3,
+  D6_SECTION_4,
+  D6_SECTION_5,
+  DOSSIER06_ENTRY,
+  DOSSIER06_NAV_ITEMS,
+  DOSSIER06_TIMELINE,
+  type Dossier06PageId,
+  type Dossier06SectionSpec
+} from "../data/dossier06Content.ts"
+import type {
+  EpisodeCalloutSpec,
+  EpisodeSubLink
+} from "../framework/dossierTemplate.ts"
+import { annotatePedagogicText } from "../framework/glossaire.ts"
+import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
+import {
+  renderD6BudgetsFigure,
+  renderD6ScullFigure,
+  renderD6TaxLeverFigure
+} from "./Dossier06Charts.ts"
+import {
+  renderAnnexHeader,
+  renderDossierShell,
+  renderDossierTimeline,
+  renderFiveStepSection,
+  renderGapLine,
+  renderSectionHeader,
+  renderWorkfileLinks
+} from "./DossierTemplate.ts"
 import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
-import { SourceChipRow, StatusBadge, VerdictBadge } from "./SourceChips.ts"
+import {
+  LayerBadge,
+  SourceChipRow,
+  StatusBadge,
+  VerdictBadge
+} from "./SourceChips.ts"
+
+export const Dossier06PageSchema = Schema.Literals([
+  "d6_entree",
+  "d6_s1",
+  "d6_s2",
+  "d6_s3",
+  "d6_s4",
+  "d6_s5",
+  "d6_a1",
+  "d6_a2",
+  "d6_a3"
+])
 
 export const ArtModerneMessage = UiSchema.TaggedEnum({
-  ClickedSource: { sourceId: Schema.String }
+  ClickedNavigate: { page: Schema.String },
+  ClickedBackHome: {},
+  ClickedSource: { sourceId: Schema.String },
+  SelectedBordereauStatus: { status: Schema.String },
+  InspectedChartPoint: { key: Schema.String }
 })
 
 export const ArtModerneEvents = UiSchema.TaggedEnum({
+  RequestedNavigate: { page: Schema.String },
+  RequestedBackHome: {},
   RequestedOpenSource: { sourceId: Schema.String }
 })
 
 const ArtModerneDef = Html.component({
   name: "ArtModerneView",
-  model: Schema.Struct({}),
+  props: Schema.Struct({
+    page: Dossier06PageSchema
+  }),
+  model: Schema.Struct({
+    bordereauStatus: Schema.String,
+    inspectedKey: Schema.String
+  }),
   message: ArtModerneMessage,
   events: ArtModerneEvents
 })
 
-const SOURCE_COUNT = ART_MODERNE_SOURCES.length
+const DOSSIER06_BORDEREAU = BORDEREAU_ENTRIES.filter((e) =>
+  e.dossier.startsWith("06-")
+)
+
+const renderD6FiveStepAct = <M>(
+  h: Html.H<M>,
+  spec: Dossier06SectionSpec,
+  onNavigate: (id: string) => M,
+  onOpenSource: (sourceId: string) => M,
+  options?: {
+    readonly figureNode?: View.Content<M, never>
+    readonly kindLabel?: string
+    readonly callout?: EpisodeCalloutSpec
+    readonly subLinks?: ReadonlyArray<EpisodeSubLink>
+  }
+): View.Content<M, never> =>
+  renderFiveStepSection(h, {
+    code: spec.code,
+    dateLabel: spec.dateLabel,
+    kindLabel: options?.kindLabel ?? "Acte",
+    title: spec.title,
+    question: spec.question,
+    answer: spec.answer,
+    contestedTargetId: spec.contestedTargetId,
+    contestedTag: spec.contestedTag,
+    fiveSteps: spec.fiveSteps,
+    figureNode: options?.figureNode,
+    blocks: spec.blocks,
+    callout: options?.callout,
+    subLinks: options?.subLinks,
+    gap: spec.gap,
+    workfiles: spec.workfiles,
+    onNavigate,
+    onOpenSource
+  })
 
 export const ArtModerneView = ArtModerneDef.make({
-  init: () => ({}),
+  init: () => ({
+    bordereauStatus: "all",
+    inspectedKey: ""
+  }),
   update: {
+    ClickedNavigate: ($, { page }) =>
+      $.emit(ArtModerneEvents.RequestedNavigate({ page })),
+    ClickedBackHome: ($) => $.emit(ArtModerneEvents.RequestedBackHome()),
     ClickedSource: ($, { sourceId }) =>
-      $.emit(ArtModerneEvents.RequestedOpenSource({ sourceId }))
+      $.emit(ArtModerneEvents.RequestedOpenSource({ sourceId })),
+    SelectedBordereauStatus: ($, { status }) =>
+      $.evolve({ bordereauStatus: status }),
+    InspectedChartPoint: ($, { key }) => $.evolve({ inspectedKey: key })
   },
-  view: (h) => {
-    const openSource = (sourceId: string) =>
+  view: (h, model) => {
+    const page: Dossier06PageId = h.props.page
+    const onNavigate = (id: string): typeof ArtModerneMessage.Type =>
+      ArtModerneMessage.ClickedNavigate({ page: id })
+    const onOpenSource = (sourceId: string): typeof ArtModerneMessage.Type =>
       ArtModerneMessage.ClickedSource({ sourceId })
+    const chartInteraction = {
+      activeKey: model.inspectedKey,
+      onInspect: (key: string) => ArtModerneMessage.InspectedChartPoint({ key }),
+      onOpenSource
+    }
 
-    return h.div.class("page-section").children(
-      h.section.class("wrap", "hero").children(
-        h.div.class("hero-kicker").children(
-          "Dossier 06 · Art moderne et État américain · 1870–2025"
-        ),
-        h.h1.class("hero-title").children("Art moderne, État américain et fabrique de la valeur"),
-        h.p.class("hero-lead").children(
-          "L'art moderne est-il une création de l'État américain et de la CIA, et par quels mécanismes un prix élevé en vient-il à produire de la valeur ? Le dossier sépare trois étages souvent confondus : l'antériorité européenne (1870–1943), les trois leviers américains (WPA, contournement MoMA/CIA, niche fiscale IRC § 170), et l'économie des singularités qui lie cherté, croyance institutionnelle et concentration des patrimoines."
-        ),
-        h.div.class("kpi-strip", "mt-16").children(
-          h.div.class("kpi").children(
-            h.span.class("kpi-label").children("New Deal (WPA-FAP)"),
-            h.span.class("kpi-val").children("35 M$"),
-            h.span.class("kpi-sub").children(
-              "1935–1943 : jusqu'à 5 300 artistes salariés, dont Pollock (7 800 $ sur 8 ans)"
-            )
-          ),
-          h.div.class("kpi").children(
-            h.span.class("kpi-label").children("Surplus Advancing Art"),
-            h.span.class("kpi-val").children("5 544 $"),
-            h.span.class("kpi-sub").children(
-              "117 œuvres modernistes rappelées en 1947 et liquidées par l'État en 1948"
-            )
-          ),
-          h.div.class("kpi").children(
-            h.span.class("kpi-label").children("Élasticité top 0,1 %"),
-            h.span.class("kpi-val").children("+15 %"),
-            h.span.class("kpi-sub").children(
-              "Hausse moyenne des prix de l'art par point de part de revenu du top 0,1 % (AER 2011)"
-            )
-          ),
-          h.div.class("kpi").children(
-            h.span.class("kpi-label").children("Pièces du dossier"),
-            h.span.class("kpi-val").children(`${SOURCE_COUNT}`),
-            h.span.class("kpi-sub").children(
-              "ART-001 à ART-024 : 21 pièces lues, 3 fonds localisés, 6 thèses testées en Datalog"
-            )
-          )
-        )
-      ),
+    const body = ((): View.Content<typeof ArtModerneMessage.Type, never> => {
+      switch (page) {
+        case "d6_entree":
+          return renderDossierTimeline(h, {
+            entry: DOSSIER06_ENTRY,
+            timeline: DOSSIER06_TIMELINE,
+            onNavigate,
+            onOpenSource
+          })
 
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("1. Trois objets à ne pas confondre"),
-          h.h2.children("Invention esthétique, capture américaine et fabrique du prix"),
-          h.p.class("section-sub").children(
-            "Une rupture esthétique née en Europe en 1917 ne peut pas avoir été inventée par une agence créée en septembre 1947 ; inversement, le financement public du New Deal, les relais de guerre froide et la dépense fiscale réfutent le mythe d'un libre marché sans État."
-          )
-        ),
-        h.div.class("rivalry-grid").children(
-          h.article.class("rivalry-card").children(
-            h.div.class("rivalry-top").children(
-              h.span.class("milestone-date").children("1870–1943"),
-              h.span.class("rivalry-stat").children("Antérieur à la CIA")
-            ),
-            h.h3.children("L'invention européenne et le socle privé"),
-            h.p.class("essay-p").children(
-              "Le système marchand-critique naît à Paris (Paul Durand-Ruel), Marcel Duchamp théorise le readymade dans The Blind Man en mai 1917, et Peggy Guggenheim met Jackson Pollock sous contrat (150 $/mois) en juillet 1943 sur recommandation de Mondrian et Duchamp."
-            ),
-            SourceChipRow(h, ["ART-001", "ART-002", "ART-004"], openSource)
-          ),
-          h.article.class("rivalry-card").children(
-            h.div.class("rivalry-top").children(
-              h.span.class("milestone-date").children("1935–1969"),
-              h.span.class("rivalry-stat").children("État fracturé")
-            ),
-            h.h3.children("Les trois leviers américains"),
-            h.p.class("essay-p").children(
-              "L'État américain n'agit pas d'un bloc : le New Deal salarie les peintres (1935–1943), le Congrès et Truman rejettent violemment l'art moderne (1947–1949), la CIA et le MoMA contournent le Congrès à l'étranger (1950–1967), et le fisc subventionne durablement les cotes (IRC § 170)."
-            ),
-            SourceChipRow(h, ["ART-003", "ART-005", "ART-008", "ART-016"], openSource)
-          ),
-          h.article.class("rivalry-card").children(
-            h.div.class("rivalry-top").children(
-              h.span.class("milestone-date").children("1899–2025"),
-              h.span.class("rivalry-stat").children("Économie des singularités")
-            ),
-            h.h3.children("Pourquoi la cherté fabrique la valeur"),
-            h.p.class("essay-p").children(
-              "Sans critère technique objectif, le prix devient signal de qualité ; les galeries refusent toute baisse pour préserver la croyance ; les musées co-valident la rareté ; et la concentration du top 0,1 % tire mécaniquement les records."
-            ),
-            SourceChipRow(h, ["ART-017", "ART-018", "ART-019", "ART-020", "ART-021"], openSource)
-          )
-        )
-      ),
+        case "d6_s1":
+          return renderD6FiveStepAct(h, D6_SECTION_1, onNavigate, onOpenSource, {
+            figureNode: renderD6BudgetsFigure(h, {
+              figureId: "fig-d6-s1",
+              kicker: "Figure 06.1",
+              title: D6_SECTION_1.chartTitle!,
+              caption: D6_SECTION_1.chartCaption!,
+              sourceIds: D6_SECTION_1.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
+          })
 
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("2. L'État américain sur trois étages"),
-          h.h2.children("New Deal, guerre froide culturelle et niche fiscale IRC § 170"),
-          h.p.class("section-sub").children(
-            "La focalisation médiatique sur la CIA masque deux interventions fédérales beaucoup plus structurantes : le salariat civil de la WPA avant 1943 et la déduction fiscale à la Fair Market Value maintenue depuis 1917."
-          )
-        ),
-        h.div.class("rivalry-grid").children(
-          ...ART_MODERNE_LEVERS.map((lever) =>
-            h.article.class("rivalry-card").children(
-              h.div.class("rivalry-top").children(
-                h.span.class("milestone-date").children(lever.period),
-                h.span.class("rivalry-stat").children(lever.amount)
-              ),
-              h.h3.children(lever.title),
-              h.p.class("essay-p").children(lever.mechanism),
-              h.p.class("essay-p").children(
-                h.strong.children("Limite documentée : "),
-                lever.limit
-              ),
-              SourceChipRow(h, lever.sourceIds, openSource)
-            )
-          )
-        )
-      ),
+        case "d6_s3":
+          return renderD6FiveStepAct(h, D6_SECTION_3, onNavigate, onOpenSource, {
+            figureNode: renderD6BudgetsFigure(h, {
+              figureId: "fig-d6-s3",
+              kicker: "Figure 06.2",
+              title: D6_SECTION_3.chartTitle!,
+              caption: D6_SECTION_3.chartCaption!,
+              sourceIds: D6_SECTION_3.chartSourceIds ?? [],
+              interaction: chartInteraction
+            }),
+            callout: D6_CIA_CALLOUT,
+            subLinks: D6_ACT2_SUBLINKS
+          })
 
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("3. Le côté social et économique"),
-          h.h2.children("Quatre rouages qui transforment le prix élevé en preuve de valeur"),
-          h.p.class("section-sub").children(
-            "La formule « ce qui est cher a de la valeur » ne relève pas d'une simple illusion psychologique : elle s'appuie sur des mécanismes vérifiés en ethnographie des galeries, en sociologie des musées et en économétrie longue."
-          )
-        ),
-        h.div.class("two-col").children(
-          ...ART_MODERNE_PRICE_MECHANISMS.map((m) =>
-            h.article.class("card").children(
-              h.div.class("milestone-date").children(`${m.step} · ${m.authors}`),
-              h.h3.children(m.concept),
-              h.p.class("essay-p").children(m.detail),
-              SourceChipRow(h, m.sourceIds, openSource)
-            )
-          )
-        )
-      ),
+        case "d6_s4":
+          return renderD6FiveStepAct(h, D6_SECTION_4, onNavigate, onOpenSource, {
+            figureNode: renderD6TaxLeverFigure(h, {
+              title: D6_SECTION_4.chartTitle!,
+              caption: D6_SECTION_4.chartCaption!,
+              sourceIds: D6_SECTION_4.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
+          })
 
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("4. Chronologie établie sur pièces"),
-          h.h2.children("Douze jalons de Paris 1870 à l'économétrie de 2011"),
-          h.p.class("section-sub").children(
-            "La remise en ordre chronologique fait apparaître immédiatement les anachronismes des thèses complotistes et la continuité des mécanismes fiscaux et marchands après l'arrêt de la CIA en 1967."
-          )
-        ),
-        h.div.class("timeline").children(
-          ...ART_MODERNE_TIMELINE.map((item) =>
-            h.article.class("milestone").children(
-              h.div.class("milestone-date").children(item.date),
-              h.h3.class("milestone-title").children(item.title),
-              h.p.class("milestone-detail").children(item.detail),
-              SourceChipRow(h, item.sourceIds, openSource)
-            )
-          )
-        )
-      ),
+        case "d6_s5":
+          return renderD6FiveStepAct(h, D6_SECTION_5, onNavigate, onOpenSource, {
+            figureNode: renderD6ScullFigure(h, {
+              title: D6_SECTION_5.chartTitle!,
+              caption: D6_SECTION_5.chartCaption!,
+              sourceIds: D6_SECTION_5.chartSourceIds ?? [],
+              interaction: chartInteraction
+            })
+          })
 
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("5. Audit de dix affirmations"),
-          h.h2.children("Ce que les pièces disent face aux récits complotistes et contrariens"),
-          h.p.class("section-sub").children(
-            "Chaque affirmation majeure du débat public est confrontée aux textes primaires, à son écart documentaire et à son verdict."
-          )
-        ),
-        h.div.class("table-wrap").children(
-          h.table.class("data-table").children(
-            h.thead.children(
-              h.tr.children(
-                h.th.children("ID"),
-                h.th.children("Affirmation"),
-                h.th.children("Ce que disent les pièces"),
-                h.th.children("Écart constaté"),
-                h.th.children("Verdict"),
-                h.th.children("Pièces")
-              )
-            ),
-            h.tbody.children(
-              ...ART_MODERNE_CLAIMS.map((row) =>
-                h.tr.children(
-                  h.td.class("mono").children(row.id),
-                  h.td.children(
-                    h.strong.children(row.claim),
-                    h.div.class("kpi-sub").children(row.author)
+        case "d6_s2":
+          return h.div.class("dossier-section-body").children(
+            renderSectionHeader(h, {
+              code: D6_SECTION_2_HEADER.code,
+              kindLabel: "Volet transversal · Banc de confrontation",
+              title: D6_SECTION_2_HEADER.title,
+              question: D6_SECTION_2_HEADER.question,
+              answer: D6_SECTION_2_HEADER.answer,
+              onNavigate
+            }),
+            h.div.class("contested-section-stack").children(
+              ...D6_SECTION_2_BLOCKS.map((b) =>
+                h.section.class("contested-section-block").children(
+                  h.div.class("contested-block-head").children(
+                    h.h2.class("contested-block-title").children(b.heading),
+                    LayerBadge(h, b.layer)
                   ),
-                  h.td.children(row.whatItSays),
-                  h.td.children(row.gap),
-                  h.td.children(VerdictBadge(h, row.verdict, row.verdictLabel)),
-                  h.td.children(
-                    ...row.sourceIds.map((id) =>
-                      h.button
-                        .class("source-chip")
-                        .attrs({ type: "button", title: `Ouvrir ${id}` })
-                        .on("click", openSource(id))
-                        .children(id)
-                    )
-                  )
-                )
-              )
-            )
-          )
-        )
-      ),
-
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("6. Thèses, thèses contrariennes et invalidations"),
-          h.h2.children("Six thèses mises à l'épreuve de la falsification"),
-          h.p.class("section-sub").children(
-            "Le dossier confronte simultanément les thèses accusatrices (CIA, instrumentalisme) et les thèses contrariennes (pur génie sans État, pur bluff sans musée), en explicitant pour chacune ce qui l'invalide déjà ou ce qui pourrait l'invalider."
-          )
-        ),
-        h.div.class("table-wrap").children(
-          h.table.class("data-table").children(
-            h.thead.children(
-              h.tr.children(
-                h.th.children("Thèse"),
-                h.th.children("Auteurs / courant"),
-                h.th.children("Forces"),
-                h.th.children("Invalidation établie ou condition de falsification"),
-                h.th.children("Verdict"),
-                h.th.children("Pièces")
-              )
-            ),
-            h.tbody.children(
-              ...ART_MODERNE_THESES.map((th) =>
-                h.tr.children(
-                  h.td.children(
-                    h.span.class("mono").children(th.id),
-                    " ",
-                    h.strong.children(th.title)
+                  h.p.class("annales-prose").children(
+                    h.strong.children("Ce qui tient : "),
+                    ...annotatePedagogicText(h, b.holds)
                   ),
-                  h.td.children(th.authors),
-                  h.td.children(th.strengths),
-                  h.td.children(th.invalidation),
-                  h.td.children(VerdictBadge(h, th.verdict, th.verdictLabel)),
-                  h.td.children(
-                    ...th.sourceIds.map((id) =>
-                      h.button
-                        .class("source-chip")
-                        .attrs({ type: "button", title: `Ouvrir ${id}` })
-                        .on("click", openSource(id))
-                        .children(id)
+                  h.p.class("annales-prose").children(
+                    h.strong.children("Ce qui cède devant les pièces : "),
+                    ...annotatePedagogicText(h, b.breaks)
+                  ),
+                  SourceChipRow(h, b.sourceIds, onOpenSource)
+                )
+              )
+            ),
+            h.p.class("annales-note").children(
+              "Le tableau complet des six thèses, des dix affirmations vérifiées et de l'audit formel CUE + Datalog figure en ",
+              h.button
+                .class("inline-nav-link")
+                .attrs({ type: "button" })
+                .on("click", onNavigate("d6_a1"))
+                .children("annexe A1 (Thèses, Datalog et audit)"),
+              "."
+            ),
+            renderGapLine(h, D6_SECTION_2_GAP, onOpenSource),
+            renderWorkfileLinks(h, D6_SECTION_2_WORKFILES)
+          )
+
+        case "d6_a1":
+          return h.div.class("dossier-section-body").children(
+            renderAnnexHeader(h, {
+              code: "A1",
+              title: "Thèses, Datalog et audit",
+              summary:
+                "Confrontation des six thèses (y compris thèses contrariennes et conditions d'invalidation), audit des dix affirmations majeures et sortie vérifiée du moteur CUE v2 + Datalog stratifié."
+            }),
+            h.section.class("annex-block").children(
+              h.h2.class("annales-h2").children("Six thèses mises à l'épreuve de la falsification"),
+              h.div.class("table-scroll").children(
+                h.table.class("data-table").children(
+                  h.thead.children(
+                    h.tr.children(
+                      h.th.children("Thèse"),
+                      h.th.children("Courant"),
+                      h.th.children("Forces"),
+                      h.th.children("Invalidation ou falsification"),
+                      h.th.children("Verdict"),
+                      h.th.children("Pièces")
+                    )
+                  ),
+                  h.tbody.children(
+                    ...ART_MODERNE_THESES.map((th) =>
+                      h.tr.children(
+                        h.td.children(
+                          h.div.class("cell-title").children(`${th.id} · ${th.title}`)
+                        ),
+                        h.td.children(th.authors),
+                        h.td.children(th.strengths),
+                        h.td.children(th.invalidation),
+                        h.td.children(VerdictBadge(h, th.verdict, th.verdictLabel)),
+                        h.td.children(SourceChipRow(h, th.sourceIds, onOpenSource))
+                      )
                     )
                   )
                 )
               )
-            )
-          )
-        )
-      ),
-
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("7. Plan de tir en salle de lecture"),
-          h.h2.children("Trois fonds localisés pour saturer les zones comptables ouvertes"),
-          h.p.class("section-sub").children(
-            "Trois fonds institutionnels américains localisés mais non ouverts sur place déterminent les deux questions quantitatives encore ouvertes : la fraction exacte des fonds CIA allée aux arts plastiques et le coût fiscal cumulé de l'IRC § 170 par mouvement."
-          )
-        ),
-        h.div.class("table-wrap").children(
-          h.table.class("data-table").children(
-            h.thead.children(
-              h.tr.children(
-                h.th.children("Dépôt"),
-                h.th.children("Cote"),
-                h.th.children("Objet"),
-                h.th.children("Statut"),
-                h.th.children("Pièces")
-              )
             ),
-            h.tbody.children(
-              ...ART_MODERNE_ARCHIVES.map((row) =>
-                h.tr.children(
-                  h.td.children(h.strong.children(row.archive)),
-                  h.td.class("mono").children(row.cote),
-                  h.td.children(row.what),
-                  h.td.children(StatusBadge(h, row.status)),
-                  h.td.children(
-                    ...row.sourceIds.map((id) =>
-                      h.button
-                        .class("source-chip")
-                        .attrs({ type: "button", title: `Ouvrir ${id}` })
-                        .on("click", openSource(id))
-                        .children(id)
+            h.section.class("annex-block").children(
+              h.h2.class("annales-h2").children("Dix affirmations confrontées aux pièces"),
+              h.div.class("table-scroll").children(
+                h.table.class("data-table").children(
+                  h.thead.children(
+                    h.tr.children(
+                      h.th.children("Affirmation"),
+                      h.th.children("Ce que disent les pièces"),
+                      h.th.children("Écart constaté"),
+                      h.th.children("Verdict"),
+                      h.th.children("Pièces")
+                    )
+                  ),
+                  h.tbody.children(
+                    ...ART_MODERNE_CLAIMS.map((row) =>
+                      h.tr.children(
+                        h.td.children(
+                          h.div.class("cell-title").children(`${row.id} · ${row.claim}`),
+                          h.div.class("mono", "cell-cote").children(row.author)
+                        ),
+                        h.td.children(row.whatItSays),
+                        h.td.children(row.gap),
+                        h.td.children(VerdictBadge(h, row.verdict, row.verdictLabel)),
+                        h.td.children(SourceChipRow(h, row.sourceIds, onOpenSource))
+                      )
                     )
                   )
                 )
               )
-            )
-          )
-        )
-      ),
-
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("8. Verdict provisoire"),
-          h.h2.children("Pas de création par la CIA, mais une capture américaine par triple levier"),
-          h.p.class("section-sub").children(
-            "Ni complot créateur de la CIA, ni miracle du libre marché sans État : l'art moderne né en Europe a été incubé à New York par le New Deal, exporté malgré le Congrès par le MoMA et le CCF, puis financiarisé durablement par la niche fiscale IRC § 170 et la concentration des patrimoines."
-          )
-        ),
-        h.div.class("two-col").children(
-          h.article.class("card", "card-state-power").children(
-            h.div.class("milestone-date").children("Ce que le dossier établit"),
-            h.h3.children("Antériorité européenne, fracture fédérale et rente fiscale"),
-            h.ul.class("fact-list").children(
-              h.li.children(
-                "Le modèle marchand-critique (Paris 1870–1925), Duchamp (1917) et le lancement de Pollock chez Peggy Guggenheim (1943) précèdent la création de la CIA (sept. 1947)."
-              ),
-              h.li.children(
-                "Le New Deal (WPA-FAP, 35 M$, 1935–1943) a salarisé la future École de New York ; le Congrès et Truman ont ensuite rejeté l'art moderne (1947–1949)."
-              ),
-              h.li.children(
-                "La CIA a financé le CCF (~1 M$/an) et le MoMA a exporté l'abstraction en Europe jusqu'à l'interdiction Johnson du 29 mars 1967, tandis que l'IRC § 170 (1917–1969) subventionne durablement l'inflation des cotes."
-              ),
-              h.li.children(
-                "En incertitude radicale, le prix devient signal de qualité, les galeries proscrivent sa baisse, les musées co-valident la rareté, et +1 point du top 0,1 % tire les prix de +15 %."
-              )
             ),
-            SourceChipRow(h, ["ART-001", "ART-003", "ART-005", "ART-011", "ART-016", "ART-018"], openSource)
-          ),
-          h.article.class("card", "card-banque-power").children(
-            h.div.class("milestone-date").children("Ce que le dossier ne tranche pas"),
-            h.h3.children("Comptabilité interne des tournées et dépense fiscale par mouvement"),
-            h.ul.class("fact-list").children(
-              h.li.children(
-                "La part exacte consacrée aux arts plastiques américains dans les flux Farfield Foundation / CCF (~1 M$/an) reste à extraire des 674 boîtes de l'Université de Chicago (ART-023)."
-              ),
-              h.li.children(
-                "La ventilation exacte entre fonds Rockefeller, contributions européennes et relais CCF dans les expositions du MoMA attend l'ouverture des 786 boîtes MoMA ICIP (ART-022)."
-              ),
-              h.li.children(
-                "Le coût fiscal cumulé des déductions IRC § 170 spécifiquement attribuable à l'art moderne (1950–1986) reste à chiffrer dans NARA RG 56 (ART-024)."
-              ),
-              h.li.children(
-                "Le dossier reste ouvert à révision dès l'ouverture de l'un de ces trois fonds."
-              )
-            ),
-            SourceChipRow(h, ["ART-022", "ART-023", "ART-024"], openSource)
+            EpistemicAuditSection(h, "06-art-moderne", "A1", onOpenSource),
+            renderWorkfileLinks(h, D6_ALL_WORKFILES)
           )
-        )
-      ),
 
-      EpistemicAuditSection(h, "06-art-moderne", "8bis", openSource),
-
-      h.section.class("wrap", "section-block").children(
-        h.div.class("section-head").children(
-          h.div.class("kicker").children("9. Pièces primaires et interprétations"),
-          h.h2.children(`${SOURCE_COUNT} pièces (ART-001 à ART-024) cliquables avec extraits archivés`),
-          h.p.class("section-sub").children(
-            "Chaque pièce porte sa cote, son dépôt, son étage épistémique, son statut et ses extraits vérifiés."
+        case "d6_a2": {
+          const filteredBordereau = DOSSIER06_BORDEREAU.filter(
+            (e) =>
+              model.bordereauStatus === "all" ||
+              e.statut === model.bordereauStatus
           )
-        ),
-        h.div.class("sources-grid").children(
-          ...ART_MODERNE_SOURCES.map((s) =>
-            h.article
-              .class("source-card")
-              .on("click", openSource(s.id))
-              .children(
-                h.div.class("source-card-head").children(
-                  h.span.class("source-id").children(s.id),
-                  StatusBadge(h, s.status)
+          const luCount = DOSSIER06_BORDEREAU.filter((e) => e.statut === "lu").length
+          const localiseCount = DOSSIER06_BORDEREAU.filter(
+            (e) => e.statut === "localise"
+          ).length
+
+          return h.div.class("dossier-section-body").children(
+            renderAnnexHeader(h, {
+              code: "A2",
+              title: "Bordereau et séries CSV",
+              summary:
+                `Inventaire intégral des ${DOSSIER06_BORDEREAU.length} pièces du Dossier 06 (ART-001 à ART-024, dont 9 PDF miroirs locaux archivés en Git LFS) et des deux séries chiffrées CSV.`
+            }),
+            h.section.class("annex-block").children(
+              h.h2
+                .class("annales-h2")
+                .children(
+                  `Inventaire du bordereau Dossier 06 (${DOSSIER06_BORDEREAU.length} pièces)`
                 ),
-                h.h3.class("source-card-title").children(s.title),
-                h.p.class("source-card-cote").children(`${s.date} · ${s.cote}`),
-                h.p.class("source-card-summary").children(s.summary)
+              h.div.class("filter-bar").children(
+                ...[
+                  { id: "all", label: `Toutes (${DOSSIER06_BORDEREAU.length})` },
+                  { id: "lu", label: `Lu sur pièce (${luCount})` },
+                  { id: "localise", label: `Localisé (${localiseCount})` }
+                ].map((f) =>
+                  h.button
+                    .class("pill", model.bordereauStatus === f.id && "is-active")
+                    .attrs({ type: "button" })
+                    .on(
+                      "click",
+                      ArtModerneMessage.SelectedBordereauStatus({ status: f.id })
+                    )
+                    .children(f.label)
+                )
+              ),
+              h.div.class("table-scroll").children(
+                h.table.class("data-table", "bordereau-table").children(
+                  h.thead.children(
+                    h.tr.children(
+                      h.th.children("Pièce"),
+                      h.th.children("Palier"),
+                      h.th.children("Cote et dépôt"),
+                      h.th.children("Écart constaté")
+                    )
+                  ),
+                  h.tbody.children(
+                    ...filteredBordereau.map((entry) =>
+                      h.tr
+                        .class("clickable-row")
+                        .on("click", onOpenSource(entry.id))
+                        .children(
+                          h.td.class("mono").children(entry.id),
+                          h.td.children(StatusBadge(h, entry.statut)),
+                          h.td.children(
+                            h.div.class("cell-title").children(entry.title),
+                            h.div.class("mono", "cell-cote").children(
+                              `${entry.cote}${entry.depot ? ` · ${entry.depot}` : ""}`
+                            )
+                          ),
+                          h.td.class("cell-ecart").children(entry.ecart)
+                        )
+                    )
+                  )
+                )
               )
+            ),
+            h.section.class("annex-block").children(
+              h.h2.class("annales-h2").children("Séries chiffrées archivées (CSV)"),
+              h.div.class("table-scroll").children(
+                h.table.class("data-table").children(
+                  h.thead.children(
+                    h.tr.children(
+                      h.th.children("Fichier"),
+                      h.th.children("Contenu"),
+                      h.th.children("Couverture"),
+                      h.th.children("Pièces")
+                    )
+                  ),
+                  h.tbody.children(
+                    ...D6_CSV_SERIES.map((s) =>
+                      h.tr.children(
+                        h.td.class("mono").children(s.file),
+                        h.td.children(s.scope),
+                        h.td.children(s.rows),
+                        h.td.children(SourceChipRow(h, s.sourceIds, onOpenSource))
+                      )
+                    )
+                  )
+                )
+              )
+            ),
+            renderWorkfileLinks(h, D6_ALL_WORKFILES)
           )
-        )
-      )
-    )
+        }
+
+        case "d6_a3":
+          return h.div.class("dossier-section-body").children(
+            renderAnnexHeader(h, {
+              code: "A3",
+              title: "Archives à ouvrir en salle",
+              summary:
+                "Trois fonds institutionnels américains localisés mais non ouverts sur place déterminent les deux zones comptables encore ouvertes du dossier, auxquels s'ajoute le chantier des livres de galeries privées (1943–1973)."
+            }),
+            h.section.class("annex-block").children(
+              h.h2.class("annales-h2").children("Plan de tir prioritaire en salle de lecture"),
+              h.div.class("table-scroll").children(
+                h.table.class("data-table").children(
+                  h.thead.children(
+                    h.tr.children(
+                      h.th.children("Dépôt"),
+                      h.th.children("Cote"),
+                      h.th.children("Ce que l'ouverture permettrait de trancher"),
+                      h.th.children("Statut"),
+                      h.th.children("Pièces")
+                    )
+                  ),
+                  h.tbody.children(
+                    ...ART_MODERNE_ARCHIVES.map((row) =>
+                      h.tr.children(
+                        h.td.children(h.strong.children(row.archive)),
+                        h.td.class("mono").children(row.cote),
+                        h.td.children(row.what),
+                        h.td.children(StatusBadge(h, row.status)),
+                        h.td.children(SourceChipRow(h, row.sourceIds, onOpenSource))
+                      )
+                    )
+                  )
+                )
+              )
+            ),
+            h.section.class("annex-block").children(
+              h.h2.class("annales-h2").children("Angle mort assumé : le marché privé 1943–1973"),
+              h.p.class("annales-prose").children(
+                "Le présent corpus établit l'antériorité européenne (ART-001, ART-002), le salariat civil du New Deal (ART-003), la percée chez Peggy Guggenheim (ART-004), la fracture américaine de guerre froide (ART-005 à ART-015) et le levier fiscal IRC § 170 (ART-016). Il ne dépouille pas encore les livres de comptes des galeries privées new-yorkaises (Betty Parsons, Sidney Janis, Leo Castelli) ni les archives critiques (Clement Greenberg, Harold Rosenberg) entre 1943 et 1973 : ce chantier permettra d'arbitrer plus finement la part du réseau marchand privé face aux trois leviers publics et parapublics."
+              )
+            ),
+            renderWorkfileLinks(h, D6_ALL_WORKFILES)
+          )
+      }
+    })()
+
+    return renderDossierShell(h, {
+      dossierCode: "06",
+      dossierTitle: "Art moderne, État américain et fabrique du prix",
+      spanLabel: "1870–2025",
+      items: DOSSIER06_NAV_ITEMS,
+      activeId: page,
+      onNavigate,
+      onBackHome: () => ArtModerneMessage.ClickedBackHome(),
+      content: body
+    })
   }
 })
