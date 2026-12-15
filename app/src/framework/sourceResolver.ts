@@ -5,6 +5,10 @@ import { DOSSIER00_SOURCES, getDossier00SourceById } from "../data/dossier00Cont
 import { LACROIX_RIZ_NOTES, type LacroixRizNote } from "../data/lacroixRizNotes.ts"
 import { getMoulinSourceById, MOULIN_SOURCES } from "../data/moulinData.ts"
 import { getSynarchieSourceById, SYNARCHIE_SOURCES } from "../data/synarchieData.ts"
+import {
+  getTransatlantiqueSourceById,
+  TRANSATLANTIQUE_SOURCES
+} from "../data/transatlantiqueData.ts"
 import { BORDEREAU_ENTRIES, type BordereauEntry } from "../generated/archiveMirrors.ts"
 import type { SourcePiece, VerificationStatus } from "./types.ts"
 
@@ -30,7 +34,8 @@ const PIECE_BY_ID: ReadonlyMap<string, SourcePiece> = new Map([
   ...MODERN_SOURCES.map((s) => [s.id, s] as const),
   ...SYNARCHIE_SOURCES.map((s) => [s.id, s] as const),
   ...MOULIN_SOURCES.map((s) => [s.id, s] as const),
-  ...ART_MODERNE_SOURCES.map((s) => [s.id, s] as const)
+  ...ART_MODERNE_SOURCES.map((s) => [s.id, s] as const),
+  ...TRANSATLANTIQUE_SOURCES.map((s) => [s.id, s] as const)
 ])
 
 const bordereauToPiece = (entry: BordereauEntry): SourcePiece => ({
@@ -90,7 +95,8 @@ export const resolveSourceById = (id: string): SourcePiece | undefined => {
     getDossier00SourceById(id) ??
     getSynarchieSourceById(id) ??
     getMoulinSourceById(id) ??
-    getArtModerneSourceById(id)
+    getArtModerneSourceById(id) ??
+    getTransatlantiqueSourceById(id)
   if (direct !== undefined) return direct
   const bordereau = BORDEREAU_BY_ID.get(id)
   if (bordereau !== undefined) return bordereauToPiece(bordereau)

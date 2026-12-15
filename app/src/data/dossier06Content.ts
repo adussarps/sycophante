@@ -1,4 +1,5 @@
 import type {
+  DossierBridgeSpec,
   DossierEntrySpec,
   DossierNavItem,
   DossierTimelineSpec,
@@ -349,6 +350,11 @@ export const D6_CIA_CALLOUT: EpisodeCalloutSpec = {
 
 export const D6_ACT2_SUBLINKS: ReadonlyArray<EpisodeSubLink> = [
   {
+    label: "Dossier 07 : l'architecture transatlantique d'après-guerre",
+    targetId: "transatlantique/clandestin",
+    detail: "Cinéma, Mouvement européen et art moderne : les trois étages du même dispositif"
+  },
+  {
     label: "Acte III : le levier qui survit à la CIA (IRC § 170)",
     targetId: "d6_s4",
     detail: "Comment la déduction fiscale à la valeur de marché aligne collectionneurs et musées dès 1917"
@@ -369,6 +375,48 @@ export const D6_ACT2_SUBLINKS: ReadonlyArray<EpisodeSubLink> = [
     detail: "Les 786 boîtes MoMA ICIP et 674 boîtes CCF à Chicago pour mesurer la part exacte des arts plastiques"
   }
 ]
+
+/** Passerelle inter-dossiers affichée dès l'entrée du Dossier 06. */
+export const D6_ENTRY_BRIDGE: DossierBridgeSpec = {
+  kicker: "Mise en contexte · Dossier 07",
+  title: "L'art moderne dans l'architecture transatlantique",
+  text:
+    "Ce dossier instruit en gros plan un seul étage d'un dispositif plus vaste. La promotion de l'expressionnisme abstrait par le MoMA et le Congrès pour la liberté de la culture, financé par la CIA de 1950 à 1967, constitue le volet « élites artistiques » de l'architecture transatlantique d'après-guerre instruite dans le Dossier 07 : accords Blum-Byrnes et cinéma (1946), Plan Marshall et garantie des médias (1948), diplomatie publique Smith-Mundt (1948) et financement secret du Mouvement européen par l'ACUE (1949–1960).",
+  links: [
+    {
+      label: "Dossier 07 · Architecture transatlantique",
+      targetId: "transatlantique",
+      detail: "Le cadre d'ensemble : trois étages commercial, public et clandestin (1940–1993)"
+    },
+    {
+      label: "Dossier 07 · L'étage clandestin",
+      targetId: "transatlantique/clandestin",
+      detail: "NSC 10/2, Thomas Braden du MoMA à l'ACUE puis à la CIA, directive de 1967"
+    }
+  ],
+  sourceIds: ["TRN-006", "TRN-011", "TRN-019"]
+}
+
+/** Passerelle inter-dossiers affichée en tête de l'Acte II (d6_s3). */
+export const D6_ACT2_BRIDGE: DossierBridgeSpec = {
+  kicker: "Lien avec le Dossier 07",
+  title: "Le volet élites artistiques d'un dispositif à trois étages",
+  text:
+    "La CIA ne finance pas l'art moderne isolément. Le même cadre juridique (directive NSC 10/2 du 18 juin 1948), le même homme (Tom Braden, passé du MoMA à l'American Committee on United Europe puis à la division des organisations internationales de la CIA) et la même directive d'arrêt (29 mars 1967) relient les tournées du MoMA au financement secret du Mouvement européen et à la diplomatie commerciale du cinéma, instruits dans le Dossier 07.",
+  links: [
+    {
+      label: "Dossier 07 · Les trois étages du soft power",
+      targetId: "transatlantique/clandestin",
+      detail: "Smith-Mundt, Plan Marshall, NSC 10/2 et la passerelle Braden"
+    },
+    {
+      label: "Dossier 07 · ACUE, CIA et Jean Monnet",
+      targetId: "transatlantique/acue-monnet",
+      detail: "Plus de 3 millions de dollars versés au Mouvement européen (1949–1960)"
+    }
+  ],
+  sourceIds: ["TRN-006", "TRN-012", "TRN-019"]
+}
 
 export interface Dossier06SectionSpec {
   readonly id: Dossier06PageId

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:13:35.205Z",
+  "generatedAt": "2026-12-15T17:31:40.398Z",
   "counts": {
     "dossiers": 8,
     "analyses": 56,
@@ -334,7 +334,7 @@
     {
       "file": "transatlantique-budgets-et-cinema-1946-1974.csv",
       "bytes": 1751,
-      "sha256": "4da7d1d75390937c"
+      "sha256": "f20171fc290733dc"
     }
   ],
   "pdfs": [

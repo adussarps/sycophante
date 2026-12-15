@@ -3,6 +3,7 @@ import type { Html } from "@effect/ui/html"
 import {
   buildWorkfileUrl,
   PROOF_STATUS_LABELS,
+  type DossierBridgeSpec,
   type DossierEntrySpec,
   type DossierNavItem,
   type DossierTimelineSpec,
@@ -1537,3 +1538,39 @@ export const renderFiveStepSection = <M>(
 
     renderWorkfileLinks(h, props.workfiles)
   )
+
+/**
+ * Bandeau de passerelle inter-dossiers : met en contexte le dossier courant
+ * et offre des boutons de navigation directe vers les dossiers liés.
+ */
+export const renderDossierBridgeBanner = <M>(
+  h: Html.H<M>,
+  bridge: DossierBridgeSpec,
+  onNavigate: (id: string) => M,
+  onOpenSource: (id: string) => M
+): View.Content<M, never> =>
+  h.aside
+    .class("dossier-bridge-banner")
+    .attrs({ "aria-label": bridge.title })
+    .children(
+      h.span.class("episode-callout-kicker").children(bridge.kicker),
+      h.h2.class("episode-callout-title").children(bridge.title),
+      h.p
+        .class("episode-callout-text")
+        .children(...annotatePedagogicText(h, bridge.text)),
+      h.div.class("dossier-bridge-links").children(
+        ...bridge.links.map((link) =>
+          h.button
+            .class("episode-sublink-card", "dossier-bridge-link")
+            .attrs({ type: "button" })
+            .on("click", onNavigate(link.targetId))
+            .children(
+              h.span.class("episode-sublink-label").children(`${link.label} →`),
+              h.span.class("episode-sublink-detail").children(link.detail)
+            )
+        )
+      ),
+      bridge.sourceIds !== undefined &&
+        bridge.sourceIds.length > 0 &&
+        SourceChipRow(h, bridge.sourceIds, onOpenSource)
+    )

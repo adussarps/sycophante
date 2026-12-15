@@ -13,9 +13,12 @@ import * as D0 from "../app/src/data/dossier00Content.ts"
 import * as D1 from "../app/src/data/dossier01Content.ts"
 import * as D2 from "../app/src/data/dossier02Content.ts"
 import * as D6C from "../app/src/data/dossier06Content.ts"
+import * as D7C from "../app/src/data/dossier07Content.ts"
 import { DOSSIERS_CATALOG } from "../app/src/data/dossiersCatalog.ts"
 import { LACROIX_RIZ_NOTES } from "../app/src/data/lacroixRizNotes.ts"
+import * as D7 from "../app/src/data/transatlantiqueData.ts"
 import type {
+  DossierBridgeSpec,
   DossierEntrySpec,
   DossierNavItem,
   DossierTimelineSpec,
@@ -157,6 +160,7 @@ const KNOWN_SOURCE_IDS = new Set<string>([
   ...D0.DOSSIER00_SOURCES.map((s) => s.id),
   ...MODERN_SOURCES.map((s) => s.id),
   ...D6.ART_MODERNE_SOURCES.map((s) => s.id),
+  ...D7.TRANSATLANTIQUE_SOURCES.map((s) => s.id),
   ...LACROIX_RIZ_NOTES.map((n) => n.id)
 ])
 
@@ -217,12 +221,14 @@ const checkEntry = (
 checkEntry("DOSSIER00_ENTRY", D0.DOSSIER00_ENTRY, true)
 checkEntry("DOSSIER01_ENTRY", D1.DOSSIER01_ENTRY, false)
 checkEntry("DOSSIER02_ENTRY", D2.DOSSIER02_ENTRY, false)
+checkEntry("DOSSIER07_ENTRY", D7C.DOSSIER07_ENTRY, false)
 
 // 3. Items de navigation des 3 dossiers (titres <= 60 c.)
 for (const [label, items, forbidPrologue] of [
   ["DOSSIER00_NAV_ITEMS", D0.DOSSIER00_NAV_ITEMS, true],
   ["DOSSIER01_NAV_ITEMS", D1.DOSSIER01_NAV_ITEMS, false],
-  ["DOSSIER02_NAV_ITEMS", D2.DOSSIER02_NAV_ITEMS, false]
+  ["DOSSIER02_NAV_ITEMS", D2.DOSSIER02_NAV_ITEMS, false],
+  ["DOSSIER07_NAV_ITEMS", D7C.DOSSIER07_NAV_ITEMS, false]
 ] as ReadonlyArray<readonly [string, ReadonlyArray<DossierNavItem>, boolean]>) {
   for (const item of items) {
     checkTitle(`${label}[${item.id}].shortTitle`, item.shortTitle, 60, { forbidPrologue })
@@ -504,6 +510,97 @@ checkTimelineSpec("DOSSIER00_TIMELINE", D0.DOSSIER00_TIMELINE, D0.DOSSIER00_NAV_
 checkTimelineSpec("DOSSIER01_TIMELINE", D1.DOSSIER01_TIMELINE, D1.DOSSIER01_NAV_ITEMS, false)
 checkTimelineSpec("DOSSIER02_TIMELINE", D2.DOSSIER02_TIMELINE, D2.DOSSIER02_NAV_ITEMS, false)
 checkTimelineSpec("DOSSIER06_TIMELINE", D6C.DOSSIER06_TIMELINE, D6C.DOSSIER06_NAV_ITEMS, false)
+checkTimelineSpec("DOSSIER07_TIMELINE", D7C.DOSSIER07_TIMELINE, D7C.DOSSIER07_NAV_ITEMS, false)
+
+// Passerelles inter-dossiers (bandeaux de mise en contexte Dossier 06 et Dossier 07)
+const checkBridge = (scope: string, bridge: DossierBridgeSpec) => {
+  checkTitle(`${scope}.title`, bridge.title, 60)
+  checkEditorialProse(`${scope}.kicker`, bridge.kicker)
+  checkEditorialProse(`${scope}.text`, bridge.text)
+  if (bridge.links.length === 0) {
+    fail(scope, "bridge-links", "Passerelle inter-dossiers sans lien de navigation")
+  }
+  bridge.links.forEach((link, idx) => {
+    checkTitle(`${scope}.links[${idx}].label`, link.label, 60)
+    checkEditorialProse(`${scope}.links[${idx}].detail`, link.detail)
+  })
+  checkSourceIds(`${scope}.sourceIds`, bridge.sourceIds)
+}
+checkBridge("D6_ENTRY_BRIDGE", D6C.D6_ENTRY_BRIDGE)
+checkBridge("D6_ACT2_BRIDGE", D6C.D6_ACT2_BRIDGE)
+checkBridge("D7_ENTRY_BRIDGE", D7C.D7_ENTRY_BRIDGE)
+checkTitle("D7_ACT2_CALLOUT.title", D7C.D7_ACT2_CALLOUT.title, 60)
+checkEditorialProse("D7_ACT2_CALLOUT.text", D7C.D7_ACT2_CALLOUT.text)
+checkSourceIds("D7_ACT2_CALLOUT.sourceIds", D7C.D7_ACT2_CALLOUT.sourceIds)
+for (const [name, links] of [
+  ["D7_ACT2_SUBLINKS", D7C.D7_ACT2_SUBLINKS],
+  ["D7_ACT4_SUBLINKS", D7C.D7_ACT4_SUBLINKS]
+] as const) {
+  links.forEach((link, idx) => {
+    checkEditorialProse(`${name}[${idx}].label`, link.label)
+    checkEditorialProse(`${name}[${idx}].detail`, link.detail)
+  })
+}
+
+// Contrôle éditorial du Dossier 07 (Architecture transatlantique)
+for (const tier of D7.TRANSATLANTIQUE_TIERS) {
+  checkTitle(`D7.TIERS[${tier.id}].title`, tier.title, 60)
+  checkEditorialProse(`D7.TIERS[${tier.id}].instruments`, tier.instruments)
+  checkEditorialProse(`D7.TIERS[${tier.id}].limit`, tier.limit)
+  checkSourceIds(`D7.TIERS[${tier.id}].sourceIds`, tier.sourceIds)
+}
+for (const item of D7.TRANSATLANTIQUE_TIMELINE) {
+  checkEditorialProse(`D7.TIMELINE[${item.date}].title`, item.title)
+  checkEditorialProse(`D7.TIMELINE[${item.date}].detail`, item.detail)
+  checkSourceIds(`D7.TIMELINE[${item.date}].sourceIds`, item.sourceIds)
+}
+for (const cl of D7.TRANSATLANTIQUE_CLAIMS) {
+  checkEditorialProse(`D7.CLAIMS[${cl.id}].claim`, cl.claim)
+  checkEditorialProse(`D7.CLAIMS[${cl.id}].whatItSays`, cl.whatItSays)
+  checkEditorialProse(`D7.CLAIMS[${cl.id}].gap`, cl.gap)
+  checkSourceIds(`D7.CLAIMS[${cl.id}].sourceIds`, cl.sourceIds)
+}
+for (const th of D7.TRANSATLANTIQUE_THESES) {
+  checkEditorialProse(`D7.THESES[${th.id}].title`, th.title)
+  checkEditorialProse(`D7.THESES[${th.id}].mechanism`, th.mechanism)
+  checkEditorialProse(`D7.THESES[${th.id}].strengths`, th.strengths)
+  checkEditorialProse(`D7.THESES[${th.id}].invalidation`, th.invalidation)
+  checkSourceIds(`D7.THESES[${th.id}].sourceIds`, th.sourceIds)
+}
+for (const arch of D7.TRANSATLANTIQUE_ARCHIVES) {
+  checkEditorialProse(`D7.ARCHIVES[${arch.archive}].what`, arch.what)
+  checkSourceIds(`D7.ARCHIVES[${arch.archive}].sourceIds`, arch.sourceIds)
+  for (const id of arch.sourceIds) {
+    const src = D7.getTransatlantiqueSourceById(id)
+    if (src === undefined || src.status !== "localise" || src.excerpts.length > 0) {
+      fail(
+        `D7.ARCHIVES[${arch.archive}]`,
+        "reading-room-no-verbatim",
+        `${id} doit rester « localise » sans extrait verbatim tant que le fonds n'est pas ouvert`
+      )
+    }
+  }
+}
+const D7_EXPECTED_IDS = Array.from({ length: 22 }, (_, i) => `TRN-${String(i + 1).padStart(3, "0")}`)
+const D7_BORDEREAU_BY_ID = new Map(
+  BORDEREAU_ENTRIES.filter((e) => e.dossier.startsWith("07-")).map((e) => [e.id, e])
+)
+for (const id of D7_EXPECTED_IDS) {
+  const src = D7.getTransatlantiqueSourceById(id)
+  const row = D7_BORDEREAU_BY_ID.get(id)
+  if (src === undefined || row === undefined) {
+    fail("D7.SOURCES", "d7-source-coverage", `Pièce ${id} absente de TRANSATLANTIQUE_SOURCES ou du bordereau`)
+  } else if (src.status !== row.statut) {
+    fail("D7.SOURCES", "d7-source-status", `Statut divergent pour ${id} : "${src.status}" contre bordereau "${row.statut}"`)
+  }
+}
+if (D7.TRANSATLANTIQUE_SOURCES.length !== D7_EXPECTED_IDS.length) {
+  fail(
+    "D7.SOURCES",
+    "d7-source-count",
+    `TRANSATLANTIQUE_SOURCES doit contenir 22 pièces (trouvé : ${D7.TRANSATLANTIQUE_SOURCES.length})`
+  )
+}
 
 // Contrôle éditorial du Dossier 06 (Art moderne)
 for (const lever of D6.ART_MODERNE_LEVERS) {
@@ -580,6 +677,16 @@ for (const [name, spec] of [
   checkSectionSpec(name, spec, false, D6_TARGETS)
 }
 
+const D7_TARGETS = new Set(D7C.DOSSIER07_NAV_ITEMS.map((n) => n.id))
+for (const [name, spec] of [
+  ["D7_SECTION_1", D7C.D7_SECTION_1],
+  ["D7_SECTION_3", D7C.D7_SECTION_3],
+  ["D7_SECTION_4", D7C.D7_SECTION_4],
+  ["D7_SECTION_5", D7C.D7_SECTION_5]
+] as const) {
+  checkSectionSpec(name, spec, false, D7_TARGETS)
+}
+
 // Sections 2 "Ce qui est contesté"
 for (const [name, header, blocks, gap, workfiles, forbidPrologue] of [
   [
@@ -613,6 +720,14 @@ for (const [name, header, blocks, gap, workfiles, forbidPrologue] of [
     D6C.D6_SECTION_2_GAP,
     D6C.D6_SECTION_2_WORKFILES,
     false
+  ],
+  [
+    "D7_SECTION_2",
+    D7C.D7_SECTION_2_HEADER,
+    D7C.D7_SECTION_2_BLOCKS,
+    D7C.D7_SECTION_2_GAP,
+    D7C.D7_SECTION_2_WORKFILES,
+    false
   ]
 ] as const) {
   checkTitle(`${name}.title`, header.title, 60, { forbidPrologue })
@@ -643,6 +758,7 @@ for (const [name, header, blocks, gap, workfiles, forbidPrologue] of [
 checkWorkfiles("D0_A3_WORKFILES", D0.D0_A3_WORKFILES)
 checkWorkfiles("D1_ALL_WORKFILES", D1.A3_WORKFILES)
 checkWorkfiles("D2_ALL_WORKFILES", D2.D2_ALL_WORKFILES)
+checkWorkfiles("D7_ALL_WORKFILES", D7C.D7_ALL_WORKFILES)
 
 for (const row of D0.D0_A1_CLAIMS) {
   checkEditorialProse(`D0_A1_CLAIMS[${row.id}].claim`, row.claim, { forbidPrologue: true })
@@ -784,10 +900,11 @@ if (violations.length > 0) {
 const d0Words = contestedWordCount(D0.DOSSIER00_ENTRY)
 const d1Words = contestedWordCount(D1.DOSSIER01_ENTRY)
 const d2Words = contestedWordCount(D2.DOSSIER02_ENTRY)
+const d7Words = contestedWordCount(D7C.DOSSIER07_ENTRY)
 
 console.log(
   `[check-editorial] OK — 0 violation · ${warnings.length} avertissement(s) non bloquant(s) · ` +
     `cartes accueil=${DOSSIERS_CATALOG.length} · ` +
-    `blocs contestés=${d0Words}/${d1Words}/${d2Words} mots (<=150) · ` +
+    `blocs contestés=${d0Words}/${d1Words}/${d2Words}/${d7Words} mots (<=150) · ` +
     `bordereaux=${BORDEREAU_ENTRIES.length} pièces · BF-027 -> Dossier 00`
 )

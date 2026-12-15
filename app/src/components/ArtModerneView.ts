@@ -7,10 +7,12 @@ import {
   ART_MODERNE_THESES
 } from "../data/artModerneData.ts"
 import {
+  D6_ACT2_BRIDGE,
   D6_ACT2_SUBLINKS,
   D6_ALL_WORKFILES,
   D6_CIA_CALLOUT,
   D6_CSV_SERIES,
+  D6_ENTRY_BRIDGE,
   D6_SECTION_1,
   D6_SECTION_2_BLOCKS,
   D6_SECTION_2_GAP,
@@ -38,6 +40,7 @@ import {
 } from "./Dossier06Charts.ts"
 import {
   renderAnnexHeader,
+  renderDossierBridgeBanner,
   renderDossierShell,
   renderDossierTimeline,
   renderFiveStepSection,
@@ -158,12 +161,15 @@ export const ArtModerneView = ArtModerneDef.make({
     const body = ((): View.Content<typeof ArtModerneMessage.Type, never> => {
       switch (page) {
         case "d6_entree":
-          return renderDossierTimeline(h, {
-            entry: DOSSIER06_ENTRY,
-            timeline: DOSSIER06_TIMELINE,
-            onNavigate,
-            onOpenSource
-          })
+          return h.div.children(
+            renderDossierBridgeBanner(h, D6_ENTRY_BRIDGE, onNavigate, onOpenSource),
+            renderDossierTimeline(h, {
+              entry: DOSSIER06_ENTRY,
+              timeline: DOSSIER06_TIMELINE,
+              onNavigate,
+              onOpenSource
+            })
+          )
 
         case "d6_s1":
           return renderD6FiveStepAct(h, D6_SECTION_1, onNavigate, onOpenSource, {
@@ -178,18 +184,21 @@ export const ArtModerneView = ArtModerneDef.make({
           })
 
         case "d6_s3":
-          return renderD6FiveStepAct(h, D6_SECTION_3, onNavigate, onOpenSource, {
-            figureNode: renderD6BudgetsFigure(h, {
-              figureId: "fig-d6-s3",
-              kicker: "Figure 06.2",
-              title: D6_SECTION_3.chartTitle!,
-              caption: D6_SECTION_3.chartCaption!,
-              sourceIds: D6_SECTION_3.chartSourceIds ?? [],
-              interaction: chartInteraction
-            }),
-            callout: D6_CIA_CALLOUT,
-            subLinks: D6_ACT2_SUBLINKS
-          })
+          return h.div.children(
+            renderDossierBridgeBanner(h, D6_ACT2_BRIDGE, onNavigate, onOpenSource),
+            renderD6FiveStepAct(h, D6_SECTION_3, onNavigate, onOpenSource, {
+              figureNode: renderD6BudgetsFigure(h, {
+                figureId: "fig-d6-s3",
+                kicker: "Figure 06.2",
+                title: D6_SECTION_3.chartTitle!,
+                caption: D6_SECTION_3.chartCaption!,
+                sourceIds: D6_SECTION_3.chartSourceIds ?? [],
+                interaction: chartInteraction
+              }),
+              callout: D6_CIA_CALLOUT,
+              subLinks: D6_ACT2_SUBLINKS
+            })
+          )
 
         case "d6_s4":
           return renderD6FiveStepAct(h, D6_SECTION_4, onNavigate, onOpenSource, {

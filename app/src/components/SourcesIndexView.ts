@@ -45,7 +45,7 @@ const SourcesIndexDef = Html.component({
   events: SourcesIndexEvents
 })
 
-type DossierCode = "00" | "01" | "02" | "03" | "04" | "05" | "06"
+type DossierCode = "00" | "01" | "02" | "03" | "04" | "05" | "06" | "07"
 
 interface IndexedRow {
   readonly id: string
@@ -69,6 +69,7 @@ const dossierCodeFromSlug = (slug: string): DossierCode => {
   if (slug.startsWith("04-")) return "04"
   if (slug.startsWith("05-")) return "05"
   if (slug.startsWith("06-")) return "06"
+  if (slug.startsWith("07-")) return "07"
   return "01"
 }
 
@@ -79,7 +80,8 @@ const DOSSIER_SHORT_LABELS: Readonly<Record<DossierCode, string>> = {
   "03": "Dossier 03 · Synarchie",
   "04": "Dossier 04 · Prix de la monnaie",
   "05": "Dossier 05 · Mystère Moulin",
-  "06": "Dossier 06 · Art moderne"
+  "06": "Dossier 06 · Art moderne",
+  "07": "Dossier 07 · Architecture transatlantique"
 }
 
 const ALL_INDEXED_ROWS: ReadonlyArray<IndexedRow> = [
@@ -142,7 +144,8 @@ const DOSSIER_FILTERS: ReadonlyArray<{
   { id: "03", label: "Dossier 03" },
   { id: "04", label: "Dossier 04" },
   { id: "05", label: "Dossier 05" },
-  { id: "06", label: "Dossier 06" }
+  { id: "06", label: "Dossier 06" },
+  { id: "07", label: "Dossier 07" }
 ]
 
 const SUPPORT_FILTERS: ReadonlyArray<{

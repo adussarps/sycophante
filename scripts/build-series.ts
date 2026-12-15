@@ -6,6 +6,7 @@ import { MODERN_SOURCES } from "../app/src/data/banqueDeFranceModern.ts"
 import { DOSSIER00_SOURCES } from "../app/src/data/dossier00Content.ts"
 import { MOULIN_SOURCES } from "../app/src/data/moulinData.ts"
 import { SYNARCHIE_SOURCES } from "../app/src/data/synarchieData.ts"
+import { TRANSATLANTIQUE_SOURCES } from "../app/src/data/transatlantiqueData.ts"
 
 const ROOT = resolve(import.meta.dir, "..")
 const SERIES_DIR = join(ROOT, "archives", "series")
@@ -104,7 +105,8 @@ const loadKnownSourceIds = (): Set<string> => {
     ...DOSSIER00_SOURCES.map((s) => s.id),
     ...SYNARCHIE_SOURCES.map((s) => s.id),
     ...MOULIN_SOURCES.map((s) => s.id),
-    ...ART_MODERNE_SOURCES.map((s) => s.id)
+    ...ART_MODERNE_SOURCES.map((s) => s.id),
+    ...TRANSATLANTIQUE_SOURCES.map((s) => s.id)
   ])
   if (existsSync(ENQUETES_DIR)) {
     for (const dir of readdirSync(ENQUETES_DIR)) {

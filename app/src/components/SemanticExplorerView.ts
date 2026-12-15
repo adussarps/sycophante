@@ -135,7 +135,8 @@ const DOSSIER_SHORT_LABELS: Readonly<Record<string, string>> = {
   "02-banque-de-france-1945-2025": "D02 · BdF 1945–2025",
   "03-synarchie": "D03 · Synarchie",
   "05-mystere-moulin": "D05 · Mystère Moulin",
-  "06-art-moderne": "D06 · Art moderne"
+  "06-art-moderne": "D06 · Art moderne",
+  "07-architecture-transatlantique": "D07 · Architecture transatlantique"
 }
 
 const ACTORS_BY_KEY: ReadonlyMap<string, SemanticActor> = new Map(

@@ -3,8 +3,10 @@ import type { CycleTag, DossierCardMeta } from "../framework/dossierTemplate.ts"
 /**
  * Ordre éditorial explicite de la bibliothèque (non déduit des identifiants).
  * Le Dossier 01 ouvre le site ; les Dossiers 00 et 02 suivent.
+ * Le Dossier 07 précède le Dossier 06 dans le cycle « Culture, marché et État » :
+ * il en fournit le cadre d'ensemble (binôme affiché côte à côte).
  */
-export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "03", "05", "06"] as const
+export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "03", "05", "07", "06"] as const
 
 export const AVAILABLE_CYCLES: ReadonlyArray<CycleTag> = [
   "Monnaie et État",
@@ -79,6 +81,19 @@ const DOSSIERS_BY_CODE: Readonly<
     proofGap:
       "Le dossier AN BB/18/7182 (8 BL 4173, rapport Boissarie du 8 mars 1947), les trois cartons de La Contemporaine et le double dossier BCRA de Hardy (SHD GR 28 P 11) restent à lire sur place.",
     cycle: "Réseaux et complots"
+  },
+  "07": {
+    id: "transatlantique",
+    code: "07",
+    title: "Architecture transatlantique, 1945–1995",
+    question:
+      "Un prêt de 650 millions de dollars lié à un quota de cinéma, plus de 3 millions de dollars de la CIA versés au Mouvement européen : l'Europe d'après-guerre est-elle une création de Washington, ou un compromis asymétrique que les Européens ont sollicité et combattu ?",
+    result:
+      "Washington bâtit trois étages d'influence : commercial (Blum-Byrnes 1946, Plan Marshall, dérogation agricole au GATT 1955), public (Smith-Mundt 1948) et clandestin (NSC 10/2, ACUE, CCF), dont l'art moderne du Dossier 06 est le volet des élites artistiques. Mais Monnet est fédéraliste dès 1940, Paris taxe les billets américains en 1948, la CEE déclenche la guerre du poulet en 1962 et la France obtient l'exception culturelle en 1993.",
+    proofStatus: "provisoire",
+    proofGap:
+      "Les cartons ACUE de Georgetown, les comptes AMW de la Fondation Jean Monnet à Lausanne et les comptes IMG de NARA RG 469 restent à ouvrir sur place.",
+    cycle: "Culture, marché et État"
   },
   "06": {
     id: "art-moderne",

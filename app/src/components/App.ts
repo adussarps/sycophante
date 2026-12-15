@@ -5,6 +5,7 @@ import type { Dossier00PageId } from "../data/dossier00Content.ts"
 import type { Dossier01PageId } from "../data/dossier01Content.ts"
 import type { Dossier02PageId } from "../data/dossier02Content.ts"
 import type { Dossier06PageId } from "../data/dossier06Content.ts"
+import type { Dossier07PageId } from "../data/dossier07Content.ts"
 import { resolveSourceById } from "../framework/sourceResolver.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 import { PieceReaderView } from "../views/PieceReaderView.ts"
@@ -19,6 +20,7 @@ import { SemanticExplorerView } from "./SemanticExplorerView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesIndexView } from "./SourcesIndexView.ts"
 import { SynarchieView } from "./SynarchieView.ts"
+import { TransatlantiqueView } from "./TransatlantiqueView.ts"
 
 export const ThemeMode = Schema.Literals(["paper", "night"])
 export type ThemeMode = typeof ThemeMode.Type
@@ -54,6 +56,16 @@ export const TabId = Schema.Literals([
   "d6_a1",
   "d6_a2",
   "d6_a3",
+  // Dossier 07 : Architecture transatlantique, 1945–1995 (4 actes + 1 transversal + 3 annexes)
+  "d7_entree",
+  "d7_s1",
+  "d7_s2",
+  "d7_s3",
+  "d7_s4",
+  "d7_s5",
+  "d7_a1",
+  "d7_a2",
+  "d7_a3",
   // Dossier 00 : Law, Escompte et Assignats, 1716–1797 (4 actes + 1 transversal + 3 annexes)
   "d0_entree",
   "d0_s1",
@@ -100,6 +112,8 @@ const isDossier02Tab = (tab: TabId): tab is Dossier02PageId =>
   tab.startsWith("d2_")
 const isDossier06Tab = (tab: TabId): tab is Dossier06PageId =>
   tab.startsWith("d6_")
+const isDossier07Tab = (tab: TabId): tab is Dossier07PageId =>
+  tab.startsWith("d7_")
 const isSiteTab = (tab: TabId): boolean =>
   tab === "dossiers" || tab === "methode" || tab === "sources" || tab === "explorateur"
 
@@ -154,6 +168,18 @@ const D6_SLUG_BY_TAB: Readonly<Record<Dossier06PageId, string>> = {
   d6_a1: "a1",
   d6_a2: "a2",
   d6_a3: "a3"
+}
+
+const D7_SLUG_BY_TAB: Readonly<Record<Dossier07PageId, string>> = {
+  d7_entree: "",
+  d7_s1: "episode/blum-byrnes",
+  d7_s2: "transversal/conteste",
+  d7_s3: "episode/clandestin",
+  d7_s4: "episode/acue-monnet",
+  d7_s5: "episode/ordoliberalisme-exception-culturelle",
+  d7_a1: "a1",
+  d7_a2: "a2",
+  d7_a3: "a3"
 }
 
 export interface PieceRoute {
@@ -241,6 +267,51 @@ export const parseHashToTab = (rawHash: string): TabId => {
     if (sub === "d6_a2" || sub === "a2" || sub === "bordereau") return "d6_a2"
     if (sub === "d6_a3" || sub === "a3" || sub === "archives") return "d6_a3"
     return "d6_entree"
+  }
+
+  // Identifiants internes directs et routes propres Dossier 07 (Architecture transatlantique)
+  if (clean === "d7_entree") return "d7_entree"
+  if (clean === "d7_s1") return "d7_s1"
+  if (clean === "d7_s2") return "d7_s2"
+  if (clean === "d7_s3") return "d7_s3"
+  if (clean === "d7_s4") return "d7_s4"
+  if (clean === "d7_s5") return "d7_s5"
+  if (clean === "d7_a1") return "d7_a1"
+  if (clean === "d7_a2") return "d7_a2"
+  if (clean === "d7_a3") return "d7_a3"
+  if (
+    clean === "transatlantique" ||
+    clean === "architecture-transatlantique" ||
+    clean === "07-architecture-transatlantique" ||
+    clean.startsWith("transatlantique/") ||
+    clean.startsWith("architecture-transatlantique/") ||
+    clean.startsWith("07-architecture-transatlantique/") ||
+    clean.startsWith("dossier/07")
+  ) {
+    const sub = stripSubPrefix(
+      clean
+        .replace(/^07-architecture-transatlantique\/?/, "")
+        .replace(/^architecture-transatlantique\/?/, "")
+        .replace(/^transatlantique\/?/, "")
+        .replace(/^dossier\/07\/?/, "")
+    )
+    if (sub === "" || sub === "entree" || sub === "d7_entree") return "d7_entree"
+    if (sub === "d7_s1" || sub === "blum-byrnes" || sub === "cinema" || sub === "libre-echange") return "d7_s1"
+    if (sub === "d7_s2" || sub === "conteste" || sub === "confrontation") return "d7_s2"
+    if (sub === "d7_s3" || sub === "clandestin" || sub === "trois-etages" || sub === "soft-power") return "d7_s3"
+    if (sub === "d7_s4" || sub === "acue-monnet" || sub === "acue" || sub === "monnet") return "d7_s4"
+    if (
+      sub === "d7_s5" ||
+      sub === "ordoliberalisme-exception-culturelle" ||
+      sub === "guerre-du-poulet" ||
+      sub === "exception-culturelle"
+    ) {
+      return "d7_s5"
+    }
+    if (sub === "d7_a1" || sub === "a1" || sub === "chronologie" || sub === "affirmations") return "d7_a1"
+    if (sub === "d7_a2" || sub === "a2" || sub === "bordereau" || sub === "salle") return "d7_a2"
+    if (sub === "d7_a3" || sub === "a3" || sub === "audit" || sub === "datalog") return "d7_a3"
+    return "d7_entree"
   }
 
   // Identifiants internes directs Dossier 00
@@ -397,6 +468,10 @@ const tabToHash = (tab: TabId): string => {
   if (isDossier06Tab(tab)) {
     const slug = D6_SLUG_BY_TAB[tab]
     return slug.length > 0 ? `#art-moderne/${slug}` : "#art-moderne"
+  }
+  if (isDossier07Tab(tab)) {
+    const slug = D7_SLUG_BY_TAB[tab]
+    return slug.length > 0 ? `#transatlantique/${slug}` : "#transatlantique"
   }
   if (isDossier00Tab(tab)) {
     const sub = D0_SLUG_BY_TAB[tab]
@@ -652,6 +727,7 @@ export const App = AppDef.make({
     const inD3 = model.tab === "x_synarchie"
     const inD5 = model.tab === "x_moulin"
     const inD6 = isDossier06Tab(model.tab)
+    const inD7 = isDossier07Tab(model.tab)
     const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
 
     const resolveDossierTab = (dossierId: string): TabId => {
@@ -665,6 +741,13 @@ export const App = AppDef.make({
       if (dossierId === "synarchie" || dossierId === "03-synarchie") return "x_synarchie"
       if (dossierId === "mystere-moulin" || dossierId === "05-mystere-moulin") return "x_moulin"
       if (dossierId === "art-moderne" || dossierId === "06-art-moderne") return "d6_entree"
+      if (
+        dossierId === "transatlantique" ||
+        dossierId === "architecture-transatlantique" ||
+        dossierId === "07-architecture-transatlantique"
+      ) {
+        return "d7_entree"
+      }
       return "d1_entree"
     }
 
@@ -678,7 +761,9 @@ export const App = AppDef.make({
             ? "Le mystère Moulin, 1942–2026"
             : inD6
               ? "Art moderne, 1870–2025"
-              : "Banque de France, 1796–1945"
+              : inD7
+                ? "Architecture transatlantique, 1945–1995"
+                : "Banque de France, 1796–1945"
 
     const activeDossierHome: TabId = inD0
       ? "d0_entree"
@@ -690,7 +775,9 @@ export const App = AppDef.make({
             ? "x_moulin"
             : inD6
               ? "d6_entree"
-              : "d1_entree"
+              : inD7
+                ? "d7_entree"
+                : "d1_entree"
 
     const drawerContextLabel = inD0
       ? "Dossier 00"
@@ -704,7 +791,9 @@ export const App = AppDef.make({
               ? "Dossier 05"
               : inD6
                 ? "Dossier 06"
-                : "Retour"
+                : inD7
+                  ? "Dossier 07"
+                  : "Retour"
 
     return h.div.class("app-shell").children(
       h.nav
@@ -853,6 +942,21 @@ export const App = AppDef.make({
         model.pieceId === null &&
           inD6 &&
           ArtModerneView(h, {
+            props: { page: model.tab },
+            onEmit: {
+              RequestedNavigate: ({ page }) =>
+                AppMessage.ClickedTab({ tab: parseHashToTab(page) }),
+              RequestedBackHome: () =>
+                AppMessage.ClickedTab({ tab: "dossiers" }),
+              RequestedOpenSource: ({ sourceId }) =>
+                AppMessage.OpenedSource({ sourceId })
+            }
+          }),
+
+        // Dossier 07 (Architecture transatlantique, 1945–1995 — Grande frise + 4 actes + T1 + A1–A3)
+        model.pieceId === null &&
+          inD7 &&
+          TransatlantiqueView(h, {
             props: { page: model.tab },
             onEmit: {
               RequestedNavigate: ({ page }) =>

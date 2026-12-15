@@ -33,7 +33,7 @@ export type CycleTag =
 
 export interface DossierCardMeta {
   readonly id: string
-  readonly code: "00" | "01" | "02" | "03" | "05" | "06"
+  readonly code: "00" | "01" | "02" | "03" | "05" | "06" | "07"
   readonly title: string
   readonly question: string
   readonly result: string
@@ -216,5 +216,21 @@ export interface EpisodeCalloutSpec {
   readonly kicker: string
   readonly title: string
   readonly text: string
+  readonly sourceIds?: ReadonlyArray<string>
+}
+
+export interface DossierBridgeLink {
+  readonly label: string
+  /** Route cible (hash sans « # ») d'un autre dossier, par ex. « art-moderne » */
+  readonly targetId: string
+  readonly detail: string
+}
+
+/** Bandeau de mise en contexte reliant deux dossiers (passerelle inter-dossiers). */
+export interface DossierBridgeSpec {
+  readonly kicker: string
+  readonly title: string
+  readonly text: string
+  readonly links: ReadonlyArray<DossierBridgeLink>
   readonly sourceIds?: ReadonlyArray<string>
 }

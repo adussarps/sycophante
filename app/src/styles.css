@@ -2439,6 +2439,30 @@ button {
   max-width: var(--measure);
 }
 
+/* Bandeau de passerelle inter-dossiers (ex. Dossier 06 et Dossier 07) */
+.dossier-bridge-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  max-width: 78ch;
+}
+
+.dossier-bridge-banner .episode-callout-kicker {
+  color: var(--accent);
+}
+
+.dossier-bridge-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
 /* Passerelles internes depuis un épisode */
 .episode-sublinks {
   display: flex;
