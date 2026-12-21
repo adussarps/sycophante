@@ -23,17 +23,14 @@ Pierre de Bénouville, dans *Le Sacrifice du matin* (1946), raconte ses voyages 
 
 > « À chaque voyage, je rapportais le plus d'argent possible. Je me souviens d'un jour où je quittai la Suisse, emportant, distribués dans mes différentes poches de veston, quatre ou cinq millions en billets de cinq mille francs. »
 
-C'est une **pièce primaire** : un mémoire publié par l'acteur lui-même, en 1946, qui reconnaît le financement américain. Elle établit :
-- que Bénouville servait d'intermédiaire entre Combat et les services américains ;
-- que les sommes étaient considérables ;
-- que le financement OSS de Combat n'est pas une invention de l'historiographie critique.
+Nous n’avons ici qu’une **citation rapportée** du mémoire, non l’édition de 1946. Elle décrit un transport de billets depuis la Suisse, sans désigner le payeur ni le destinataire. Confronter les pages 384–385 à la correspondance Fabri / Le Dantec (`MOU-027`, RG 226, Entry 123, Box 9, Folder 95).
 
 Elle n'établit pas :
 - que Frenay recevait personnellement l'argent ;
 - que l'argent était destiné à éliminer Moulin ;
 - que Dulles donnait des ordres politiques au mouvement.
 
-Le commentaire du *Figaro* de 2023 parle de « valises de billets » ; Bénouville parle de poches de veston. L'image est frappante, mais elle ne change pas la nature de la pièce : **un financement, pas un complot.**
+Le commentaire du *Figaro* de 2023 parle de « valises de billets » ; la citation attribuée à Bénouville parle de poches de veston.
 
 **Pièces :** `MOU-016` (Bénouville 1946), `MOU-011` (*Figaro* 2023).
 
@@ -75,7 +72,7 @@ Mais la **conclusion** — l'élimination de Moulin comme conséquence de ce con
 
 Lacroix-Riz présente Dulles comme « chef de l'OSS-Europe ». C'est une erreur factuelle. Dulles arrive à Berne le 9 novembre 1942 pour diriger les opérations de l'OSS en **Suisse**. Il n'est pas le chef de l'OSS pour l'Europe : l'OSS a des stations à Londres, à Alger, à Rome, etc., et des chaînes de commandement distinctes. Dulles est un chef de station, avec un budget considérable et une grande autonomie, mais il ne commande pas l'ensemble du théâtre européen.
 
-Cette correction ne diminue pas son rôle : Dulles est l'homme qui finance Combat, qui transmet ses messages, qui rencontre ses émissaires. Elle précise seulement **l'échelle** de son action. Un chef de station peut couvrir une opération ; il ne peut pas, à lui seul, décider de l'élimination d'un dirigeant de la Résistance sans que les archives américaines en gardent une trace.
+La notice historique de Bradsher publiée en 2012 précise **l’échelle** de sa mission. La présentation de l’éditeur de Belot et Karpman attribue à Dulles un soutien à la délégation. Aucun de ces deux passages ne documente un paiement personnel ni une décision concernant Caluire.
 
 **Pièces :** `MOU-016` (Bénouville), `MOU-017` (Belot & Karpman), `MOU-021` (NARA/CIA, Dulles à Berne).
 
@@ -104,7 +101,7 @@ Le contre-champ étranger est **indispensable** : si un accord Barbie-Combat-Dul
 
 1. **Le conflit Moulin-Combat est réel** : l'affaire suisse, le financement américain, la méfiance anticommuniste.
 2. **Le mobile politique existe** : le rapport Groussard, l'AMGOT, l'anticommunisme de Bénouville.
-3. **Le financement OSS de Combat est documenté** : Bénouville, Belot & Karpman, les archives américaines.
+3. **Le financement OSS de Combat est rapporté** : la correspondance de Berne reste à confronter au récit attribué à Bénouville.
 4. **La justice a été politique** : les acquittements de Hardy, la peur du scandale, la protection de Frenay et Bénouville.
 
 ### Ce qu'il n'établit pas

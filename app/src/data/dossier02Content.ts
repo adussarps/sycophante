@@ -7,6 +7,7 @@ import type {
   WorkfileLink
 } from "../framework/dossierTemplate.ts"
 import type { ClaimVerdict, LayerKind } from "../framework/types.ts"
+import { ARTICLE_2, PROOF_1973 } from "./banqueDeFranceModern.ts"
 
 export type Dossier02PageId =
   | "d2_entree"
@@ -140,7 +141,7 @@ export const DOSSIER02_ENTRY: DossierEntrySpec = {
   ],
   proofStatus: "provisoire",
   proofDetail:
-    "Vingt-huit pièces du bordereau (lois verbatim, décision 93-324 DC, arrêts européens, comptes INSEE, AFT, BCE et BdF, 47 pièces étrangères déclassifiées) établissent la chronologie des trois régimes. La série annuelle continue des concours directs 1945–1993, les délibérations du Conseil national du crédit (ABF 1427200301) et le dossier Vide-Gousset (ABF 1280200801 AR 411) restent à ouvrir en salle.",
+    "Les pièces du bordereau établissent la chronologie des trois régimes. La série annuelle continue des concours directs 1945–1993, les délibérations du Conseil national du crédit (ABF 1427200301) et le dossier Vide-Gousset (ABF 1280200801 AR 411) restent à ouvrir en salle.",
   firstSectionId: "d2_s1",
   firstSectionLabel: "Ouvrir l'épisode 1 (1945–1973)",
   updatedLabel: "Mis à jour déc. 2026"
@@ -151,7 +152,7 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
   storyIn30s: [
     {
       period: "1945–1973",
-      text: "Nationalisée fin 1945, la Banque de France encadre le Circuit du Trésor : les banques doivent placer une part de leurs dépôts en bons de l'État pour financer la reconstruction sans faire tourner la planche à billets."
+      text: "Nationalisée au 1er janvier 1946, la Banque de France encadre le Circuit du Trésor : les banques doivent placer une part de leurs dépôts en bons de l'État pour financer la reconstruction sans faire tourner la planche à billets."
     },
     {
       period: "1948–1983",
@@ -198,7 +199,7 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
       triggersNext:
         "Ce financement captif réduit la dette en pourcentage du PIB mais alimente l'inflation et expose le franc aux crises de change.",
       quote:
-        "A compter du 1er janvier 1946, la Banque de France est nationalisée. […] Les actions de la Banque sont transférées à l'État, qui les détient en propriété.",
+        "À compter du 1er janvier 1946, la Banque de France est nationalisée. […] Les actions de la Banque de France sont transférées à l’État, qui les détient en propriété.",
       quoteSourceId: "MOD-001",
       quoteCote: "Loi n° 45-015 du 2 décembre 1945, art. 1er · JORF 3 déc. 1945",
       quoteKind: "statute",
@@ -241,12 +242,12 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
         "La loi de janvier 1973 codifie les statuts de la Banque mais maintient explicitement les prêts au Trésor (20,5 milliards dont 10,5 gratuits), sans rompre la trajectoire de la dette.",
       triggersNext:
         "Puisque 1973 n'a pas coupé le financement public, le basculement effectif vers les marchés financiers se joue onze ans plus tard, à Bercy.",
-      quote:
-        "Les concours de trésorerie apportés par la Banque au Trésor public s'élèvent à un montant maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés.",
+      quote: ARTICLE_2.focus,
       quoteSourceId: "MOD-005",
-      quoteCote: "Convention du 17 septembre 1973, art. 2 · Rapport Sénat n° 90",
+      quotePage: ARTICLE_2.page,
+      quoteCote: `${ARTICLE_2.locator}, p. ${ARTICLE_2.printedPage}`,
       quoteKind: "statute",
-      depthLabel: "3 pièces verbatim · 1 graphique · 1970–1996",
+      depthLabel: "3 pièces · 1 graphique · 1970–1996",
       contestedTargetId: "d2_s2",
       contestedTag: "Récit confronté"
     },
@@ -363,7 +364,7 @@ export const DOSSIER02_TIMELINE: DossierTimelineSpec = {
       kind: "annex",
       kicker: "A2",
       title: "Inventaire et contrôle",
-      summary: "Clause des trois régimes, bordereau des 28 pièces et limites."
+      summary: "Clause des trois régimes, bordereau des pièces et limites."
     },
     {
       id: "d2_a3",
@@ -410,10 +411,11 @@ export const D2_SECTION_1: Dossier02SectionSpec = {
       sourceId: "MOD-001",
       cote: "JORF 3 déc. 1945 · Légifrance LEGITEXT000006072686",
       folio: "Art. 1er et 2",
+      page: 304,
       date: "2 décembre 1945",
       quoteKind: "statute",
       pieceSays:
-        "A compter du 1er janvier 1946, la Banque de France est nationalisée. Elle continue à assurer seule l'émission des billets de banque sur l'ensemble du territoire métropolitain. Les actions de la Banque sont transférées à l'État, qui les détient en propriété. Les conseillers et censeurs désignés par les actionnaires cessent d'exercer leurs fonctions le 31 décembre 1945.",
+        "À compter du 1er janvier 1946, la Banque de France est nationalisée. Elle continue à assurer seule l’émission des billets de Banque sur l’ensemble du territoire métropolitain. Les actions de la Banque de France sont transférées à l’État, qui les détient en propriété. Les Conseillers et Censeurs désignés par les actionnaires cessent d’exercer leurs fonctions le 31 décembre 1945.",
       pieceContext:
         "À partir du 30 septembre 1948, les banques commerciales doivent immobiliser 25 % de leurs dépôts en bons du Trésor (ramenés à 20 % en 1961 puis supprimés en 1967 sous Michel Debré, MOD-003). Sur 1949–2006, le bilan de la Banque de France reste à 13,2 % du PIB en moyenne (MOD-016), tandis que la dette publique reflue de 27,4 % du PIB en 1950 à 15,2 % en 1970.",
       conclusion:
@@ -507,7 +509,7 @@ export const D2_SECTION_2_BLOCKS: ReadonlyArray<D2ContestedBlock> = [
 export const D2_SECTION_2_GAP: SectionGapSpec = {
   text:
     "Les archives internes de la Direction du Trésor (CAEF, série B) pour 1983–1993 et les comptes rendus du Conseil des gouverneurs de la BCE (clos trente ans) restent à confronter aux 47 pièces étrangères déjà lues.",
-  sourceIds: ["MOD-002", "MOD-018", "MOD-028"]
+  sourceIds: ["MOD-002", "MOD-018", "MOD-028", "MOD-029"]
 }
 
 export const D2_SECTION_2_WORKFILES: ReadonlyArray<WorkfileLink> = [
@@ -583,29 +585,13 @@ export const D2_SECTION_4: Dossier02SectionSpec = {
   question:
     "Que dit l'article 19 de la loi du 3 janvier 1973, et pourquoi 36 milliards d'avances subsistent-ils encore fin 1992 ?",
   answer:
-    "L'article 19 maintient explicitement les avances et prêts à l'État par convention approuvée au Parlement, et la convention du 17 septembre 1973 ouvre 20,5 milliards de concours dont 10,5 milliards sans intérêt. L'article 25 interdit seulement au Trésor d'escompter ses propres effets, et 36,03 milliards d'avances subsistent encore au 31 décembre 1992.",
+    `${PROOF_1973.note} ${PROOF_1973.limit}`,
   contestedTargetId: "d2_s2",
   contestedTag: "Récit confronté",
   blocks: [
     {
       contextBefore:
-        "La lecture verbatim de l'article 19 de la loi n° 73-7 et de l'article 2 de sa convention d'application suffit à trancher un débat qui dure depuis près de vingt ans.",
-      pieceHeading: "Loi n° 73-7 du 3 janvier 1973 (art. 19) et convention du 17 septembre 1973 (art. 2)",
-      sourceId: "MOD-005",
-      cote: "JORF 4 janv. 1973 (MOD-004) · Rapport Sénat 1973–1974 n° 90 (MOD-005)",
-      folio: "Loi n° 73-7 art. 19, 24, 25 ; convention art. 2",
-      date: "3 janvier & 17 septembre 1973",
-      quoteKind: "statute",
-      pieceSays:
-        "ARTICLE 2. — Les concours de trésorerie apportés par la Banque au Trésor public s'élèvent à un montant maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés. À concurrence de 10 milliards de francs, ils sont rémunérés au taux le plus bas pratiqué par la Banque à l'occasion de ses interventions les plus récentes, au jour le jour ou à très court terme, sur le marché monétaire.",
-      pieceContext:
-        "L'article 19 de la loi n° 73-7 (MOD-004) prévoit expressément ces conventions d'avances et l'article 24 autorise l'achat de créances sur l'État ; seul l'article 25 reprend la règle de 1936 interdisant au Trésor de présenter lui-même ses effets à l'escompte (se faire avancer directement du liquide sur ses propres bons par la Banque). Sept ans après la loi, la dette publique reste à 21,1 % du PIB (1980).",
-      conclusion:
-        "La loi du 3 janvier 1973 ne supprime ni les avances au Trésor (art. 19) ni les achats de titres publics (art. 24) ; elle ne déclenche pas la hausse de la dette publique."
-    },
-    {
-      contextBefore:
-        "Vingt ans plus tard, lorsque la France prépare l'entrée en vigueur du traité de Maastricht, le rapport du sénateur Jean Arthuis sur l'apurement des concours de la Banque au Trésor confirme que le guichet ouvert en 1973 fonctionne toujours.",
+        "Pour passer du plafond à l’encours, il faut changer de source. Vingt ans plus tard, le sénateur Jean Arthuis rapporte le montant des avances restant à apurer fin 1992.",
       pieceHeading: "Rapport Sénat n° 404 (Jean Arthuis, 6 juillet 1993) — Concours au 31 décembre 1992",
       sourceId: "MOD-021",
       cote: "Sénat 1992–1993, Rapport n° 404 · Loi n° 93-944 (23 juil. 1993)",

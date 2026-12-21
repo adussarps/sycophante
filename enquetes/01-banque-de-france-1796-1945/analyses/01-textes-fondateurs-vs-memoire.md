@@ -32,6 +32,19 @@ Statut du discours contemporain confronté : **`lu`** (PDF officiel de la Banque
 
 ## 3. Confrontation pièce par pièce avec la mémoire institutionnelle
 
+### Qui compose le premier Conseil ?
+
+Les deux listes de [BF-001](../../../archives/pieces/BF-001.md) sont complémentaires. La première figure à l’article 25 ; la seconde, après l’article 26, regroupe les assemblées des 24 et 27 pluviôse an VIII (13 et 16 février 1800). On ne peut donc pas dater chaque nomination complémentaire du 13 février.
+
+| Désignation imprimée | Régents p. 5 | Régents p. 6 | Censeurs p. 6 |
+| --- | ---: | ---: | ---: |
+| Banquier | 2 | 6 | 0 |
+| Négociant | 4 | 0 | 3 |
+| Ancien négociant | 0 | 2 | 0 |
+| Notaire | 1 | 0 | 0 |
+
+Les banquiers forment donc **8 des 15 régents** selon les professions imprimées. Les trois censeurs sont classés à part. Les titres ne renseignent ni les autres activités des négociants, ni les fortunes, ni les votes. Pour rechercher une coalition, rapprocher les délibérations sur des effets précis des intérêts déclarés par les participants.
+
 ### Cible A — Discours du gouverneur François Villeroy de Galhau (*« Gouverner la Banque de France : Deux leçons de l'histoire pour un monde incertain »*, colloque *Une masse de granit*, 20 mars 2025)
 
 | Passage cité (avec page) | Ce que disent les textes de 1800-1808 | Nature de l'écart |

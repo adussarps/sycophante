@@ -2402,6 +2402,193 @@ button {
   max-width: var(--measure);
 }
 
+.chavin-ledger {
+  padding: clamp(14px, 3vw, 32px);
+  border-block: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+.chavin-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 42px;
+  padding: 14px 0;
+  font: 500 0.78rem/1.4 var(--mono);
+}
+
+.chavin-counts strong {
+  display: block;
+  font: 550 2.2rem/1.2 var(--serif);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.chavin-rows { margin-block: 20px; border-bottom: 1px solid var(--line); }
+.chavin-row {
+  display: grid;
+  grid-template-columns: 165px 1fr minmax(150px, 24%);
+  gap: 8px 18px;
+  align-items: baseline;
+  padding: 12px 8px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.chavin-row .source-chip { justify-self: start; }
+.chavin-row summary { cursor: pointer; font-weight: 550; }
+.chavin-row summary:hover { text-decoration: underline; }
+.chavin-row p { line-height: 1.5; margin: 10px 0; }
+.chavin-kind, .chavin-marker { color: var(--muted); font: 450 0.76rem/1.5 var(--mono); }
+.chavin-row.is-excluded { background: var(--accent-soft); }
+.chavin-row.is-excluded .chavin-kind { color: var(--accent); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .chavin-row { grid-template-columns: auto 1fr; }
+  .chavin-row details { grid-column: 1 / -1; grid-row: 2; }
+  .chavin-kind { text-align: right; }
+}
+
+.anzin {
+  margin-block: 24px;
+  border-block: 1px solid var(--line-strong);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.anzin summary {
+  cursor: pointer;
+  padding: 18px;
+  font: 600 1.25rem/1.3 var(--serif);
+  color: var(--accent);
+}
+
+.anzin-sheet {
+  padding: 8px clamp(14px, 3vw, 30px) 24px;
+}
+
+.anzin-sheet h3 {
+  font: 550 clamp(1.4rem, 3vw, 2rem)/1.2 var(--serif);
+  margin-block: 12px;
+}
+
+.anzin-sheet p {
+  max-width: var(--measure);
+  line-height: 1.55;
+}
+
+.anzin-bounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 1px;
+  background: var(--line-strong);
+}
+
+.anzin-bounds > div {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font: 450 0.8rem/1.4 var(--mono);
+}
+
+.anzin-bounds strong {
+  font: 600 1.55rem/1.2 var(--serif);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.anzin dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  padding-block: 10px;
+  gap: 5px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.anzin dt { font-weight: 600; flex: 0 1 185px; }
+.anzin dd { margin: 0; flex: 1 1 260px; }
+
+.legal-proof {
+  --inset: clamp(16px, 3vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  padding: var(--inset);
+  margin: 24px 0;
+  overflow-wrap: anywhere;
+}
+
+.legal-proof-head,
+.legal-proof-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legal-proof h2,
+.legal-proof h3 {
+  font: 550 clamp(1.32rem, 2vw, 1.7rem)/1.24 var(--serif);
+  margin: 14px 0;
+  max-width: 48ch;
+}
+
+.legal-proof summary {
+  color: var(--accent);
+  cursor: pointer;
+  font: 600 0.82rem/1.6 var(--mono);
+  padding: 6px 0;
+}
+
+.legal-proof summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-proof-link {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.legal-proof-link blockquote {
+  border-left: 2px solid var(--ochre);
+  padding-left: 16px;
+  margin: 16px 0;
+  max-width: var(--measure);
+  font: 430 1.14rem/1.55 var(--serif);
+}
+
+.legal-proof mark {
+  color: var(--ink);
+  background: linear-gradient(transparent 45%, var(--ochre-soft) 45%);
+  font-weight: 650;
+}
+
+.legal-proof-link p {
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+.legal-proof-scope,
+.legal-proof-foot details,
+.legal-proof-foot summary,
+.legal-proof .mono {
+  font: 400 0.75rem/1.6 var(--mono);
+  color: var(--muted);
+}
+
+.legal-proof code,
+.legal-proof .mono {
+  display: block;
+  margin-top: 10px;
+}
+
+.legal-proof-foot .archive-quote-action {
+  white-space: normal;
+}
+
 /* Encart critique d'épisode */
 .episode-callout {
   background: var(--surface-2);
@@ -3703,6 +3890,7 @@ button {
     padding-top: 10px;
     padding-bottom: 10px;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
   .dossier-crumb,
@@ -3712,6 +3900,7 @@ button {
 
   .site-nav-links {
     gap: 4px;
+    flex-wrap: wrap;
   }
 
   .site-nav-link {

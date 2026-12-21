@@ -2,8 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, resolve } from "node:path"
 import { ART_MODERNE_SOURCES } from "../app/src/data/artModerneData.ts"
 import { SOURCES } from "../app/src/data/banqueDeFrance.ts"
-import { MODERN_SOURCES } from "../app/src/data/banqueDeFranceModern.ts"
-import { DOSSIER00_SOURCES } from "../app/src/data/dossier00Content.ts"
+import { D0_BIENS_NOTICES, DOSSIER00_SOURCES } from "../app/src/data/dossier00Content.ts"
 import { MOULIN_SOURCES } from "../app/src/data/moulinData.ts"
 import { SYNARCHIE_SOURCES } from "../app/src/data/synarchieData.ts"
 import { TRANSATLANTIQUE_SOURCES } from "../app/src/data/transatlantiqueData.ts"
@@ -97,11 +96,10 @@ const parseObjects = (file: string): {
   return { headers, records }
 }
 
-// Charger l'ensemble des sourceId valides depuis les bordereaux + sources typées
+// Les MOD-* viennent du bordereau 02 : leur vue enrichie dépend de l’export CUE, postérieur aux séries.
 const loadKnownSourceIds = (): Set<string> => {
   const ids = new Set<string>([
     ...SOURCES.map((s) => s.id),
-    ...MODERN_SOURCES.map((s) => s.id),
     ...DOSSIER00_SOURCES.map((s) => s.id),
     ...SYNARCHIE_SOURCES.map((s) => s.id),
     ...MOULIN_SOURCES.map((s) => s.id),
@@ -312,6 +310,71 @@ const asGrade = (v: string | undefined): "primaire_lu" | "mixte" | "localise" | 
   (v as "primaire_lu" | "mixte" | "localise" | "secondaire_a_verifier") ?? "secondaire_a_verifier"
 
 // Construction des séries fortement typées
+const biensFile = "biens-nationaux-1791-1798.csv"
+const notices = new Map(D0_BIENS_NOTICES.map((n) => [String(n.id), n] as const))
+const biensNationaux = getRecs(biensFile).map((row, index) => {
+  const where = `[build-series] ${biensFile} ligne ${index + 2}`
+  const id = row["id"]!
+  const notice = notices.get(id)
+  if (!notice) throw new Error(`${where} : identifiant inconnu ou répété ${id}`)
+  notices.delete(id)
+  const base = row["type_reference"]
+  if (base !== "nominal" && base !== "estimation") throw new Error(`${where} : référence inconnue`)
+  const amount = row["montant_reference"]
+  const metal = row["equivalent_metal_estime"]
+  if (!amount || !metal || !row["statut"] || !row["note"]) throw new Error(`${where} : notice incomplète`)
+  const reference = amount.match(/^([1-9]\d{0,2}(?: \d{3})*) (l\.|F)(?: \(estim\.\))?$/)
+  if (!reference || (amount.endsWith("(estim.)") && base !== "estimation")) {
+    throw new Error(`${where} : référence positive en livres ou en francs requise`)
+  }
+  const value = metal.match(/^~?(\d{1,3}(?: \d{3})*(?:\.\d+)?)(?: a (\d{1,3}(?: \d{3})*(?:\.\d+)?))? (l\.|F)$/)
+  if (!value || (base === "nominal" && value[3] !== reference[2])) {
+    throw new Error(`${where} : équivalent ou unité incompatible avec le nominal`)
+  }
+
+  const interval = (column: string) => {
+    const raw = row[column]
+    if (!raw || !/^\d+(\.\d+)?(-\d+(\.\d+)?)?$/.test(raw)) throw new Error(`${where} : ${column} invalide`)
+    const [low, high = low] = raw.split("-").map(Number)
+    if (low === undefined || high === undefined || low > high || high > 100) {
+      throw new Error(`${where} : ${column} hors limites`)
+    }
+    return { low, high, label: `${raw.replaceAll(".", ",").replace("-", "–")} %` }
+  }
+  const ratio = interval("ratio_metal_pct")
+  const gap = interval("ecart_reference_pct")
+  const metalLow = Number(value[1]!.replaceAll(" ", ""))
+  const metalHigh = Number((value[2] ?? value[1]!).replaceAll(" ", ""))
+  if (metalLow > metalHigh || (metalHigh > metalLow) !== (ratio.high > ratio.low)) {
+    throw new Error(`${where} : bornes de l’équivalent incompatibles avec le rapport`)
+  }
+  // Une valeur rapportée peut être à l’origine du taux arrondi, et non l’inverse.
+  const denominator = Number(reference[1]!.replaceAll(" ", ""))
+  const halfUnit = (raw: string) => 0.5 * 10 ** -(raw.split(".")[1]?.length ?? 0)
+  for (const [i, rate] of row["ratio_metal_pct"]!.split("-").entries()) {
+    const amount = i === 0 ? metalLow : metalHigh
+    const tolerance = halfUnit(value[i + 1]!) + denominator * halfUnit(rate) / 100
+    if (Math.abs(denominator * Number(rate) / 100 - amount) > tolerance) {
+      throw new Error(`${where} : équivalent incompatible avec le rapport publié, même après arrondi`)
+    }
+  }
+  // Le complément inverse les bornes : [3,50 ; 3,75] donne [96,25 ; 96,50].
+  if (Math.abs(ratio.low + gap.high - 100) > 1e-6 || Math.abs(ratio.high + gap.low - 100) > 1e-6) {
+    throw new Error(`${where} : écart incompatible avec le rapport à la référence`)
+  }
+  return {
+    ...notice,
+    reference: base === "nominal" ? "Nominal" : "Estimation",
+    montant: amount.replace(" (estim.)", ""),
+    equivalent: metal.replace(" a ", " à ").replace(/(\d)\.(\d)/, "$1,$2"),
+    ratio,
+    ecart: gap.label,
+    note: row["note"],
+    status: asGrade(row["statut"])
+  }
+})
+if (notices.size) throw new Error(`[build-series] ${biensFile} : identifiants absents ${[...notices.keys()]}`)
+
 const law1716 = getRecs("1716-1720-law.csv").map((r, i) => ({
   date: r["date"]!,
   notesNetM: numReq("1716-1720-law.csv", i, "notes_net_m", r["notes_net_m"]),
@@ -444,6 +507,17 @@ const redevance1897 = getRecs("1897-1913-redevance-bdf.csv").map((r, i) => ({
   sourceIds: splitIds(r["source_ids"])
 }))
 
+const priceFile = "1913-1936-prix-de-gros-sgf.csv"
+const prices = getRecs(priceFile).map((r, i) => {
+  const year = numReq(priceFile, i, "year", r.year)
+  const index = numReq(priceFile, i, "wholesale_idx_sgf_jul1914_100", r.wholesale_idx_sgf_jul1914_100)
+  if (!Number.isFinite(index) || index <= 0 || year !== 1913 + i) {
+    throw new Error(`${priceFile} : année ou indice invalide à la ligne ${i + 2}`)
+  }
+  return { year, index, sourceIds: splitIds(r.source_ids) }
+})
+if (prices.at(-1)?.year !== 1936) throw new Error(`${priceFile} : série incomplète`)
+
 const wwi1913 = getRecs("1913-1924-wwi.csv").map((r, i) => ({
   year: numReq("1913-1924-wwi.csv", i, "year", r["year"]),
   notesBn: numReq("1913-1924-wwi.csv", i, "notes_bn", r["notes_bn"]),
@@ -558,6 +632,8 @@ export interface SeriesCatalogEntry {
 
 export const SERIES_CATALOG: ReadonlyArray<SeriesCatalogEntry> = ${JSON.stringify(catalog, null, 2)}
 
+export const BIENS_NATIONAUX = ${JSON.stringify(biensNationaux, null, 2)} as const
+
 export const SERIES_LAW_1716_1720 = ${JSON.stringify(law1716, null, 2)} as const
 
 export const SERIES_CAISSE_ESCOMPTE_1776_1793 = ${JSON.stringify(caisse1776, null, 2)} as const
@@ -577,6 +653,8 @@ export const SERIES_DIVIDENDES_DFIH_1815_1913 = ${JSON.stringify(dividendesDfih1
 export const SERIES_REDEVANCE_BDF_1897_1913 = ${JSON.stringify(redevance1897, null, 2)} as const
 
 export const SERIES_WWI_1913_1924 = ${JSON.stringify(wwi1913, null, 2)} as const
+
+export const WHOLESALE_PRICES = ${JSON.stringify(prices, null, 2)} as const
 
 export const SERIES_BDF_1924_1936 = ${JSON.stringify(bdf1924, null, 2)} as const
 

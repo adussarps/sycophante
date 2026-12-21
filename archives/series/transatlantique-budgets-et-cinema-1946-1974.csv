@@ -3,7 +3,7 @@ date,indicateur,valeur,unite,categorie,note,source_ids,statut
 1946-05-28,Quota d'écran réservé au cinéma français (Blum-Byrnes),30.8,pourcent,cinema_quota,4 semaines sur 13 par trimestre réservées aux films français (9 semaines ouvertes),TRN-002,primaire_lu
 1948-04-03,Plafond annuel initial Informational Media Guaranty (Plan Marshall),15000000,USD,subvention_media,Section 111(b)(3) P.L. 80-472 : conversion garantie en dollars des recettes médias US,TRN-005,primaire_lu
 1948-09-23,Quota d'écran cinéma français après renégociation de Paris,38.5,pourcent,cinema_quota,5 semaines sur 13 + loi 48-1474 créant la TSA sur tous les billets (y compris US),TRN-003;TRN-016,primaire_lu
-1949,Injections ACUE / CIA dans le Mouvement européen (cumul 1949-1960),3000000,USD,financement_clandestin,Plus de 3 M$ documentés par Aldrich (1997) : au moins 50 % puis ~67 % du budget du Mouvement,TRN-012,mixte
+1949,Aide américaine via l'ACUE (cumul 1949-1960),3000000,USD,financement_clandestin,Seuil dépassé selon Aldrich (p. 185) ; ni total de la seule CIA ni recettes du seul Mouvement européen,TRN-012,mixte
 1950,Flux annuel reconnu CIA vers le Congrès pour la liberté de la culture,1000000,USD_par_an,financement_clandestin,Ordre de grandeur annuel reconnu par Michael Josselson (lien Dossier 06 ART-008),ART-008;TRN-019,primaire_lu
 1962,Exportations américaines de volaille vers l'Allemagne de l'Ouest avant PAC,30700000,USD,guerre_commerciale,Avant le Règlement 22 PAC qui triple le tarif de 4.5 à 13.5 cents/livre,TRN-018,mixte
 1974,Exportations américaines de volaille vers toute la CEE après PAC,572000,USD,guerre_commerciale,Effondrement de 98 % malgré la surtaxe US de 25 % (Proclamation 3564 du 4 déc. 1963),TRN-010;TRN-018,mixte

@@ -1,24 +1,754 @@
 {
+  "00-law-caisse-escompte-assignats-1716-1797": {
+    "slug": "00-law-caisse-escompte-assignats-1716-1797",
+    "title": "Biens nationaux : simulation d’Anzin",
+    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "readTraceIds": [
+      "PRE-007"
+    ],
+    "sharedEventRoots": [],
+    "conversions": {
+      "anzin-1795": {
+        "kind": "simulation",
+        "rowId": 14,
+        "date": "1795-07-10",
+        "department": "59",
+        "rateDepartment": "75",
+        "reference": "nominal",
+        "nominalLivres": 2261700,
+        "inputs": {
+          "acte": {
+            "pieceId": "PRE-009",
+            "locator": "AN MC/ET/XLVIII/550 · minute à lire ; comptes à rechercher dans ANMT 49 AQ",
+            "status": "localise"
+          },
+          "bareme": {
+            "pieceId": "PRE-007",
+            "locator": "Analyse 02, tableau 4.1 · livres métal pour 100 livres d’assignats",
+            "status": "lu"
+          }
+        },
+        "periods": {
+          "1795-07": {
+            "label": "Juil. 1795",
+            "lowBps": 350,
+            "highBps": 375,
+            "bounds": [
+              {
+                "bps": 350,
+                "metal": 79159.5,
+                "rounded": 79160,
+                "gapBps": 9650
+              },
+              {
+                "bps": 375,
+                "metal": 84813.75,
+                "rounded": 84814,
+                "gapBps": 9625
+              }
+            ]
+          },
+          "1795-06": {
+            "label": "Juin 1795",
+            "lowBps": 400,
+            "highBps": 700,
+            "bounds": [
+              {
+                "bps": 400,
+                "metal": 90468,
+                "rounded": 90468,
+                "gapBps": 9600
+              },
+              {
+                "bps": 700,
+                "metal": 158319,
+                "rounded": 158319,
+                "gapBps": 9300
+              }
+            ]
+          }
+        },
+        "mainPeriod": "1795-07",
+        "limit": "Le barème de la Seine est appliqué à une opération du Nord. Sans dates, moyens de paiement et quittances, ce calcul ne mesure pas la somme versée.",
+        "gaps": [
+          {
+            "question": "benefice",
+            "missing": "acte"
+          },
+          {
+            "question": "benefice",
+            "missing": "cessionNette"
+          },
+          {
+            "question": "benefice",
+            "missing": "versements"
+          },
+          {
+            "question": "cout",
+            "missing": "acte"
+          },
+          {
+            "question": "cout",
+            "missing": "versements"
+          },
+          {
+            "question": "decote",
+            "missing": "acte"
+          },
+          {
+            "question": "decote",
+            "missing": "comparable"
+          },
+          {
+            "question": "decote",
+            "missing": "versements"
+          }
+        ],
+        "proxy": true
+      }
+    },
+    "counts": {
+      "pieces": 2,
+      "events": 0,
+      "actors": 0,
+      "documentedRelations": 0,
+      "claims": 0,
+      "theses": 0,
+      "readTraces": 1,
+      "unopenedPieces": 0,
+      "orgPrimaryProofs": 0
+    },
+    "layerStatusBreakdown": {
+      "traceRead": 1,
+      "traceUnopened": 0,
+      "interpretationRead": 1,
+      "interpretationUnopened": 0,
+      "memoire": 0
+    },
+    "provenanceGraph": {
+      "nodes": [],
+      "edges": []
+    },
+    "citationCycles": [],
+    "echoChamberTheses": [],
+    "thesisRoots": [],
+    "causalAnachronisms": [],
+    "allianceContradictions": [],
+    "weakClaims": [],
+    "readingRoomPivots": []
+  },
   "01-banque-de-france-1796-1945": {
     "slug": "01-banque-de-france-1796-1945",
     "title": "Banque de France · 1796–1945",
-    "generatedAt": "2026-12-15T17:31:40.464Z",
+    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "readTraceIds": [
+      "ARC-003",
+      "ARC-004",
+      "BF-001",
+      "BF-002",
+      "BF-003",
+      "BF-004",
+      "BF-017",
+      "BF-018",
+      "BF-019",
+      "BF-026",
+      "BF-027",
+      "BF-030",
+      "BF-031",
+      "MOD-001",
+      "P2-001",
+      "P2-002",
+      "P2-003",
+      "P2-005",
+      "P2-006",
+      "P2-007",
+      "POL-001",
+      "POL-002"
+    ],
+    "sharedEventRoots": [
+      {
+        "eventId": "ev_caisse_comptes_courants",
+        "left": "BF-001",
+        "right": "CAP-001",
+        "root": "BF-001"
+      },
+      {
+        "eventId": "ev_loi_1803",
+        "left": "ARC-002",
+        "right": "BF-002",
+        "root": "BF-002"
+      },
+      {
+        "eventId": "ev_loi_1803",
+        "left": "ARC-002",
+        "right": "BF-026",
+        "root": "BF-002"
+      },
+      {
+        "eventId": "ev_loi_1803",
+        "left": "BF-002",
+        "right": "BF-026",
+        "root": "BF-002"
+      },
+      {
+        "eventId": "ev_loi_1806",
+        "left": "BF-003",
+        "right": "BF-016",
+        "root": "BF-003"
+      },
+      {
+        "eventId": "ev_loi_1806",
+        "left": "BF-003",
+        "right": "BF-026",
+        "root": "BF-003"
+      },
+      {
+        "eventId": "ev_loi_1806",
+        "left": "BF-016",
+        "right": "BF-026",
+        "root": "BF-003"
+      },
+      {
+        "eventId": "ev_poincare_1926",
+        "left": "P2-005",
+        "right": "P2-006",
+        "root": "P2-005"
+      }
+    ],
+    "power": {
+      "estimate": {
+        "pieceId": "BF-032",
+        "holders": 28358,
+        "members": 200,
+        "shares": 182500,
+        "represented": 30000,
+        "memberTenths": 7,
+        "shareTenths": 164
+      },
+      "founding": {
+        "regents": 15,
+        "bankers": 8,
+        "censors": 3
+      },
+      "atlas": [
+        {
+          "eventId": "ev_statuts_1800",
+          "page": 5,
+          "start": "1800-02-13",
+          "end": "1800-02-13",
+          "kind": "nomination",
+          "title": "Les signataires nomment sept régents",
+          "limit": "La liste continue à la page suivante. Les professions sont celles de l’imprimé, pas un inventaire des intérêts financiers.",
+          "pieceId": "BF-001",
+          "locator": "Statuts primitifs, art. 25, p. 5",
+          "participants": [
+            {
+              "name": "Perregaux",
+              "role": "régent",
+              "marker": "PERREGAUX, banquier à Paris",
+              "occupation": "banquier"
+            },
+            {
+              "name": "Le Couteulx-Canteleu",
+              "role": "régent",
+              "marker": "LE COUTEULX-CANTELEU, négociant",
+              "occupation": "négociant"
+            },
+            {
+              "name": "Mallet (aîné)",
+              "role": "régent",
+              "marker": "MALLET (aîné), banquier",
+              "occupation": "banquier"
+            },
+            {
+              "name": "De Mautort",
+              "role": "régent",
+              "marker": "DE MAUTORT, Notaire",
+              "occupation": "notaire"
+            },
+            {
+              "name": "Perrier",
+              "role": "régent",
+              "marker": "PERRIER, négociant de Grenoble",
+              "occupation": "négociant"
+            },
+            {
+              "name": "Perrée",
+              "role": "régent",
+              "marker": "PERRÉE, négociant à Granville",
+              "occupation": "négociant"
+            },
+            {
+              "name": "Robillard",
+              "role": "régent",
+              "marker": "ROBILLARD, négociant",
+              "occupation": "négociant"
+            }
+          ],
+          "readTrace": true
+        },
+        {
+          "eventId": "ev_nominations_oratoire",
+          "page": 6,
+          "start": "1800-02-13",
+          "end": "1800-02-16",
+          "kind": "nomination",
+          "title": "L’Oratoire complète le Conseil",
+          "limit": "Le texte regroupe deux assemblées sans dater chaque nomination. Les trois censeurs surveillent la Banque et ne sont pas comptés parmi les régents.",
+          "pieceId": "BF-001",
+          "locator": "Après l’art. 26, assemblées des 24 et 27 pluviôse an VIII, p. 6",
+          "participants": [
+            {
+              "name": "Hugues-Largarde",
+              "role": "régent",
+              "marker": "HUGUES-LARGARDE, ancien négociant",
+              "occupation": "ancien négociant"
+            },
+            {
+              "name": "Récamier",
+              "role": "régent",
+              "marker": "RÉCAMIER, banquier",
+              "occupation": "banquier"
+            },
+            {
+              "name": "Germain",
+              "role": "régent",
+              "marker": "GERMAIN, banquier",
+              "occupation": "banquier"
+            },
+            {
+              "name": "Carié",
+              "role": "régent",
+              "marker": "CARIÉ, banquier",
+              "occupation": "banquier"
+            },
+            {
+              "name": "Basterreche",
+              "role": "régent",
+              "marker": "BASTERRECHE, banquier",
+              "occupation": "banquier"
+            },
+            {
+              "name": "Sévène, Auguste",
+              "role": "régent",
+              "marker": "SÉVÈNE, Auguste, banquier",
+              "occupation": "banquier"
+            },
+            {
+              "name": "Barillon",
+              "role": "régent",
+              "marker": "BARILLON, banquier",
+              "occupation": "banquier"
+            },
+            {
+              "name": "Ricard",
+              "role": "régent",
+              "marker": "RICARD, ancien négociant",
+              "occupation": "ancien négociant"
+            },
+            {
+              "name": "Sabatier",
+              "role": "censeur",
+              "marker": "SABATIER, négociant",
+              "occupation": "négociant"
+            },
+            {
+              "name": "Journu-Auber",
+              "role": "censeur",
+              "marker": "JOURNU-AUBER, négociant",
+              "occupation": "négociant"
+            },
+            {
+              "name": "Sœhnée père",
+              "role": "censeur",
+              "marker": "SŒHNÉE père, négociant",
+              "occupation": "négociant"
+            }
+          ],
+          "readTrace": true
+        },
+        {
+          "eventId": "ev_crise_1805",
+          "start": "1805-09-23",
+          "end": "1805-09-23",
+          "kind": "correspondance",
+          "title": "Perregaux avertit l’Empereur du manque de numéraire",
+          "limit": "L’auteur invoque les escomptes du Trésor. Sa lettre n’établit ni la cause unique de la crise ni la réponse de l’Empereur.",
+          "pieceId": "BF-017",
+          "locator": "Registre 3, f° 278–279, lettre du 23 septembre",
+          "participants": [
+            {
+              "name": "Perregaux",
+              "role": "écrit au nom de la Banque",
+              "marker": "Lettre de Perregaux à l'Empereur"
+            },
+            {
+              "name": "Napoléon Ier",
+              "role": "destinataire",
+              "marker": "Voilà, Sire"
+            }
+          ],
+          "readTrace": true
+        },
+        {
+          "eventId": "ev_crise_1805",
+          "start": "1805-09-28",
+          "end": "1805-09-28",
+          "kind": "association",
+          "title": "Deux commissionnaires aux guichets",
+          "limit": "Les deux personnes arrêtées sont les commissionnaires du caissier. Le bulletin dit « associé » en 1805 ; l’analyse 09 situe une prise de participation en 1806. Il faut le contrat pour dater l’entrée au capital.",
+          "pieceId": "POL-002",
+          "locator": "Bulletin 309, éd. Hauterive, t. 2, p. 103",
+          "participants": [
+            {
+              "name": "Perregaux",
+              "role": "son caissier est cité",
+              "marker": "du caissier de M. Perregaux"
+            },
+            {
+              "name": "Laffitte",
+              "role": "associé selon le bulletin",
+              "marker": "Laffitte, associé de M. Perregaux"
+            }
+          ],
+          "readTrace": true
+        },
+        {
+          "eventId": "ev_porteurs_1808",
+          "start": "1808-07-01",
+          "end": "1808-12-31",
+          "kind": "titres_rapportes",
+          "title": "Trois inscriptions au registre des dividendes",
+          "limit": "Le registre n’a pas été ouvert. Une inscription collective n’identifie pas les porteurs finaux et ne prouve pas un encaissement individuel.",
+          "pieceId": "BF-029",
+          "locator": "Second semestre 1808, classement rapporté par Bergeron et Plessis",
+          "participants": [
+            {
+              "name": "Fonds hollandais",
+              "role": "1 260 actions rapportées",
+              "marker": "fonds hollandais (1 260 actions)"
+            },
+            {
+              "name": "Nicolas Clary",
+              "role": "1 170 actions rapportées",
+              "marker": "Nicolas Clary (1 170)"
+            },
+            {
+              "name": "Napoléon Ier",
+              "role": "1 000 actions rapportées",
+              "marker": "Napoléon Ier (1 000 actions"
+            }
+          ],
+          "readTrace": false
+        },
+        {
+          "eventId": "ev_faux_bilans_herriot_1925",
+          "start": "1925-04-06",
+          "end": "1925-04-06",
+          "kind": "audience",
+          "title": "Le gouverneur et deux régents à l’Élysée",
+          "limit": "La démarche est consignée le lendemain. Elle ne démontre pas que ces hommes ont causé la chute d’Herriot. Le relevé ne donne pas le prénom des deux régents.",
+          "pieceId": "P2-001",
+          "locator": "Registre 113, f° 217, séance du 7 avril",
+          "participants": [
+            {
+              "name": "Georges Robineau",
+              "role": "gouverneur en visite",
+              "marker": "Georges Robineau"
+            },
+            {
+              "name": "De Rothschild (1925)",
+              "role": "accompagne le gouverneur",
+              "marker": "de Rothschild et de Wendel"
+            },
+            {
+              "name": "De Wendel (1925)",
+              "role": "accompagne le gouverneur",
+              "marker": "de Wendel se rend"
+            },
+            {
+              "name": "Doumergue",
+              "role": "président de la République",
+              "marker": "Doumergue, Président de la République"
+            }
+          ],
+          "readTrace": true
+        },
+        {
+          "eventId": "ev_avances_front_populaire_1936",
+          "start": "1936-06-15",
+          "end": "1936-06-15",
+          "kind": "vote",
+          "title": "Le Conseil examine 750 millions de réescompte",
+          "limit": "Le relevé identifie deux soutiens à cette demande. Ni le versement effectif ni une alliance durable ne se déduisent de ce vote.",
+          "pieceId": "P2-002",
+          "locator": "Registre 126, séance du 15 juin, p. 3",
+          "participants": [
+            {
+              "name": "Vincent Auriol",
+              "role": "demande le réescompte",
+              "marker": "demandé par Vincent Auriol"
+            },
+            {
+              "name": "René Duchemin",
+              "role": "vote pour",
+              "marker": "René Duchemin et le baron"
+            },
+            {
+              "name": "Édouard de Rothschild",
+              "role": "vote pour",
+              "marker": "le baron Édouard de Rothschild"
+            },
+            {
+              "name": "Émile Labeyrie",
+              "role": "rappelle la primauté de la loi",
+              "marker": "Émile Labeyrie rappelle"
+            }
+          ],
+          "readTrace": true
+        }
+      ],
+      "cases": [
+        {
+          "id": "capital",
+          "question": "Qui touchait les dividendes ?",
+          "answer": "En 1808, on connaît la somme par action, pas la liste vérifiée des bénéficiaires.",
+          "next": "Ouvrir le registre du second semestre et suivre les transferts. Un nom inscrit peut regrouper plusieurs porteurs.",
+          "links": [
+            {
+              "year": 1809,
+              "pieceId": "BF-019",
+              "role": "compte",
+              "marker": "73 449 (2e sem., dividende 35 F)",
+              "locator": "19 janvier 1809 · Jaubert, p. 538–541, relevé",
+              "reading": "Au second semestre 1808, 73 449 actions participent au dividende de 35 francs. Le plafond statutaire de 90 000 actions n’est pas le nombre de titres rémunérés."
+            },
+            {
+              "year": 1808,
+              "pieceId": "BF-029",
+              "role": "piste",
+              "marker": "un fonds hollandais (1 260 actions)",
+              "locator": "1808 · Registre d’émargements, cité par Bergeron et Plessis",
+              "reading": "Le classement rapporté place un fonds néerlandais devant Clary et Napoléon. Il ne permet pas d’attribuer les 1 260 titres à un seul individu."
+            },
+            {
+              "year": 1896,
+              "pieceId": "BF-032",
+              "role": "estimation",
+              "marker": "représente environ 30000 actions, en chiffres ronds",
+              "locator": "1896 · Neymarck, § VII, tableau arrêté à 1895",
+              "reading": "Neymarck estime la part des deux cents plus gros actionnaires. Il ne date pas précisément cette estimation. Elle ne mesure ni les suffrages exprimés ni le nombre de familles."
+            }
+          ],
+          "needs": [
+            "compte",
+            "registre"
+          ],
+          "losses": [
+            {
+              "role": "compte",
+              "pieceId": "BF-019"
+            }
+          ],
+          "gaps": [
+            "registre"
+          ]
+        },
+        {
+          "id": "scrutin",
+          "question": "Qui pouvait voter ?",
+          "answer": "Une voix par membre dès 1803. En 1936, c’est la limite de deux cents qui disparaît.",
+          "next": "Comparer la liste des admis à la feuille de présence d’une même assemblée pour savoir qui a réellement voté.",
+          "links": [
+            {
+              "page": 3,
+              "year": 1800,
+              "pieceId": "BF-001",
+              "role": "regle",
+              "marker": "jusqu’à la concurrence de quatre voix au plus",
+              "locator": "13 février 1800 · Statuts, art. 8–9",
+              "reading": "Les deux cents plus gros porteurs depuis trois mois forment le collège. Une voix par groupe de cinq actions, quatre au maximum. La procuration est admise sous conditions."
+            },
+            {
+              "page": 8,
+              "year": 1803,
+              "pieceId": "BF-002",
+              "role": "regle",
+              "marker": "chacun d’eux n’aura qu’une voix, quelque nombre d’actions qu’il possède",
+              "locator": "14 avril 1803 · Loi, art. 11 et 13–15",
+              "reading": "Les deux cents plus forts actionnaires depuis six mois révolus forment l’assemblée. Il faut jouir des droits de citoyen français. Chacun vote en personne et dispose d’une seule voix."
+            },
+            {
+              "page": 207,
+              "year": 1936,
+              "pieceId": "P2-003",
+              "role": "regle",
+              "marker": "tous les actionnaires de nationalité française",
+              "locator": "24 juillet 1936 · Loi, art. 1–2",
+              "reading": "La loi supprime le classement par nombre d’actions. L’assemblée élargie nomme trois censeurs."
+            },
+            {
+              "page": 211,
+              "year": 1936,
+              "pieceId": "P2-003",
+              "role": "regle",
+              "marker": "trois mois au moins avant la date de la réunion",
+              "locator": "13 août 1936 · Décret, art. 6 et 8–10",
+              "reading": "L’inscription doit précéder la réunion de trois mois. Le vote personnel reste la règle ; le décret traite notamment l’indivision, l’usufruit et les personnes morales."
+            }
+          ],
+          "needs": [
+            "presence",
+            "regle"
+          ],
+          "losses": [],
+          "gaps": [
+            "presence"
+          ]
+        },
+        {
+          "id": "conseil",
+          "question": "Qui décidait d’un crédit ?",
+          "answer": "En 1806, l’assemblée élit les régents, mais le gouverneur nommé par l’Empereur doit approuver l’escompte.",
+          "next": "Retrouver le dossier d’un effet présenté, le procès-verbal de la délibération et la réponse du gouverneur pour voir qui a pesé sur la décision.",
+          "links": [
+            {
+              "page": 14,
+              "year": 1806,
+              "pieceId": "BF-003",
+              "role": "regle",
+              "marker": "L’Assemblée générale nommera les Régents et Censeurs",
+              "locator": "22 avril 1806 · Loi, art. 7 et 12",
+              "reading": "Les actionnaires représentés à l’assemblée et l’Empereur ne choisissent pas les mêmes personnes."
+            },
+            {
+              "page": 16,
+              "year": 1806,
+              "pieceId": "BF-003",
+              "role": "regle",
+              "marker": "sur la proposition du Conseil général et sur l'approbation formelle du Gouverneur",
+              "locator": "22 avril 1806 · Loi, art. 19",
+              "reading": "Pour avancer de l’argent contre un effet de commerce, il faut une proposition du Conseil et l’accord du gouverneur. Un droit de bloquer n’est pas une décision de blocage."
+            },
+            {
+              "page": 208,
+              "year": 1936,
+              "pieceId": "P2-003",
+              "role": "regle",
+              "marker": "Deux sont élus par l'Assemblée générale parmi les manufacturiers",
+              "locator": "24 juillet 1936 · Loi, art. 9, I",
+              "reading": "Sur vingt conseillers, l’assemblée en élit deux. L’incompatibilité avec les fonctions bancaires énumérées concerne ces deux sièges. L’article ne la généralise pas à tout le Conseil."
+            }
+          ],
+          "needs": [
+            "regle",
+            "vote"
+          ],
+          "losses": [],
+          "gaps": [
+            "vote"
+          ]
+        },
+        {
+          "id": "tresor",
+          "question": "Qui a soutenu le Trésor ?",
+          "answer": "En juin 1936, deux régents soutiennent le réescompte demandé par Vincent Auriol.",
+          "next": "Rapprocher la demande et le vote des écritures du Trésor. Le vote ne prouve ni la somme effectivement mobilisée ni sa destination finale.",
+          "links": [
+            {
+              "year": 1936,
+              "pieceId": "P2-002",
+              "role": "vote",
+              "marker": "le nouveau réescompte de 750 millions demandé par Vincent Auriol",
+              "locator": "15 juin 1936 · Registre 126, p. 3, résumé de séance",
+              "reading": "D’après le relevé du procès-verbal, René Duchemin et Édouard de Rothschild votent le réescompte de 750 millions demandé par Vincent Auriol. Ce vote ne prouve pas que la somme a été versée."
+            },
+            {
+              "page": 252,
+              "year": 1936,
+              "pieceId": "P2-003",
+              "role": "regle",
+              "marker": "une commission de 2 p. 1000. par an du montant effectif desdites avances",
+              "locator": "Convention du 18 juin 1936 · Codification du 31 décembre, art. 177–179",
+              "reading": "Les avances sont sans intérêt. Une commission annuelle de 2 ‰ porte sur les montants effectifs. Les plafonds de 14 milliards pour les remboursements et de 10 milliards pour les avances nouvelles ne sont pas un versement de 24 milliards."
+            },
+            {
+              "page": 209,
+              "year": 1936,
+              "pieceId": "P2-003",
+              "role": "regle",
+              "marker": "sauf au profit du Trésor public",
+              "locator": "24 juillet 1936 · Loi, art. 13",
+              "reading": "La loi admet sans limite au réescompte certains effets à trois mois au plus, sauf au profit du Trésor lui-même. Cette disposition postérieure n’explique pas le vote de juin."
+            }
+          ],
+          "needs": [
+            "paiement",
+            "vote"
+          ],
+          "losses": [
+            {
+              "role": "vote",
+              "pieceId": "P2-002"
+            }
+          ],
+          "gaps": [
+            "paiement"
+          ]
+        },
+        {
+          "id": "familles",
+          "question": "Pourquoi parle-t-on de « familles » ?",
+          "answer": "Le titre d’une brochure atteste l’emploi de l’expression en 1936. Il n’établit ni les liens de parenté des actionnaires ni une action concertée.",
+          "next": "Lire Delaisi, identifier les personnes apparentées sur une liste datée, puis chercher des consignes ou des votes communs. La parenté seule ne prouve pas une entente.",
+          "links": [
+            {
+              "year": 1936,
+              "pieceId": "BF-033",
+              "role": "piste",
+              "marker": "La notice 3639 du CIRA indique la cote Af1489",
+              "locator": "1936 · Francis Delaisi, CIRA Marseille, Af1489",
+              "reading": "La brochure La Banque de France aux mains des 200 familles est localisée, mais nous ne l’avons pas consultée. Son titre ne démontre ni les liens de parenté des actionnaires ni une action concertée."
+            },
+            {
+              "page": 9,
+              "year": 2012,
+              "through": 2018,
+              "pieceId": "BF-023",
+              "role": "mention",
+              "marker": "Sa brochure préélectorale La Banque de France aux mains des deux cents familles",
+              "locator": "2012–2018 · Période de la fiche Lacroix-Riz, Léon Blum haïssait-il la finance ?, p. 9",
+              "reading": "L’historienne cite Delaisi. Cette reprise documente la circulation de l’expression, pas un second décompte indépendant."
+            }
+          ],
+          "needs": [
+            "concertation",
+            "parente"
+          ],
+          "losses": [],
+          "gaps": [
+            "concertation",
+            "parente"
+          ]
+        }
+      ]
+    },
     "counts": {
-      "pieces": 38,
-      "events": 19,
-      "actors": 13,
+      "pieces": 41,
+      "events": 21,
+      "actors": 14,
       "documentedRelations": 13,
       "claims": 11,
       "theses": 4,
-      "readTraces": 21,
-      "unopenedPieces": 9,
+      "readTraces": 22,
+      "unopenedPieces": 10,
       "orgPrimaryProofs": 5
     },
     "layerStatusBreakdown": {
-      "traceRead": 21,
+      "traceRead": 22,
       "traceUnopened": 5,
-      "interpretationRead": 6,
-      "interpretationUnopened": 3,
+      "interpretationRead": 7,
+      "interpretationUnopened": 4,
       "memoire": 3
     },
     "provenanceGraph": {
@@ -108,11 +838,18 @@
           "status": "lu"
         },
         {
-          "id": "BF-031",
-          "label": "Le siècle central (1815–191…",
+          "id": "BF-032",
+          "label": "Alfred Neymarck, Le morcell…",
           "kind": "root",
-          "layer": "trace",
+          "layer": "interpretation",
           "status": "lu"
+        },
+        {
+          "id": "BF-033",
+          "label": "Francis Delaisi, La Banque…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "localise"
         },
         {
           "id": "P2-001",
@@ -218,6 +955,13 @@
           "kind": "derived",
           "layer": "trace",
           "status": "confronte"
+        },
+        {
+          "id": "BF-031",
+          "label": "Le siècle central (1815–191…",
+          "kind": "derived",
+          "layer": "trace",
+          "status": "lu"
         },
         {
           "id": "P2-006",
@@ -348,6 +1092,16 @@
         {
           "from": "BF-030",
           "to": "BF-022",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-032",
+          "to": "BF-031",
+          "kind": "cites"
+        },
+        {
+          "from": "BF-033",
+          "to": "BF-023",
           "kind": "cites"
         },
         {
@@ -632,6 +1386,7 @@
           "BF-003",
           "BF-008",
           "BF-030",
+          "BF-033",
           "P2-001",
           "P2-002",
           "P2-003"
@@ -653,7 +1408,7 @@
           "BF-019",
           "BF-029",
           "BF-030",
-          "BF-031",
+          "BF-032",
           "P2-001",
           "P2-002",
           "P2-003",
@@ -751,6 +1506,22 @@
     "weakClaims": [],
     "readingRoomPivots": [
       {
+        "pieceId": "BF-033",
+        "title": "Francis Delaisi, La Banque de France aux mains des 200 familles",
+        "cote": "CIRA Marseille, Af1489 · Paris, CVIA, 1936, 95 p.",
+        "depot": "Bibliothèque du CIRA de Marseille",
+        "status": "localise",
+        "dependentClaims": [
+          "BDF-C06",
+          "BDF-C07",
+          "BDF-C08",
+          "BDF-C09",
+          "BDF-C10"
+        ],
+        "blockedTheses": [],
+        "priorityScore": 5
+      },
+      {
         "pieceId": "BF-005",
         "title": "Assemblées générales des actionnaires : comptes rendus annuels (1800–1945)",
         "cote": "BnF / Gallica ark:/12148/cb327033321/date",
@@ -834,13 +1605,80 @@
   "02-banque-de-france-1945-2025": {
     "slug": "02-banque-de-france-1945-2025",
     "title": "La Banque de France (1945–2025) : du Circuit du Trésor à l'Eurosystème",
-    "generatedAt": "2026-12-15T17:31:40.464Z",
+    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "readTraceIds": [
+      "MOD-001",
+      "MOD-003",
+      "MOD-004",
+      "MOD-005",
+      "MOD-006",
+      "MOD-007",
+      "MOD-008",
+      "MOD-009",
+      "MOD-010",
+      "MOD-011",
+      "MOD-012",
+      "MOD-013",
+      "MOD-014",
+      "MOD-015",
+      "MOD-016",
+      "MOD-017",
+      "MOD-019",
+      "MOD-020",
+      "MOD-021",
+      "MOD-022",
+      "MOD-023",
+      "MOD-024",
+      "MOD-025",
+      "MOD-026",
+      "MOD-027",
+      "MOD-028"
+    ],
+    "sharedEventRoots": [
+      {
+        "eventId": "ev_big_bang_beregovoy",
+        "left": "MOD-006",
+        "right": "MOD-018",
+        "root": "MOD-001"
+      },
+      {
+        "eventId": "ev_fin_planchers_debre_1967",
+        "left": "MOD-003",
+        "right": "MOD-018",
+        "root": "MOD-003"
+      },
+      {
+        "eventId": "ev_loi_1973",
+        "left": "MOD-004",
+        "right": "MOD-018",
+        "root": "MOD-004"
+      },
+      {
+        "eventId": "ev_maastricht_1992",
+        "left": "MOD-007",
+        "right": "MOD-010",
+        "root": "MOD-007"
+      },
+      {
+        "eventId": "ev_naissance_euro_1999",
+        "left": "MOD-012",
+        "right": "MOD-013",
+        "root": "MOD-012"
+      }
+    ],
+    "decisiveLinks": [
+      {
+        "claimId": "MOD-CL-011",
+        "observation": "convention-1973-art2",
+        "pieceId": "MOD-005"
+      }
+    ],
     "counts": {
-      "pieces": 28,
-      "events": 22,
+      "pieces": 29,
+      "events": 26,
       "actors": 13,
       "documentedRelations": 12,
-      "claims": 10,
+      "claims": 11,
       "theses": 4,
       "readTraces": 26,
       "unopenedPieces": 1,
@@ -849,7 +1687,7 @@
     "layerStatusBreakdown": {
       "traceRead": 26,
       "traceUnopened": 1,
-      "interpretationRead": 1,
+      "interpretationRead": 2,
       "interpretationUnopened": 0,
       "memoire": 0
     },
@@ -857,7 +1695,7 @@
       "nodes": [
         {
           "id": "MOD-001",
-          "label": "Loi n° 45-015 du 2 décembre…",
+          "label": "Indemnisation des actionnai…",
           "kind": "root",
           "layer": "trace",
           "status": "confronte"
@@ -1581,7 +2419,248 @@
   "03-synarchie": {
     "slug": "03-synarchie",
     "title": "La synarchie, ou le complot introuvable",
-    "generatedAt": "2026-12-15T17:31:40.464Z",
+    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "readTraceIds": [
+      "SYN-001",
+      "SYN-003"
+    ],
+    "sharedEventRoots": [
+      {
+        "eventId": "ev_husson_1946",
+        "left": "SYN-004",
+        "right": "SYN-010",
+        "root": "SYN-004"
+      },
+      {
+        "eventId": "ev_mse_alleged_1922",
+        "left": "SYN-008",
+        "right": "SYN-009",
+        "root": "SYN-004"
+      },
+      {
+        "eventId": "ev_pacte_1936",
+        "left": "SYN-004",
+        "right": "SYN-012",
+        "root": "SYN-004"
+      }
+    ],
+    "genealogies": [
+      {
+        "thesisId": "TH-02",
+        "title": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
+        "exclude": "chavin",
+        "passages": [
+          {
+            "pieceId": "SYN-006",
+            "label": "Rapport dit « Chavin » · été 1941",
+            "locator": "AN F/7/15343 · description d’après Kuisel, Dard et Tompkins, original non lu",
+            "marker": "Le texte original n'a pas été lu",
+            "kind": "repere",
+            "key": "chavin",
+            "status": "localise",
+            "support": true,
+            "removed": true,
+            "unknown": false
+          },
+          {
+            "pieceId": "SYN-005",
+            "label": "Note Martin · mai 1941",
+            "locator": "AN F/7/15343 · d’après Tompkins, p. 113",
+            "marker": "Le docteur Henri Martin, ancien dirigeant de la Cagoule",
+            "kind": "repere",
+            "key": "martin",
+            "status": "localise",
+            "support": false,
+            "removed": false,
+            "unknown": false
+          },
+          {
+            "pieceId": "SYN-007",
+            "label": "Campagne de presse · juin et juillet 1941",
+            "locator": "L’Appel et Au Pilori · l’emprunt précis reste à identifier",
+            "marker": "Les articles originaux n'ont pas été lus",
+            "kind": "origine_inconnue",
+            "key": "presse",
+            "status": "localise",
+            "support": true,
+            "removed": false,
+            "unknown": true
+          },
+          {
+            "pieceId": "SYN-008",
+            "label": "Hervé publie une étude anonyme sur 1922",
+            "locator": "Action, 16 novembre 1945, p. 1 · auteur de l’étude inconnu",
+            "marker": "qui a été fondé en 1922",
+            "kind": "origine_inconnue",
+            "account": {
+              "recordEvent": "ev_action_1945",
+              "subjectEvent": "ev_mse_alleged_1922"
+            },
+            "key": "action",
+            "status": "lu",
+            "support": true,
+            "removed": false,
+            "unknown": true,
+            "retrospective": {
+              "written": "1945-11-16",
+              "end": "1922-12-31"
+            }
+          },
+          {
+            "pieceId": "SYN-009",
+            "label": "Liste des fondateurs attribuée aux RG",
+            "locator": "F/7/15343, juillet 1945 · d’après Lacroix-Riz, note 11. Note de la Préfecture non retrouvée",
+            "marker": "Elle doit pouvoir être retrouvée.",
+            "kind": "origine_inconnue",
+            "account": {
+              "recordEvent": "ev_note_rg_1945",
+              "subjectEvent": "ev_mse_alleged_1922"
+            },
+            "key": "rg",
+            "status": "localise",
+            "support": true,
+            "removed": false,
+            "unknown": true,
+            "retrospective": {
+              "written": "1945-01-01",
+              "end": "1922-12-31"
+            }
+          },
+          {
+            "parent": "chavin",
+            "pieceId": "SYN-011",
+            "label": "Entretien de 2012 · référence au rapport",
+            "locator": "Synthèse de la fiche · page de la mention à relever",
+            "marker": "le rapport Chavin, la liste des 46 affiliés",
+            "kind": "citation",
+            "key": "entretien_chavin",
+            "status": "lu",
+            "support": true,
+            "removed": true,
+            "unknown": false
+          },
+          {
+            "parent": "rg",
+            "pieceId": "SYN-011",
+            "label": "Entretien de 2012 · onze noms sur douze",
+            "locator": "Le Canard républicain, 7 avril 2012, p. 2",
+            "marker": "Une liste de 1945 des Renseignements généraux",
+            "kind": "citation",
+            "key": "entretien_rg",
+            "status": "lu",
+            "support": true,
+            "removed": false,
+            "unknown": true
+          },
+          {
+            "parent": "chavin",
+            "pieceId": "SYN-012",
+            "label": "Article de 2018 · référence au rapport",
+            "locator": "Droits, n° 68 · synthèse des notes, texte intégral non lu",
+            "marker": "la note A/S de 1946 et le rapport Chavin",
+            "kind": "citation",
+            "key": "article_chavin",
+            "status": "localise",
+            "support": true,
+            "removed": true,
+            "unknown": false
+          },
+          {
+            "parent": "rg",
+            "pieceId": "SYN-012",
+            "label": "Article de 2018 · liste de 1945",
+            "locator": "Droits, n° 68, note 11 · attribution rapportée dans SYN-009",
+            "marker": "documentent la liste des fondateurs de 1945",
+            "kind": "citation",
+            "key": "article_rg",
+            "status": "localise",
+            "support": true,
+            "removed": false,
+            "unknown": true
+          },
+          {
+            "parent": "chavin",
+            "pieceId": "SYN-020",
+            "label": "Envoi de Leahy à Hull · 1er décembre 1941",
+            "locator": "NARA RG 84, boîte 2, dossier 7, p. 1 · d’après Tompkins, p. 117",
+            "marker": "Le télégramme transmet le rapport",
+            "kind": "transmission",
+            "key": "leahy",
+            "status": "localise",
+            "support": true,
+            "removed": true,
+            "unknown": false
+          },
+          {
+            "parent": "chavin",
+            "pieceId": "SYN-021",
+            "label": "Copies attribuées à l’OSS",
+            "locator": "NARA RG 226, Entry 16, boîtes 672, 934, 1008 · d’après Tompkins, copies à collationner",
+            "marker": "plusieurs copies du rapport Chavin",
+            "kind": "copie",
+            "key": "oss",
+            "status": "localise",
+            "support": true,
+            "removed": true,
+            "unknown": false
+          },
+          {
+            "parent": "martin",
+            "pieceId": "SYN-021",
+            "label": "Résumé n° 6 · 27 octobre 1941",
+            "locator": "NARA RG 84, boîte 2, p. 5 · attribution à la note Martin à vérifier",
+            "marker": "qui traduit la note Martin",
+            "kind": "traduction",
+            "key": "resume",
+            "status": "localise",
+            "support": true,
+            "removed": false,
+            "unknown": false
+          },
+          {
+            "pieceId": "SYN-023",
+            "label": "Rapport italien · 13 mai 1942",
+            "locator": "Piola Caselli, p. 155 · le thème commun ne suffit pas à identifier le texte repris",
+            "marker": "Piola Caselli, p. 155, citant U.S.S.M.E.",
+            "kind": "origine_inconnue",
+            "key": "italie",
+            "status": "localise",
+            "support": true,
+            "removed": false,
+            "unknown": true
+          }
+        ],
+        "before": {
+          "observations": 12,
+          "pieces": [
+            "SYN-006",
+            "SYN-007",
+            "SYN-008",
+            "SYN-009",
+            "SYN-011",
+            "SYN-012",
+            "SYN-020",
+            "SYN-021",
+            "SYN-023"
+          ],
+          "readTraces": []
+        },
+        "after": {
+          "observations": 7,
+          "pieces": [
+            "SYN-007",
+            "SYN-008",
+            "SYN-009",
+            "SYN-011",
+            "SYN-012",
+            "SYN-021",
+            "SYN-023"
+          ],
+          "readTraces": []
+        },
+        "citationOnlyRemaining": []
+      }
+    ],
     "counts": {
       "pieces": 28,
       "events": 11,
@@ -1767,8 +2846,7 @@
           "label": "Société secrète unifiée (MS…",
           "kind": "thesis",
           "status": "unproven",
-          "isEcho": true,
-          "hasAnachronism": true
+          "isEcho": true
         },
         {
           "id": "TH-03",
@@ -2124,21 +3202,15 @@
         "hasReadTrace": true
       }
     ],
-    "causalAnachronisms": [
+    "causalAnachronisms": [],
+    "allianceContradictions": [],
+    "weakClaims": [
       {
-        "thesisId": "TH-02",
-        "thesisTitle": "Société secrète unifiée (MSE) fondée en 1922 pilotant la défaite de 1940 et le régime de Vichy",
-        "causeEvent": "ev_note_rg_1945",
-        "causeLabel": "Notes des Renseignements généraux sur les « fondateurs du MSE » (11 noms sur 12, reconstruction a posteriori)",
-        "causeStart": "1945-01-01",
-        "effectEvent": "ev_mse_alleged_1922",
-        "effectLabel": "Fondation alléguée du Mouvement synarchique d'Empire (MSE) par douze financiers issus des grands corps",
-        "effectEnd": "1922-12-31",
-        "note": "Reconstruction rétrospective de 1945 (note RG listant 11 fondateurs sur 12 d'après une note PP introuvée) invoquée pour attester la fondation alléguée de 1922."
+        "claimId": "claim_04_chavin_preuve_mse",
+        "text": "Le rapport Chavin du 25 juin 1941 prouve l'existence du MSE.",
+        "verdict": "refute"
       }
     ],
-    "allianceContradictions": [],
-    "weakClaims": [],
     "readingRoomPivots": [
       {
         "pieceId": "SYN-004",
@@ -2300,22 +3372,82 @@
   "05-mystere-moulin": {
     "slug": "05-mystere-moulin",
     "title": "Le mystère Moulin",
-    "generatedAt": "2026-12-15T17:31:40.464Z",
+    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "readTraceIds": [
+      "MOU-004",
+      "MOU-006",
+      "MOU-011",
+      "MOU-024",
+      "MOU-025",
+      "MOU-027",
+      "MOU-028",
+      "MOU-029"
+    ],
+    "sharedEventRoots": [
+      {
+        "eventId": "ev_caluire_raid",
+        "left": "MOU-001",
+        "right": "MOU-002",
+        "root": "MOU-003"
+      },
+      {
+        "eventId": "ev_caluire_raid",
+        "left": "MOU-001",
+        "right": "MOU-002",
+        "root": "MOU-004"
+      },
+      {
+        "eventId": "ev_caluire_raid",
+        "left": "MOU-002",
+        "right": "MOU-029",
+        "root": "MOU-029"
+      },
+      {
+        "eventId": "ev_cedh_chauvy",
+        "left": "MOU-023",
+        "right": "MOU-032",
+        "root": "MOU-022"
+      },
+      {
+        "eventId": "ev_groussard_report",
+        "left": "MOU-015",
+        "right": "MOU-018",
+        "root": "MOU-018"
+      },
+      {
+        "eventId": "ev_hardy_chalon",
+        "left": "MOU-003",
+        "right": "MOU-015",
+        "root": "MOU-003"
+      },
+      {
+        "eventId": "ev_nemes_film",
+        "left": "MOU-020",
+        "right": "MOU-033",
+        "root": "MOU-019"
+      },
+      {
+        "eventId": "ev_oss_combat_deal",
+        "left": "MOU-016",
+        "right": "MOU-017",
+        "root": "MOU-016"
+      }
+    ],
     "counts": {
       "pieces": 33,
-      "events": 26,
-      "actors": 17,
+      "events": 27,
+      "actors": 19,
       "documentedRelations": 8,
       "claims": 12,
       "theses": 7,
-      "readTraces": 9,
+      "readTraces": 8,
       "unopenedPieces": 10,
       "orgPrimaryProofs": 0
     },
     "layerStatusBreakdown": {
-      "traceRead": 9,
+      "traceRead": 8,
       "traceUnopened": 9,
-      "interpretationRead": 9,
+      "interpretationRead": 10,
       "interpretationUnopened": 1,
       "memoire": 5
     },
@@ -2386,9 +3518,9 @@
         },
         {
           "id": "MOU-021",
-          "label": "NARA / CIA — Allen Dulles,…",
+          "label": "Greg Bradsher — Allen Dulle…",
           "kind": "root",
-          "layer": "trace",
+          "layer": "interpretation",
           "status": "lu"
         },
         {
@@ -3219,10 +4351,31 @@
   "06-art-moderne": {
     "slug": "06-art-moderne",
     "title": "Art moderne : État américain, guerre froide et fabrique de la valeur",
-    "generatedAt": "2026-12-15T17:31:40.464Z",
+    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "readTraceIds": [
+      "ART-001",
+      "ART-003",
+      "ART-004",
+      "ART-005",
+      "ART-006",
+      "ART-007",
+      "ART-008",
+      "ART-009",
+      "ART-011",
+      "ART-016",
+      "ART-017"
+    ],
+    "sharedEventRoots": [
+      {
+        "eventId": "ev_moma_intl_program",
+        "left": "ART-009",
+        "right": "ART-012",
+        "root": "ART-022"
+      }
+    ],
     "counts": {
       "pieces": 24,
-      "events": 13,
+      "events": 14,
       "actors": 14,
       "documentedRelations": 8,
       "claims": 10,
@@ -3947,14 +5100,217 @@
   "07-architecture-transatlantique": {
     "slug": "07-architecture-transatlantique",
     "title": "Architecture transatlantique d'après-guerre : Plan Marshall, Blum-Byrnes, ACUE/CIA et guerre froide culturelle",
-    "generatedAt": "2026-12-15T17:31:40.464Z",
+    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "readTraceIds": [
+      "TRN-001",
+      "TRN-002",
+      "TRN-003",
+      "TRN-004",
+      "TRN-005",
+      "TRN-006",
+      "TRN-007",
+      "TRN-008",
+      "TRN-009",
+      "TRN-010",
+      "TRN-011"
+    ],
+    "sharedEventRoots": [
+      {
+        "eventId": "ev_ced_cpe_rejection_1954",
+        "left": "TRN-012",
+        "right": "TRN-025",
+        "root": "TRN-006"
+      },
+      {
+        "eventId": "ev_ced_cpe_rejection_1954",
+        "left": "TRN-012",
+        "right": "TRN-025",
+        "root": "TRN-020"
+      },
+      {
+        "eventId": "ev_ced_cpe_rejection_1954",
+        "left": "TRN-023",
+        "right": "TRN-025",
+        "root": "TRN-023"
+      },
+      {
+        "eventId": "ev_chicken_war_1963",
+        "left": "TRN-010",
+        "right": "TRN-018",
+        "root": "TRN-010"
+      },
+      {
+        "eventId": "ev_loi_cinema_1948",
+        "left": "TRN-003",
+        "right": "TRN-016",
+        "root": "TRN-003"
+      }
+    ],
+    "influence": [
+      {
+        "kind": "part_budget",
+        "question": "La CIA a-t-elle couvert plus de la moitié du budget du Mouvement européen ?",
+        "limit": "Le cumul de plus de 3 millions de dollars sur 1949–1960 ne donne ni la part de la CIA ni les recettes annuelles du Mouvement. « Au moins la moitié » n’implique pas « plus de la moitié ».",
+        "alternative": "L’aide américaine peut être importante sans que la CIA finance à elle seule une majorité du budget. L’ACUE recevait aussi des dons privés.",
+        "rebattet": {
+          "unit": "GBP",
+          "usFunds": 440000,
+          "spending": 1000000,
+          "priorFunds": 100000,
+          "adjustedSpending": 900000,
+          "shareTenths": 440,
+          "adjustedShareTenths": 489
+        },
+        "test": "Pour chaque exercice, rapprocher versements de l’ACUE et recettes du Mouvement, isoler l’origine CIA et consolider budgets ordinaires et spéciaux sans double compte. Ne pas substituer les comptes du Comité Monnet.",
+        "claimId": "CL-05",
+        "text": "Entre 1949 et 1960, la CIA a financé plus de la moitié du budget du Mouvement européen via l'American Committee on United Europe (Donovan / Allen Dulles).",
+        "gaps": [
+          "attribution",
+          "budget",
+          "versement"
+        ],
+        "observations": [
+          {
+            "pieceId": "TRN-012",
+            "role": "budget",
+            "locator": "Aldrich, p. 214, note 113 : Rebattet, p. 208–210",
+            "page": 32,
+            "marker": "it appears that ACUE provided almost exactly half",
+            "reading": "Aldrich rapporte des montants approximatifs en livres et change le point de départ. Nous n’avons pas consulté les comptes exploités par Rebattet.",
+            "key": "rebattet",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-012",
+            "role": "financement",
+            "locator": "Aldrich, p. 185",
+            "page": 3,
+            "marker": "This covert contribution never formed less than half",
+            "reading": "L’introduction parle d’une contribution clandestine surtout gouvernementale. Elle ne donne pas un pourcentage propre à la CIA.",
+            "key": "annonce",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-012",
+            "role": "budget",
+            "locator": "Aldrich, p. 207",
+            "page": 25,
+            "marker": "did not show up in the ordinary budget",
+            "reading": "Les budgets spéciaux soustraient une partie des fonds américains au budget ordinaire.",
+            "key": "perimetre",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-012",
+            "role": "attribution",
+            "locator": "Aldrich, p. 212",
+            "page": 30,
+            "marker": "Not all the ACUE's funds came from the CIA",
+            "reading": "Toutes les ressources de l’ACUE ne viennent pas de la CIA et toute l’aide clandestine américaine ne passe pas par l’ACUE.",
+            "key": "dons",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-012",
+            "role": "objection",
+            "locator": "Aldrich, p. 214",
+            "page": 32,
+            "marker": "There are no precise figures for European Movement budgets between 1953 and 1960",
+            "reading": "Deux tiers pour la période suivante : conjecture de l’auteur, sans série budgétaire précise.",
+            "key": "lacune",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-019",
+            "role": "objection",
+            "locator": "Braden, Saturday Evening Post, 20 mai 1967 · extrait de la fiche",
+            "marker": "the idea that Congress would have approved of many of our projects",
+            "reading": "Cette défense rétrospective du secret ne chiffre aucun versement au Mouvement.",
+            "key": "braden",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-020",
+            "role": "versement",
+            "locator": "Georgetown, ACUE Collection, boîtes 1–2 · instrument de recherche",
+            "marker": "cartons non ouverts sur place",
+            "reading": "Piste pour retrouver les versements. L’inventaire ne remplace pas les écritures.",
+            "key": "georgetown",
+            "primary": false
+          }
+        ]
+      },
+      {
+        "kind": "influence",
+        "question": "Une intervention américaine a-t-elle modifié le projet fédéral de 1952–1954 ?",
+        "limit": "L’inspiration constitutionnelle, le financement d’une campagne et la maîtrise d’une décision sont trois propositions distinctes. Le rejet de la CED ne date pas la fin de toute influence.",
+        "alternative": "Des fédéralistes européens ont pu solliciter une aide pour des choix déjà formés. Un emprunt intellectuel peut aussi se faire sans instruction de Washington.",
+        "test": "Identifier une demande américaine datée, comparer les projets avant et après, puis chercher dans les procès-verbaux la raison d’un changement. Examiner séparément la continuité après le 30 août 1954.",
+        "claimId": "CL-11",
+        "text": "L'influence américaine dans les débuts de la construction européenne a aussi porté sur le modèle institutionnel fédéral (CED 1952, CPE 1953), distinct du fonctionnalisme de la CECA, avant d'être stoppée par le rejet français d'août 1954.",
+        "gaps": [
+          "decision",
+          "demande",
+          "effet"
+        ],
+        "observations": [
+          {
+            "pieceId": "TRN-012",
+            "role": "financement",
+            "locator": "Aldrich, p. 185",
+            "page": 3,
+            "marker": "efforts to drum up mass support for the Schuman Plan, the European Defence Community",
+            "reading": "Le financement vise la mobilisation. Ce passage ne documente pas la rédaction d’un article de traité.",
+            "key": "campagne",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-025",
+            "role": "contact",
+            "locator": "Cohen, Critique internationale, 2005, n° 26, § 4",
+            "marker": "Thomas Braden (directeur exécutif)",
+            "reading": "La composition de l’ACUE indique des réseaux à explorer, pas une consigne aux rédacteurs.",
+            "key": "reseaux",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-023",
+            "role": "convergence",
+            "locator": "Réveillard, IRHiS, 2002, p. 179–197 · résumé éditeur",
+            "marker": "Their brand of federalism was closest to Jeffersonian and Hamiltonian ideals",
+            "reading": "Le rapprochement doctrinal ne désigne ni le décideur ni le mécanisme de transmission.",
+            "key": "modele",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-023",
+            "role": "decision",
+            "locator": "Réveillard, 1995, notice de thèse 1995PA040059 · résumé",
+            "marker": "l'échec de la CED en août 1954 provoqua également la fin du processus communautaire",
+            "reading": "Réveillard y voit la fin d’un processus fédéral. Ce résumé n’est ni le procès-verbal du vote ni une enquête sur l’après-1954.",
+            "key": "rejet",
+            "primary": false
+          },
+          {
+            "pieceId": "TRN-012",
+            "role": "objection",
+            "locator": "Aldrich, p. 214",
+            "page": 32,
+            "marker": "the impact of ACUE-supported activities upon European populations is hard to determine",
+            "reading": "L’effet sur les opinions est incertain. Ce n’est pas une mesure de l’influence sur les négociateurs.",
+            "key": "portee",
+            "primary": false
+          }
+        ]
+      }
+    ],
     "counts": {
-      "pieces": 22,
-      "events": 12,
-      "actors": 12,
-      "documentedRelations": 8,
-      "claims": 10,
-      "theses": 5,
+      "pieces": 25,
+      "events": 17,
+      "actors": 13,
+      "documentedRelations": 9,
+      "claims": 12,
+      "theses": 6,
       "readTraces": 11,
       "unopenedPieces": 3,
       "orgPrimaryProofs": 0
@@ -3962,7 +5318,7 @@
     "layerStatusBreakdown": {
       "traceRead": 11,
       "traceUnopened": 3,
-      "interpretationRead": 7,
+      "interpretationRead": 10,
       "interpretationUnopened": 0,
       "memoire": 1
     },
@@ -4067,6 +5423,20 @@
           "status": "localise"
         },
         {
+          "id": "TRN-023",
+          "label": "Christophe Réveillard (1995…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-024",
+          "label": "Christophe Réveillard (1997…",
+          "kind": "root",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
           "id": "TRN-012",
           "label": "Richard J. Aldrich (1997),…",
           "kind": "derived",
@@ -4097,6 +5467,13 @@
         {
           "id": "TRN-017",
           "label": "Ivan Bernier (1993), « Comm…",
+          "kind": "derived",
+          "layer": "interpretation",
+          "status": "lu"
+        },
+        {
+          "id": "TRN-025",
+          "label": "Antonin Cohen (2005), « La…",
           "kind": "derived",
           "layer": "interpretation",
           "status": "lu"
@@ -4133,6 +5510,12 @@
           "label": "Continuum transatlantique à…",
           "kind": "thesis",
           "status": "consensus"
+        },
+        {
+          "id": "TH-06",
+          "label": "Américanisation institution…",
+          "kind": "thesis",
+          "status": "open_hypothesis"
         }
       ],
       "edges": [
@@ -4162,6 +5545,11 @@
           "kind": "cites"
         },
         {
+          "from": "TRN-012",
+          "to": "TRN-025",
+          "kind": "cites"
+        },
+        {
           "from": "TRN-020",
           "to": "TRN-012",
           "kind": "cites"
@@ -4169,6 +5557,11 @@
         {
           "from": "TRN-021",
           "to": "TRN-014",
+          "kind": "cites"
+        },
+        {
+          "from": "TRN-023",
+          "to": "TRN-025",
           "kind": "cites"
         },
         {
@@ -4212,6 +5605,11 @@
           "kind": "refutes"
         },
         {
+          "from": "TRN-008",
+          "to": "TH-06",
+          "kind": "refutes"
+        },
+        {
           "from": "TRN-009",
           "to": "TH-01",
           "kind": "refutes"
@@ -4219,6 +5617,11 @@
         {
           "from": "TRN-009",
           "to": "TH-04",
+          "kind": "refutes"
+        },
+        {
+          "from": "TRN-009",
+          "to": "TH-06",
           "kind": "refutes"
         },
         {
@@ -4337,6 +5740,11 @@
           "kind": "supports"
         },
         {
+          "from": "TRN-012",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
           "from": "TRN-013",
           "to": "TH-03",
           "kind": "supports"
@@ -4364,6 +5772,21 @@
         {
           "from": "TRN-019",
           "to": "TH-05",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-023",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-024",
+          "to": "TH-06",
+          "kind": "supports"
+        },
+        {
+          "from": "TRN-025",
+          "to": "TH-06",
           "kind": "supports"
         }
       ]
@@ -4441,6 +5864,18 @@
           "TRN-020"
         ],
         "hasReadTrace": true
+      },
+      {
+        "thesisId": "TH-06",
+        "thesisTitle": "Américanisation institutionnelle et contradiction supranationalité / nations : l'influence du modèle constitutionnel américain sur la CED/CPE (1952–1954) et la critique de la logique supranationale",
+        "status": "open_hypothesis",
+        "roots": [
+          "TRN-006",
+          "TRN-020",
+          "TRN-023",
+          "TRN-024"
+        ],
+        "hasReadTrace": false
       }
     ],
     "causalAnachronisms": [
@@ -4449,7 +5884,7 @@
         "thesisTitle": "Complot maximaliste : l'Europe communautaire et sa culture d'après-guerre sont une marionnette intégrale de la CIA (Monnet recruté, France soumise)",
         "causeEvent": "ev_acue_founded",
         "causeLabel": "Organisation de l'American Committee on United Europe (ACUE) par William Donovan et Allen Dulles",
-        "causeStart": "1948-07-01",
+        "causeStart": "1948-06-01",
         "effectEvent": "ev_monnet_union_1940",
         "effectLabel": "Déclaration d'union franco-britannique portée par Jean Monnet et le cabinet Churchill",
         "effectEnd": "1940-06-16",
@@ -4507,6 +5942,11 @@
         "claimId": "CL-05",
         "text": "Entre 1949 et 1960, la CIA a financé plus de la moitié du budget du Mouvement européen via l'American Committee on United Europe (Donovan / Allen Dulles).",
         "verdict": "confirme"
+      },
+      {
+        "claimId": "CL-11",
+        "text": "L'influence américaine dans les débuts de la construction européenne a aussi porté sur le modèle institutionnel fédéral (CED 1952, CPE 1953), distinct du fonctionnalisme de la CECA, avant d'être stoppée par le rejet français d'août 1954.",
+        "verdict": "confirme"
       }
     ],
     "readingRoomPivots": [
@@ -4520,13 +5960,29 @@
           "CL-01",
           "CL-02",
           "CL-05",
-          "CL-08"
+          "CL-08",
+          "CL-11"
         ],
         "blockedTheses": [
           "TH-03",
-          "TH-05"
+          "TH-05",
+          "TH-06"
         ],
-        "priorityScore": 8
+        "priorityScore": 11
+      },
+      {
+        "pieceId": "TRN-021",
+        "title": "Fondation Jean Monnet pour l'Europe (Lausanne) — Fonds AMK, AMKC 23 (États-Unis : Gouvernement) et AMW (Comptes)",
+        "cote": "Fondation Jean Monnet pour l'Europe (Ferme de Dorigny, Lausanne), Fonds Jean Monnet : AMK (53 571 pièces), AMKC 23 (États-Unis : Gouvernement, 1941–1968, 3 168 pièces) et AMW (Comptes)",
+        "depot": "Fondation Jean Monnet pour l'Europe (Lausanne)",
+        "status": "localise",
+        "dependentClaims": [],
+        "blockedTheses": [
+          "TH-03",
+          "TH-05",
+          "TH-06"
+        ],
+        "priorityScore": 6
       },
       {
         "pieceId": "TRN-022",
@@ -4542,19 +5998,6 @@
           "TH-05"
         ],
         "priorityScore": 5
-      },
-      {
-        "pieceId": "TRN-021",
-        "title": "Fondation Jean Monnet pour l'Europe (Lausanne) — Fonds AMK, AMKC 23 (États-Unis : Gouvernement) et AMW (Comptes)",
-        "cote": "Fondation Jean Monnet pour l'Europe (Ferme de Dorigny, Lausanne), Fonds Jean Monnet : AMK (53 571 pièces), AMKC 23 (États-Unis : Gouvernement, 1941–1968, 3 168 pièces) et AMW (Comptes)",
-        "depot": "Fondation Jean Monnet pour l'Europe (Lausanne)",
-        "status": "localise",
-        "dependentClaims": [],
-        "blockedTheses": [
-          "TH-03",
-          "TH-05"
-        ],
-        "priorityScore": 4
       }
     ]
   }

@@ -2,7 +2,6 @@ import { UiSchema, type View } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import {
-  BIENS_NATIONAUX,
   D0_A1_CLAIMS,
   D0_A3_WORKFILES,
   D0_COMPARATIVE_MATRIX,
@@ -29,6 +28,8 @@ import type {
   EpisodeSubLink
 } from "../framework/dossierTemplate.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
+import { BIENS_NATIONAUX } from "../generated/series.generated.ts"
+import { OBSERVATION_GRADE_LABELS } from "../framework/charts/index.ts"
 import {
   renderD0BiensNationauxFigure,
   renderD0Section3Figure,
@@ -37,6 +38,7 @@ import {
   renderD0Section6Figure
 } from "./Dossier00Charts.ts"
 import { annotatePedagogicText } from "../framework/glossaire.ts"
+import { AnzinCalculation } from "./AnzinCalculation.ts"
 import {
   renderAnnexHeader,
   renderDossierShell,
@@ -71,6 +73,7 @@ export const Dossier00Message = UiSchema.TaggedEnum({
   ClickedOpenSource: { sourceId: Schema.String },
   SelectedBordereauStatus: { status: Schema.String },
   SelectedBiensFilter: { status: Schema.String },
+  SelectedAnzinPeriod: { period: Schema.String },
   InspectedChartPoint: { key: Schema.String }
 })
 
@@ -88,6 +91,7 @@ const Dossier00Def = Html.component({
   model: Schema.Struct({
     bordereauStatus: Schema.String,
     biensFilter: Schema.String,
+    anzinPeriod: Schema.NullOr(Schema.String),
     inspectedKey: Schema.String
   }),
   message: Dossier00Message,
@@ -134,6 +138,7 @@ export const Dossier00View = Dossier00Def.make({
   init: () => ({
     bordereauStatus: "all",
     biensFilter: "all",
+    anzinPeriod: null,
     inspectedKey: ""
   }),
   update: {
@@ -145,6 +150,7 @@ export const Dossier00View = Dossier00Def.make({
     SelectedBordereauStatus: ($, { status }) =>
       $.evolve({ bordereauStatus: status }),
     SelectedBiensFilter: ($, { status }) => $.evolve({ biensFilter: status }),
+    SelectedAnzinPeriod: ($, { period }) => $.evolve({ anzinPeriod: period }),
     InspectedChartPoint: ($, { key }) => $.evolve({ inspectedKey: key })
   },
   view: (h, model) => {
@@ -444,31 +450,39 @@ export const Dossier00View = Dossier00Def.make({
               code: "A3",
               title: "Archives et chantiers ouverts",
               summary:
-                "Ventes nominatives de biens nationaux (1791–1798) mesurant la part réellement payée en métal et le gain réel de l'acheteur (% du prix économisé grâce à la chute du papier), ainsi que les cotes prioritaires à consulter en salle de lecture."
+                "Comment passer du chiffre inscrit dans l’acte à la valeur des versements ? Dix-huit cas et les pièces qui manquent pour les vérifier."
             }),
             h.section.class("annex-block").children(
               h.h2
                 .class("annales-h2")
                 .children(
-                  `Biens nationaux : ${BIENS_NATIONAUX.length} ventes nominatives et gain réel de l'acheteur (1791–1798)`
+                  `Biens nationaux : ${BIENS_NATIONAUX.length} cas de conversion en métal (1791–1798)`
                 ),
               h.p.class("annales-prose").children(
                 ...annotatePedagogicText(
                   h,
-                  "Sur environ 4,725 millions d'hectares vendus entre 1790 et 1799 (près de 9 % du territoire français, Bodinier et Teyssier 2000), la bourgeoisie acquiert environ la moitié des surfaces et la paysannerie 35 à 40 %. La colonne « Gain réel » mesure la part du prix initial économisée par l'acheteur grâce au paiement en assignats ou en mandats territoriaux dépréciés : par exemple, sur le domaine du Cher adjugé 30 000 francs et soldé pour 5 903,80 francs en valeur métal (19,7 % payés), le gain réel de l'acheteur atteint 80,3 % du prix initial (payé 5 fois moins cher) ; sur le domaine de Las Brugues (2,97 % payés), le gain réel grimpe à 97,0 % (payé 34 fois moins cher) ; sous les mandats de 1796 (5 à 17 % payés), les gains réels oscillent entre 83 % et 95 %."
+                  "Dans le Cher, Marcel Marion évalue les versements à 5 903,80 francs en valeur métal pour une adjudication de 30 000 francs. Le rapport est de 19,7 % du nominal. Les 80,3 % restants mesurent un écart avec ce chiffre, pas un bénéfice. Que valait la ferme sur le marché local ? Quels travaux, quelles dettes attendaient le nouveau propriétaire ? Le registre des versements ne le dit pas."
                 )
               ),
               renderD0BiensNationauxFigure(h, {
-                title: "Biens nationaux : part payée en métal et gain réel de l'acheteur (1791–1798)",
+                title: "Du papier au métal : dix exemples",
                 caption:
-                  "Pour chaque vente, la barre additionne la part effectivement payée en valeur métal (bleu) et le gain réel économisé par l'acheteur (vert), soit 100 % du prix initial. Les quatre ventes étoilées proviennent d'un calcul direct sur quittances dans les sommiers des Domaines ; les autres sont calculées au cours officiel de la Seine à la date d'adjudication (gain minimal si l'acheteur a étalé ses annuités jusqu'en 1795).",
+                  "À Chaumousey et rue Tolosane, la référence est une estimation du bien ; ailleurs, c’est un montant nominal. Les calculs de Marion, Martin et Schwab sont rapportés d’après leurs publications. Pour Anzin, appliquer le barème de la Seine au nominal donne une hypothèse, pas une quittance du Nord.",
                 sourceIds: ["PRE-009"],
                 interaction: chartInteraction
               }),
+              AnzinCalculation(h, {
+                period: model.anzinPeriod,
+                onSelect: (period) => Dossier00Message.SelectedAnzinPeriod({ period }),
+                onOpenSource
+              }),
+              h.p.class("annales-prose").children(
+                "Rapport = équivalent métal estimé ÷ référence × 100. Écart = 100 % − rapport. Le statut indique la source consultée pour le cas, sans certifier chaque paiement. Les filtres portent sur le tableau."
+              ),
               h.div.class("filter-bar").children(
                 ...[
                   { id: "all", label: `Toutes (${BIENS_NATIONAUX.length})` },
-                  { id: "primaire_lu", label: "Quittances lues" },
+                  { id: "primaire_lu", label: "Source primaire lue" },
                   { id: "localise", label: "Cotes localisées" },
                   { id: "secondaire_a_verifier", label: "Secondaire à vérifier" }
                 ].map((f) =>
@@ -487,11 +501,12 @@ export const Dossier00View = Dossier00Def.make({
                   h.thead.children(
                     h.tr.children(
                       h.th.children("Date"),
-                      h.th.children("Bien et acquéreur"),
+                      h.th.children("Bien et personnes citées"),
                       h.th.children("Régime"),
-                      h.th.children("Prix nominal"),
-                      h.th.children("Valeur métal payée"),
-                      h.th.children("Gain réel (% du prix)")
+                      h.th.children("Référence"),
+                      h.th.children("Équivalent métal estimé"),
+                      h.th.children("Rapport"),
+                      h.th.children("Écart à la référence")
                     )
                   ),
                   h.tbody.children(
@@ -500,15 +515,13 @@ export const Dossier00View = Dossier00Def.make({
                         h.td.class("mono").children(b.date),
                         h.td.children(
                           h.div.class("cell-title").children(b.bien),
-                          h.div.class("cell-cote").children(`${b.acquereur} (${b.dept}) · ${b.note}`)
+                          h.div.class("cell-cote").children(`${b.acquereur} (${b.dept}) · ${b.note} · ${OBSERVATION_GRADE_LABELS[b.status]}`)
                         ),
                         h.td.children(b.regime),
-                        h.td.class("mono").children(...annotatePedagogicText(h, b.prixNominal)),
-                        h.td.class("mono").children(b.valeurReelle),
-                        h.td.children(
-                          h.div.class("cell-title").children(b.gainReelLabel),
-                          h.div.class("cell-cote").children(b.multipleLabel)
-                        )
+                        h.td.children(b.reference, h.div.class("mono").children(b.montant)),
+                        h.td.class("mono").children(b.equivalent),
+                        h.td.class("mono").children(b.ratio.label),
+                        h.td.class("mono").children(b.ecart)
                       )
                     )
                   )

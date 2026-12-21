@@ -786,13 +786,112 @@ dossier: schema.#DossierModel & {
 				"SYN-018",
 				"SYN-019",
 			]
-			allegesCauses: [
-				{
-					causeEvent:  "ev_note_rg_1945"
-					effectEvent: "ev_mse_alleged_1922"
-					note:        "Reconstruction rétrospective de 1945 (note RG listant 11 fondateurs sur 12 d'après une note PP introuvée) invoquée pour attester la fondation alléguée de 1922."
-				},
-			]
+			allegesCauses: []
+			genealogy: {
+				exclude: "chavin"
+				observations: {
+					chavin: {
+						pieceId: "SYN-006"
+						label:   "Rapport dit « Chavin » · été 1941"
+						kind:    "repere"
+						locator: "AN F/7/15343 · description d’après Kuisel, Dard et Tompkins, original non lu"
+						marker:  "Le texte original n'a pas été lu"
+					}
+					martin: {
+						pieceId: "SYN-005"
+						label:   "Note Martin · mai 1941"
+						kind:    "repere"
+						locator: "AN F/7/15343 · d’après Tompkins, p. 113"
+						marker:  "Le docteur Henri Martin, ancien dirigeant de la Cagoule"
+					}
+					presse: {
+						pieceId: "SYN-007"
+						label:   "Campagne de presse · juin et juillet 1941"
+						kind:    "origine_inconnue"
+						locator: "L’Appel et Au Pilori · l’emprunt précis reste à identifier"
+						marker:  "Les articles originaux n'ont pas été lus"
+					}
+					action: {
+						pieceId: "SYN-008"
+						label:   "Hervé publie une étude anonyme sur 1922"
+						kind:    "origine_inconnue"
+						locator: "Action, 16 novembre 1945, p. 1 · auteur de l’étude inconnu"
+						marker:  "qui a été fondé en 1922"
+						account: {recordEvent: "ev_action_1945", subjectEvent: "ev_mse_alleged_1922"}
+					}
+					rg: {
+						pieceId: "SYN-009"
+						label:   "Liste des fondateurs attribuée aux RG"
+						kind:    "origine_inconnue"
+						locator: "F/7/15343, juillet 1945 · d’après Lacroix-Riz, note 11. Note de la Préfecture non retrouvée"
+						marker:  "Elle doit pouvoir être retrouvée."
+						account: {recordEvent: "ev_note_rg_1945", subjectEvent: "ev_mse_alleged_1922"}
+					}
+					entretien_chavin: {
+						pieceId: "SYN-011"
+						label:   "Entretien de 2012 · référence au rapport"
+						kind:    "citation"
+						parent:  "chavin"
+						locator: "Synthèse de la fiche · page de la mention à relever"
+						marker:  "le rapport Chavin, la liste des 46 affiliés"
+					}
+					entretien_rg: {
+						pieceId: "SYN-011"
+						label:   "Entretien de 2012 · onze noms sur douze"
+						kind:    "citation"
+						parent:  "rg"
+						locator: "Le Canard républicain, 7 avril 2012, p. 2"
+						marker:  "Une liste de 1945 des Renseignements généraux"
+					}
+					article_chavin: {
+						pieceId: "SYN-012"
+						label:   "Article de 2018 · référence au rapport"
+						kind:    "citation"
+						parent:  "chavin"
+						locator: "Droits, n° 68 · synthèse des notes, texte intégral non lu"
+						marker:  "la note A/S de 1946 et le rapport Chavin"
+					}
+					article_rg: {
+						pieceId: "SYN-012"
+						label:   "Article de 2018 · liste de 1945"
+						kind:    "citation"
+						parent:  "rg"
+						locator: "Droits, n° 68, note 11 · attribution rapportée dans SYN-009"
+						marker:  "documentent la liste des fondateurs de 1945"
+					}
+					leahy: {
+						pieceId: "SYN-020"
+						label:   "Envoi de Leahy à Hull · 1er décembre 1941"
+						kind:    "transmission"
+						parent:  "chavin"
+						locator: "NARA RG 84, boîte 2, dossier 7, p. 1 · d’après Tompkins, p. 117"
+						marker:  "Le télégramme transmet le rapport"
+					}
+					oss: {
+						pieceId: "SYN-021"
+						label:   "Copies attribuées à l’OSS"
+						kind:    "copie"
+						parent:  "chavin"
+						locator: "NARA RG 226, Entry 16, boîtes 672, 934, 1008 · d’après Tompkins, copies à collationner"
+						marker:  "plusieurs copies du rapport Chavin"
+					}
+					resume: {
+						pieceId: "SYN-021"
+						label:   "Résumé n° 6 · 27 octobre 1941"
+						kind:    "traduction"
+						parent:  "martin"
+						locator: "NARA RG 84, boîte 2, p. 5 · attribution à la note Martin à vérifier"
+						marker:  "qui traduit la note Martin"
+					}
+					italie: {
+						pieceId: "SYN-023"
+						label:   "Rapport italien · 13 mai 1942"
+						kind:    "origine_inconnue"
+						locator: "Piola Caselli, p. 155 · le thème commun ne suffit pas à identifier le texte repris"
+						marker:  "Piola Caselli, p. 155, citant U.S.S.M.E."
+					}
+				}
+			}
 			allegesAlliances: [
 				{
 					actorA: "cagoule"

@@ -1,6 +1,7 @@
 package bdf1
 
 import "sycophante.local/model/schema"
+import "sycophante.local/model/sources"
 
 dossier: schema.#DossierModel & {
 	slug:     "01-banque-de-france-1796-1945"
@@ -8,6 +9,7 @@ dossier: schema.#DossierModel & {
 	question: "La Banque de France a-t-elle dicté sa loi à l'État, ou l'État l'a-t-il mise sous tutelle — et quel est le pouvoir réel du capital financier derrière les procès-verbaux ?"
 
 	pieces: {
+		"MOD-001": sources.#Nationalisation
 		// Textes normatifs fondateurs (1800–1808) et sources primaires du Pôle 1
 		"BF-001": {
 			id:             "BF-001"
@@ -19,7 +21,7 @@ dossier: schema.#DossierModel & {
 			status:         "confronte"
 			role:           "founding_act"
 			country:        "FR"
-			excerptCount:   2
+			excerptCount:   5
 			hasLocalMirror: true
 			cites:          []
 		}
@@ -33,7 +35,7 @@ dossier: schema.#DossierModel & {
 			status:         "confronte"
 			role:           "law"
 			country:        "FR"
-			excerptCount:   2
+			excerptCount:   3
 			hasLocalMirror: true
 			cites:          []
 		}
@@ -187,7 +189,8 @@ dossier: schema.#DossierModel & {
 			status:         "confronte"
 			role:           "financial_statement"
 			country:        "FR"
-			excerptCount:   1
+			excerptCount:   0
+			numericNoteCount: 1
 			hasLocalMirror: false
 			cites:          []
 		}
@@ -243,9 +246,9 @@ dossier: schema.#DossierModel & {
 			status:         "confronte"
 			role:           "historiography"
 			country:        "FR"
-			excerptCount:   1
+			excerptCount:   2
 			hasLocalMirror: true
-			cites: ["BF-001", "P2-001", "P2-002", "P2-003"]
+			cites: ["BF-001", "P2-001", "P2-002", "P2-003", "BF-033"]
 		}
 		"BF-024": {
 			id:             "BF-024"
@@ -355,9 +358,36 @@ dossier: schema.#DossierModel & {
 			status:         "lu"
 			role:           "financial_statement"
 			country:        "FR"
-			excerptCount:   1
+			excerptCount:   2
 			hasLocalMirror: false
-			cites:          []
+			cites:          ["BF-032"]
+		}
+		"BF-032": {
+			title: "Alfred Neymarck, Le morcellement des valeurs mobilières"
+			cote: "JSFS, t. 37, p. 253–268, § VII"
+			depot: "Numdam · JSFS_1896__37__253_0"
+			date: "1896"
+			layer: "interpretation"
+			status: "lu"
+			role: "statistical_study"
+			country: "FR"
+			excerptCount: 1
+			numericNoteCount: 1
+			hasLocalMirror: false
+			cites: []
+		}
+		"BF-033": {
+			title: "Francis Delaisi, La Banque de France aux mains des 200 familles"
+			cote: "CIRA Marseille, Af1489 · Paris, CVIA, 1936, 95 p."
+			depot: "Bibliothèque du CIRA de Marseille"
+			date: "1936"
+			layer: "interpretation"
+			status: "localise"
+			role: "doctrine"
+			country: "FR"
+			excerptCount: 0
+			hasLocalMirror: false
+			cites: []
 		}
 
 		// Rapports de police (1800 & 1805–1806)
@@ -494,14 +524,14 @@ dossier: schema.#DossierModel & {
 		"P2-003": {
 			id:             "P2-003"
 			title:          "Loi du 24 juillet 1936 & Décret du 13 août 1936 (réforme du Front populaire)"
-			cote:           "Législation de la Banque de France, pp. 207–213"
+			cote:           "Législation de la Banque de France, p. 207–213 et 252"
 			depot:          "Recueil officiel imprimé (lu intégralement)"
 			date:           "24 juillet & 13 août 1936"
 			layer:          "trace"
 			status:         "confronte"
 			role:           "law"
 			country:        "FR"
-			excerptCount:   1
+			excerptCount:   5
 			hasLocalMirror: true
 			cites:          []
 		}
@@ -611,13 +641,13 @@ dossier: schema.#DossierModel & {
 				},
 				{
 					role: {
-						"Conseil général réformé mettant fin au monopole des 200 actionnaires et excluant les banquiers"
+						"Conseil général réformé ; deux conseillers élus par l’assemblée élargie"
 						#source:  "P2-003"
 						#locator: "loi du 24 juillet 1936 & décret du 13 août 1936"
 					}
 					camp:    "Banque centrale / Réforme Front populaire"
 					since:   "1936-07-24"
-					expired: "1945-12-01"
+					expired: "1945-12-31"
 				},
 			]
 		}
@@ -672,6 +702,12 @@ dossier: schema.#DossierModel & {
 					expired: "1806-04-06"
 				},
 			]
+		}
+		commissionnaires_1805: {
+			id:    "commissionnaires_1805"
+			label: "Deux commissionnaires du caissier de Perregaux, non nommés (28 septembre 1805)"
+			kind:  "group"
+			camp:  "Maison Perregaux · commissionnaires du caissier"
 		}
 		fouche_police: {
 			id:    "fouche_police"
@@ -772,6 +808,15 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["BF-001", "POL-001"]
 			actorIds: ["banque_de_france", "regents_haute_banque", "perregaux"]
 		}
+		ev_nominations_oratoire: {
+			id: "ev_nominations_oratoire"
+			label: "Les assemblées de l’Oratoire complètent le Conseil général"
+			start: "1800-02-13"
+			end: "1800-02-16"
+			certainty: "established"
+			evidencePieceIds: ["BF-001"]
+			actorIds: ["banque_de_france", "regents_haute_banque"]
+		}
 		ev_fermeture_caisse_escompte: {
 			id:               "ev_fermeture_caisse_escompte"
 			label:            "Fermeture militaire de la Caisse d'escompte du commerce concurrente avant le monopole de 1803"
@@ -797,7 +842,7 @@ dossier: schema.#DossierModel & {
 			end:              "1805-11-30"
 			certainty:        "established"
 			evidencePieceIds: ["BF-017", "POL-002", "BF-020"]
-			actorIds: ["banque_de_france", "ouvrard_negociants", "perregaux", "fouche_police", "bonaparte_etat"]
+			actorIds: ["banque_de_france", "ouvrard_negociants", "perregaux", "commissionnaires_1805", "fouche_police", "bonaparte_etat"]
 		}
 		ev_loi_1806: {
 			id:    "ev_loi_1806"
@@ -825,6 +870,15 @@ dossier: schema.#DossierModel & {
 			certainty:        "established"
 			evidencePieceIds: ["BF-004", "BF-019"]
 			actorIds: ["bonaparte_etat", "banque_de_france", "regents_haute_banque"]
+		}
+		ev_porteurs_1808: {
+			id: "ev_porteurs_1808"
+			label: "Classement rapporté des porteurs au second semestre 1808, registre non consulté"
+			start: "1808-07-01"
+			end: "1808-12-31"
+			certainty: "alleged"
+			evidencePieceIds: ["BF-029"]
+			actorIds: ["banque_de_france"]
 		}
 		ev_pic_avances_1813_1814: {
 			id:               "ev_pic_avances_1813_1814"
@@ -900,7 +954,7 @@ dossier: schema.#DossierModel & {
 		}
 		ev_avances_front_populaire_1936: {
 			id:               "ev_avances_front_populaire_1936"
-			label:            "Votes d'avances par l'ancienne Régence sous le Front populaire sans veto (+1,5 Md le 22 mai, +750 M le 15 juin, 24 Mds à 2 ‰ le 18 juin)"
+			label:            "Réescompte (+1,5 Md le 22 mai, +750 M le 15 juin) et convention du 18 juin 1936 (plafonds de 14 et 10 Mds, commission de 2 ‰)"
 			start:            "1936-05-22"
 			end:              "1936-06-18"
 			certainty:        "established"
@@ -909,7 +963,7 @@ dossier: schema.#DossierModel & {
 		}
 		ev_loi_1936: {
 			id:    "ev_loi_1936"
-			label: "Loi du 24 juillet 1936 & décret du 13 août 1936 : abolition des « 200 familles » à l'AG (sans procuration) et exclusion des banquiers du Conseil général"
+			label: "Loi du 24 juillet et décret du 13 août 1936 : fin du collège des deux cents et réforme du Conseil"
 			start: {
 				"1936-07-24"
 				#source:  "P2-003"
@@ -922,11 +976,12 @@ dossier: schema.#DossierModel & {
 		}
 		ev_nationalisation_1945: {
 			id:               "ev_nationalisation_1945"
-			label:            "Loi du 2 décembre 1945 portant nationalisation du capital de la Banque de France"
+			label:            "Nationalisation de la Banque de France : la loi du 2 décembre 1945 prévoit le transfert des actions à l’État au 1er janvier 1946."
 			start:            "1945-12-02"
 			end:              "1945-12-02"
 			certainty:        "established"
-			evidencePieceIds: ["P2-003"]
+			evidencePieceIds: ["MOD-001"]
+			evidencePages: {"MOD-001": 304}
 			actorIds: ["banque_de_france"]
 		}
 	}
@@ -976,7 +1031,7 @@ dossier: schema.#DossierModel & {
 			id:        "rel_fouche_arrests_perregaux_couriers_1805"
 			kind:      "targets_for_arrest"
 			fromActor: "fouche_police"
-			toActor:   "perregaux"
+			toActor:   "commissionnaires_1805"
 			start:     "1805-09-28"
 			end:       "1805-09-28"
 			pieceId:   "POL-002"
@@ -1050,7 +1105,7 @@ dossier: schema.#DossierModel & {
 			start:     "1936-05-22"
 			end:       "1936-06-18"
 			pieceId:   "P2-002"
-			note:      "Aucun veto aux avances : l'ancienne Régence (dont Rothschild et Duchemin) vote +1,5 Md le 22 mai, +750 M le 15 juin et la Convention de 24 Mds à 2 ‰ le 18 juin 1936."
+			note:      "Le Conseil vote 1,5 milliard de réescompte le 22 mai puis 750 millions le 15 juin. La convention du 18 juin prévoit deux plafonds de 14 et 10 milliards. Ces décisions ne donnent pas les montants effectivement versés."
 		},
 		{
 			id:        "rel_front_populaire_opposes_regents_1936"
@@ -1060,9 +1115,225 @@ dossier: schema.#DossierModel & {
 			start:     "1936-07-24"
 			end:       "1936-08-13"
 			pieceId:   "P2-003"
-			note:      "Loi du 24 juillet 1936 et décret du 13 août 1936 : abolition des « 200 familles » à l'Assemblée générale (1 actionnaire = 1 voix, sans procuration) et exclusion expresse des banquiers du Conseil général."
+			note:      "Loi du 24 juillet 1936 : fin du collège des deux cents ; incompatibilité bancaire pour les deux conseillers élus par l’assemblée (art. 9, I)."
 		},
 	]
+
+	power: {
+		atlas: [{
+			eventId: "ev_statuts_1800", start: "1800-02-13", end: "1800-02-13"
+			title: "Les signataires nomment sept régents"
+			kind: "nomination", pieceId: "BF-001", page: 5
+			locator: "Statuts primitifs, art. 25, p. 5"
+			limit: "La liste continue à la page suivante. Les professions sont celles de l’imprimé, pas un inventaire des intérêts financiers."
+			participants: [
+				{name: "Perregaux", role: "régent", occupation: "banquier", marker: "PERREGAUX, banquier à Paris"},
+				{name: "Le Couteulx-Canteleu", role: "régent", occupation: "négociant", marker: "LE COUTEULX-CANTELEU, négociant"},
+				{name: "Mallet (aîné)", role: "régent", occupation: "banquier", marker: "MALLET (aîné), banquier"},
+				{name: "De Mautort", role: "régent", occupation: "notaire", marker: "DE MAUTORT, Notaire"},
+				{name: "Perrier", role: "régent", occupation: "négociant", marker: "PERRIER, négociant de Grenoble"},
+				{name: "Perrée", role: "régent", occupation: "négociant", marker: "PERRÉE, négociant à Granville"},
+				{name: "Robillard", role: "régent", occupation: "négociant", marker: "ROBILLARD, négociant"},
+			]
+		}, {
+			eventId: "ev_nominations_oratoire", start: "1800-02-13", end: "1800-02-16"
+			title: "L’Oratoire complète le Conseil"
+			kind: "nomination", pieceId: "BF-001", page: 6
+			locator: "Après l’art. 26, assemblées des 24 et 27 pluviôse an VIII, p. 6"
+			limit: "Le texte regroupe deux assemblées sans dater chaque nomination. Les trois censeurs surveillent la Banque et ne sont pas comptés parmi les régents."
+			participants: [
+				{name: "Hugues-Largarde", role: "régent", occupation: "ancien négociant", marker: "HUGUES-LARGARDE, ancien négociant"},
+				{name: "Récamier", role: "régent", occupation: "banquier", marker: "RÉCAMIER, banquier"},
+				{name: "Germain", role: "régent", occupation: "banquier", marker: "GERMAIN, banquier"},
+				{name: "Carié", role: "régent", occupation: "banquier", marker: "CARIÉ, banquier"},
+				{name: "Basterreche", role: "régent", occupation: "banquier", marker: "BASTERRECHE, banquier"},
+				{name: "Sévène, Auguste", role: "régent", occupation: "banquier", marker: "SÉVÈNE, Auguste, banquier"},
+				{name: "Barillon", role: "régent", occupation: "banquier", marker: "BARILLON, banquier"},
+				{name: "Ricard", role: "régent", occupation: "ancien négociant", marker: "RICARD, ancien négociant"},
+				{name: "Sabatier", role: "censeur", occupation: "négociant", marker: "SABATIER, négociant"},
+				{name: "Journu-Auber", role: "censeur", occupation: "négociant", marker: "JOURNU-AUBER, négociant"},
+				{name: "Sœhnée père", role: "censeur", occupation: "négociant", marker: "SŒHNÉE père, négociant"},
+			]
+		}, {
+			eventId: "ev_crise_1805", start: "1805-09-23", end: "1805-09-23"
+			title: "Perregaux avertit l’Empereur du manque de numéraire"
+			kind: "correspondance", pieceId: "BF-017"
+			locator: "Registre 3, f° 278–279, lettre du 23 septembre"
+			limit: "L’auteur invoque les escomptes du Trésor. Sa lettre n’établit ni la cause unique de la crise ni la réponse de l’Empereur."
+			participants: [
+				{name: "Perregaux", role: "écrit au nom de la Banque", marker: "Lettre de Perregaux à l'Empereur"},
+				{name: "Napoléon Ier", role: "destinataire", marker: "Voilà, Sire"},
+			]
+		}, {
+			eventId: "ev_crise_1805", start: "1805-09-28", end: "1805-09-28"
+			title: "Deux commissionnaires aux guichets"
+			kind: "association", pieceId: "POL-002"
+			locator: "Bulletin 309, éd. Hauterive, t. 2, p. 103"
+			limit: "Les deux personnes arrêtées sont les commissionnaires du caissier. Le bulletin dit « associé » en 1805 ; l’analyse 09 situe une prise de participation en 1806. Il faut le contrat pour dater l’entrée au capital."
+			participants: [
+				{name: "Perregaux", role: "son caissier est cité", marker: "du caissier de M. Perregaux"},
+				{name: "Laffitte", role: "associé selon le bulletin", marker: "Laffitte, associé de M. Perregaux"},
+			]
+		}, {
+			eventId: "ev_porteurs_1808", start: "1808-07-01", end: "1808-12-31"
+			title: "Trois inscriptions au registre des dividendes"
+			kind: "titres_rapportes", pieceId: "BF-029"
+			locator: "Second semestre 1808, classement rapporté par Bergeron et Plessis"
+			limit: "Le registre n’a pas été ouvert. Une inscription collective n’identifie pas les porteurs finaux et ne prouve pas un encaissement individuel."
+			participants: [
+				{name: "Fonds hollandais", role: "1 260 actions rapportées", marker: "fonds hollandais (1 260 actions)"},
+				{name: "Nicolas Clary", role: "1 170 actions rapportées", marker: "Nicolas Clary (1 170)"},
+				{name: "Napoléon Ier", role: "1 000 actions rapportées", marker: "Napoléon Ier (1 000 actions"},
+			]
+		}, {
+			eventId: "ev_faux_bilans_herriot_1925", start: "1925-04-06", end: "1925-04-06"
+			title: "Le gouverneur et deux régents à l’Élysée"
+			kind: "audience", pieceId: "P2-001"
+			locator: "Registre 113, f° 217, séance du 7 avril"
+			limit: "La démarche est consignée le lendemain. Elle ne démontre pas que ces hommes ont causé la chute d’Herriot. Le relevé ne donne pas le prénom des deux régents."
+			participants: [
+				{name: "Georges Robineau", role: "gouverneur en visite", marker: "Georges Robineau"},
+				{name: "De Rothschild (1925)", role: "accompagne le gouverneur", marker: "de Rothschild et de Wendel"},
+				{name: "De Wendel (1925)", role: "accompagne le gouverneur", marker: "de Wendel se rend"},
+				{name: "Doumergue", role: "président de la République", marker: "Doumergue, Président de la République"},
+			]
+		}, {
+			eventId: "ev_avances_front_populaire_1936", start: "1936-06-15", end: "1936-06-15"
+			title: "Le Conseil examine 750 millions de réescompte"
+			kind: "vote", pieceId: "P2-002"
+			locator: "Registre 126, séance du 15 juin, p. 3"
+			limit: "Le relevé identifie deux soutiens à cette demande. Ni le versement effectif ni une alliance durable ne se déduisent de ce vote."
+			participants: [
+				{name: "Vincent Auriol", role: "demande le réescompte", marker: "demandé par Vincent Auriol"},
+				{name: "René Duchemin", role: "vote pour", marker: "René Duchemin et le baron"},
+				{name: "Édouard de Rothschild", role: "vote pour", marker: "le baron Édouard de Rothschild"},
+				{name: "Émile Labeyrie", role: "rappelle la primauté de la loi", marker: "Émile Labeyrie rappelle"},
+			]
+		}]
+		estimate: {pieceId: "BF-032", holders: 28358, members: 200, shares: 182500, represented: 30000}
+		cases: {
+			capital: {
+				question: "Qui touchait les dividendes ?"
+				answer: "En 1808, on connaît la somme par action, pas la liste vérifiée des bénéficiaires."
+				next: "Ouvrir le registre du second semestre et suivre les transferts. Un nom inscrit peut regrouper plusieurs porteurs."
+				links: [{
+					role: "compte", pieceId: "BF-019"
+					year: 1809
+					locator: "19 janvier 1809 · Jaubert, p. 538–541, relevé"
+					marker: "73 449 (2e sem., dividende 35 F)"
+					reading: "Au second semestre 1808, 73 449 actions participent au dividende de 35 francs. Le plafond statutaire de 90 000 actions n’est pas le nombre de titres rémunérés."
+				}, {
+					role: "piste", pieceId: "BF-029"
+					year: 1808
+					locator: "1808 · Registre d’émargements, cité par Bergeron et Plessis"
+					marker: "un fonds hollandais (1 260 actions)"
+					reading: "Le classement rapporté place un fonds néerlandais devant Clary et Napoléon. Il ne permet pas d’attribuer les 1 260 titres à un seul individu."
+				}, {
+					role: "estimation", pieceId: "BF-032"
+					year: 1896
+					locator: "1896 · Neymarck, § VII, tableau arrêté à 1895"
+					marker: "représente environ 30000 actions, en chiffres ronds"
+					reading: "Neymarck estime la part des deux cents plus gros actionnaires. Il ne date pas précisément cette estimation. Elle ne mesure ni les suffrages exprimés ni le nombre de familles."
+				}]
+			}
+			scrutin: {
+				question: "Qui pouvait voter ?"
+				answer: "Une voix par membre dès 1803. En 1936, c’est la limite de deux cents qui disparaît."
+				next: "Comparer la liste des admis à la feuille de présence d’une même assemblée pour savoir qui a réellement voté."
+				links: [{
+					role: "regle", pieceId: "BF-001", page: 3
+					year: 1800
+					locator: "13 février 1800 · Statuts, art. 8–9"
+					marker: "jusqu’à la concurrence de quatre voix au plus"
+					reading: "Les deux cents plus gros porteurs depuis trois mois forment le collège. Une voix par groupe de cinq actions, quatre au maximum. La procuration est admise sous conditions."
+				}, {
+					role: "regle", pieceId: "BF-002", page: 8
+					year: 1803
+					locator: "14 avril 1803 · Loi, art. 11 et 13–15"
+					marker: "chacun d’eux n’aura qu’une voix, quelque nombre d’actions qu’il possède"
+					reading: "Les deux cents plus forts actionnaires depuis six mois révolus forment l’assemblée. Il faut jouir des droits de citoyen français. Chacun vote en personne et dispose d’une seule voix."
+				}, {
+					role: "regle", pieceId: "P2-003", page: 207
+					year: 1936
+					locator: "24 juillet 1936 · Loi, art. 1–2"
+					marker: "tous les actionnaires de nationalité française"
+					reading: "La loi supprime le classement par nombre d’actions. L’assemblée élargie nomme trois censeurs."
+				}, {
+					role: "regle", pieceId: "P2-003", page: 211
+					year: 1936
+					locator: "13 août 1936 · Décret, art. 6 et 8–10"
+					marker: "trois mois au moins avant la date de la réunion"
+					reading: "L’inscription doit précéder la réunion de trois mois. Le vote personnel reste la règle ; le décret traite notamment l’indivision, l’usufruit et les personnes morales."
+				}]
+			}
+			conseil: {
+				question: "Qui décidait d’un crédit ?"
+				answer: "En 1806, l’assemblée élit les régents, mais le gouverneur nommé par l’Empereur doit approuver l’escompte."
+				next: "Retrouver le dossier d’un effet présenté, le procès-verbal de la délibération et la réponse du gouverneur pour voir qui a pesé sur la décision."
+				links: [{
+					role: "regle", pieceId: "BF-003", page: 14
+					year: 1806
+					locator: "22 avril 1806 · Loi, art. 7 et 12"
+					marker: "L’Assemblée générale nommera les Régents et Censeurs"
+					reading: "Les actionnaires représentés à l’assemblée et l’Empereur ne choisissent pas les mêmes personnes."
+				}, {
+					role: "regle", pieceId: "BF-003", page: 16
+					year: 1806
+					locator: "22 avril 1806 · Loi, art. 19"
+					marker: "sur la proposition du Conseil général et sur l'approbation formelle du Gouverneur"
+					reading: "Pour avancer de l’argent contre un effet de commerce, il faut une proposition du Conseil et l’accord du gouverneur. Un droit de bloquer n’est pas une décision de blocage."
+				}, {
+					role: "regle", pieceId: "P2-003", page: 208
+					year: 1936
+					locator: "24 juillet 1936 · Loi, art. 9, I"
+					marker: "Deux sont élus par l'Assemblée générale parmi les manufacturiers"
+					reading: "Sur vingt conseillers, l’assemblée en élit deux. L’incompatibilité avec les fonctions bancaires énumérées concerne ces deux sièges. L’article ne la généralise pas à tout le Conseil."
+				}]
+			}
+			tresor: {
+				question: "Qui a soutenu le Trésor ?"
+				answer: "En juin 1936, deux régents soutiennent le réescompte demandé par Vincent Auriol."
+				next: "Rapprocher la demande et le vote des écritures du Trésor. Le vote ne prouve ni la somme effectivement mobilisée ni sa destination finale."
+				links: [{
+					role: "vote", pieceId: "P2-002"
+					year: 1936
+					locator: "15 juin 1936 · Registre 126, p. 3, résumé de séance"
+					marker: "le nouveau réescompte de 750 millions demandé par Vincent Auriol"
+					reading: "D’après le relevé du procès-verbal, René Duchemin et Édouard de Rothschild votent le réescompte de 750 millions demandé par Vincent Auriol. Ce vote ne prouve pas que la somme a été versée."
+				}, {
+					role: "regle", pieceId: "P2-003", page: 252
+					year: 1936
+					locator: "Convention du 18 juin 1936 · Codification du 31 décembre, art. 177–179"
+					marker: "une commission de 2 p. 1000. par an du montant effectif desdites avances"
+					reading: "Les avances sont sans intérêt. Une commission annuelle de 2 ‰ porte sur les montants effectifs. Les plafonds de 14 milliards pour les remboursements et de 10 milliards pour les avances nouvelles ne sont pas un versement de 24 milliards."
+				}, {
+					role: "regle", pieceId: "P2-003", page: 209
+					year: 1936
+					locator: "24 juillet 1936 · Loi, art. 13"
+					marker: "sauf au profit du Trésor public"
+					reading: "La loi admet sans limite au réescompte certains effets à trois mois au plus, sauf au profit du Trésor lui-même. Cette disposition postérieure n’explique pas le vote de juin."
+				}]
+			}
+			familles: {
+				question: "Pourquoi parle-t-on de « familles » ?"
+				answer: "Le titre d’une brochure atteste l’emploi de l’expression en 1936. Il n’établit ni les liens de parenté des actionnaires ni une action concertée."
+				next: "Lire Delaisi, identifier les personnes apparentées sur une liste datée, puis chercher des consignes ou des votes communs. La parenté seule ne prouve pas une entente."
+				links: [{
+					role: "piste", pieceId: "BF-033"
+					year: 1936
+					locator: "1936 · Francis Delaisi, CIRA Marseille, Af1489"
+					marker: "La notice 3639 du CIRA indique la cote Af1489"
+					reading: "La brochure La Banque de France aux mains des 200 familles est localisée, mais nous ne l’avons pas consultée. Son titre ne démontre ni les liens de parenté des actionnaires ni une action concertée."
+				}, {
+					role: "mention", pieceId: "BF-023", page: 9
+					year: 2012, through: 2018
+					locator: "2012–2018 · Période de la fiche Lacroix-Riz, Léon Blum haïssait-il la finance ?, p. 9"
+					marker: "Sa brochure préélectorale La Banque de France aux mains des deux cents familles"
+					reading: "L’historienne cite Delaisi. Cette reprise documente la circulation de l’expression, pas un second décompte indépendant."
+				}]
+			}
+		}
+	}
 
 	claims: {
 		"BDF-C01": {

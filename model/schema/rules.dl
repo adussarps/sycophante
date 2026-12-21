@@ -11,6 +11,9 @@
 %   documented_relation(Kind, ActorA, ActorB, Start, End, PieceId)
 %   claim(Id, Verdict)
 %   claim_piece(ClaimId, PieceId)
+%   legal_link(ClaimId, ObservationId, PieceId, Direction)
+%   conversion(Id, Department, RateDepartment)
+%   conversion_input(Id, Role, PieceId, ObservationStatus)
 %   thesis(Id, Status)
 %   thesis_supports(ThesisId, PieceId)
 %   thesis_refutes(ThesisId, PieceId)
@@ -24,12 +27,18 @@ depends_on(A, C) :- cites(A, B), depends_on(B, C).
 
 citation_cycle(A, B) :- depends_on(A, B), depends_on(B, A).
 
-% 2. Racines documentaires indépendantes (nœuds sans source en amont dans le dossier)
+% 2. Racines renseignées (l’absence de lien connu ne démontre pas l’indépendance)
 has_upstream(P) :- cites(P, _).
 root_piece(P) :- piece(P, _, _, _, _), not has_upstream(P).
 
 piece_root(P, P) :- root_piece(P).
 piece_root(P, R) :- depends_on(P, R), root_piece(R).
+
+% Deux références distinctes du même événement remontent à une même fiche
+% terminale. La filiation vaut pour les fiches, pas nécessairement pour l'extrait.
+event_origin(E, P, R) :- event_evidence(E, P), piece_root(P, R).
+event_shared_root(E, P, Q, R) :-
+  event_origin(E, P, R), event_origin(E, Q, R), P < Q.
 
 % Racines par affirmation et par thèse
 claim_root(C, R) :- claim_piece(C, P), piece_root(P, R).
@@ -45,7 +54,17 @@ read_trace(P) :- piece(P, "trace", "lu", _, _).
 read_trace(P) :- piece(P, "trace", "confronte", _, _).
 
 claim_has_read_trace(C) :- claim_piece(C, P), read_trace(P).
-claim_weak_backing(C) :- claim(C, "confirme"), not claim_has_read_trace(C).
+firm_claim(C) :- claim(C, "confirme").
+firm_claim(C) :- claim(C, "refute").
+has_legal_links(C) :- legal_link(C, _, _, _).
+legal_direction("confirme", "appuie").
+legal_direction("refute", "contredit").
+decisive_link(C, O, P) :-
+  claim(C, V), legal_direction(V, D), legal_link(C, O, P, D),
+  claim_piece(C, P), read_trace(P), piece(P, _, _, "law", _).
+has_decisive_link(C) :- decisive_link(C, _, _).
+claim_weak_backing(C) :- firm_claim(C), not claim_has_read_trace(C).
+claim_weak_backing(C) :- firm_claim(C), has_legal_links(C), not has_decisive_link(C).
 
 thesis_has_read_trace(T) :- thesis_supports(T, P), read_trace(P).
 thesis_no_read_trace(T) :- thesis(T, _), not thesis_has_read_trace(T).
@@ -95,3 +114,96 @@ reading_room_thesis_blocker(P, T) :- thesis_requires_unopened(T, P), unopened_pi
 org_primary_proof(P) :- read_trace(P), piece(P, _, _, "founding_act", _).
 org_primary_proof(P) :- read_trace(P), piece(P, _, _, "member_register", _).
 org_primary_proof(P) :- read_trace(P), piece(P, _, _, "minutes", _).
+
+% 8. Une conversion ne constate pas un versement. Les lacunes du coût se
+% propagent aux comparaisons qui le mobilisent, sans propager de verdict.
+conversion_proxy(K) :- conversion(K, D, R), D != R.
+required_input("cout", "acte").
+required_input("cout", "versements").
+required_input("decote", "comparable").
+required_input("benefice", "cessionNette").
+requires_result("decote", "cout").
+requires_result("benefice", "cout").
+required_input(Q, R) :- requires_result(Q, Base), required_input(Base, R).
+documented_input(K, R) :- conversion_input(K, R, P, "lu"), read_trace(P).
+documented_input(K, R) :- conversion_input(K, R, P, "confronte"), read_trace(P).
+conversion_gap(K, Q, R) :- conversion(K, _, _), required_input(Q, R), not documented_input(K, R).
+
+% 9. Retrait d’une observation et de ses reprises dans une thèse.
+% EDB : observation(thèse, repère, pièce, nature), borrows(thèse, repère, parent),
+%       withdraw(thèse, repère), account_of(thèse, repère, rédaction, événement visé).
+lineage(T, O, P) :- borrows(T, O, P).
+lineage(T, O, A) :- borrows(T, O, P), lineage(T, P, A).
+lineage_cycle(T, O) :- lineage(T, O, O).
+unresolved_origin(T, O) :- observation(T, O, _, "origine_inconnue").
+unresolved_origin(T, O) :- lineage(T, O, P), observation(T, P, _, "origine_inconnue").
+support_observation(T, O, P) :- observation(T, O, P, _), thesis_supports(T, P).
+removed_observation(T, O) :- withdraw(T, O).
+removed_observation(T, O) :- withdraw(T, A), lineage(T, O, A).
+remaining_observation(T, O, P) :- support_observation(T, O, P), not removed_observation(T, O).
+remaining_support(T, P) :- remaining_observation(T, _, P).
+
+% Comparaison volontairement large : que perdrait-on à écarter toute fiche citante ?
+citation_exclusion(T, P) :- withdraw(T, O), observation(T, O, P, _), thesis_supports(T, P).
+citation_exclusion(T, P) :-
+  withdraw(T, O), observation(T, O, Root, _), thesis_supports(T, P), depends_on(P, Root).
+
+% Témoigner après les faits n’est pas les causer.
+retrospective(T, O, Written, End) :-
+  account_of(T, O, Record, Subject), event(Record, Written, _, _),
+  event(Subject, _, End, _), Written > End.
+
+% 10. Cas d'influence et de part budgétaire : une observation documentée
+% (influence_link) ne compte que si la pièce qui la porte est une trace lue
+% et rattachée à la même affirmation (claim_piece + read_trace). Le test est
+% par affirmation et par rôle : un lien renseigné sur une autre affirmation,
+% ou une pièce non ouverte, non lue ou secondaire (interprétation, mémoire),
+% laisse la lacune ouverte. Les rôles contextuels "contact", "convergence",
+% "financement", "dependance", "coordination", "instruction", "controle" et
+% "objection" décrivent le dossier mais ne remplacent jamais un rôle requis :
+% un financement lu ne démontre ni un versement, ni une attribution, ni un
+% contrôle. Ces règles ne dérivent ni contrôle, ni absence d'influence, ni
+% verdict historique, ni ratio : elles signalent seulement les rôles requis
+% sans trace primaire lue directement liée.
+%
+% EDB supplémentaires :
+%   influence_case(ClaimId, Kind)           Kind = "part_budget" | "influence"
+%   influence_link(ClaimId, ObsId, PieceId, Role)
+required_influence_role("part_budget", "versement").
+required_influence_role("part_budget", "budget").
+required_influence_role("part_budget", "attribution").
+required_influence_role("influence", "demande").
+required_influence_role("influence", "decision").
+required_influence_role("influence", "effet").
+
+influence_trace(C, O, P, Role) :-
+  influence_link(C, O, P, Role), claim_piece(C, P), read_trace(P).
+
+covered_influence_role(C, Role) :- influence_trace(C, _, _, Role).
+
+influence_gap(C, Role) :-
+  influence_case(C, Kind), required_influence_role(Kind, Role),
+  not covered_influence_role(C, Role).
+
+% Une règle ne vaut pas présence ; une décision ne vaut pas paiement.
+% Même un vote lu dans le dossier du Trésor ne renseigne pas un escompte privé.
+power_need("capital", "compte").
+power_need("capital", "registre").
+power_need("scrutin", "regle").
+power_need("scrutin", "presence").
+power_need("conseil", "regle").
+power_need("conseil", "vote").
+power_need("tresor", "vote").
+power_need("tresor", "paiement").
+power_need("familles", "parente").
+power_need("familles", "concertation").
+
+power_trace(Q, Role) :- power_link(Q, Role, P), read_trace(P).
+power_gap(Q, Role) :- power_case(Q), power_need(Q, Role), not power_trace(Q, Role).
+
+% Retrait virtuel d'une fiche entière, pas d'un seul extrait. Seuls les rôles
+% requis et actuellement couverts peuvent disparaître. Pas de verdict causal.
+power_support(Q, Role, P) :- power_need(Q, Role), power_link(Q, Role, P), read_trace(P).
+power_alternative(Q, Role, P) :-
+  power_support(Q, Role, P), power_support(Q, Role, Other), Other != P.
+power_loss(Q, Role, P) :- power_support(Q, Role, P), not power_alternative(Q, Role, P).

@@ -448,8 +448,8 @@ export const MOULIN_SOURCES: ReadonlyArray<SourcePiece> = [
     "trace",
     "localise",
     "https://blogs.mediapart.fr/michel-j-cuny/blog/131214/du-cote-de-jean-moulin-ou-du-cote-de-pierre-benouville",
-    "Bénouville raconte ses voyages en Suisse et l'argent américain qu'il rapportait : « quatre ou cinq millions en billets de cinq mille francs » dans ses poches. C'est une pièce primaire sur le financement de Combat par l'OSS de Dulles.",
-    "Mémoire publié par l'acteur lui-même, en 1946, dans un contexte de justification politique. Il prouve le financement et le rôle d'intermédiaire de Bénouville ; il ne prouve ni la réception personnelle par Frenay ni un complot.",
+    "La citation attribuée à Bénouville décrit un transport de billets depuis la Suisse : « quatre ou cinq millions en billets de cinq mille francs ».",
+    "Citation de seconde main, édition de 1946 non ouverte. Le passage ne nomme ni le payeur ni le destinataire.",
     [
       {
         label: "Le passage sur l'argent américain",
@@ -541,15 +541,15 @@ export const MOULIN_SOURCES: ReadonlyArray<SourcePiece> = [
   ),
   p(
     "MOU-021",
-    "NARA / CIA — Allen Dulles, chef de la station OSS de Berne (1942-1945)",
-    "NARA, RG 84 (American Legation, Bern) ; RG 226 (OSS) ; CIA, dossier Dulles",
-    "NARA (College Park) ; CIA (CREST)",
-    "1942-11-09",
-    "Archives de renseignement / notice historique",
-    "trace",
+    "Greg Bradsher — Allen Dulles à Berne (1942–1945)",
+    "NARA, The Text Message, 9 novembre 2012",
+    "US National Archives",
+    "2012-11-09",
+    "Notice historique sur les fonds RG 84 et RG 226",
+    "interpretation",
     "lu",
     "https://text-message.blogs.archives.gov/2012/11/09/allen-dulles-and-no-23-herrengasse-bern-switzerland-1942-1945/",
-    "Notice du NARA sur l'arrivée de Dulles à Berne, le 9 novembre 1942, pour diriger les opérations de l'OSS en Suisse. Dulles était chef de station, pas chef de l'OSS-Europe ; il finance Combat et rencontre ses émissaires.",
+    "Greg Bradsher rapporte l’arrivée de Dulles à Berne le 9 novembre 1942 pour diriger les opérations de l’OSS en Suisse. Ce passage ne documente aucun versement.",
     "Notice secondaire, fondée sur les archives de la légation américaine (RG 84) et de l'OSS (RG 226). Les archives elles-mêmes n'ont pas été dépouillées ; elles sont localisées dans le plan de tir.",
     [
       {

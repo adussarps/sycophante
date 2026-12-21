@@ -1,0 +1,180 @@
+/* Comparaison épistémique ACUE — Dossier 07 */
+.acue-evidence {
+  --inset: clamp(16px, 3vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  padding: var(--inset);
+  margin: 24px 0;
+  overflow-wrap: anywhere;
+}
+
+.acue-evidence-head .kicker {
+  font: 600 0.75rem/1.5 var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.acue-items {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.acue-item {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 14px 18px;
+}
+
+.acue-item summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.acue-item summary:hover .acue-question {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.acue-item summary::after { content: "+"; font: 600 1.2rem var(--mono); }
+.acue-item[open] summary::after { content: "−"; }
+.acue-obs .archive-quote-action { margin-inline-start: 12px; }
+
+.acue-kind {
+  font: 700 0.72rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+}
+
+.acue-kind-part_budget { color: var(--ochre); border-color: var(--ochre); }
+.acue-kind-influence { color: var(--accent); border-color: var(--accent); }
+
+.acue-question {
+  font: 550 1.05rem/1.4 var(--serif);
+  flex: 1 1 260px;
+}
+
+.acue-item-body { padding-top: 12px; }
+
+.acue-claim {
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+.acue-claim .kicker {
+  display: block;
+  font: 600 0.72rem/1.5 var(--mono);
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.acue-caveat {
+  border-left: 2px solid var(--ochre);
+  padding-left: 14px;
+  max-width: var(--measure);
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.acue-obs-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.acue-obs {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.acue-obs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+}
+
+.acue-role {
+  font: 700 0.72rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.acue-status {
+  font: 600 0.7rem/1.5 var(--mono);
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+}
+
+.acue-status-primary { color: var(--accent); border-color: var(--accent); }
+.acue-status-reported { color: var(--muted); }
+
+.acue-obs-reading {
+  max-width: var(--measure);
+  line-height: 1.6;
+  margin: 8px 0 4px;
+}
+
+.acue-obs-locator {
+  font: 400 0.75rem/1.6 var(--mono);
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.acue-gaps {
+  border: 1px dashed var(--line-strong);
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+
+.acue-gaps-title {
+  font: 700 0.72rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ochre);
+}
+
+.acue-gaps ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+.acue-epistemic {
+  margin: 16px 0 0;
+}
+
+.acue-epistemic > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.acue-epistemic dt {
+  font: 600 0.85rem/1.6 var(--sans);
+  flex: 0 1 185px;
+}
+
+.acue-epistemic dd {
+  margin: 0;
+  flex: 1 1 260px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .acue-epistemic dt { flex-basis: 100%; }
+}

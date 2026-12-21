@@ -33,7 +33,7 @@ export type CycleTag =
 
 export interface DossierCardMeta {
   readonly id: string
-  readonly code: "00" | "01" | "02" | "03" | "05" | "06" | "07"
+  readonly code: "00" | "01" | "02" | "03" | "04" | "05" | "06" | "07"
   readonly title: string
   readonly question: string
   readonly result: string

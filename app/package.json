@@ -6,8 +6,10 @@
   "scripts": {
     "build:corpus": "bun ../scripts/build-corpus.ts",
     "build:series": "bun ../scripts/build-series.ts",
+    "audit:evidence": "bun ../scripts/audit-evidence.ts",
+    "test:evidence": "bun test ../scripts/audit-evidence.test.ts",
     "verify:model": "bun ../model/engine/verify-model.ts",
-    "test:model": "bun test ../model/engine/datalog.test.ts",
+    "test:model": "bun test ../model/engine/datalog.test.ts ../model/engine/influence.test.ts ./legal-proof.test.ts ./acue.test.ts ./power.test.ts ./chronology.test.ts",
     "check:editorial": "bun ../scripts/check-editorial.ts",
     "mirror:gallica": "bun ../scripts/mirror-gallica.ts",
     "predev": "bun ../scripts/build-corpus.ts && bun ../scripts/build-series.ts && bun ../model/engine/verify-model.ts",

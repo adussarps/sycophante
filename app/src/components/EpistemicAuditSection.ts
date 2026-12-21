@@ -6,6 +6,7 @@ import {
   type EpistemicGraphEdge,
   type EpistemicGraphNode
 } from "../generated/epistemicReport.ts"
+import { LEGAL_PROOFS } from "../generated/legalProofs.ts"
 import { StatusBadge } from "./SourceChips.ts"
 
 const STATUS_LABEL_THESIS: Readonly<Record<string, string>> = {
@@ -681,9 +682,9 @@ const ProvenanceGraphSvg = <M>(
 
   return h.article.class("card", "chart-card", "mt-16").children(
     h.div.class("milestone-date").children("Datalog · Graphe de provenance (cites → supports / refutes)"),
-    h.h3.children("Flux documentaire : racines indépendantes → relais → thèses"),
+    h.h3.children("Flux documentaire : racines renseignées → relais → thèses"),
     h.p.class("section-sub").children(
-      "Arbre de dépendance calculé directement par Datalog. Cliquez sur n'importe quelle pièce (colonnes 1 et 2) pour l'ouvrir dans le tiroir de sources."
+      "Une racine est une fiche sans citation en amont dans ce graphe. Cela ne démontre pas son indépendance. Cliquez sur une pièce pour ouvrir sa fiche."
     ),
     h.svg
       .class("syc-svg")
@@ -704,7 +705,7 @@ const ProvenanceGraphSvg = <M>(
             "font-weight": "700",
             "font-family": "var(--mono)"
           })
-          .children(`1. RACINES INDÉPENDANTES (${roots.length})`),
+          .children(`1. RACINES RENSEIGNÉES (${roots.length})`),
         h.svgText
           .attrs({
             x: fmt(colX[1] + colW / 2),
@@ -812,6 +813,7 @@ export const EpistemicAuditSection = <M>(
     return h.div.children()
   }
 
+  const linkedClaims = Object.keys(LEGAL_PROOFS).filter((key) => key.startsWith(`${slug}/`)).length
   const totalAlerts =
     report.citationCycles.length +
     report.echoChamberTheses.length +
@@ -832,6 +834,9 @@ export const EpistemicAuditSection = <M>(
       h.h2.children("Ce que le compilateur épistémique détecte mécaniquement"),
       h.p.class("section-sub").children(
         "Le dossier est validé par CUE (règle des trois étages, cohérence frontmatter, intervalles datés) puis passé au moteur Datalog stratifié (model/schema/rules.dl). Les diagnostics ci-dessous sont calculés automatiquement depuis le graphe des pièces, événements et relations — sans intervention manuelle."
+      ),
+      h.p.class("section-sub").children(
+        `Parcours juridiques localisés : ${linkedClaims}. Ancien modèle, affirmations non réévaluées : ${report.counts.claims - linkedClaims}.`
       )
     ),
     h.div.class("kpi-strip", "mt-16").children(
@@ -924,12 +929,12 @@ export const EpistemicAuditSection = <M>(
         report.weakClaims.length > 0 &&
           h.article.class("card", "card-banque-power").children(
             h.div.class("milestone-date").children("Datalog · claim_weak_backing (auto-contrôle)"),
-            h.h3.children("Affirmations « confirmées » sans trace primaire lue"),
+            h.h3.children("Verdicts fermes à réexaminer"),
             h.ul.class("fact-list").children(
               ...report.weakClaims.map((w) =>
                 h.li.children(
                   h.strong.children(`${w.claimId}`),
-                  ` : « ${w.text} » — appuyée uniquement sur des interprétations ou pièces non encore ouvertes ; le moteur flague le sur-verdict.`
+                  ` · ${w.verdict === "refute" ? "Réfutation" : "Confirmation"} : « ${w.text} » — aucune trace lue répondant aux critères du modèle.`
                 )
               )
             )
@@ -943,7 +948,7 @@ export const EpistemicAuditSection = <M>(
             h.th.children("Thèse"),
             h.th.children("Statut"),
             h.th.children("Trace lue"),
-            h.th.children("Racines indépendantes calculées")
+            h.th.children("Racines du graphe de citations")
           )
         ),
         h.tbody.children(

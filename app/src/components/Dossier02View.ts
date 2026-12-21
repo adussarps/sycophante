@@ -6,7 +6,8 @@ import {
   CENTRAL_BANK_COMPARISON,
   LAW_1973_COMPARISON,
   MODERN_ACTORS,
-  MODERN_DOUBTS
+  MODERN_DOUBTS,
+  PROOF_1973
 } from "../data/banqueDeFranceModern.ts"
 import {
   D2_A1_SCHOOLS,
@@ -31,6 +32,7 @@ import {
   type Dossier02SectionSpec
 } from "../data/dossier02Content.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
+import { LegalEvidence } from "./LegalEvidence.ts"
 import {
   renderD2Section1Figure,
   renderD2Section3Figure,
@@ -120,6 +122,7 @@ const renderStandardSection = <M>(
       contestedTag: spec.contestedTag,
       onNavigate
     }),
+    spec.id === "d2_s4" && LegalEvidence(h, { proof: PROOF_1973, onOpenSource }),
     ...spec.blocks.map((block) =>
       renderPieceEvidenceBlock(h, block, onOpenSource)
     ),

@@ -5,8 +5,8 @@
 ## Architecture du dossier
 
 - `question.md` — Question falsifiable, articulation avec le Dossier 06 et angles morts déclarés.
-- `bordereau.csv` — 22 pièces d'archives (`TRN-001` à `TRN-022`), dont 19 `lu` (8 miroirs PDF locaux sous Git LFS) et 3 fonds `localise` pour la salle de lecture.
-- `bordereau-audit-transatlantique.csv` — 10 affirmations (`CL-01` à `CL-10`) auditées pièce par pièce.
+- `bordereau.csv` — 25 pièces d'archives (`TRN-001` à `TRN-025`), dont 22 `lu` (8 miroirs PDF locaux sous Git LFS) et 3 fonds `localise` pour la salle de lecture.
+- `bordereau-audit-transatlantique.csv` — 12 affirmations (`CL-01` à `CL-12`) auditées pièce par pièce.
 - `analyses/` :
   1. `01-blum-byrnes-cinema-et-libre-echange-asymetrique.md`
   2. `02-trois-etages-du-soft-power-et-lien-art-moderne.md`

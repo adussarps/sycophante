@@ -432,8 +432,8 @@ dossier: schema.#DossierModel & {
 			kind:  "organisation"
 			camp:  "philanthropie_moma"
 		}
-		tom_braden: {
-			id:    "tom_braden"
+		thomas_braden: {
+			id:    "thomas_braden"
 			label: "Thomas W. Braden"
 			kind:  "person"
 			camp:  "passerelle_moma_cia"
@@ -509,6 +509,20 @@ dossier: schema.#DossierModel & {
 	}
 
 	events: {
+		ev_braden_1967: {
+			label: "Thomas W. Braden défend le financement clandestin de tournées culturelles dans le Saturday Evening Post."
+			start: "1967-05-20"
+			end: "1967-05-20"
+			certainty: "established"
+			actorIds: ["thomas_braden"]
+			evidencePieceIds: ["ART-010"]
+			reading: {
+				title: "Un plaidoyer public"
+				date: "20 mai 1967"
+				passages: "ART-010": "Does anyone think that congressmen would foster a foreign tour by an artist who has or had had left-wing connections?"
+				limit: "Braden justifie ses méthodes après les révélations de 1967. Il ne nomme ici aucun peintre bénéficiaire."
+			}
+		}
 		ev_duchamp_fountain: {
 			id:               "ev_duchamp_fountain"
 			label:            "Refus de Fountain et publication de « The Richard Mutt Case » dans The Blind Man n° 2"

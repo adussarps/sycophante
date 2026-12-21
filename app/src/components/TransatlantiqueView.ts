@@ -35,6 +35,7 @@ import type {
 } from "../framework/dossierTemplate.ts"
 import { annotatePedagogicText } from "../framework/glossaire.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
+import { AcueEvidence } from "./AcueEvidence.ts"
 import {
   renderD7AcueShareFigure,
   renderD7ChickenWarFigure,
@@ -213,12 +214,15 @@ export const TransatlantiqueView = TransatlantiqueDef.make({
 
         case "d7_s4":
           return renderD7FiveStepAct(h, D7_SECTION_4, onNavigate, onOpenSource, {
-            figureNode: renderD7AcueShareFigure(h, {
-              title: D7_SECTION_4.chartTitle!,
-              caption: D7_SECTION_4.chartCaption!,
-              sourceIds: D7_SECTION_4.chartSourceIds ?? [],
-              interaction: chartInteraction
-            })
+            figureNode: h.div.children(
+              renderD7AcueShareFigure(h, {
+                title: D7_SECTION_4.chartTitle!,
+                caption: D7_SECTION_4.chartCaption!,
+                sourceIds: D7_SECTION_4.chartSourceIds ?? [],
+                interaction: chartInteraction
+              }),
+              AcueEvidence(h, { onOpenSource })
+            )
           })
 
         case "d7_s5":
@@ -262,7 +266,7 @@ export const TransatlantiqueView = TransatlantiqueDef.make({
               )
             ),
             h.p.class("annales-note").children(
-              "Les statuts formels des cinq thèses et la sortie du moteur CUE + Datalog figurent en ",
+              "Les statuts formels des six thèses et la sortie du moteur CUE + Datalog figurent en ",
               h.button
                 .class("inline-nav-link")
                 .attrs({ type: "button" })
@@ -277,6 +281,7 @@ export const TransatlantiqueView = TransatlantiqueDef.make({
               "."
             ),
             renderGapLine(h, D7_SECTION_2_GAP, onOpenSource),
+            AcueEvidence(h, { onOpenSource }),
             renderWorkfileLinks(h, D7_SECTION_2_WORKFILES)
           )
 
@@ -286,7 +291,7 @@ export const TransatlantiqueView = TransatlantiqueDef.make({
               code: "A1",
               title: "Chronologie et affirmations",
               summary:
-                "Dix-sept jalons datés de 1940 à 1993 classés par étage, la carte des trois étages américains et les dix affirmations majeures confrontées aux pièces."
+                "Dix-sept jalons datés de 1940 à 1993 classés par étage, la carte des trois étages américains et les douze affirmations majeures confrontées aux pièces."
             }),
             h.section.class("annex-block").children(
               h.h2.class("annales-h2").children("Chronologie détaillée 1940–1993"),
@@ -349,7 +354,7 @@ export const TransatlantiqueView = TransatlantiqueDef.make({
               )
             ),
             h.section.class("annex-block").children(
-              h.h2.class("annales-h2").children("Dix affirmations confrontées aux pièces"),
+              h.h2.class("annales-h2").children("Douze affirmations confrontées aux pièces"),
               h.div.class("table-scroll").children(
                 h.table.class("data-table").children(
                   h.thead.children(
@@ -397,7 +402,7 @@ export const TransatlantiqueView = TransatlantiqueDef.make({
               code: "A2",
               title: "Bordereau et salle de lecture",
               summary:
-                `Inventaire intégral des ${DOSSIER07_BORDEREAU.length} pièces du Dossier 07 (TRN-001 à TRN-022, dont 8 PDF miroirs locaux archivés en Git LFS), des deux séries chiffrées CSV et des trois fonds à ouvrir sur place.`
+                `Inventaire intégral des ${DOSSIER07_BORDEREAU.length} pièces du Dossier 07 (TRN-001 à TRN-025, dont 8 PDF miroirs locaux archivés en Git LFS), des deux séries chiffrées CSV et des trois fonds à ouvrir sur place.`
             }),
             h.section.class("annex-block").children(
               h.h2
@@ -517,10 +522,10 @@ export const TransatlantiqueView = TransatlantiqueDef.make({
               code: "A3",
               title: "Audit épistémique CUE et Datalog",
               summary:
-                "Confrontation des cinq thèses (y compris thèses contrariennes et conditions d'invalidation), statut formel dérivé du modèle CUE v2 et sortie vérifiée du moteur Datalog stratifié."
+                "Confrontation des six thèses (y compris thèses contrariennes, Christophe Réveillard et conditions d'invalidation), statut formel dérivé du modèle CUE v2 et sortie vérifiée du moteur Datalog stratifié."
             }),
             h.section.class("annex-block").children(
-              h.h2.class("annales-h2").children("Cinq thèses mises à l'épreuve de la falsification"),
+              h.h2.class("annales-h2").children("Six thèses mises à l'épreuve de la falsification"),
               h.div.class("table-scroll").children(
                 h.table.class("data-table").children(
                   h.thead.children(

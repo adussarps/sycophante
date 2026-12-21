@@ -123,7 +123,7 @@ export const DOSSIER00_ENTRY: DossierEntrySpec = {
   ],
   proofStatus: "provisoire",
   proofDetail:
-    "Dix pièces primaires lues, trois séries chiffrées vérifiées (Law, Assignats, Biens nationaux) et les grands livres de la Banque d'Angleterre (1793–1821) établissent le mécanisme commun. Les brouillons autographes de Law (AN G/7/1628–1629), les dossiers originaux de la série Q/2 et l'annexe C.1 des Lords (1819) restent à ouvrir en salle.",
+    "Dix fiches, trois séries chiffrées (Law, assignats, biens nationaux) et les grands livres de la Banque d'Angleterre (1793–1821) éclairent la comparaison. Les brouillons autographes de Law (AN G/7/1628–1629), les dossiers originaux de la série Q/2 et l'annexe C.1 des Lords (1819) restent à ouvrir en salle.",
   firstSectionId: "d0_s1",
   firstSectionLabel: "Ouvrir l'Acte I : John Law",
   updatedLabel: "Mis à jour déc. 2026"
@@ -311,7 +311,7 @@ export const DOSSIER00_TIMELINE: DossierTimelineSpec = {
       kicker: "Bilan patrimonial (1720–1799)",
       title: "Qui gagne, qui perd : Visa et Biens nationaux",
       summary:
-        "Dix-huit ventes nominatives de biens nationaux vérifiées sur quittances (3 % à 20 % du nominal) et cotes prioritaires à ouvrir en salle.",
+        "Dix-huit cas de biens nationaux : conversions, estimations et cotes prioritaires à ouvrir en salle.",
       sourceIds: ["PRE-004", "PRE-009"]
     }
   ],
@@ -352,7 +352,7 @@ export const D0_LAW_SUBLINKS: ReadonlyArray<EpisodeSubLink> = [
   {
     label: "Qui gagne, qui perd (1720–1799)",
     targetId: "d0_a3",
-    detail: "Biens nationaux, quittances vérifiées et cotes AN G/7 à ouvrir en salle"
+    detail: "Biens nationaux, versements à reconstituer et cotes AN G/7 à ouvrir en salle"
   },
   {
     label: "Acte II : cinquante-six ans plus tard, la Caisse d'Escompte",
@@ -731,7 +731,7 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
     tippingPoint: [
       "Pendant un an (fin 1793 – décembre 1794), la Terreur parvient à remonter de force le cours du papier grâce au Maximum général (prix plafonnés par décret et peine de mort pour qui refuse l'assignat) : 100 livres d'assignats remontent de 30 livres en octobre 1793 à 51,50 livres en décembre 1793. Mais dès que le Maximum est aboli le 24 décembre 1794, l'hyperinflation éclate : le billet de 100 livres tombe à 23 livres fin 1794, 4 livres en juin 1795, puis 0,3625 livre le 19 février 1796 (-99,64 %).",
       "Ce 19 février 1796, le Directoire fait briser solennellement les planches à billets place Vendôme. Une tentative de remplacement — les mandats territoriaux (2,4 milliards) — perd 82 % dès le premier mois et disparaît à 1 % de sa valeur en février 1797. Pour solder la dette publique, l'État proclame le 30 septembre 1797 la banqueroute des Deux-Tiers : il efface deux tiers des dettes de l'État (les rentes qui promettaient 5 % d'intérêt annuel) et ne conserve qu'un « Tiers consolidé », dont un titre de 100 francs se revend à peine 7 francs en septembre 1799.",
-      "Sur environ 4,725 millions d'hectares de biens nationaux vendus entre 1790 et 1799, la bourgeoisie achète environ la moitié des surfaces et la paysannerie 35 à 40 %. Les quittances vérifiées montrent des rabais réels entre 3 % et 20 % du prix affiché pour les paiements étalés en 1795–1796 — comme le rachat des mines d'Anzin par Claude Périer et Jean-Barthélemy Le Couteulx, qui siègent cinq ans plus tard parmi les fondateurs de la Banque de France."
+      "Sur le registre, le prix de la terre ne bouge pas. Entre deux échéances, pourtant, le papier qui sert à la payer peut perdre une grande partie de sa valeur. L’acheteur qui attend en profite-t-il ? Pour le savoir, il faut retrouver ses versements, puis comparer leur coût à celui d’une terre semblable, au même endroit et au même moment."
     ],
     bridgeToNext: {
       text:
@@ -777,19 +777,19 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
     },
     {
       contextBefore:
-        "Qui profite de cette fonte monétaire ? Les quittances vérifiées sur les sommiers des Domaines (Cher, Haute-Garonne, Vosges) et les actes notariés d'Anzin mesurent le prix réel en métal payé par les acquéreurs qui étalent leurs paiements en 1795–1796.",
-      pieceHeading: "Sommiers des Domaines et quittances vérifiées (1793–1796)",
+        "À Toulouse, un historien a reconstitué les versements. Pour les mines d’Anzin, nous n’avons encore qu’un montant à vérifier et un barème établi pour un autre département.",
+      pieceHeading: "Deux calculs de portée différente (1793–1796)",
       sourceId: "PRE-009",
       cote: "Marion (1908, p. XVII) · AD 31 6 Q · Schwab (Vosges) · AN MC/ET/XLVIII/550",
-      folio: "Quittances échelonnées 1793–1796",
+      folio: "Reconstitution publiée et simulation de change",
       date: "1793–1796",
       quoteKind: "archive",
       pieceSays:
-        "Toulouse, Las Brugues (AD 31 6 Q) : 125 000 l. (févr. 1795), 3 708 l. réelles (2,97 %). Mines d'Anzin (46,18 %, 10 juil. 1795) : Claude Périer et Le Couteulx, 2 261 700 l. en assignats = 79 160 à 84 814 l. métal.",
+        "À Las Brugues, Henri Martin évalue les versements à 3 708 livres métal pour 125 000 livres d’adjudication (2,97 %). À Anzin, appliquer le cours de la Seine de juillet 1795 (3,50 à 3,75 %) à 2 261 700 livres donnerait environ 79 160 à 84 814 livres métal. La minute notariale reste à lire.",
       pieceContext:
-        "Sur environ 4,725 millions d'hectares vendus entre 1790 et 1799 (Bodinier et Teyssier 2000), la bourgeoisie acquiert environ la moitié des surfaces et la paysannerie 35 à 40 %. Les deux acquéreurs d'Anzin, Claude Périer et Jean-Barthélemy Le Couteulx, siègent cinq ans plus tard parmi les fondateurs de la Banque de France.",
+        "Bodinier et Teyssier (2000) estiment que sur environ 4,725 millions d’hectares vendus entre 1790 et 1799, la bourgeoisie acquiert environ la moitié des surfaces et la paysannerie 35 à 40 %. À Anzin, le rôle de deux futurs régents de la Banque de France, Claude Périer et Jean-Barthélemy Le Couteulx, demande de distinguer financement, rachat et cession de parts.",
       conclusion:
-        "L'effondrement de l'assignat opère un transfert foncier et industriel mesurable sur quittances au profit des acheteurs capables d'étaler leurs versements."
+        "L’écart avec le nominal renseigne sur la dépréciation du papier. Il ne mesure ni la décote du bien sur le marché local ni le bénéfice de son acquéreur."
     }
   ],
   chartTitle: "Dépréciation de l'assignat et émissions (1789–1799)",
@@ -798,7 +798,7 @@ export const D0_SECTION_5: Dossier00SectionSpec = {
   chartSourceIds: ["PRE-006", "PRE-007", "PRE-008"],
   gap: {
     text:
-      "Le tableau officiel de la Seine (an VI) mesure le cours légal à Paris et peut diverger des cours de marché en province ; les dossiers nominatifs de la série AN Q/2 restent à dépouiller pour affiner les rabais effectifs par département.",
+      "Le tableau de la Seine (an VI) est un barème départemental rétrospectif. Pour chaque vente, il faut retrouver les échéances, les instruments de paiement et les cours locaux.",
     sourceIds: ["PRE-006", "PRE-007", "PRE-008", "PRE-009"]
   },
   workfiles: [
@@ -1127,8 +1127,8 @@ export const D0_CSV_SERIES: ReadonlyArray<{
   },
   {
     file: "archives/series/biens-nationaux-1791-1798.csv",
-    scope: "18 ventes nominatives de biens nationaux avec distinction entre quittances directes et bornes hautes",
-    rows: "18 adjudications (Marion 1908, AD 31 6 Q, AD Vosges, AN MC/ET/XLVIII/550)",
+    scope: "Équivalent métal rapporté au nominal ou à une estimation du bien",
+    rows: "18 cas (Marion 1908, AD 31 6 Q, AD Vosges, AN MC/ET/XLVIII/550)",
     sourceIds: ["PRE-009"]
   }
 ]
@@ -1137,45 +1137,27 @@ export const D0_CSV_SERIES: ReadonlyArray<{
 // Annexe A3 — Biens nationaux, transferts et plan de salle de lecture
 // ============================================================================
 
-export interface BienNationalRow {
-  readonly id: number
-  readonly date: string
-  readonly bien: string
-  readonly shortLabel: string
-  readonly dept: string
-  readonly acquereur: string
-  readonly regime: string
-  readonly prixNominal: string
-  readonly valeurReelle: string
-  readonly partPayeePct: number
-  readonly gainReelPct: number
-  readonly gainReelLabel: string
-  readonly multipleLabel: string
-  readonly isDirectReceipt: boolean
-  readonly note: string
-  readonly status: "primaire_lu" | "localise" | "secondaire_a_verifier"
-}
-
-export const BIENS_NATIONAUX: ReadonlyArray<BienNationalRow> = [
-  { id: 1, date: "2 janv. 1791", bien: "Domaine du Terral (ex-évêques de Maguelone)", shortLabel: "Domaine du Terral (1791)", dept: "Hérault (34)", acquereur: "Pierre-Joseph Cambon et frères", regime: "14 mai 1790 (12 annuités)", prixNominal: "131 000 livres tournois", valeurReelle: "119 865 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Cours Seine 91,5 % ; gain nettement plus élevé si payé par annuités jusqu'en 1795", status: "primaire_lu" },
-  { id: 2, date: "4 janv. 1791", bien: "Château et domaine de Saint-Drézéry", shortLabel: "Saint-Drézéry (1791)", dept: "Hérault (34)", acquereur: "J.-J.-R. de Cambacérès (futur Deuxième Consul)", regime: "14 mai 1790 (12 annuités)", prixNominal: "50 100 livres tournois", valeurReelle: "45 842 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Via prête-nom ; borne haute au cours de janv. 1791 (91,5 %)", status: "secondaire_a_verifier" },
-  { id: 3, date: "17 janv. 1791", bien: "Clos de Vougeot (50 ha vignes) et Château de Gilly", shortLabel: "Clos de Vougeot (1791)", dept: "Côte-d'Or (21)", acquereur: "Focard puis banquiers L. et P.-A. Ravel", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 140 600 livres tournois", valeurReelle: "1 043 649 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Estimé 400 000 livres ; borne haute au cours de janv. 1791", status: "secondaire_a_verifier" },
-  { id: 4, date: "Janv. 1791", bien: "Granges de Vaulerent (234 ha) et Longperrier (643 ha)", shortLabel: "Vaulerent & Longperrier (1791)", dept: "Seine-et-Oise (95)", acquereur: "L.-M. Lepeletier de Saint-Fargeau (député)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 312 000 livres tournois", valeurReelle: "1 200 480 livres (91,5 %, borne haute)", partPayeePct: 91.5, gainReelPct: 8.5, gainReelLabel: "au moins 8,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "Ex-abbaye de Chaalis ; borne haute au cours de janv. 1791", status: "secondaire_a_verifier" },
-  { id: 5, date: "Janv.–mars 1791", bien: "Ferme du Château de Tremblay (1 240 arpents)", shortLabel: "Ferme de Tremblay (1791)", dept: "Seine-et-Oise (93)", acquereur: "Jean Girardot de Marigny (Caisse d'Escompte)", regime: "14 mai 1790 (12 annuités)", prixNominal: "1 079 700 livres tournois", valeurReelle: "977 129 à 987 926 livres (90,5–91,5 %)", partPayeePct: 91.0, gainReelPct: 9.0, gainReelLabel: "au moins 8,5 à 9,5 %", multipleLabel: "×1,1 (ou plus si étalé)", isDirectReceipt: false, note: "AD Yvelines Q 354 ; borne haute si étalé sur 12 ans", status: "localise" },
-  { id: 6, date: "4 mai 1791", bien: "Abbaye de Cîteaux (bâtiments et 800 ha)", shortLabel: "Abbaye de Cîteaux (1791)", dept: "Côte-d'Or (21)", acquereur: "Société Duleu/Dardelin puis J.-F.-X. Fromme d'Amance", regime: "14 mai 1790 (12 annuités)", prixNominal: "862 000 livres tournois", valeurReelle: "734 855 livres (85,3 %, borne haute)", partPayeePct: 85.25, gainReelPct: 14.75, gainReelLabel: "au moins 14,8 %", multipleLabel: "×1,2 (ou plus si étalé)", isDirectReceipt: false, note: "AD Côte-d'Or Q 822–825 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
-  { id: 7, date: "Mai 1791", bien: "Abbaye de Royaumont (filature de 300 ouvriers)", shortLabel: "Abbaye de Royaumont (1791)", dept: "Seine-et-Oise (95)", acquereur: "Marquis Bourguet de Guilhem de Travanet", regime: "14 mai 1790 (12 annuités)", prixNominal: "642 341 livres tournois", valeurReelle: "547 596 livres (85,3 %, borne haute)", partPayeePct: 85.25, gainReelPct: 14.75, gainReelLabel: "au moins 14,8 %", multipleLabel: "×1,2 (ou plus si étalé)", isDirectReceipt: false, note: "AN F/17/1263 ; cours Seine mai 1791 = 85,25 %", status: "localise" },
-  { id: 8, date: "25–30 mai 1791", bien: "Fermes de Chalmassy et de l'Archevêché à Tremblay", shortLabel: "Fermes de Chalmassy (1791)", dept: "Seine-et-Oise (93)", acquereur: "Guillaume Mallet (3e régent fondateur BdF)", regime: "14 mai 1790 (12 annuités)", prixNominal: "270 000 livres tournois", valeurReelle: "230 175 livres (85,3 %, borne haute)", partPayeePct: 85.25, gainReelPct: 14.75, gainReelLabel: "au moins 14,8 %", multipleLabel: "×1,2 (ou plus si étalé)", isDirectReceipt: false, note: "ANMT 57 AQ ; Chalmassy érigée en majorat impérial (1813)", status: "localise" },
-  { id: 9, date: "17 janv. 1792", bien: "Abbaye de Saint-Wandrille (Fontenelle)", shortLabel: "Saint-Wandrille (1792)", dept: "Seine-Inf. (76)", acquereur: "Nicolas-Cyprien Lenoir (industriel d'Yvetot)", regime: "14 mai 1790 (12 annuités)", prixNominal: "100 000 livres tournois", valeurReelle: "64 500 livres (64,5 %, borne haute)", partPayeePct: 64.5, gainReelPct: 35.5, gainReelLabel: "au moins 35,5 %", multipleLabel: "×1,6 (ou plus si étalé)", isDirectReceipt: false, note: "Cours Seine janv. 1792 = 64,5 % (borne haute)", status: "secondaire_a_verifier" },
-  { id: 10, date: "10 févr. 1792", bien: "Abbaye de Clairvaux (papeterie puis prison d'État)", shortLabel: "Abbaye de Clairvaux (1792)", dept: "Aube (10)", acquereur: "Pierre Cauzon (architecte à Bar-sur-Aube)", regime: "14 mai 1790 (12 annuités)", prixNominal: "160 500 livres tournois", valeurReelle: "91 485 à 103 523 livres (57–64,5 %)", partPayeePct: 60.75, gainReelPct: 39.25, gainReelLabel: "au moins 35,5 à 43,0 %", multipleLabel: "×1,6 à ×1,8", isDirectReceipt: false, note: "Confirmé par décret du 8 avr. 1794 ; borne haute", status: "primaire_lu" },
-  { id: 11, date: "Janv. 1793", bien: "Domaine rural du Cher (cas comptable sur quittances)", shortLabel: "Domaine du Cher (1793)", dept: "Cher (18)", acquereur: "Acquéreur du Cher (relevé AD Cher Q)", regime: "Annuités soldées 1793–95", prixNominal: "30 000 francs", valeurReelle: "5 903,80 francs (19,7 %)", partPayeePct: 19.7, gainReelPct: 80.3, gainReelLabel: "80,3 % (quittance)", multipleLabel: "payé 5 fois moins cher", isDirectReceipt: true, note: "Calcul direct sur quittances par Marcel Marion (1908, p. XVII)", status: "primaire_lu" },
-  { id: 12, date: "28 sept. 1793", bien: "Abbaye royale de Chaalis (bâtiments et bois)", shortLabel: "Abbaye de Chaalis (1793)", dept: "Oise (60)", acquereur: "Pierre-Étienne-Joseph Paris (négociant)", regime: "Assignats (2e phase)", prixNominal: "159 000 livres tournois", valeurReelle: "47 700 livres (30,0 %, borne haute)", partPayeePct: 30.0, gainReelPct: 70.0, gainReelLabel: "au moins 70,0 %", multipleLabel: "payé 3,3 fois moins cher", isDirectReceipt: false, note: "Estimée 331 405 livres en 1791 ; cours Seine sept. 1793 = 30 %", status: "secondaire_a_verifier" },
-  { id: 13, date: "Févr.–mars 1795", bien: "Domaine de Las Brugues (Saint-Simon, Toulouse)", shortLabel: "Las Brugues, Toulouse (1795)", dept: "Haute-Garonne (31)", acquereur: "Acquéreur toulousain (sommier AD 31 6 Q)", regime: "Assignats hyperinflation", prixNominal: "125 000 livres tournois", valeurReelle: "3 708 livres (2,97 %)", partPayeePct: 2.97, gainReelPct: 97.03, gainReelLabel: "97,0 % (quittance)", multipleLabel: "payé 34 fois moins cher", isDirectReceipt: true, note: "Calcul direct sur sommiers des Domaines 6 Q par Henri Martin", status: "primaire_lu" },
-  { id: 14, date: "10 juil. 1795", bien: "Compagnie des Mines d'Anzin (46,18 % du capital)", shortLabel: "Mines d'Anzin (1795)", dept: "Nord (59)", acquereur: "Claude Périer, Le Couteulx, Sabatier et Desprez", regime: "Biens d'émigrés (assignats)", prixNominal: "2 261 700 livres tournois", valeurReelle: "79 160 à 84 814 livres (3,5–3,75 %)", partPayeePct: 3.63, gainReelPct: 96.37, gainReelLabel: "96,3 à 96,5 %", multipleLabel: "payé ~27 fois moins cher", isDirectReceipt: false, note: "AN MC/ET/XLVIII/550 ; cours Seine juil. 1795 = 3,50 à 3,75 %", status: "localise" },
-  { id: 15, date: "Mai–juin 1796", bien: "Abbaye de Chaumousey et plus de 48 ha de terres", shortLabel: "Abbaye de Chaumousey (1796)", dept: "Vosges (88)", acquereur: "Soumissionnaire sans enchères (Vosges)", regime: "Mandats (28 ventôse IV)", prixNominal: "54 989 livres (estim.)", valeurReelle: "6 500 francs (11,8 %)", partPayeePct: 11.8, gainReelPct: 88.2, gainReelLabel: "88,2 % (quittance)", multipleLabel: "payé 8,5 fois moins cher", isDirectReceipt: true, note: "Calcul direct sur dossiers des Vosges par Léon Schwab", status: "primaire_lu" },
-  { id: 16, date: "12 juin 1796", bien: "Château et domaine de Vilgénis (455,5 ha ex-Condé)", shortLabel: "Château de Vilgénis (1796)", dept: "Seine-et-Oise (91)", acquereur: "Dettmar Basse (diplomate de Francfort)", regime: "Mandats (28 ventôse IV)", prixNominal: "727 588 livres tournois", valeurReelle: "29 104 à 58 207 livres (4–8 %)", partPayeePct: 6.0, gainReelPct: 94.0, gainReelLabel: "92,0 à 96,0 %", multipleLabel: "payé 12 à 25 fois moins cher", isDirectReceipt: false, note: "Soumission sans enchères ; cours mandats prairial IV = 4 à 8 %", status: "secondaire_a_verifier" },
-  { id: 17, date: "Juil.–août 1796", bien: "Maison rue Tolosane (Toulouse)", shortLabel: "Rue Tolosane, Toulouse (1796)", dept: "Haute-Garonne (31)", acquereur: "Soumissionnaire toulousain (sommier AD 31 6 Q)", regime: "Mandats (28 ventôse IV)", prixNominal: "36 000 livres (estim.)", valeurReelle: "6 048 livres (16,8 %)", partPayeePct: 16.8, gainReelPct: 83.2, gainReelLabel: "83,2 % (quittance)", multipleLabel: "payé 6 fois moins cher", isDirectReceipt: true, note: "Soldée par 151 200 livres de mandats à 4 % ; calcul direct H. Martin", status: "primaire_lu" },
-  { id: 18, date: "21 avr. 1798", bien: "Abbaye de Cluny (Cluny III)", shortLabel: "Abbaye de Cluny (1798)", dept: "Saône-et-Loire (71)", acquereur: "Bâtonnard, Vachier et Génillon", regime: "Bons des Deux-Tiers (an VI)", prixNominal: "2 014 000 francs", valeurReelle: "38 266 à 50 000 francs (1,9–2,5 %)", partPayeePct: 2.2, gainReelPct: 97.8, gainReelLabel: "97,5 à 98,1 %", multipleLabel: "payé 40 à 50 fois moins cher", isDirectReceipt: false, note: "Payée en bons des Deux-Tiers (1,90 %) et numéraire, non en assignats", status: "secondaire_a_verifier" }
-]
+// Les montants, intervalles et statuts viennent du CSV lors de la génération des séries.
+export const D0_BIENS_NOTICES = [
+  { id: 1, date: "2 janv. 1791", bien: "Domaine du Terral (ex-évêques de Maguelone)", shortLabel: "Domaine du Terral (1791)", dept: "Hérault (34)", acquereur: "Pierre-Joseph Cambon et frères", regime: "14 mai 1790 (12 annuités)" },
+  { id: 2, date: "4 janv. 1791", bien: "Château et domaine de Saint-Drézéry", shortLabel: "Saint-Drézéry (1791)", dept: "Hérault (34)", acquereur: "J.-J.-R. de Cambacérès (futur Deuxième Consul)", regime: "14 mai 1790 (12 annuités)" },
+  { id: 3, date: "17 janv. 1791", bien: "Clos de Vougeot (50 ha vignes) et Château de Gilly", shortLabel: "Clos de Vougeot (1791)", dept: "Côte-d'Or (21)", acquereur: "Focard puis banquiers L. et P.-A. Ravel", regime: "14 mai 1790 (12 annuités)" },
+  { id: 4, date: "Janv. 1791", bien: "Granges de Vaulerent (234 ha) et Longperrier (643 ha)", shortLabel: "Vaulerent & Longperrier (1791)", dept: "Seine-et-Oise (95)", acquereur: "L.-M. Lepeletier de Saint-Fargeau (député)", regime: "14 mai 1790 (12 annuités)" },
+  { id: 5, date: "Janv.–mars 1791", bien: "Ferme du Château de Tremblay (1 240 arpents)", shortLabel: "Ferme de Tremblay (1791)", dept: "Seine-et-Oise (93)", acquereur: "Jean Girardot de Marigny (Caisse d'Escompte)", regime: "14 mai 1790 (12 annuités)" },
+  { id: 6, date: "4 mai 1791", bien: "Abbaye de Cîteaux (bâtiments et 800 ha)", shortLabel: "Abbaye de Cîteaux (1791)", dept: "Côte-d'Or (21)", acquereur: "Société Duleu/Dardelin puis J.-F.-X. Fromme d'Amance", regime: "14 mai 1790 (12 annuités)" },
+  { id: 7, date: "Mai 1791", bien: "Abbaye de Royaumont (filature de 300 ouvriers)", shortLabel: "Abbaye de Royaumont (1791)", dept: "Seine-et-Oise (95)", acquereur: "Marquis Bourguet de Guilhem de Travanet", regime: "14 mai 1790 (12 annuités)" },
+  { id: 8, date: "25–30 mai 1791", bien: "Fermes de Chalmassy et de l'Archevêché à Tremblay", shortLabel: "Fermes de Chalmassy (1791)", dept: "Seine-et-Oise (93)", acquereur: "Guillaume Mallet (3e régent fondateur BdF)", regime: "14 mai 1790 (12 annuités)" },
+  { id: 9, date: "17 janv. 1792", bien: "Abbaye de Saint-Wandrille (Fontenelle)", shortLabel: "Saint-Wandrille (1792)", dept: "Seine-Inf. (76)", acquereur: "Nicolas-Cyprien Lenoir (industriel d'Yvetot)", regime: "14 mai 1790 (12 annuités)" },
+  { id: 10, date: "10 févr. 1792", bien: "Abbaye de Clairvaux (papeterie puis prison d'État)", shortLabel: "Abbaye de Clairvaux (1792)", dept: "Aube (10)", acquereur: "Pierre Cauzon (architecte à Bar-sur-Aube)", regime: "14 mai 1790 (12 annuités)" },
+  { id: 11, date: "Janv. 1793", bien: "Domaine rural du Cher (cas comptable sur quittances)", shortLabel: "Domaine du Cher (1793)", dept: "Cher (18)", acquereur: "Acquéreur du Cher (relevé AD Cher Q)", regime: "Annuités soldées 1793–95" },
+  { id: 12, date: "28 sept. 1793", bien: "Abbaye royale de Chaalis (bâtiments et bois)", shortLabel: "Abbaye de Chaalis (1793)", dept: "Oise (60)", acquereur: "Pierre-Étienne-Joseph Paris (négociant)", regime: "Assignats (2e phase)" },
+  { id: 13, date: "Févr.–mars 1795", bien: "Domaine de Las Brugues (Saint-Simon, Toulouse)", shortLabel: "Las Brugues, Toulouse (1795)", dept: "Haute-Garonne (31)", acquereur: "Acquéreur toulousain (sommier AD 31 6 Q)", regime: "Assignats hyperinflation" },
+  { id: 14, date: "10 juil. 1795", bien: "Compagnie des Mines d'Anzin (46,18 % du capital)", shortLabel: "Mines d'Anzin (1795)", dept: "Nord (59)", acquereur: "Claude Périer, Le Couteulx, Sabatier et Desprez", regime: "Biens d'émigrés (assignats)" },
+  { id: 15, date: "Mai–juin 1796", bien: "Abbaye de Chaumousey et plus de 48 ha de terres", shortLabel: "Abbaye de Chaumousey (1796)", dept: "Vosges (88)", acquereur: "Soumissionnaire sans enchères (Vosges)", regime: "Mandats (28 ventôse IV)" },
+  { id: 16, date: "12 juin 1796", bien: "Château et domaine de Vilgénis (455,5 ha ex-Condé)", shortLabel: "Château de Vilgénis (1796)", dept: "Seine-et-Oise (91)", acquereur: "Dettmar Basse (diplomate de Francfort)", regime: "Mandats (28 ventôse IV)" },
+  { id: 17, date: "Juil.–août 1796", bien: "Maison rue Tolosane (Toulouse)", shortLabel: "Rue Tolosane, Toulouse (1796)", dept: "Haute-Garonne (31)", acquereur: "Soumissionnaire toulousain (sommier AD 31 6 Q)", regime: "Mandats (28 ventôse IV)" },
+  { id: 18, date: "21 avr. 1798", bien: "Abbaye de Cluny (Cluny III)", shortLabel: "Abbaye de Cluny (1798)", dept: "Saône-et-Loire (71)", acquereur: "Bâtonnard, Vachier et Génillon", regime: "Bons des Deux-Tiers (an VI)" }
+] as const
 
 export const D0_READING_ROOM_PLAN: ReadonlyArray<{
   readonly priority: string
@@ -1412,19 +1394,19 @@ export const DOSSIER00_SOURCES: ReadonlyArray<SourcePiece> = [
     depot: "Archives nationales / Archives départementales / Internet Archive",
     date: "1790–1799 (éd. 1908–2010)",
     period: "1716-1797",
-    nature: "Sommiers des Domaines, quittances d'acquéreurs et bilans statistiques nationaux",
-    layer: "trace",
+    nature: "Reconstitutions publiées, références d’archives et simulations",
+    layer: "interpretation",
     status: "lu",
     url: "https://archive.org/details/laventedesbiens00marigoog",
     secondaryUrl: "https://archive.org/details/dpartementdesvos01schw",
     summary:
-      "Sur environ 1,1 million de lots et 4,725 millions d'hectares (8,5 à moins de 10 % du territoire français, Bodinier et Teyssier 2000), la bourgeoisie (8,4 % de la population) acquiert environ 50 % des surfaces et la paysannerie 35 à 40 %. Les quittances dépouillées sur sommiers (Marion p. XVII, Martin AD 31 6 Q, Schwab Vosges) montrent des prix réels tombant entre 3 % et 20 % du nominal dès que les paiements glissent en 1795–1796.",
-    limits: "Les 18 cas nominatifs distinguent strictement les calculs directs sur quittances échelonnées des bornes hautes calculées au cours officiel Seine de la date d'adjudication.",
+      "Les 18 cas rapprochent l’équivalent métal du nominal ou, à Chaumousey et rue Tolosane, d’une estimation. Quatre reconstitutions publiées côtoient des simulations de conversion.",
+    limits: "Le statut de lecture concerne les publications, pas l’ensemble des quittances. Le barème de la Seine ne prouve pas les versements en province. Le bénéfice des acquéreurs reste inconnu.",
     excerpts: [
       {
-        label: "Cas comptables vérifiés sur quittances et sommiers (1793–1798)",
+        label: "Reconstitutions et simulations (1793–1798)",
         locator: "Marion (1908 p. XVII) · H. Martin (AD 31 6 Q) · L. Schwab (Vosges) · AN MC/ET/XLVIII/550",
-        text: "Cher (Marion p. XVII) : 30 000 F adjugés en janv. 1793, 5 903,80 F réels (19,7 %) grâce aux annuités soldées en 1795.\nToulouse, Las Brugues (AD 31 6 Q) : 125 000 l. (févr. 1795), 3 708 l. réelles (2,97 %).\nMines d'Anzin (46,18 %, 10 juil. 1795) : Claude Périer et Le Couteulx, 2 261 700 l. en assignats = 79 160 à 84 814 l. métal.\nAbbaye de Chaumousey et plus de 48 ha (mandats mai 1796) : estimée 54 989 l., environ 6 500 F réels (11,8 %)."
+        text: "Cher (Marion p. XVII) : 5 903,80 F pour 30 000 F de nominal (19,7 %).\nLas Brugues (Martin) : 3 708 l. pour 125 000 l. de nominal (2,97 %).\nAnzin : simulation sur 2 261 700 l. au barème de la Seine, soit environ 79 160 à 84 814 l. métal. Acte à vérifier.\nChaumousey (Schwab) : environ 6 500 F pour une estimation de 54 989 l. (11,8 %)."
       }
     ]
   },

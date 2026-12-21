@@ -20,6 +20,9 @@ export const loadPdfDocument = (url: string): Promise<PDFDocumentProxy> => {
 
   const loadingTask = pdfjsLib.getDocument({
     url,
+    wasmUrl: new URL("./archives/pdfjs/wasm/", document.baseURI).href,
+    standardFontDataUrl: new URL("./archives/pdfjs/standard_fonts/", document.baseURI).href,
+    cMapUrl: new URL("./archives/pdfjs/cmaps/", document.baseURI).href,
     cMapPacked: true
   })
   const promise = loadingTask.promise.catch((err) => {

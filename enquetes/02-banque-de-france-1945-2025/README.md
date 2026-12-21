@@ -14,7 +14,7 @@ Sur 1945–2025, le terrain est saturé de récits militants (« loi Pompidou-Gi
 | Fichier | Rôle |
 | --- | --- |
 | `question.md` | Fiche d'enquête : question falsifiable, clause de commensurabilité, thèses adverses, verdict sur pièces et doutes |
-| `bordereau.csv` | Suivi pièce par pièce (`MOD-001` à `MOD-028`) : cote/URL, étage, statut, écart constaté |
+| `bordereau.csv` | Suivi pièce par pièce (`MOD-001` à `MOD-029`) : cote/URL, étage, statut, écart constaté |
 | `corpus/normatif-et-archives.md` | Inventaire vérifié des textes normatifs, arrêts, statistiques officielles et cotes d'archives (ABF) + lacunes consignées |
 | `analyses/README.md` | Index des 7 analyses du dossier (`01` à `03`, `04a`, `04b`, `05a`, `05b`) |
 | `analyses/01-circuit-du-tresor-1945-1973.md` | Nationalisation (2 déc. 1945), planchers de bons du Trésor (1948–1967), crédit dirigé et envers inflationniste/dévaluations |

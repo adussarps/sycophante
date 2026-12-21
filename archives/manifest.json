@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T17:31:40.398Z",
+  "generatedAt": "2026-12-21T08:32:51.677Z",
   "counts": {
     "dossiers": 8,
     "analyses": 56,
-    "bordereauEntries": 211,
-    "pieces": 211,
+    "bordereauEntries": 217,
+    "pieces": 217,
     "series": 28,
     "facsimiles": 27,
     "thumbs": 27,
@@ -34,40 +34,40 @@
     "01-banque-de-france-1796-1945": {
       "slug": "01-banque-de-france-1796-1945",
       "analyses": 18,
-      "bordereauEntries": 43,
-      "piecesMd": 43,
+      "bordereauEntries": 45,
+      "piecesMd": 45,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
-        "localise": 15,
-        "lu": 13,
+        "localise": 16,
+        "lu": 14,
         "confronte": 15
       },
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
-        "localise": 15,
-        "lu": 13,
+        "localise": 16,
+        "lu": 14,
         "confronte": 15
       }
     },
     "02-banque-de-france-1945-2025": {
       "slug": "02-banque-de-france-1945-2025",
       "analyses": 7,
-      "bordereauEntries": 28,
-      "piecesMd": 28,
+      "bordereauEntries": 29,
+      "piecesMd": 29,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 1,
-        "lu": 11,
+        "lu": 12,
         "confronte": 16
       },
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 1,
-        "lu": 11,
+        "lu": 12,
         "confronte": 16
       }
     },
@@ -154,20 +154,20 @@
     "07-architecture-transatlantique": {
       "slug": "07-architecture-transatlantique",
       "analyses": 5,
-      "bordereauEntries": 22,
-      "piecesMd": 22,
+      "bordereauEntries": 25,
+      "piecesMd": 25,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 3,
-        "lu": 19,
+        "lu": 22,
         "confronte": 0
       },
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 3,
-        "lu": 19,
+        "lu": 22,
         "confronte": 0
       }
     }
@@ -175,23 +175,23 @@
   "totals": {
     "dossiers": 8,
     "analyses": 56,
-    "bordereauEntries": 211,
-    "piecesMd": 211,
+    "bordereauEntries": 217,
+    "piecesMd": 217,
     "series": 28,
     "facsimiles": 27,
     "pdfs": 55,
     "byStatus": {
       "cite": 0,
       "a_localiser": 6,
-      "localise": 65,
-      "lu": 109,
+      "localise": 66,
+      "lu": 114,
       "confronte": 31
     },
     "mdByStatus": {
       "cite": 0,
       "a_localiser": 6,
-      "localise": 65,
-      "lu": 109,
+      "localise": 66,
+      "lu": 114,
       "confronte": 31
     }
   },
@@ -228,8 +228,8 @@
     },
     {
       "file": "1815-1913-bdf.csv",
-      "bytes": 1509,
-      "sha256": "2882fe4d94d2c8e3"
+      "bytes": 1534,
+      "sha256": "fa47e45f3a475e2b"
     },
     {
       "file": "1815-1913-dividendes-dfih.csv",
@@ -293,8 +293,8 @@
     },
     {
       "file": "actionnaires-1808.csv",
-      "bytes": 1105,
-      "sha256": "100ea12167f9ba90"
+      "bytes": 982,
+      "sha256": "12a265024924977e"
     },
     {
       "file": "art-moderne-1917-2011.csv",
@@ -308,8 +308,8 @@
     },
     {
       "file": "biens-nationaux-1791-1798.csv",
-      "bytes": 4731,
-      "sha256": "6ffbb63638878139"
+      "bytes": 5025,
+      "sha256": "be2151825bd9bc76"
     },
     {
       "file": "moulin-1942-2026.csv",
@@ -328,13 +328,13 @@
     },
     {
       "file": "transatlantique-1940-1995.csv",
-      "bytes": 3425,
-      "sha256": "ab3bf91b6d44ebfa"
+      "bytes": 3445,
+      "sha256": "d76e6fa670bf5b4e"
     },
     {
       "file": "transatlantique-budgets-et-cinema-1946-1974.csv",
-      "bytes": 1751,
-      "sha256": "f20171fc290733dc"
+      "bytes": 1741,
+      "sha256": "b54381aaf0173a19"
     }
   ],
   "pdfs": [

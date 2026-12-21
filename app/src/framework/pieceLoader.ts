@@ -59,15 +59,16 @@ export const loadPieceDocument = (
 
   const promise = fetch(url)
     .then(async (res) => {
-      if (!res.ok) {
-        if (entry !== undefined) return fallbackFromIndex(entry)
-        throw new Error(`Pièce introuvable (${res.status})`)
-      }
+      if (!res.ok) throw new Error(`Pièce introuvable (${res.status})`)
       return (await res.json()) as CompiledPieceDocument
     })
     .catch((err) => {
-      if (entry !== undefined) return fallbackFromIndex(entry)
       documentCache.delete(id)
+      // The index only has the first excerpt and no media: it cannot serve a PDF page.
+      if (entry?.supportKind === "pdf") {
+        throw new Error(`Fiche PDF indisponible (${url}). Impossible de vérifier la page demandée.`, { cause: err })
+      }
+      if (entry !== undefined) return fallbackFromIndex(entry)
       throw err
     })
 

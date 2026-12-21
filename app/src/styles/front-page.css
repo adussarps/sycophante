@@ -1,0 +1,96 @@
+.front.home-root { padding-top: 26px; }
+.front .home-wrap { max-width: 1180px; }
+.front .home-header { margin-bottom: 20px; }
+.front-mast, .front-disputes article > span {
+  text-transform: uppercase;
+  letter-spacing: .068em;
+  font: 500 .77rem/1.6 var(--mono);
+  color: var(--accent);
+}
+.front-mast {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 8px;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+.front-lead {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 4%;
+  align-items: center;
+  padding: clamp(28px, 4vw, 52px) 0;
+}
+.front-lead h1 {
+  margin: 20px 0 16px;
+  font: 520 clamp(3.5rem, 6.25vw, 5.65rem)/.99 var(--serif);
+  letter-spacing: -.05em;
+}
+.front-lead em { color: var(--accent); display: block; }
+.front-lead p { margin: 0; max-width: 42ch; font: 400 clamp(1.17rem, 1.7vw, 1.45rem)/1.47 var(--serif); }
+.front-actions { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; margin-top: 24px; }
+.front header a { color: var(--accent); text-decoration: none; font: 600 .91rem/1.45 var(--sans); }
+.front header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.front-actions a:first-child { background: var(--ink); color: var(--bg); padding: 13px 18px; }
+.front-lead figure { margin: 0; }
+.front-print { position: relative; padding-bottom: 7%; }
+.front-print a { display: block; }
+.front-print img { display: block; width: 100%; }
+.front-print a:first-child img { aspect-ratio: 1.59; object-fit: cover; object-position: center bottom; filter: sepia(.28); }
+.front-print a + a {
+  width: 56%;
+  position: absolute;
+  right: 2%;
+  bottom: 3%;
+  transform: rotate(-6deg);
+  box-shadow: 0 4px 12px #2d1b1480;
+}
+.front-lead figcaption { color: var(--muted); font: 400 .78rem/1.4 var(--sans); margin-top: 8px; }
+.front-route { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-block: 1px solid var(--ink); padding: 16px 0; }
+.front .front-route a { padding: 0 14px; border-left: 1px solid var(--line-strong); color: var(--ink-soft); font-weight: 500; }
+.front .front-route a:first-child { border: 0; padding-left: 0; }
+.front-route strong { display: block; font: 550 2rem/1.15 var(--serif); color: var(--accent); }
+.front-disputes { margin: 38px 0; }
+.front header h2 { font: 550 2.1rem/1.16 var(--serif); letter-spacing: -.02em; margin: 0; }
+.front-disputes > div { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; }
+.front-disputes article { display: flex; flex-direction: column; padding-right: 24px; }
+.front-disputes article + article { padding-left: 24px; border-left: 1px solid var(--line-strong); }
+.front-disputes h3 { font: 550 1.43rem/1.25 var(--serif); margin: 10px 0 0; }
+.front-disputes p { color: var(--ink-soft); font: 400 .96rem/1.6 var(--sans); margin: 9px 0 16px; }
+.front-disputes a { margin-top: auto; }
+.front-research {
+  margin-bottom: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 24px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+}
+.front header .front-research h2 { font-size: 1.55rem; }
+.front .home-dossier-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.front .home-dossier-card { display: flex; flex-direction: column; border-radius: 0; padding: 20px; }
+.front .home-card-foot { margin-top: auto; }
+.front .home-card-top { flex-wrap: wrap; }
+.front details { padding-bottom: 12px; }
+.front summary { cursor: pointer; color: var(--muted); font-size: .92rem; }
+.front .home-card-result { margin-top: 12px; }
+@media (max-width: 900px) {
+  .front-route { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
+  .front .front-route a:nth-child(4) { border: 0; padding-left: 0; }
+  .front-disputes article { padding-right: 12px; }
+  .front-disputes article + article { padding-left: 12px; }
+}
+@media (max-width: 740px) {
+  .front-lead, .front-disputes > div, .front .home-dossier-list { grid-template-columns: 1fr; gap: 24px; }
+  .front-lead h1 { font-size: clamp(2.9rem, 12vw, 4.5rem); }
+  .front-lead figure { max-width: 480px; }
+  .front-mast { font-size: .69rem; }
+  .front .front-route a { font-size: .82rem; padding: 0 6px; overflow-wrap: anywhere; }
+  .front-disputes article + article { border-left: none; padding: 16px 0 0; border-top: 1px solid var(--line); }
+  .front-research { display: grid; padding: 18px; }
+  .front-actions { gap: 12px; }
+}

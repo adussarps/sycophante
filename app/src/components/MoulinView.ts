@@ -369,7 +369,7 @@ export const MoulinView = MoulinDef.make({
             ),
             h.h3.children("L'argent dans les poches, pas dans les valises"),
             h.p.class("essay-p").children(
-              "Bénouville raconte qu'il rapportait de Suisse « quatre ou cinq millions en billets de cinq mille francs » dans ses poches. Le financement de Combat est réel ; les « valises » sont une image ; la réception personnelle par Frenay n'est pas établie."
+              "La citation attribuée à Bénouville mentionne « quatre ou cinq millions en billets de cinq mille francs » rapportés de Suisse. Elle ne nomme pas le payeur ni le destinataire. L’édition de 1946 reste à vérifier."
             ),
             SourceChipRow(h, ["MOU-016"], openSource)
           ),
@@ -391,7 +391,7 @@ export const MoulinView = MoulinDef.make({
             ),
             h.h3.children("Berne, pas « l'OSS-Europe »"),
             h.p.class("essay-p").children(
-              "Dulles arrive à Berne le 9 novembre 1942 pour diriger les opérations de l'OSS en Suisse. Il n'est pas le chef de l'OSS pour l'Europe. La correction est factuelle ; elle ne diminue pas son rôle de bailleur de fonds."
+              "Selon la notice de Greg Bradsher, Dulles arrive à Berne le 9 novembre 1942 pour diriger les opérations de l’OSS en Suisse. Ce passage ne lui attribue ni la direction européenne ni un versement personnel."
             ),
             SourceChipRow(h, ["MOU-021"], openSource)
           )

@@ -9,6 +9,6 @@ year,share_price_f,dividend_net_f,holders,gold_bn,event,source_ids
 1871,3800,270,16 062,,"Commune (16,69 M vs 257–315 M Versailles) & début des avances Thiers à 1 % pour les 5 Mds",BF-031
 1873,4450,350,,,"Record historique absolu : 360,81 F brut / 350 F net (227,1 M distribués sur 1871–1874 !)",BF-031
 1881,6880,250,22 370,0.65,Pic historique du cours de l'action : 6 880 F en octobre 1881 (en franc-or !),BF-031
-1895,3650,103,,,"Creux conjoncturel ; les 200 actionnaires votants ne pèsent plus que ~16,4 % du capital",BF-031
+1895,3650,103,28358,,"Neymarck (1896, § VII) : environ 16,4 % des titres pour le collège des 200 ; présence non mesurée",BF-031;BF-032
 1897,3720,109,,,Loi du 17 nov. 1897 : privilège jusqu'en 1920 contre redevance annuelle à l'État & 180 M gratuits,BF-031
 1913,4655,200,32 251,3.52,"Veille de 1914 : encaisse-or record (3,52 Mds), 200 F net/action et 18,13 M prélevés par l'État",BF-031;P2-007

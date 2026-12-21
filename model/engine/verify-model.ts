@@ -2,6 +2,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
+import { parseBodySections, parseFrontmatter as parsePieceHeader, readTable } from "../../scripts/corpus-input.ts";
+import { checkConversion, conversionReports, type MetalConversion } from "./conversion.ts";
 import {
   type DatalogProgram,
   type DatalogResult,
@@ -9,6 +12,10 @@ import {
   parseDatalog,
   type Tuple,
 } from "./datalog.ts";
+import { checkMarkers, genealogyReports, type Genealogy } from "./genealogy.ts";
+import { influenceReports, type Influence } from "./influence.ts";
+import { type LegalProof, resolveLegalProofs } from "./legal-proof.ts";
+import { powerReport, type PowerInquiry } from "./power.ts";
 
 // ---------------------------------------------------------------------------
 // Types mirroring model/schema/epistemic.cue
@@ -16,6 +23,7 @@ import {
 
 export interface CuePiece {
   readonly id: string;
+  readonly ownerSlug?: string;
   readonly title: string;
   readonly cote: string;
   readonly depot: string;
@@ -25,11 +33,19 @@ export interface CuePiece {
   readonly role: string;
   readonly country: string;
   readonly excerptCount: number;
+  readonly numericNoteCount?: number;
   readonly hasLocalMirror: boolean;
   readonly cites: ReadonlyArray<string>;
 }
 
 export interface CueEvent {
+  readonly reading?: {
+    readonly title: string;
+    readonly date: string;
+    readonly limit: string;
+    readonly passages: Readonly<Record<string, string>>;
+  };
+  readonly evidencePages?: Readonly<Record<string, number>>;
   readonly id: string;
   readonly label: string;
   readonly start: string;
@@ -42,7 +58,7 @@ export interface CueEvent {
 export interface CueActor {
   readonly id: string;
   readonly label: string;
-  readonly kind: "person" | "organisation" | "state_service";
+  readonly kind: "person" | "group" | "organisation" | "state_service";
   readonly camp: string;
 }
 
@@ -70,6 +86,7 @@ export interface CueExportedFieldRevision {
 }
 
 export interface CueDocumentedRelation {
+  readonly eventId?: string;
   readonly id: string;
   readonly kind: string;
   readonly fromActor: string;
@@ -81,6 +98,8 @@ export interface CueDocumentedRelation {
 }
 
 export interface CueClaim {
+  readonly influence?: Influence;
+  readonly legalProof?: LegalProof;
   readonly id: string;
   readonly author: string;
   readonly text: string;
@@ -104,6 +123,7 @@ export interface CueAllegedAlliance {
 }
 
 export interface CueThesis {
+  readonly genealogy?: Genealogy;
   readonly id: string;
   readonly title: string;
   readonly authors: string;
@@ -116,6 +136,8 @@ export interface CueThesis {
 }
 
 export interface CueDossier {
+  readonly power?: PowerInquiry;
+  readonly conversions?: Readonly<Record<string, MetalConversion>>;
   readonly slug: string;
   readonly title: string;
   readonly question: string;
@@ -148,7 +170,7 @@ export interface SemanticActorPhase {
 export interface SemanticActor {
   readonly key: string;
   readonly label: string;
-  readonly kind: "person" | "organisation" | "state_service";
+  readonly kind: CueActor["kind"];
   readonly camps: ReadonlyArray<string>;
   readonly dossiers: ReadonlyArray<string>;
   readonly phases: ReadonlyArray<SemanticActorPhase>;
@@ -158,6 +180,8 @@ export interface SemanticActor {
 }
 
 export interface SemanticEvent {
+  readonly reading?: CueEvent["reading"];
+  readonly evidencePages?: Readonly<Record<string, number>>;
   readonly key: string;
   readonly id: string;
   readonly dossierSlug: string;
@@ -171,6 +195,7 @@ export interface SemanticEvent {
 }
 
 export interface SemanticRelation {
+  readonly eventKey?: string;
   readonly id: string;
   readonly dossierSlug: string;
   readonly dossierTitle: string;
@@ -200,6 +225,7 @@ export interface SemanticRevision {
 }
 
 export interface SemanticPieceRef {
+  readonly cites: ReadonlyArray<string>;
   readonly id: string;
   readonly dossierSlug: string;
   readonly title: string;
@@ -330,6 +356,13 @@ export interface EpistemicProvenanceGraph {
 }
 
 export interface DossierEpistemicReport {
+  readonly readTraceIds: ReadonlyArray<string>;
+  readonly sharedEventRoots: ReadonlyArray<{ eventId: string; left: string; right: string; root: string }>;
+  readonly power?: ReturnType<typeof powerReport>;
+  readonly influence?: ReturnType<typeof influenceReports>;
+  readonly genealogies?: ReturnType<typeof genealogyReports>;
+  readonly conversions?: ReturnType<typeof conversionReports>;
+  readonly decisiveLinks?: ReadonlyArray<{ claimId: string; observation: string; pieceId: string }>;
   readonly slug: string;
   readonly title: string;
   readonly generatedAt: string;
@@ -404,6 +437,7 @@ export function verifyPieceFrontmatters(
 ): Array<string> {
   const errors: Array<string> = [];
   const pieceIds = Object.keys(dossier.pieces).sort(compareStrings);
+  const records = new Map<string, string>();
 
   for (const pieceId of pieceIds) {
     const piece = dossier.pieces[pieceId]!;
@@ -418,7 +452,14 @@ export function verifyPieceFrontmatters(
     let fm: Record<string, string>;
     try {
       const content = readFileSync(mdPath, "utf8");
+      records.set(pieceId, content);
       fm = parseFrontmatter(content);
+      if (piece.numericNoteCount !== undefined) {
+        const { numericNotes, verbatimExcerpts } = parseBodySections(content);
+        if (numericNotes.length !== piece.numericNoteCount || verbatimExcerpts.length !== piece.excerptCount) {
+          errors.push(`[${dossier.slug}] ${pieceId}: décompte des relevés ou transcriptions incompatible`);
+        }
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       errors.push(`[${dossier.slug}] Piece "${pieceId}" (${mdPath}): ${msg}`);
@@ -430,6 +471,9 @@ export function verifyPieceFrontmatters(
         `[${dossier.slug}] Piece "${pieceId}": layer mismatch — CUE="${piece.layer}" vs ${mdPath} frontmatter="${fm.layer ?? "<missing>"}"`,
       );
     }
+    if (piece.ownerSlug && piece.ownerSlug !== fm.dossier) {
+      errors.push(`[${dossier.slug}] ${pieceId}: dossier propriétaire différent de la fiche`);
+    }
 
     if (fm.status !== piece.status) {
       errors.push(
@@ -438,8 +482,128 @@ export function verifyPieceFrontmatters(
     }
   }
 
-  return errors;
+  for (const event of Object.values(dossier.events)) {
+    for (const [id, page] of Object.entries(event.evidencePages ?? {})) {
+      const raw = records.get(id) ?? "";
+      const { media } = parsePieceHeader(raw);
+      const excerpts = parseBodySections(raw).verbatimExcerpts.filter((e) => e.page === page);
+      const targets = new Set(excerpts.map((e) => e.media));
+      if (targets.size !== 1 || !media.some((m) => targets.has(m.id) && m.kind === "pdf")) {
+        errors.push(`[${dossier.slug}/${event.id}] ${id}: extrait PDF absent ou ambigu, vue ${page}`);
+      }
+    }
+  }
+  const read = (id: string) => records.get(id) ?? "";
+  return [...errors, ...checkEventPassages(dossier, read), ...checkEvidenceMarkers(dossier, read)];
 }
+
+export const checkEventPassages = (dossier: CueDossier, read: (id: string) => string) => {
+  const errors: string[] = [];
+  for (const event of Object.values(dossier.events)) {
+    for (const [id, text] of Object.entries(event.reading?.passages ?? {})) {
+      const page = event.evidencePages?.[id];
+      const matches = parseBodySections(read(id)).verbatimExcerpts.filter(
+        (excerpt) => excerpt.page === page && excerpt.quote.includes(text),
+      );
+      if (matches.length !== 1) {
+        errors.push(`[${dossier.slug}/${event.id}] ${id}: passage absent ou ambigu à la localisation indiquée`);
+      }
+    }
+  }
+  return errors;
+};
+
+const _checkPower = ({ estimate, cases, atlas }: PowerInquiry, read: (id: string) => string) => {
+  const errors: string[] = [];
+  for (const entry of atlas) {
+    const raw = read(entry.pieceId);
+    const { synthesis, verbatimExcerpts } = parseBodySections(raw);
+    // All participants must belong to one passage, not just the same register.
+    const texts = entry.kind === "titres_rapportes" ? [synthesis] : verbatimExcerpts
+      .filter((e) => entry.page === undefined || (e.page === entry.page &&
+        parsePieceHeader(raw).media.some((m) => m.id === e.media && m.kind === "pdf")))
+      .map((e) => `${e.heading}\n${e.quote}`);
+    const matches = texts.filter((text) => entry.participants.every(({ marker }) =>
+      marker.trim() && text.split(marker).length === 2));
+    const ref = `atlas/${entry.pieceId}/${entry.start}`;
+    if (matches.length !== 1) {
+      errors.push(`${ref} : participants sans passage commun unique`);
+      continue;
+    }
+    if (entry.kind === "nomination") {
+      const [regents, censors] = matches[0]!.split("CENSEURS MM.");
+      for (const { name, marker, occupation, role } of entry.participants) {
+        const section = role === "régent" ? regents : censors;
+        const literal = marker.toLocaleLowerCase("fr");
+        if (!section?.includes(marker) || !occupation || !literal.startsWith(`${name.toLocaleLowerCase("fr")}, ${occupation}`)) {
+          errors.push(`${ref} : nomination ou profession incompatible pour ${name}`);
+        }
+      }
+    }
+  }
+  const { pieceId, holders, members, shares, represented } = estimate;
+  const notes = parseBodySections(read(pieceId)).numericNotes;
+  const figures = notes.flatMap(({ body }) => body.replaceAll(/(?<=\d)[ \u00a0\u202f](?=\d)/g, "").match(/\d+/g) ?? []);
+  if (figures.join("/") !== [holders, 1895, members, shares, represented].join("/")) {
+    errors.push(`${pieceId} : effectifs ou titres incompatibles avec le relevé de Neymarck`);
+  }
+  for (const [id, { links }] of Object.entries(cases)) {
+    for (const link of links) {
+      const raw = read(link.pieceId);
+      const { numericNotes, synthesis, verbatimExcerpts } = parseBodySections(raw);
+      const texts = link.role === "piste" ? [synthesis]
+        : link.role === "compte" ? numericNotes.map((note) => note.body)
+        : verbatimExcerpts.filter((e) => e.page === link.page &&
+          (link.page === undefined || parsePieceHeader(raw).media.some((m) => m.id === e.media && m.kind === "pdf"))
+        ).map((e) => e.quote);
+      if (!link.marker.trim() || texts.reduce((n, text) => n + text.split(link.marker).length - 1, 0) !== 1) {
+        errors.push(`${id}/${link.pieceId} : fragment absent ou ambigu pour ce support et cette page`);
+      }
+    }
+  }
+  return errors;
+};
+
+export const checkEvidenceMarkers = (dossier: CueDossier, readPiece: (id: string) => string) => {
+  const errors = checkMarkers(dossier, readPiece);
+  if (dossier.power) errors.push(..._checkPower(dossier.power, readPiece));
+  for (const { id, influence } of Object.values(dossier.claims)) {
+    if (!influence) continue;
+    for (const [key, { marker, pieceId, page }] of Object.entries(influence.observations)) {
+      const raw = readPiece(pieceId);
+      const source = dossier.pieces[pieceId]!;
+      const ref = `${dossier.slug}/${id}/${key} (${pieceId})`;
+      if (!marker.trim() || raw.split(marker).length !== 2) {
+        errors.push(`${ref} : fragment absent ou ambigu`);
+        continue;
+      }
+      const excerpts = parseBodySections(raw).verbatimExcerpts;
+      const excerpt = excerpts.find((e) => e.quote.includes(marker));
+      if (page !== excerpt?.page) errors.push(`${ref} : vue différente de la transcription`);
+      if ((source.status === "lu" || source.status === "confronte") && !excerpt) {
+        errors.push(`${ref} : passage absent des transcriptions de la pièce lue`);
+      }
+      if (influence.rebattet && key === "rebattet") {
+        const { usFunds, spending, priorFunds } = influence.rebattet;
+        const amounts = [...(excerpt?.quote ?? "").matchAll(/£([\d,]+)/g)].map((m) => Number(m[1]!.replaceAll(",", "")));
+        if (amounts.length !== 3 || amounts[0] !== spending || amounts[1] !== usFunds || amounts[2] !== priorFunds) {
+          errors.push(`${ref} : montants incompatibles avec le passage cité`);
+        }
+      }
+    }
+  }
+  return errors;
+};
+
+export const verifyConversions = (dossier: CueDossier, root: string) => {
+  if (!dossier.conversions) return;
+  const rows = readTable(path.join(root, "archives/series/biens-nationaux-1791-1798.csv"));
+  const analysis = readFileSync(path.join(root, "enquetes", dossier.slug,
+    "analyses/02-caisse-escompte-et-assignats-1776-1797.md"), "utf8");
+  for (const calculation of Object.values(dossier.conversions)) {
+    checkConversion({ calculation, rows, analysis });
+  }
+};
 
 export function projectDossierToEdb(dossier: CueDossier): Map<string, Array<Tuple>> {
   const edb = new Map<string, Array<Tuple>>([
@@ -450,6 +614,17 @@ export function projectDossierToEdb(dossier: CueDossier): Map<string, Array<Tupl
     ["documented_relation", []],
     ["claim", []],
     ["claim_piece", []],
+    ["legal_link", []],
+    ["influence_case", []],
+    ["power_case", []],
+    ["power_link", []],
+    ["influence_link", []],
+    ["conversion", []],
+    ["conversion_input", []],
+    ["observation", []],
+    ["withdraw", []],
+    ["borrows", []],
+    ["account_of", []],
     ["thesis", []],
     ["thesis_supports", []],
     ["thesis_refutes", []],
@@ -461,6 +636,11 @@ export function projectDossierToEdb(dossier: CueDossier): Map<string, Array<Tupl
   const push = (pred: string, tuple: Tuple): void => {
     edb.get(pred)!.push(tuple);
   };
+
+  for (const [key, { links }] of Object.entries(dossier.power?.cases ?? {})) {
+    push("power_case", [key]);
+    for (const link of links) push("power_link", [key, link.role, link.pieceId]);
+  }
 
   for (const pid of Object.keys(dossier.pieces).sort(compareStrings)) {
     const p = dossier.pieces[pid]!;
@@ -492,14 +672,38 @@ export function projectDossierToEdb(dossier: CueDossier): Map<string, Array<Tupl
   for (const cid of Object.keys(dossier.claims).sort(compareStrings)) {
     const c = dossier.claims[cid]!;
     push("claim", [c.id, c.verdict]);
+    if (c.influence) {
+      push("influence_case", [c.id, c.influence.kind]);
+      for (const [key, obs] of Object.entries(c.influence.observations)) {
+        push("influence_link", [c.id, key, obs.pieceId, obs.role]);
+      }
+    }
     for (const pid of c.pieceIds ?? []) {
       push("claim_piece", [c.id, pid]);
+    }
+    for (const [observation, link] of Object.entries(c.legalProof?.links ?? {})) {
+      push("legal_link", [c.id, observation, link.pieceId, link.direction]);
+    }
+  }
+
+  for (const [id, calc] of Object.entries(dossier.conversions ?? {})) {
+    push("conversion", [id, calc.department, calc.rateDepartment]);
+    for (const [role, input] of Object.entries(calc.inputs)) {
+      push("conversion_input", [id, role, input.pieceId, input.status]);
     }
   }
 
   for (const tid of Object.keys(dossier.theses).sort(compareStrings)) {
     const t = dossier.theses[tid]!;
     push("thesis", [t.id, t.status]);
+    if (t.genealogy) {
+      push("withdraw", [t.id, t.genealogy.exclude]);
+      for (const [id, obs] of Object.entries(t.genealogy.observations)) {
+        push("observation", [t.id, id, obs.pieceId, obs.kind]);
+        if (obs.parent) push("borrows", [t.id, id, obs.parent]);
+        if (obs.account) push("account_of", [t.id, id, obs.account.recordEvent, obs.account.subjectEvent]);
+      }
+    }
     for (const pid of t.supportingPieceIds ?? []) {
       push("thesis_supports", [t.id, pid]);
     }
@@ -890,10 +1094,24 @@ export function buildDossierReport(
     edges: graphEdges,
   };
 
+  const decisiveLinks = get("decisive_link").map(([claimId, observation, pieceId]) => ({
+    claimId: claimId!, observation: observation!, pieceId: pieceId!,
+  }));
+  const genealogies = genealogyReports(dossier, derived);
+  const influence = influenceReports(dossier.claims, derived);
   return {
     slug: dossier.slug,
     title: dossier.title,
     generatedAt,
+    readTraceIds: get("read_trace").map(([id]) => id!),
+    sharedEventRoots: get("event_shared_root").map(([eventId, left, right, root]) => ({
+      eventId: eventId!, left: left!, right: right!, root: root!,
+    })),
+    ...(dossier.conversions && { conversions: conversionReports(dossier.conversions, derived) }),
+    ...(decisiveLinks.length && { decisiveLinks }),
+    ...(genealogies.length && { genealogies }),
+    ...(influence.length && { influence }),
+    ...(dossier.power && { power: powerReport(dossier.power, derived) }),
     counts,
     layerStatusBreakdown,
     provenanceGraph,
@@ -907,7 +1125,7 @@ export function buildDossierReport(
   };
 }
 
-function runCue(args: ReadonlyArray<string>, cwd: string): { ok: boolean; stdout: string; stderr: string } {
+export function runCue(args: ReadonlyArray<string>, cwd: string): { ok: boolean; stdout: string; stderr: string } {
   const proc = spawnSync("cue", args, {
     cwd,
     encoding: "utf8",
@@ -928,6 +1146,10 @@ export function renderEpistemicReportTs(
 ): string {
   const serialized = JSON.stringify(reports, null, 2);
   return `// AUTO-GENERATED by model/engine/verify-model.ts — DO NOT EDIT MANUALLY.
+import type { conversionReports } from "../../../model/engine/conversion.ts";
+import type { genealogyReports } from "../../../model/engine/genealogy.ts";
+import type { influenceReports } from "../../../model/engine/influence.ts";
+import type { powerReport } from "../../../model/engine/power.ts";
 
 export interface DossierEpistemicCounts {
   readonly pieces: number;
@@ -1034,6 +1256,13 @@ export interface EpistemicProvenanceGraph {
 }
 
 export interface DossierEpistemicReport {
+  readonly readTraceIds: ReadonlyArray<string>;
+  readonly sharedEventRoots: ReadonlyArray<{ eventId: string; left: string; right: string; root: string }>;
+  readonly power?: ReturnType<typeof powerReport>;
+  readonly influence?: ReturnType<typeof influenceReports>;
+  readonly genealogies?: ReturnType<typeof genealogyReports>;
+  readonly conversions?: ReturnType<typeof conversionReports>;
+  readonly decisiveLinks?: ReadonlyArray<{ claimId: string; observation: string; pieceId: string }>;
   readonly slug: string;
   readonly title: string;
   readonly generatedAt: string;
@@ -1058,11 +1287,12 @@ export function buildSemanticIndex(
   generatedAt: string,
 ): SemanticIndex {
   const sortedDossiers = [...dossiers].sort((a, b) => compareStrings(a.slug, b.slug));
+  const owners = new Map(sortedDossiers.map((d) => [d.slug, d.pieces]));
 
   interface ActorAccumulator {
     readonly key: string;
     readonly label: string;
-    readonly kind: "person" | "organisation" | "state_service";
+    readonly kind: CueActor["kind"];
     readonly camps: Set<string>;
     readonly dossiers: Set<string>;
     readonly phases: Array<SemanticActorPhase>;
@@ -1082,9 +1312,13 @@ export function buildSemanticIndex(
     // 1. Pieces
     for (const pid of Object.keys(dossier.pieces).sort(compareStrings)) {
       const p = dossier.pieces[pid]!;
+      if (p.ownerSlug && !isDeepStrictEqual(p, owners.get(p.ownerSlug)?.[pid])) {
+        throw new Error(`${pid}: définition absente ou divergente dans ${p.ownerSlug}`);
+      }
       allPiecesUnsorted.push({
+        cites: p.cites ?? [],
         id: p.id,
-        dossierSlug: dossier.slug,
+        dossierSlug: p.ownerSlug ?? dossier.slug,
         title: p.title,
         cote: p.cote,
         depot: p.depot,
@@ -1100,6 +1334,9 @@ export function buildSemanticIndex(
     for (const aid of Object.keys(dossier.actors).sort(compareStrings)) {
       const ac = dossier.actors[aid]!;
       let acc = actorMap.get(aid);
+      if (acc && (acc.kind !== ac.kind || (ac.kind === "person" && acc.label !== ac.label))) {
+        throw new Error(`${aid}: identité incompatible dans ${dossier.slug} (${ac.label}, ${ac.kind})`);
+      }
       if (!acc) {
         acc = {
           key: aid,
@@ -1158,6 +1395,8 @@ export function buildSemanticIndex(
         certainty: ev.certainty,
         actorIds,
         evidencePieceIds,
+        ...(ev.evidencePages && { evidencePages: ev.evidencePages }),
+        ...(ev.reading && { reading: ev.reading }),
       };
       allEvents.push(semEv);
       eventByKey.set(key, semEv);
@@ -1178,6 +1417,7 @@ export function buildSemanticIndex(
       const toLabel = dossier.actors[rel.toActor]?.label ?? rel.toActor;
       allRelations.push({
         id: rel.id,
+        ...(rel.eventId && { eventKey: `${dossier.slug}:${rel.eventId}` }),
         dossierSlug: dossier.slug,
         dossierTitle: dossier.title,
         kind: rel.kind,
@@ -1231,6 +1471,9 @@ export function buildSemanticIndex(
   );
   const pieces: Record<string, SemanticPieceRef> = {};
   for (const p of allPiecesUnsorted) {
+    if (pieces[p.id] && !isDeepStrictEqual(pieces[p.id], p)) {
+      throw new Error(`${p.id}: les dossiers donnent des définitions incompatibles de la même fiche`);
+    }
     pieces[p.id] = p;
   }
 
@@ -1322,7 +1565,7 @@ export interface SemanticActorPhase {
 export interface SemanticActor {
   readonly key: string;
   readonly label: string;
-  readonly kind: "person" | "organisation" | "state_service";
+  readonly kind: "person" | "group" | "organisation" | "state_service";
   readonly camps: ReadonlyArray<string>;
   readonly dossiers: ReadonlyArray<string>;
   readonly phases: ReadonlyArray<SemanticActorPhase>;
@@ -1332,6 +1575,13 @@ export interface SemanticActor {
 }
 
 export interface SemanticEvent {
+  readonly reading?: {
+    readonly title: string;
+    readonly date: string;
+    readonly limit: string;
+    readonly passages: Readonly<Record<string, string>>;
+  };
+  readonly evidencePages?: Readonly<Record<string, number>>;
   readonly key: string;
   readonly id: string;
   readonly dossierSlug: string;
@@ -1345,6 +1595,7 @@ export interface SemanticEvent {
 }
 
 export interface SemanticRelation {
+  readonly eventKey?: string;
   readonly id: string;
   readonly dossierSlug: string;
   readonly dossierTitle: string;
@@ -1374,6 +1625,7 @@ export interface SemanticRevision {
 }
 
 export interface SemanticPieceRef {
+  readonly cites: ReadonlyArray<string>;
   readonly id: string;
   readonly dossierSlug: string;
   readonly title: string;
@@ -1408,6 +1660,26 @@ function printDossierSummary(report: DossierEpistemicReport): void {
   console.log(
     `  Datalog    : ${report.citationCycles.length} cycle(s) de citation | ${report.echoChamberTheses.length} thèse(s) chambre d'écho | ${report.causalAnachronisms.length} anachronisme(s) causal(aux) | ${report.allianceContradictions.length} contradiction(s) d'alliance | ${report.weakClaims.length} claim(s) faible(s)`,
   );
+  for (const { id, gaps } of report.power?.cases ?? []) {
+    console.log(`    [pouvoir] ${id} · rôles sans trace lue : ${gaps.join(", ") || "aucun"}`);
+  }
+  for (const { claimId, gaps } of report.influence ?? []) {
+    console.log(`    [influence] ${claimId} · rôles sans trace lue : ${gaps.join(", ") || "aucun"}`);
+  }
+  for (const { thesisId, exclude, before, after } of report.genealogies ?? []) {
+    console.log(`    [sans ${exclude}] ${thesisId} : ${before.observations} -> ${after.observations} observations | ${before.pieces.length} -> ${after.pieces.length} fiches | ${after.readTraces.length} trace(s) lue(s) restante(s)`);
+  }
+  for (const { claimId, observation, pieceId } of report.decisiveLinks ?? []) {
+    console.log(`    [passage décisif] ${claimId} -> ${pieceId} / ${observation}`);
+  }
+  for (const [id, calc] of Object.entries(report.conversions ?? {})) {
+    const [low, high] = calc.periods[calc.mainPeriod]!.bounds;
+    console.log(`    [simulation] ${id} : ${low.metal}–${high.metal} livres métal${calc.proxy ? " (barème d’un autre département)" : ""}`);
+    for (const question of new Set(calc.gaps.map((g) => g.question))) {
+      const missing = calc.gaps.filter((g) => g.question === question).map((g) => g.missing);
+      console.log(`      [lacune] ${question} : ${missing.join(", ")}`);
+    }
+  }
   if (report.echoChamberTheses.length > 0) {
     for (const ec of report.echoChamberTheses) {
       console.log(
@@ -1524,6 +1796,7 @@ export function verifyAllDossiers(
       }
 
       // d) Project JSON to EDB facts
+      verifyConversions(dossier, repoRoot);
       const edbFacts = projectDossierToEdb(dossier);
 
       // e) Evaluate stratified Datalog rules
@@ -1549,9 +1822,19 @@ export function verifyAllDossiers(
   }
 
   const semanticIndex = buildSemanticIndex(verifiedDossiers, generatedAt);
+  const legalProofs = Object.fromEntries(verifiedDossiers.flatMap((dossier) =>
+    resolveLegalProofs(dossier, path.join(repoRoot, "archives")).map((proof) =>
+      [`${dossier.slug}/${proof.id}`, proof] as const
+    )
+  ));
 
   if (writeOutputs) {
     mkdirSync(path.dirname(generatedTsPath), { recursive: true });
+    writeFileSync(
+      path.join(path.dirname(generatedTsPath), "legalProofs.ts"),
+      `// Généré par verify-model.ts\nexport const LEGAL_PROOFS = ${JSON.stringify(legalProofs, null, 2)} as const\n`,
+      "utf8",
+    );
     writeFileSync(generatedTsPath, renderEpistemicReportTs(reports), "utf8");
     mkdirSync(path.dirname(semanticIndexPath), { recursive: true });
     writeFileSync(semanticIndexPath, renderSemanticIndexTs(semanticIndex), "utf8");

@@ -581,7 +581,7 @@ for (const arch of D7.TRANSATLANTIQUE_ARCHIVES) {
     }
   }
 }
-const D7_EXPECTED_IDS = Array.from({ length: 22 }, (_, i) => `TRN-${String(i + 1).padStart(3, "0")}`)
+const D7_EXPECTED_IDS = Array.from({ length: 25 }, (_, i) => `TRN-${String(i + 1).padStart(3, "0")}`)
 const D7_BORDEREAU_BY_ID = new Map(
   BORDEREAU_ENTRIES.filter((e) => e.dossier.startsWith("07-")).map((e) => [e.id, e])
 )
@@ -598,7 +598,7 @@ if (D7.TRANSATLANTIQUE_SOURCES.length !== D7_EXPECTED_IDS.length) {
   fail(
     "D7.SOURCES",
     "d7-source-count",
-    `TRANSATLANTIQUE_SOURCES doit contenir 22 pièces (trouvé : ${D7.TRANSATLANTIQUE_SOURCES.length})`
+    `TRANSATLANTIQUE_SOURCES doit contenir 25 pièces (trouvé : ${D7.TRANSATLANTIQUE_SOURCES.length})`
   )
 }
 

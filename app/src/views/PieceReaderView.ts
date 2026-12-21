@@ -51,9 +51,8 @@ const getLocalFacsimileIndices = (
 }
 
 const chooseInitialMediaIdx = (
-  media: ReadonlyArray<CompiledPieceMedia>,
-  requestedPage: number | null,
-  docDefaultPage: number | null
+  { media, defaultPage: docDefaultPage, verbatimExcerpts }: CompiledPieceDocument,
+  requestedPage: number | null
 ): number => {
   if (media.length === 0) return -1
   if (requestedPage !== null) {
@@ -61,6 +60,12 @@ const chooseInitialMediaIdx = (
       (m) => m.kind === "facsimile" && !m.lfsMissing && m.page === requestedPage
     )
     if (exactFac >= 0) return exactFac
+    // A page number may refer to the second PDF attached to the same fiche.
+    const targets = new Set(verbatimExcerpts.filter((e) => e.page === requestedPage).map((e) => e.media))
+    if (targets.size === 1) {
+      const exactPdf = media.findIndex((m) => m.kind === "pdf" && !m.lfsMissing && targets.has(m.id))
+      if (exactPdf >= 0) return exactPdf
+    }
     const pdfIdx = media.findIndex((m) => m.kind === "pdf" && !m.lfsMissing)
     if (pdfIdx >= 0) return pdfIdx
     if (docDefaultPage !== null) {
@@ -603,11 +608,7 @@ export const PieceReaderView = PieceReaderDef.make({
           .then((loaded) => {
             if (cancelled) return
             loadedDocuments.set(targetId, loaded)
-            const mediaIdx = chooseInitialMediaIdx(
-              loaded.media,
-              reqPage,
-              loaded.defaultPage ?? null
-            )
+            const mediaIdx = chooseInitialMediaIdx(loaded, reqPage)
             const chosen = mediaIdx >= 0 ? loaded.media[mediaIdx] : undefined
             const page = chooseInitialPage(chosen, reqPage, loaded.defaultPage)
             controls.emit(
@@ -1792,7 +1793,11 @@ export const PieceReaderView = PieceReaderDef.make({
                                 ex.locator &&
                                   h.span
                                     .class("reader-excerpt-locator")
-                                    .children(ex.locator)
+                                    .children(
+                                      ex.locator,
+                                      ex.printedPage !== undefined &&
+                                        ` · p. imprimée ${ex.printedPage} · vue PDF ${ex.page}`
+                                    )
                               ),
                               canJump &&
                                 h.button

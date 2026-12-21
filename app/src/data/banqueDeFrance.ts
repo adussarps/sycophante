@@ -295,7 +295,7 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     excerpts: [
       {
         label: "Bulletin n° 309 (28 sept. 1805) — les commissionnaires de Perregaux pris dans la queue",
-        locator: "Hauterive, t. 2, pp. 104–105",
+        locator: "Hauterive, t. 2, p. 103",
         text: "Quelques-uns ont été arrêtés, et parmi eux se sont trouvés deux commissionnaires du caissier de M. Perregaux, ayant chacun un billet de 1 000 francs à changer. Le sieur Laffitte, associé de M. Perregaux, s'est présenté pour se disculper et a déclaré que c'était une erreur personnelle du caissier."
       },
       {
@@ -397,15 +397,15 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://www.bourseducollectionneur.com/app/uploads/2019/10/L%C3%89GISLATION-de-la-BANQUE-de-FRANCE.pdf",
     facsimile: {
       src: "./archives/facsimiles/loi-24-juillet-1936.webp",
-      caption: "Fac-similé p. 207 de la loi du 24 juillet 1936 (Front populaire) : ouverture de l'Assemblée générale à tous les actionnaires français (fin des « 200 familles ») et statut du Gouverneur."
+      caption: "Loi du 24 juillet 1936, p. 207 : fin du collège des deux cents et statut du Gouverneur."
     },
     summary:
-      "Abolit les « 200 familles » à l'AG (1 actionnaire = 1 voix, vote personnel obligatoire sans procuration par décret du 13 août art. 8), évince expressément les banquiers du Conseil général (20 conseillers, dont CGT, personnel et 9 représentants de la Nation), impose le réescompte illimité des bons ≤ 3 mois (art. 13) — mais laisse la propriété privée des actions intacte jusqu'à la nationalisation du 2 décembre 1945.",
-    gap: "Corrige deux erreurs de Lacroix-Riz : le Comité permanent est créé par l'art. 11 (non « art. III ») et les procurations en AG sont interdites par l'art. 8 du décret du 13 août.",
+      "La réforme ouvre l’assemblée aux actionnaires français. L’incompatibilité bancaire concerne les deux conseillers élus par l’assemblée. Le capital reste privé.",
+    gap: "L’article 11 prévoit le Comité permanent. Le décret distingue le vote personnel (art. 8) des cas particuliers d’exercice du vote (art. 9–10).",
     limits: "La propriété privée reste intacte jusqu'au 2 décembre 1945 (p. 304 du même recueil).",
     excerpts: [
       {
-        label: "Fin des 200 familles, exclusion des banquiers et réescompte obligatoire",
+        label: "Fin du collège des deux cents, conseillers élus et réescompte",
         locator: "Législation BdF, pp. 207–211",
         text: "Loi du 24 juillet 1936 : AG ouverte à tous les actionnaires français (1 voix chacun, art. 1–2) ; 2 conseillers élus par l'AG à l'exclusion expresse de tout dirigeant ou conseil d'établissement bancaire (art. 9) ; Comité permanent (art. 11) ; réescompte sans limite des effets de la dette flottante ≤ 3 mois sauf au profit direct du Trésor (art. 13).\nDécret du 13 août 1936, art. 8 : vote en personne « sans pouvoir se faire représenter »."
       }
@@ -774,6 +774,40 @@ export const SOURCES: ReadonlyArray<SourcePiece> = [
     ]
   },
   {
+    id: "BF-032",
+    title: "Alfred Neymarck, Le morcellement des valeurs mobilières",
+    cote: "Journal de la Société de statistique de Paris, t. 37, 1896, p. 253–268, § VII",
+    depot: "Numdam · JSFS_1896__37__253_0",
+    date: "1896",
+    period: "transversal",
+    nature: "Statistique publiée",
+    layer: "interpretation",
+    status: "lu",
+    url: "https://www.numdam.org/item/JSFS_1896__37__253_0.pdf",
+    summary: "Neymarck donne le nombre d’actionnaires en 1895 et estime les titres représentés par les deux cents.",
+    limits: "Texte indexé, sans scan local. Ni registre nominatif ni feuille de présence.",
+    excerpts: [{
+      label: "Nombre des actionnaires",
+      locator: "§ VII, après le tableau 1870–1895",
+      text: "L'assemblée générale des actionnaires, composée des deux cents plus forts actionnaires, représente environ 30000 actions, en chiffres ronds."
+    }]
+  },
+  {
+    id: "BF-033",
+    title: "Francis Delaisi, La Banque de France aux mains des 200 familles",
+    cote: "CIRA Marseille, Af1489 · Paris, CVIA, 1936, 95 p.",
+    depot: "Bibliothèque du CIRA de Marseille",
+    date: "1936",
+    period: "1924-1936",
+    nature: "Brochure politique",
+    layer: "interpretation",
+    status: "localise",
+    url: "https://bibliotheque.cira-marseille.info/opac_css/index.php?id=3639&lvl=notice_display",
+    summary: "Notice du CIRA, brochure citée par Annie Lacroix-Riz, p. 9.",
+    limits: "Brochure non consultée. Son titre ne date pas l’origine de l’expression.",
+    excerpts: []
+  },
+  {
     id: "ARC-003",
     title: "Archives étrangères — Axe Londres & Amsterdam (1796–1815) : Administratiekantoor 1804, Baring NP/1/B8 & Bank of England",
     cote: "Stadsarchief Amsterdam Toegang 735 (Hope & Co.) · Baring Archive NP/1/B8, B19–20, A19/05 · BoE G4/31–32 · Hansard mai 1811 — analyse 18",
@@ -931,8 +965,8 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       period: "Mai–juil. 1936 · Pôle 2B",
       direction: "etat_vers_banque",
       directionLabel: "État → Banque (capitulation & réforme)",
-      headline: "Zéro veto (+24 Mds à 2 ‰) puis éviction des 200 familles et des banquiers par la loi du 24 juillet",
-      proof: "L'ancienne Régence (dont Rothschild et Duchemin) vote toutes les avances demandées en mai–juin 1936 ; la loi du 24 juillet supprime les 200 familles et exclut les banquiers du Conseil général (propriété privée maintenue jusqu'en 1945).",
+      headline: "Concours au Trésor puis ouverture de l’assemblée le 24 juillet",
+      proof: "L’ancienne Régence approuve les concours de mai et juin. Après la réforme, l’assemblée élargie élit deux conseillers sur vingt. La propriété reste privée.",
       sourceIds: ["P2-002", "P2-003"]
     }
   ],
@@ -970,8 +1004,8 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       statement:
         "Le pouvoir de la Banque n'est pas une constante depuis 1800 : fort en avril 1925 (où la publication du bilan de 43,00 Mds renverse Herriot), il s'efface en mai–juin 1936 où l'ancienne Régence vote 24 Mds à 2 ‰ sans poser de veto.",
       detail:
-        "La loi du 24 juillet 1936 supprime les 200 familles (1 actionnaire = 1 voix, sans procuration) et exclut expressément les banquiers du Conseil général, neuf ans avant la nationalisation du capital (2 décembre 1945).",
-      sourceIds: ["P2-001", "P2-002", "P2-003"]
+        "En 1936, l’assemblée cesse d’être réservée aux deux cents plus forts actionnaires et n’élit plus que deux conseillers sur vingt. La loi du 2 décembre 1945 transfère les actions à l’État au 1er janvier 1946.",
+      sourceIds: ["P2-001", "P2-002", "P2-003", "MOD-001"]
     },
     {
       id: "v5",
@@ -1094,9 +1128,9 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       title: "Loi du Front populaire (+ décret 13 août)",
       legalNature: "Loi de réforme de gouvernance (15 art.)",
       createsBank: "Réforme statutaire (sans nationalisation du capital)",
-      governance: "Fin des 200 familles (1 actionnaire = 1 voix, sans procuration) ; Conseil de 20 membres excluant les banquiers",
-      stateLink: "Réescompte illimité des bons ≤ 3 mois (art. 13) ; propriété privée maintenue jusqu'à la nationalisation du 2 déc. 1945",
-      verdictTag: "Fin des 200 familles",
+      governance: "Fin du collège des deux cents ; incompatibilité bancaire pour les deux conseillers élus par l’assemblée",
+      stateLink: "Réescompte illimité des bons ≤ 3 mois (art. 13) ; actions transférées à l’État au 1er janvier 1946",
+      verdictTag: "Fin du collège des deux cents",
       sourceId: "P2-003"
     }
   ],
@@ -1532,7 +1566,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       role: "Administratiekantoor d'Amsterdam (fondé le 22 oct. 1804)",
       shares: "1 260 actions",
       sharePct: "~1,7–1,8 %",
-      note: "Mystère résolu (ARC-003) : non pas un magnat individuel, mais un fonds fiduciaire (Comptoir van Administratie van Fransche Bank-Aktiën) émettant des certificats au porteur cotés à la Bourse d'Amsterdam (f 620–630 en 1811, encore actif en 1860). Sans voix à l'AG (art. 8). Clary et Napoléon restent donc les deux plus gros actionnaires individuels."
+      note: "ARC-003 documente la création du comptoir en 1804. Le classement rapporté ne permet d’identifier ni ses bénéficiaires ni les votants effectifs. Vérifier les conditions des articles 11, 13 et 14 de 1803."
     },
     {
       rank: "2e",
@@ -1548,7 +1582,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       role: "Empereur des Français",
       shares: "1 000 actions",
       sharePct: "~1,4–1,5 %",
-      note: "Dont 400 achetées secrètement par Gaudin en avril 1808 (~73 000 F de dividendes en 1808). Plus Joséphine, Hortense, Letizia, Jérôme."
+      note: "Gaudin aurait acheté 400 de ces actions en avril. Les 73 000 F supposeraient 1 000 titres rémunérés aux deux semestres ; encaissement personnel non vérifié."
     },
     {
       rank: "Ensemble",
@@ -1783,7 +1817,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
       id: "pb4",
       date: "28 sept. 1805",
       period: "1805",
-      ref: "AN AF/IV · Fouché t. 2, n° 309, pp. 104–105",
+      ref: "AN AF/IV · Fouché t. 2, n° 309, p. 103",
       title: "Pris la main dans le sac : deux commissionnaires de Perregaux arrêtés dans la queue",
       quote: "« Quelques-uns ont été arrêtés, et parmi eux se sont trouvés deux commissionnaires du caissier de M. Perregaux, ayant chacun un billet de 1 000 francs à changer. Le sieur Laffitte, associé de M. Perregaux, s'est présenté pour se disculper et a déclaré que c'était une erreur personnelle du caissier. »",
       hiddenTruth: "Pièce introuvable dans aucun PV : cinq jours après avoir supplié Napoléon de protéger les caisses vides de la Banque, la maison privée du président même de la Banque (Perregaux) fait la queue pour vider les espèces — et Jacques Laffitte accourt au commissariat.",
@@ -1843,7 +1877,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
     {
       id: "p2-1936",
       period: "Mai–juillet 1936 · Front populaire",
-      title: "Aucun veto aux avances — puis éviction légale des « 200 familles »",
+      title: "Concours au Trésor puis fin du collège des deux cents",
       verdictTag: "État → Banque (prouvé sur PV & loi)",
       summary:
         "À l'encontre du cliché d'une grève du crédit contre Léon Blum, les 7 PV lus de mai–août 1936 (Reg. 126–127, primaire_lu) prouvent que l'ancienne Régence a voté toutes les avances demandées avant de se voir retirer la gouvernance par la loi du 24 juillet 1936.",
@@ -1851,7 +1885,7 @@ export const BANQUE_DE_FRANCE_INQUIRY: InquiryMeta = {
         "22 mai 1936 : vote unanime de +1,5 milliard de réescompte ; Rothschild et Wendel ne posent aucune « condition » (contrairement à la lecture de Lacroix-Riz n. 70).",
         "5 juin 1936 : les bons du Trésor dépassent déjà 200 % du portefeuille commercial.",
         "15 & 18 juin 1936 : Duchemin et Rothschild votent +750 M (15 juin), puis l'ancienne Régence approuve la Convention de 24 milliards d'avances à 2 ‰ (18 juin).",
-        "24 juillet & 13 août 1936 : abolition des « 200 familles » (1 actionnaire = 1 voix, procurations interdites art. 8), exclusion des banquiers du Conseil général de 20 membres, réescompte illimité des bons ≤ 3 mois (art. 13) — mais propriété privée maintenue jusqu'au 2 déc. 1945."
+        "24 juillet et 13 août 1936 : l’assemblée élargie élit deux conseillers sur vingt sous condition d’incompatibilité bancaire. Le réescompte de l’article 13 exclut le profit direct du Trésor. Le capital reste privé."
       ],
       sourceIds: ["P2-002", "P2-003", "BF-023"]
     }

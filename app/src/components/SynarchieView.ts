@@ -9,10 +9,12 @@ import {
   SYNARCHIE_TIMELINE,
   SYNARCHIE_USES
 } from "../data/synarchieData.ts"
+import { ChavinGenealogy } from "./ChavinGenealogy.ts"
 import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import { SourceChipRow, StatusBadge, VerdictBadge } from "./SourceChips.ts"
 
 export const SynarchieMessage = UiSchema.TaggedEnum({
+  SelectedChavinScenario: { without: Schema.Boolean },
   ClickedSource: { sourceId: Schema.String }
 })
 
@@ -22,7 +24,7 @@ export const SynarchieEvents = UiSchema.TaggedEnum({
 
 const SynarchieDef = Html.component({
   name: "SynarchieView",
-  model: Schema.Struct({}),
+  model: Schema.Struct({ withoutChavin: Schema.Boolean }),
   message: SynarchieMessage,
   events: SynarchieEvents
 })
@@ -30,12 +32,13 @@ const SynarchieDef = Html.component({
 const SOURCE_COUNT = SYNARCHIE_SOURCES.length
 
 export const SynarchieView = SynarchieDef.make({
-  init: () => ({}),
+  init: () => ({ withoutChavin: false }),
   update: {
+    SelectedChavinScenario: ($, { without }) => $.evolve({ withoutChavin: without }),
     ClickedSource: ($, { sourceId }) =>
       $.emit(SynarchieEvents.RequestedOpenSource({ sourceId }))
   },
-  view: (h) => {
+  view: (h, model) => {
     const openSource = (sourceId: string) =>
       SynarchieMessage.ClickedSource({ sourceId })
 
@@ -179,7 +182,7 @@ export const SynarchieView = SynarchieDef.make({
           h.div.class("kicker").children("3. 1941 : la fabrique du mythe"),
           h.h2.children("Le Pacte, la note Martin, le rapport Chavin, la presse"),
           h.p.class("section-sub").children(
-            "La chaîne documentaire est identifiable. Chaque étape ajoute de la certitude sans ajouter de preuve : le Pacte est un programme ; la note Martin est une dénonciation ; le rapport Chavin est une compilation ; la presse est une caisse de résonance ; les notes des RG sont des reconstructions."
+            "La note Martin, le rapport Chavin et les articles de presse ne racontent pas tous la même histoire. Pour savoir si deux récits se corroborent, il faut d’abord chercher ce que l’un emprunte à l’autre."
           )
         ),
         h.div.class("rivalry-grid").children(
@@ -212,7 +215,7 @@ export const SynarchieView = SynarchieDef.make({
             ),
             h.h3.children("Un rapport de police signé par un autre que son auteur"),
             h.p.class("essay-p").children(
-              "Raoul Husson rédige l'étude, puis Chavin se l'approprie et la diffuse. Le rapport repose sur la note Martin et sur le Pacte ; il multiplie les erreurs (Benoist-Méchin présenté comme une « autorité de la banque Worms »), les citations tronquées et les amalgames. Il prouve la croyance policière et la guerre de clans, pas l'organisation."
+              "Selon Tompkins, Raoul Husson rédige l’étude à partir de la note Martin et du Pacte, puis Chavin se l’approprie. L’original reste à lire. La circulation du rapport ne suffit pas à établir l’existence du MSE."
             ),
             SourceChipRow(h, ["SYN-006", "SYN-014", "SYN-017"], openSource)
           ),
@@ -229,6 +232,12 @@ export const SynarchieView = SynarchieDef.make({
           )
         )
       ),
+
+      ChavinGenealogy(h, {
+        without: model.withoutChavin,
+        onSelect: (without) => SynarchieMessage.SelectedChavinScenario({ without }),
+        openSource
+      }),
 
       h.section.class("wrap", "section-block").children(
         h.div.class("section-head").children(
@@ -396,7 +405,7 @@ export const SynarchieView = SynarchieDef.make({
           )
         ),
         h.p.class("section-sub", "mt-16").children(
-          "Verdict du contre-champ : les Américains ont traduit et transmis le rapport Chavin, les Italiens ont consacré un rapport au « Movimento sinarchico », mais tous dépendent de la même source française. Aucune archive étrangère ne contient l'acte de fondation, le registre ou les procès-verbaux du MSE. Le mythe est transnational ; l'organisation reste introuvable."
+          "Les copies américaines du rapport Chavin sont signalées par Tompkins. Le « Résumé n° 6 » est attribué à la note Martin ; la source précise du rapport italien reste à vérifier. Parmi les pièces examinées ici, nous n’avons identifié ni acte de fondation, ni registre, ni procès-verbal du MSE."
         )
       ),
 

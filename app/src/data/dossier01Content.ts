@@ -85,7 +85,7 @@ export const DOSSIER01_NAV_ITEMS: ReadonlyArray<DossierNavItem> = [
     dateLabel: "1935–1945",
     shortTitle: "La réforme",
     question:
-      "Pourquoi la Régence bloque-t-elle Flandin en mai 1935, vote-t-elle 24 milliards à Blum en juin 1936, puis perd ses sièges ?"
+      "Que vote le Conseil en juin 1936, et que change la convention du 18 juin avant la réforme de juillet ?"
   },
   {
     id: "d1_s2",
@@ -123,9 +123,9 @@ export const DOSSIER01_ENTRY: DossierEntrySpec = {
   code: "01",
   title: "Banque de France, 1796–1945",
   question:
-    "Née privée en 1800 pour tenir l'État à distance, placée sous gouverneur en 1806, capable de faire chuter un gouvernement en 1925 : qui tient l'autre, de l'État ou de la Banque ?",
+    "Les «\u00a0200 familles\u00a0» contrôlaient-elles la Banque\u00a0?",
   answer:
-    "L'État l'emporte trois fois par la loi : le 22 avril 1806 retire la direction aux régents pour la confier à un gouverneur nommé par l'Empereur, le 24 juillet 1936 retire les banquiers du Conseil général, le 2 décembre 1945 retire le capital aux actionnaires. En avril 1925, la Banque exerce une pression documentée en publiant un chiffre jusque-là masqué, sans fermer ses guichets, suivie de la chute d'Herriot au Sénat le 10 avril.",
+    "Les deux cents plus gros actionnaires formaient l’assemblée qui élisait les régents. Dès 1806, le gouverneur nommé par l’Empereur devait aussi approuver chaque escompte. Les textes établissent un privilège électoral. Ils ne disent pas si deux cents familles agissaient ensemble.",
   contested: [
     {
       label: "Mémoire de la Banque",
@@ -159,7 +159,7 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
   storyIn30s: [
     {
       period: "1800–1806",
-      text: "Après trois faillites du papier au XVIIIe siècle, sept banquiers ouvrent une banque privée à Paris en 1800. Après la crise de trésorerie de 1805, Napoléon lui impose un gouverneur d'État muni d'un veto absolu."
+      text: "Les statuts de 1800 nomment sept premiers régents à Paris. Après la crise de trésorerie de 1805, la loi de 1806 confie à l’Empereur la nomination du gouverneur."
     },
     {
       period: "1848–1865",
@@ -171,7 +171,7 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
     },
     {
       period: "1925–1945",
-      text: "En avril 1925, la publication d'un dépassement jusque-là masqué fait chuter le gouvernement Herriot. En juillet 1936, le Front populaire écarte les banquiers du Conseil, avant la nationalisation totale en décembre 1945."
+      text: "En 1925, la publication d’un dépassement du plafond d’émission précède la chute d’Herriot. En 1936, l’assemblée s’ouvre aux actionnaires français. La nationalisation décidée en 1945 prend effet le 1er janvier 1946."
     }
   ],
   stripTitle: "Taux d'escompte officiel aux crises clés (1800–1936)",
@@ -200,9 +200,9 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
       question:
         "Qui apporte l'argent, qui tient les clés, et pourquoi l'arrêté du 18 janvier ne crée-t-il rien ?",
       summary:
-        "Le 13 février 1800, sept banquiers fondent une société particulière au capital privé mais amorcée par 5 000 actions de la Caisse d'amortissement ; en 1803, l'État leur accorde le monopole parisien contre un plafond de dividende à 6 %.",
+        "Le 13 février 1800, les statuts d’une société par actions nomment sept premiers régents. Une partie des cautionnements doit être convertie en actions de la Banque au nom de la Caisse d’amortissement.",
       whatChanges:
-        "Sept banquiers privés fondent une société indépendante pour prêter aux commerçants parisiens ; en 1803, Bonaparte leur accorde le monopole du billet à Paris contre un dividende plafonné.",
+        "La Banque escompte les effets de commerce ; en 1803, elle obtient le monopole du billet à Paris contre un dividende plafonné.",
       triggersNext:
         "En reliant la jeune banque au financement de la Grande Armée, l'État la soumet aussitôt à la pression directe de ses dépenses militaires.",
       quote:
@@ -339,11 +339,11 @@ export const DOSSIER01_TIMELINE: DossierTimelineSpec = {
       code: "7",
       title: "La réforme",
       question:
-        "Pourquoi la Régence bloque-t-elle Flandin en mai 1935, vote-t-elle 24 milliards à Blum en juin 1936, puis perd ses sièges ?",
+        "Que vote le Conseil en juin 1936, et que change la convention du 18 juin avant la réforme de juillet ?",
       summary:
-        "Le veto par le taux frappe Flandin en mai 1935 (2,5 % à 6 % en cinq jours). Un an plus tard, la Régence vote à l'unanimité les avances au Front populaire avant que la loi du 24 juillet 1936 n'évince les banquiers du Conseil.",
+        "En mai 1935, le taux passe de 2,5 % à 6 % en cinq jours. En juin 1936, les régents approuvent des concours au Trésor avant que la loi de juillet ne réorganise le Conseil.",
       whatChanges:
-        "La Banque hausse brutalement son taux contre Flandin en mai 1935, puis cède devant le Front populaire : la loi du 24 juillet 1936 retire les banquiers du Conseil, avant la nationalisation totale en 1945.",
+        "L’assemblée élargie n’élit plus que deux des vingt conseillers. Les actions restent privées jusqu’au 1er janvier 1946.",
       triggersNext:
         "Vers le Dossier 02 : devenue propriété intégrale de l'État au 1er janvier 1946, la Banque de France entre dans l'ère du Circuit du Trésor.",
       quote:
@@ -441,7 +441,7 @@ export const SECTION_1: Dossier01SectionSpec = {
   question:
     "Qui apporte l'argent, qui tient les clés, et pourquoi l'arrêté du 18 janvier ne crée-t-il rien ?",
   answer:
-    "Sept banquiers signent un contrat privé le 13 février 1800 et gardent tous les sièges de direction, pendant que la Caisse d'amortissement fournit cinq millions sur les fonds de cautionnement. L'arrêté consulaire du 28 nivôse dépose des fonds dans une banque à venir ; il ne la fonde pas.",
+    "L’arrêté consulaire du 28 nivôse organise le versement des fonds de la Caisse d’amortissement ; il ne fonde pas la Banque. Les statuts du 13 février nomment sept premiers régents. Les assemblées des 13 et 16 février complètent le Conseil.",
   contestedTargetId: "d1_s2",
   contestedTag: "Récit confronté",
   evidenceBlocks: [
@@ -612,8 +612,8 @@ export const SECTION_3: Dossier01SectionSpec = {
       pieceHeading: "Bulletin de police n° 309 du 28 septembre 1805",
       sourceId: "POL-002",
       cote: "Archives nationales, F/7 (édition d'Hauterive, t. 2)",
-      folio: "t. 2, pp. 104–105",
-      page: 104,
+      folio: "t. 2, p. 103",
+      page: 115,
       date: "28 septembre 1805",
       quoteKind: "archive",
       pieceSays:
@@ -960,7 +960,7 @@ export const SECTION_8: Dossier01SectionSpec = {
   dateLabel: "1935–1945",
   title: "La réforme",
   question:
-    "Pourquoi la Régence bloque-t-elle Flandin en mai 1935, vote-t-elle 24 milliards à Blum en juin 1936, puis perd ses sièges ?",
+    "Que vote le Conseil en juin 1936, et que change la convention du 18 juin avant la réforme de juillet ?",
   answer:
     "En mai 1935, la Banque porte son taux de 2,5 % à 6 % en cinq jours contre Flandin pour imposer les pleins pouvoirs budgétaires. En mai–juin 1936, déjà engagée dans 9,29 milliards de réescompte sous Laval et Sarraut, la Régence vote à l'unanimité les avances à Blum avant que la loi du 24 juillet 1936 ne retire aux banquiers leurs sièges de régents tout en laissant le capital privé jusqu'au 2 décembre 1945.",
   contestedTargetId: "d1_s2",
@@ -997,13 +997,13 @@ export const SECTION_8: Dossier01SectionSpec = {
       pieceSays:
         "au courant des concours que la Banque a fournis au Trésor et de celui qu'elle va lui apporter encore",
       pieceContext:
-        "Le 22 mai 1936 (séance datée à tort du 28 mai en note 41 de Lacroix-Riz), Tannery rencontre le ministre sortant Marcel Régnier (il précise n'avoir pas encore vu Vincent Auriol, absent de Paris), Rothschild et Wendel ne posent aucune « condition », et le Conseil vote à l'unanimité +1,5 milliard de francs de réescompte. Le 15 juin, Duchemin et Rothschild votent encore +750 millions ; le 18 juin, l'ancienne Régence adopte à l'unanimité les 24 milliards de francs d'avances à 2 ‰ (soit 0,2 % d'intérêt annuel), tandis que le taux d'escompte revient de 6 % à 3 % le 9 juillet.",
+        "Le 22 mai 1936, Tannery rencontre Marcel Régnier et précise n’avoir pas encore vu Vincent Auriol. Le Conseil vote 1,5 milliard de francs de réescompte. Le 15 juin, Duchemin et Rothschild votent 750 millions supplémentaires. L’accord du 18 juin prévoit deux plafonds de 14 et 10 milliards. La codification de décembre distingue les avances sans intérêt de la commission annuelle de 2 ‰ sur leur montant effectif (art. 177–179, p. 252).",
       conclusion:
         "En mai–juin 1936, l'ancienne Régence ne refuse pas les avances au gouvernement Blum ; elle accompagne la transition en attendant la loi annoncée."
     },
     {
       contextBefore:
-        "La loi votée en juillet et son décret d'application d'août liquident le collège des 200 familles, évince les banquiers du Conseil général et brise l'arme du refus de réescompte des bons du Trésor, sans encore nationaliser le capital.",
+        "La loi de juillet et son décret d’application d’août mettent fin au collège des deux cents et modifient les règles du réescompte, sans nationaliser le capital.",
       pieceHeading: "Loi du 24 juillet 1936 (art. 13) et décret du 13 août 1936 (art. 8)",
       sourceId: "P2-003",
       cote: "Législation relative à la Banque de France, 1800–1936",
@@ -1014,13 +1014,13 @@ export const SECTION_8: Dossier01SectionSpec = {
       pieceSays:
         "Tous les Effets de la dette flottante émis par le Trésor public et venant à échéance dans un délai de trois mois au maximum sont admis sans limitation au réescompte de l'Institut d'Émission, sauf au profit du Trésor public.",
       pieceContext:
-        "Tous les actionnaires français siègent désormais à l'Assemblée générale à raison d'une voix chacun, en personne « sans pouvoir se faire représenter » (décret du 13 août, art. 8). L'article 9 exclut tout administrateur de banque du Conseil général de 20 conseillers et l'article 11 crée le Comité permanent. Le capital reste privé jusqu'à la loi du 2 décembre 1945.",
+        "Le vote personnel à une voix existait dès 1803. En 1936, l’accès s’élargit aux actionnaires français sous condition d’inscription. Les articles 9 et 10 du décret précisent qui vote notamment pour une indivision ou une société. L’incompatibilité bancaire de l’article 9, I de la loi concerne les deux conseillers élus par l’assemblée, sur vingt. L’article 11 prévoit le Comité permanent.",
       conclusion:
         "La réforme de 1936 retire aux banquiers leurs sièges de régents, mais maintient la propriété privée des actions et ne lève pas la contrainte de l'étalon-or, qui impose l'accord tripartite du 25 septembre et la dévaluation du 1er octobre 1936."
     }
   ],
   closingParagraphs: [
-    "L'accord tripartite signé le 25 septembre 1936 entre Paris, Londres et Washington (P2-006) clôt le cycle du franc Poincaré (qui avait déjà divisé par cinq le poids d'or du franc germinal en 1928) et abaisse le taux d'escompte à 2 % dès le 15 octobre. Neuf ans plus tard, la loi du 2 décembre 1945 retire à son tour le capital aux actionnaires privés, ouvrant le régime étudié au Dossier 02."
+    "L'accord tripartite signé le 25 septembre 1936 entre Paris, Londres et Washington (P2-006) clôt le cycle du franc Poincaré (qui avait déjà divisé par cinq le poids d'or du franc germinal en 1928) et abaisse le taux d'escompte à 2 % dès le 15 octobre. La loi du 2 décembre 1945 transfère les actions à l’État au 1er janvier 1946 (MOD-001, art. 1er, p. 304), ouvrant le régime étudié au Dossier 02."
   ],
   gap: {
     text: "Les papiers du gouverneur Jean Tannery pour mai 1935 (1069199612 AR 7) et les fonds du Mouvement général des Fonds au CAEF (F/30) restent localisés mais non ouverts ; quarante-six notes du bordereau Lacroix-Riz demeurent au palier cité.",
@@ -1137,7 +1137,7 @@ export const A1_CLAIMS: ReadonlyArray<AnnexClaimRow> = [
     verdict: "refute",
     verdictLabel: "Décalage chronologique",
     ecart:
-      "L'ancienne Régence vote à l'unanimité +1,5 Md (22 mai), +750 M (15 juin) et 24 Mds à 2 ‰ (18 juin). Le veto par le taux a eu lieu un an plus tôt, en mai 1935 contre Flandin.",
+      "Le Conseil vote le réescompte de 1,5 milliard le 22 mai, puis de 750 millions le 15 juin. La convention du 18 juin fixe deux plafonds de 14 et 10 milliards, sans intérêt, avec une commission annuelle de 2 ‰ sur les avances effectives. Les plafonds ne prouvent pas un versement.",
     sourceIds: ["P2-002", "P2-005", "BF-023"]
   },
   {
@@ -1163,7 +1163,7 @@ export const A1_CLAIMS: ReadonlyArray<AnnexClaimRow> = [
     verdict: "tronque",
     verdictLabel: "Exact sur le capital, erroné sur la gouvernance",
     ecart:
-      "Le capital reste bien privé jusqu'en 1945, mais l'article 9 exclut tout administrateur de banque du Conseil général et l'article 8 du décret du 13 août interdit le vote par procuration.",
+      "Le capital reste privé jusqu’en 1945. La loi exclut les administrateurs de banque des deux sièges élus par l’assemblée. Le décret impose le vote personnel et précise les cas particuliers d’exercice du droit de vote (art. 8–10).",
     sourceIds: ["P2-003", "BF-023"]
   }
 ]

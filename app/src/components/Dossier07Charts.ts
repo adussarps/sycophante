@@ -8,6 +8,7 @@ import {
   type ChartInteractionHandlers,
   type InspectedDatum
 } from "../framework/charts/index.ts"
+import { EPISTEMIC_REPORTS } from "../generated/epistemicReport.ts"
 import type { ObservationGrade } from "../generated/series.generated.ts"
 
 interface D7BarRow {
@@ -210,7 +211,7 @@ export const renderD7FundingScaleFigure = <M>(
     },
     {
       key: "d7fund_acue",
-      label: "ACUE / CIA vers le Mouvement européen",
+      label: "Aide américaine via l’ACUE",
       sub: "Étage clandestin · cumul 1949–1960 (borne basse)",
       value: 3,
       valueLabel: "> 3 M$ (cumul)",
@@ -535,36 +536,42 @@ export const renderD7ChickenWarFigure = <M>(
 }
 
 /**
- * Figure 07.4 — Part du financement clandestin ACUE dans le budget du Mouvement européen.
- * Barres empilées à 100 % (part ACUE estimée par Aldrich 1997, TRN-012).
+ * Figure 07.4 — Deux périmètres emboîtés, pas deux exercices consécutifs.
  */
 export const renderD7AcueShareFigure = <M>(
   h: Html.H<M>,
   props: D7FigureProps<M>
 ): View.Content<M, never> => {
+  const amounts = EPISTEMIC_REPORTS["07-architecture-transatlantique"]?.influence
+    ?.find((item) => item.claimId === "CL-05")?.rebattet
+  if (!amounts) throw new Error("Calcul de Rebattet absent du rapport ACUE")
+  const pounds = (value: number) => `${value.toLocaleString("fr-FR")} £`
+  const shareLabel = (tenths: number) => `≈ ${(tenths / 10).toLocaleString("fr-FR")} %`
   const periods = [
     {
-      key: "d7acue_1949",
-      label: "1949–1951",
-      sub: "Fondation et premiers congrès",
-      share: 50,
-      shareLabel: "≥ 50 %",
-      note: "La contribution clandestine ne forme jamais moins de la moitié du budget du Mouvement européen (borne basse)."
+      key: "d7acue_1945",
+      label: "1945 – début 1953",
+      sub: "Dépenses de la période",
+      base: amounts.spending,
+      share: amounts.shareTenths / 10,
+      shareLabel: shareLabel(amounts.shareTenths),
+      note: "Rebattet, cité par Aldrich, p. 214 : fonds venus des États-Unis, toutes origines confondues."
     },
     {
-      key: "d7acue_1952",
-      label: "1952–1960",
-      sub: "Campagne pour la CED et la jeunesse",
-      share: 67,
-      shareLabel: "~67 %",
-      note: "Après 1952, probablement les deux tiers du budget selon Aldrich (1997), en attente des comptes de Georgetown (TRN-020)."
+      key: "d7acue_1948",
+      label: "Fin 1948 – début 1953",
+      sub: "Après retrait des fonds antérieurs",
+      base: amounts.adjustedSpending,
+      share: amounts.adjustedShareTenths / 10,
+      shareLabel: shareLabel(amounts.adjustedShareTenths),
+      note: `Aldrich retranche environ ${pounds(amounts.priorFunds)} de fonds européens antérieurs. Le montant américain ne change pas.`
     }
   ] as const
 
   const datums: ReadonlyArray<InspectedDatum> = periods.map((p) => ({
     key: p.key,
     dateLabel: p.label,
-    valuesLabel: `Part ACUE du budget du Mouvement européen : ${p.shareLabel}`,
+    valuesLabel: `${pounds(amounts.usFunds)} / ${pounds(p.base)} ${p.shareLabel}`,
     grade: "mixte",
     note: p.note,
     sourceId: "TRN-012"
@@ -615,7 +622,7 @@ export const renderD7AcueShareFigure = <M>(
         const active = props.interaction.activeKey === p.key
         return interactiveSvgTarget(h, {
           keyId: p.key,
-          ariaLabel: `${p.label} : part ACUE ${p.shareLabel}`,
+          ariaLabel: `${p.label} : fonds américains ${p.shareLabel}`,
           activeKey: props.interaction.activeKey,
           onInspect: props.interaction.onInspect,
           onActivate: props.interaction.onOpenSource("TRN-012"),
@@ -670,7 +677,7 @@ export const renderD7AcueShareFigure = <M>(
                 "font-size": "11",
                 "font-weight": "700"
               })
-              .children(`ACUE ${p.shareLabel}`),
+              .children(`É.-U. ${p.shareLabel}`),
             h.svgText
               .attrs({
                 x: fmt(scaleX(100) - 10),
@@ -691,12 +698,12 @@ export const renderD7AcueShareFigure = <M>(
     kicker: "Figure 07.4",
     title: props.title,
     question:
-      "Quelle part du budget du Mouvement européen repose sur l'argent clandestin américain ?",
-    unit: "Part du budget annuel · Barres empilées à 100 % · Série mixte",
+      "Pourquoi la part américaine change-t-elle quand on change la date de départ ?",
+    unit: "Montants approximatifs en livres sterling · Deux périodes qui se recouvrent",
     ariaSummary:
-      "Barres empilées à 100 % : la part ACUE du budget du Mouvement européen atteint au moins 50 % en 1949–1951 puis environ 67 % de 1952 à 1960 selon Richard Aldrich (1997).",
+      periods.map((p) => `${p.label} : ${pounds(amounts.usFunds)} sur ${pounds(p.base)}, ${p.shareLabel}.`).join(" "),
     legend: [
-      { label: "Fonds ACUE / CIA (estimation Aldrich)", color: CHART_TOKENS.series1, kind: "dashed" },
+      { label: "Fonds américains (Rebattet cité par Aldrich)", color: CHART_TOKENS.series1, kind: "dashed" },
       { label: "Autres ressources du Mouvement", color: CHART_TOKENS.zoneNeutral, kind: "zone" }
     ],
     chart: svg,
@@ -705,14 +712,14 @@ export const renderD7AcueShareFigure = <M>(
     sourceIds: props.sourceIds,
     onOpenSource: props.interaction.onOpenSource,
     dataTable: {
-      csvFile: "transatlantique-budgets-et-cinema-1946-1974.csv",
       columns: [
         { header: "Période" },
-        { header: "Part ACUE", numeric: true },
-        { header: "Palier" },
+        { header: "Fonds américains", numeric: true },
+        { header: "Base retenue", numeric: true },
+        { header: "Part estimée", numeric: true },
         { header: "Pièce" }
       ],
-      rows: periods.map((p) => [p.label, p.shareLabel, "mixte", "TRN-012"])
+      rows: periods.map((p) => [p.label, pounds(amounts.usFunds), pounds(p.base), p.shareLabel, "TRN-012 · p. 214"])
     }
   })
 }

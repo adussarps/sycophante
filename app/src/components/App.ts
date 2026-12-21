@@ -10,12 +10,18 @@ import { resolveSourceById } from "../framework/sourceResolver.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 import { PieceReaderView } from "../views/PieceReaderView.ts"
 import { ArtModerneView } from "./ArtModerneView.ts"
+import { BankAtlas } from "./bank-atlas.ts"
+import { Chronology } from "./chronology.ts"
 import { Dossier00View } from "./Dossier00View.ts"
 import { Dossier01View } from "./Dossier01View.ts"
 import { Dossier02View } from "./Dossier02View.ts"
 import { DossiersView } from "./DossiersView.ts"
+import { Edition, editionPages } from "./edition.ts"
 import { MethodeView } from "./MethodeView.ts"
 import { MoulinView } from "./MoulinView.ts"
+import { PriceInquiry } from "./price-inquiry.ts"
+import { ProofTimeline } from "./proof-timeline.ts"
+import { ReadingPath } from "./reading-path.ts"
 import { SemanticExplorerView } from "./SemanticExplorerView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesIndexView } from "./SourcesIndexView.ts"
@@ -37,11 +43,14 @@ export const readInitialTheme = (): ThemeMode => {
 }
 
 export const TabId = Schema.Literals([
+  ...editionPages,
   // Étage site transversal
   "dossiers",
   "methode",
   "sources",
   "explorateur",
+  "atlas",
+  "prix",
   // Dossier 03 : La synarchie, 1880–2025
   "x_synarchie",
   // Dossier 05 : Le mystère Moulin, 1942–2026
@@ -115,7 +124,7 @@ const isDossier06Tab = (tab: TabId): tab is Dossier06PageId =>
 const isDossier07Tab = (tab: TabId): tab is Dossier07PageId =>
   tab.startsWith("d7_")
 const isSiteTab = (tab: TabId): boolean =>
-  tab === "dossiers" || tab === "methode" || tab === "sources" || tab === "explorateur"
+  tab === "dossiers" || tab === "methode" || tab === "sources" || tab === "explorateur" || tab === "atlas"
 
 const D0_SLUG_BY_TAB: Readonly<Record<Dossier00PageId, string>> = {
   d0_entree: "",
@@ -222,6 +231,10 @@ export const parseHashToTab = (rawHash: string): TabId => {
     return "dossiers"
   }
   if (clean === "methode" || clean === "méthode") return "methode"
+  const edition = editionPages.find((page) => clean === page)
+  if (edition) return edition
+  if (clean === "atlas") return "atlas"
+  if (clean === "prix-de-la-monnaie" || clean === "04-prix-de-la-monnaie") return "prix"
   if (clean === "sources" || clean === "index-des-sources" || clean === "bordereau") {
     return "sources"
   }
@@ -459,10 +472,13 @@ export const parseHashToTab = (rawHash: string): TabId => {
 }
 
 const tabToHash = (tab: TabId): string => {
+  if (editionPages.some((page) => tab === page)) return `#${tab}`
   if (tab === "dossiers") return "#dossiers"
   if (tab === "methode") return "#methode"
   if (tab === "sources") return "#sources"
   if (tab === "explorateur") return "#explorateur"
+  if (tab === "atlas") return "#atlas"
+  if (tab === "prix") return "#prix-de-la-monnaie"
   if (tab === "x_synarchie") return "#synarchie"
   if (tab === "x_moulin") return "#mystere-moulin"
   if (isDossier06Tab(tab)) {
@@ -687,6 +703,7 @@ export const App = AppDef.make({
       (_ctx, controls) => {
         if (typeof window === "undefined") return () => {}
         const onHash = () => {
+          window.scrollTo({ top: 0, behavior: "instant" })
           const pieceRoute = parseHashToPieceRoute(window.location.hash)
           if (pieceRoute !== null) {
             controls.emit(
@@ -728,9 +745,18 @@ export const App = AppDef.make({
     const inD5 = model.tab === "x_moulin"
     const inD6 = isDossier06Tab(model.tab)
     const inD7 = isDossier07Tab(model.tab)
+    const edition = editionPages.find((page) => model.tab === page)
+    if (edition && model.pieceId === null) return Edition(h, {
+      page: edition,
+      timeline: edition === "edition/chronologie" ? h.keepAlive((s) => Chronology(s, {}))
+        : edition === "edition/parcours" ? h.keepAlive((s) => ReadingPath(s, { key: "people", props: { path: "people" } }))
+        : edition === "edition/indemnisation" ? h.keepAlive((s) => ReadingPath(s, { key: "bank", props: { path: "bank" } }))
+        : edition === "edition/frise" && h.keepAlive((s) => ProofTimeline(s, {}))
+    })
     const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
 
     const resolveDossierTab = (dossierId: string): TabId => {
+      if (dossierId === "prix-de-la-monnaie" || dossierId === "04-prix-de-la-monnaie") return "prix"
       if (dossierId === "explorateur") return "explorateur"
       if (dossierId === "law-escompte-assignats-1716-1797" || dossierId === "00-law-caisse-escompte-assignats-1716-1797") {
         return "d0_entree"
@@ -751,7 +777,7 @@ export const App = AppDef.make({
       return "d1_entree"
     }
 
-    const activeDossierTitle = inD0
+    const activeDossierTitle = model.tab === "prix" ? "Le prix de la monnaie" : inD0
       ? "Law, Escompte et Assignats, 1716–1797"
       : inD2
         ? "Banque de France, 1945–2025"
@@ -765,7 +791,7 @@ export const App = AppDef.make({
                 ? "Architecture transatlantique, 1945–1995"
                 : "Banque de France, 1796–1945"
 
-    const activeDossierHome: TabId = inD0
+    const activeDossierHome: TabId = model.tab === "prix" ? "prix" : inD0
       ? "d0_entree"
       : inD2
         ? "d2_entree"
@@ -779,7 +805,7 @@ export const App = AppDef.make({
                 ? "d7_entree"
                 : "d1_entree"
 
-    const drawerContextLabel = inD0
+    const drawerContextLabel = model.tab === "prix" ? "Dossier 04" : model.tab === "atlas" ? "Atlas des acteurs" : inD0
       ? "Dossier 00"
       : inD1
         ? "Dossier 01"
@@ -881,7 +907,7 @@ export const App = AppDef.make({
               pieceId: model.pieceId,
               initialPage: model.piecePage,
               returnLabel:
-                model.tab === "sources"
+                edition ? "Retour à l’édition illustrée" : model.tab === "sources"
                   ? "Retour à l'index"
                   : model.tab === "dossiers"
                     ? "Retour aux dossiers"
@@ -905,6 +931,14 @@ export const App = AppDef.make({
                 AppMessage.ClickedTab({ tab: resolveDossierTab(dossierId) })
             }
           }),
+
+        model.pieceId === null && model.tab === "prix" && PriceInquiry(h, {
+          onEmit: { RequestedOpenSource: ({ sourceId }) => AppMessage.OpenedSource({ sourceId }) }
+        }),
+
+        model.pieceId === null && model.tab === "atlas" && BankAtlas(h, {
+          onEmit: { RequestedOpenSource: ({ sourceId }) => AppMessage.OpenedSource({ sourceId }) }
+        }),
 
         // Page transversale Explorateur sémantique (CUE + Datalog)
         model.pieceId === null &&

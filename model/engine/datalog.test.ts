@@ -4,6 +4,8 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } f
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readTable } from "../../scripts/corpus-input.ts";
+import { checkConversion } from "./conversion.ts";
 import {
   DatalogParseError,
   DatalogSafetyError,
@@ -13,11 +15,13 @@ import {
   stratifyProgram,
   type Tuple,
 } from "./datalog.ts";
+import { checkMarkers, genealogyReports } from "./genealogy.ts";
 import {
   buildDossierReport,
   type CueDossier,
   parseFrontmatter,
   projectDossierToEdb,
+  runCue,
   verifyAllDossiers,
   verifyPieceFrontmatters,
 } from "./verify-model.ts";
@@ -185,6 +189,48 @@ describe("Epistemic Datalog rules (model/schema/rules.dl)", () => {
     expect(tuples(cyclic, "root_piece")).toEqual([]);
   });
 
+  test("a refutation needs a read trace; a contextual or unlisted link cannot stand in for the decisive one", () => {
+    const facts = evaluateDatalog(RULES_PROGRAM, {
+      piece: [["law", "trace", "lu", "law", "FR"], ["annex", "trace", "localise", "law", "FR"]],
+      claim: [["legacy", "refute"], ["mixed", "refute"], ["ok", "refute"], ["other", "confirme"]],
+      claim_piece: [["legacy", "annex"], ["mixed", "law"], ["mixed", "annex"], ["ok", "law"], ["other", "annex"]],
+      legal_link: [
+        ["mixed", "a", "law", "contexte"], ["mixed", "b", "annex", "contredit"],
+        ["ok", "c", "law", "contredit"], ["other", "d", "law", "appuie"],
+      ],
+    });
+    expect(tuples(facts, "decisive_link")).toEqual([["ok", "c", "law"]]);
+    expect(tuples(facts, "claim_weak_backing")).toEqual([["legacy"], ["mixed"], ["other"]]);
+  });
+
+  test("missing receipts propagate to both downstream questions and never cross transactions", () => {
+    const facts = evaluateDatalog(RULES_PROGRAM, {
+      piece: [["act", "trace", "lu", "primary_record", "FR"], ["book", "interpretation", "lu", "historiography", "FR"]],
+      conversion: [["A", "59", "75"], ["B", "59", "59"]],
+      conversion_input: [
+        ["A", "acte", "act", "lu"], ["A", "versements", "act", "localise"],
+        ["A", "versements", "book", "lu"], ["B", "versements", "act", "lu"],
+      ],
+    });
+    expect(tuples(facts, "conversion_proxy")).toEqual([["A"]]);
+    expect(tuples(facts, "conversion_gap").filter(([, , role]) => role === "versements")).toEqual([
+      ["A", "benefice", "versements"], ["A", "cout", "versements"], ["A", "decote", "versements"],
+    ]);
+  });
+
+  test("une filiation commune exige deux fiches du même événement, pas un cycle ni deux chemins d'une seule fiche", () => {
+    const out = evaluateDatalog(RULES_PROGRAM, {
+      piece: ["A", "B", "C", "D", "R", "X", "Y"].map((id) => [id, "interpretation", "lu", "press", "FR"]),
+      cites: [["A", "C"], ["C", "R"], ["A", "R"], ["B", "R"], ["X", "Y"], ["Y", "X"]],
+      event_evidence: [["one", "A"], ["one", "B"], ["one", "D"], ["two", "C"],
+        ["three", "R"], ["three", "B"], ["cycle", "X"], ["cycle", "Y"]],
+    });
+    expect(tuples(out, "event_shared_root")).toEqual([
+      ["one", "A", "B", "R"], ["three", "B", "R", "R"],
+    ]);
+    expect(tuples(out, "read_trace")).toEqual([]);
+  });
+
   test("identifies root_piece, thesis_single_root_echo, and claim_weak_backing via stratified negation", () => {
     const out = evaluateDatalog(RULES_PROGRAM, {
       piece: [
@@ -237,6 +283,55 @@ describe("Epistemic Datalog rules (model/schema/rules.dl)", () => {
     ]);
     expect(tuples(out, "claim_weak_backing")).toEqual([["CL-01"]]);
     expect(tuples(out, "thesis_no_read_trace")).toEqual([["TH-01"], ["TH-02"]]);
+  });
+
+  test("withdrawal follows transmissions transitively, not whole records or matching IDs in another thesis", () => {
+    const out = evaluateDatalog(RULES_PROGRAM, {
+      thesis_supports: [["A", "P"], ["A", "Q"], ["B", "Q"]],
+      observation: [
+        ["A", "root", "P", "repere"], ["A", "copy", "Q", "copie"],
+        ["A", "translation", "Q", "traduction"], ["A", "unresolved", "Q", "origine_inconnue"],
+        ["B", "root", "Q", "repere"],
+      ],
+      borrows: [["A", "copy", "root"], ["A", "translation", "copy"]],
+      withdraw: [["A", "root"]],
+      cites: [["Q", "P"]],
+    });
+    expect(tuples(out, "remaining_observation")).toEqual([["A", "unresolved", "Q"], ["B", "root", "Q"]]);
+    expect(tuples(out, "citation_exclusion")).toEqual([["A", "P"], ["A", "Q"]]);
+    expect(tuples(out, "unresolved_origin")).toEqual([["A", "unresolved"]]);
+  });
+
+  test("Chavin: separate OSS copies from the Martin translation and retrospective accounts from causes", () => {
+    const out = runCue(["export", "dossiers/03-synarchie.cue", "-e", "dossier"], MODEL_DIR);
+    if (!out.ok) throw new Error(out.stderr);
+    const dossier: CueDossier = JSON.parse(out.stdout);
+    const edb = projectDossierToEdb(dossier);
+    const result = evaluateDatalog(RULES_PROGRAM, edb);
+    const report = buildDossierReport(dossier, result, "");
+    const study = report.genealogies?.find((g) => g.thesisId === "TH-02");
+    if (!study) throw new Error("TH-02 absente");
+    expect(study.before.observations).toBe(12);
+    expect(study.before.pieces).toHaveLength(9);
+    expect(study.after).toEqual({
+      observations: 7,
+      pieces: ["SYN-007", "SYN-008", "SYN-009", "SYN-011", "SYN-012", "SYN-021", "SYN-023"],
+      readTraces: [],
+    });
+    expect(study.citationOnlyRemaining).toEqual([]);
+    expect(study.passages.filter((p) => p.removed).map((p) => p.key).sort()).toEqual([
+      "article_chavin", "chavin", "entretien_chavin", "leahy", "oss",
+    ]);
+    expect(study.passages.filter((p) => p.retrospective).map((p) => p.key).sort()).toEqual(["action", "rg"]);
+    expect(study.passages.filter((p) => p.support && !p.removed && p.unknown)).toHaveLength(6);
+    expect(report.causalAnachronisms).toEqual([]);
+    expect(report.weakClaims.map((w) => w.claimId)).toContain("claim_04_chavin_preuve_mse");
+    const read = (id: string) => readFileSync(path.resolve(MODEL_DIR, `../archives/pieces/${id}.md`), "utf8");
+    expect(checkMarkers(dossier, read)).toEqual([]);
+    expect(checkMarkers(dossier, (id) => id === "SYN-020" ? read(id).repeat(2) : read(id))).toHaveLength(1);
+    const cyclic = new Map(edb);
+    cyclic.set("borrows", [...edb.get("borrows")!, ["TH-02", "chavin", "oss"]]);
+    expect(() => genealogyReports(dossier, evaluateDatalog(RULES_PROGRAM, cyclic))).toThrow("circulaire");
   });
 
   test("detects causal anachronisms on ISO dates", () => {
@@ -522,6 +617,7 @@ describe("CUE epistemic invariants (cue vet)", () => {
     tmpWorkspace = mkdtempSync(path.join(os.tmpdir(), "sycophante-cue-"));
     cpSync(path.join(MODEL_DIR, "cue.mod"), path.join(tmpWorkspace, "cue.mod"), { recursive: true });
     cpSync(path.join(MODEL_DIR, "schema"), path.join(tmpWorkspace, "schema"), { recursive: true });
+    cpSync(path.join(MODEL_DIR, "sources"), path.join(tmpWorkspace, "sources"), { recursive: true });
     mkdirSync(path.join(tmpWorkspace, "dossiers"), { recursive: true });
   });
 
@@ -543,6 +639,141 @@ describe("CUE epistemic invariants (cue vet)", () => {
       output: `${proc.stdout ?? ""}\n${proc.stderr ?? ""}`.trim(),
     };
   }
+
+  test("Banque : rejeter les dénominateurs impossibles, les pièces absentes et les substitutions de rôle", () => {
+    const source = readFileSync(path.join(MODEL_DIR, "dossiers/01-banque-de-france-1796-1945.cue"), "utf8");
+    expect(vetFixture("pouvoir", source).status).toBe(0);
+    for (const [field, replacement] of [
+      ["holders: 28358", "holders: 0"],
+      ['evidencePages: {"MOD-001": 304}', 'evidencePages: {"P2-003": 304}'],
+      ["represented: 30000", "represented: 182501"],
+      ['pieceId: "BF-001", page: 3', 'pieceId: "BF-999", page: 3'],
+      ['role: "piste", pieceId: "BF-029"', 'role: "registre", pieceId: "BF-029"'],
+      ['role: "vote", pieceId: "P2-002"', 'role: "vote", pieceId: "P2-003"'],
+      ['role: "vote", pieceId: "P2-002"', 'role: "paiement", pieceId: "P2-002"'],
+      ['numericNoteCount: 1', 'numericNoteCount: 0'],
+      ['eventId: "ev_statuts_1800", start: "1800-02-13"', 'eventId: "ev_statuts_1800", start: "1799-02-13"'],
+      ['kind: "vote", pieceId: "P2-002"', 'kind: "vote", pieceId: "P2-001"'],
+      ['kind: "titres_rapportes"', 'kind: "association"'],
+      ['role: "mention", pieceId: "BF-023"', 'role: "regle", pieceId: "BF-023"'],
+      ['year: 2012, through: 2018', 'year: 2012, through: 2011'],
+      ['year: 1803', 'year: 1804'],
+      ['role: "estimation", pieceId: "BF-032"', 'role: "registre", pieceId: "BF-032"'],
+    ] as const) {
+      const result = vetFixture("pouvoir-invalide", source.replace(field, replacement));
+      expect(result.status, replacement).toBe(1);
+      expect(result.output).toContain("dossier.");
+    }
+  });
+
+  test("ACUE: reject evidence from another claim, missing sources and incompatible calculations", () => {
+    const source = readFileSync(path.join(MODEL_DIR, "dossiers/07-architecture-transatlantique.cue"), "utf8");
+    expect(vetFixture("acue", source).status).toBe(0);
+    for (const [field, replacement] of [
+      [/pieceId:\s+"TRN-012"\n\s+role:\s+"attribution"/, 'pieceId: "TRN-006", role: "attribution"'],
+      [/pieceId:\s+"TRN-019"\n\s+role:\s+"objection"/, 'pieceId: "TRN-012", role: "objection"'],
+      [/role:\s+"decision"/, 'role: "budget"'],
+      [/priorFunds:\s+100000/, "priorFunds: 1000000"],
+      [/unit:\s+"GBP"/, 'unit: "USD"'],
+      [/usFunds:\s+440000/, "usFunds: 950000"],
+    ] as const) {
+      const result = vetFixture("invalid-acue", source.replace(field, replacement));
+      expect(result.status, replacement).toBe(1);
+      expect(result.output).toContain("dossier.");
+    }
+  });
+
+  test("Chavin: reject unknown links, unsupported event attributions and omitted records", () => {
+    const source = readFileSync(path.join(MODEL_DIR, "dossiers/03-synarchie.cue"), "utf8");
+    expect(vetFixture("chavin", source).status).toBe(0);
+    for (const [field, replacement] of [
+      [/parent:\s+"chavin"/, 'parent: "absent"'],
+      [/parent:\s+"martin"/, 'parent: "resume"'],
+      [/pieceId:\s+"SYN-023"/, 'pieceId: "SYN-011"'],
+      [/recordEvent:\s+"ev_note_rg_1945"/, 'recordEvent: "ev_action_1945"'],
+      [/recordEvent:\s+"ev_note_rg_1945"/, 'recordEvent: "absent"'],
+      [/exclude:\s+"chavin"/, 'exclude: "martin"'],
+      [/kind:\s+"origine_inconnue"/, 'kind: "origine_inconnue", parent: "chavin"'],
+    ] as const) {
+      const result = vetFixture("invalid-genealogy", source.replace(field, replacement));
+      expect(result.status, replacement).toBe(1);
+      expect(result.output).toContain("dossier.");
+    }
+  });
+
+  test("Anzin: CUE rejects a missing or inconsistent input, even with a mirror", () => {
+    const source = readFileSync(path.join(MODEL_DIR, "dossiers/00-law-caisse-escompte-assignats-1716-1797.cue"), "utf8");
+    expect(vetFixture("anzin", source).status).toBe(0);
+    for (const [old, replacement] of [
+      ["2261700", "0"], ['"nominal"', '"estimation"'], ["lowBps: 350", "lowBps: 400"],
+      ['"1795-07":', '"1795-08":'], ['pieceId: "PRE-009"', 'pieceId: "PRE-099"'],
+      ["numericNoteCount: 1", "numericNoteCount: 0"], ['"simulation"', '"benefice"'],
+    ] as const) {
+      const result = vetFixture("invalid-anzin", source.replace(old, replacement));
+      expect(result.status, `${old} -> ${replacement}`).toBe(1);
+      expect(result.output).toContain("dossier.");
+    }
+  });
+
+  test("Anzin: exact conversions agree with the CSV and the two cells of the analysis", () => {
+    const slug = "00-law-caisse-escompte-assignats-1716-1797";
+    const out = runCue(["export", `dossiers/${slug}.cue`, "-e", "dossier"], MODEL_DIR);
+    if (!out.ok) throw new Error(out.stderr);
+    const dossier: CueDossier = JSON.parse(out.stdout);
+    const calculation = dossier.conversions!["anzin-1795"]!;
+    const rows = readTable(path.resolve(MODEL_DIR, "../archives/series/biens-nationaux-1791-1798.csv"));
+    const analysis = readFileSync(path.resolve(MODEL_DIR, `../enquetes/${slug}/analyses/02-caisse-escompte-et-assignats-1776-1797.md`), "utf8");
+    expect(calculation.periods["1795-07"]?.bounds).toEqual([
+      { bps: 350, metal: 79159.5, rounded: 79160, gapBps: 9650 },
+      { bps: 375, metal: 84813.75, rounded: 84814, gapBps: 9625 },
+    ]);
+    expect(calculation.periods["1795-06"]?.bounds.map((b) => b.metal)).toEqual([90468, 158319]);
+    checkConversion({ calculation, rows, analysis });
+    const altered = rows.map((r) => r.id === "14" ? { ...r, equivalent_metal_estime: "~79 159 a 84 814 l." } : r);
+    expect(() => checkConversion({ calculation, rows: altered, analysis })).toThrow("bornes publiées");
+    expect(() => checkConversion({ calculation, rows, analysis: analysis.replaceAll("`3,75`", "`3,74`") })).toThrow("barème");
+  });
+
+  test("a legal verdict needs a decisive link to a read text, not a PDF or a separate memoir", () => {
+    const fixture = `package pilot
+import "sycophante.local/model/schema"
+dossier: schema.#DossierModel & {
+  slug: "02-pilot", title: "Pilote", question: "Interdiction ?"
+  events: {}, actors: {}, theses: {}, documentedRelations: []
+  pieces: {
+    "LAW-001": {
+      title: "Loi", cote: "JO", depot: "JO", date: "1973", country: "FR", cites: []
+      role: "law", layer: "trace", status: "lu", excerptCount: 1, hasLocalMirror: true
+    }
+    "MEM-001": {
+      title: "Souvenirs", cote: "I", depot: "BnF", date: "1980", country: "FR", cites: []
+      role: "memoir", layer: "memoire", status: "lu", excerptCount: 1, hasLocalMirror: false
+    }
+  }
+  claims: C: {
+    author: "A", text: "Interdit", verdict: "refute", pieceIds: ["LAW-001", "MEM-001"], note: "Non"
+    legalProof: {
+      scope: "France", limit: "Plafond", reopenIf: "Autre version"
+      links: article: {
+        pieceId: "LAW-001", direction: "contredit", focus: "texte", reason: "exception"
+        sha256: "${"a".repeat(64)}"
+      }
+    }
+  }
+}`
+    expect(vetFixture("valid", fixture).status).toBe(0);
+    for (const [name, invalid] of [
+      ["unread", fixture.replace('status: "lu"', 'status: "localise"')],
+      ["mirror", fixture.replace("excerptCount: 1", "excerptCount: 0")],
+      ["memoir", fixture.replace('pieceId: "LAW-001"', 'pieceId: "MEM-001"')],
+      ["context", fixture.replace('"contredit"', '"contexte"')],
+      ["unlisted", fixture.replace('["LAW-001", "MEM-001"]', '["MEM-001"]')],
+    ] as const) {
+      const result = vetFixture(name, invalid);
+      expect(result.status).not.toBe(0);
+      expect(result.output).toContain("_checkClaims");
+    }
+  });
 
   test("rejects status: 'lu' with excerptCount: 0 and hasLocalMirror: false", () => {
     const res = vetFixture(

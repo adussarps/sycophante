@@ -1,6 +1,7 @@
 package bdf2
 
 import "sycophante.local/model/schema"
+import "sycophante.local/model/sources"
 
 dossier: schema.#DossierModel & {
 	slug:     "02-banque-de-france-1945-2025"
@@ -8,19 +9,19 @@ dossier: schema.#DossierModel & {
 	question: "La France a-t-elle été « dépossédée de sa souveraineté monétaire » par la fin du Circuit du Trésor, la loi du 3 janvier 1973 et l'euro — ou s'agit-il d'un transfert consenti et contradictoire où le Trésor a d'abord démonté le financement administré avant que la BCE ne recrée un bilan géant hors contrôle national ?"
 
 	pieces: {
-		"MOD-001": {
-			id:             "MOD-001"
-			title:          "Loi n° 45-015 du 2 décembre 1945 (nationalisation BdF, 4 grandes banques et CNC)"
-			cote:           "JORF 3 décembre 1945 / Légifrance LEGITEXT000006072686"
-			depot:          "Journal officiel / Légifrance"
-			date:           "2 décembre 1945"
-			layer:          "trace"
-			status:         "confronte"
-			role:           "law"
-			country:        "FR"
-			excerptCount:   2
+		"MOD-001": sources.#Nationalisation
+		"MOD-029": {
+			title: "Arnaud Manas — Le folio 60 du Grand Livre des Actionnaires de la Banque de France : une source méconnue"
+			cote: "Revue française d’histoire économique, 2020/2, n° 14, p. 114–119, notes 1 et 7"
+			depot: "Cairn / DOI 10.3917/rfhe.014.0114"
+			date: "2020"
+			layer: "interpretation"
+			status: "lu"
+			role: "historiography"
+			country: "FR"
+			excerptCount: 1
 			hasLocalMirror: false
-			cites: []
+			cites: ["MOD-001", "MOD-002"]
 		}
 		"MOD-002": {
 			id:             "MOD-002"
@@ -61,7 +62,7 @@ dossier: schema.#DossierModel & {
 			role:           "law"
 			country:        "FR"
 			excerptCount:   2
-			hasLocalMirror: false
+			hasLocalMirror: true
 			cites: []
 		}
 		"MOD-005": {
@@ -256,7 +257,7 @@ dossier: schema.#DossierModel & {
 			status:         "confronte"
 			role:           "historiography"
 			country:        "FR"
-			excerptCount:   1
+			excerptCount:   2
 			hasLocalMirror: true
 			cites: ["MOD-001", "MOD-003", "MOD-004", "MOD-005", "MOD-006"]
 		}
@@ -411,8 +412,8 @@ dossier: schema.#DossierModel & {
 		}
 		banque_de_france: {
 			id:    "banque_de_france"
-			label: "Banque de France (nationalisée 1945, indépendante 1994, BCN Eurosystème 1999)"
-			kind:  "state_service"
+			label: "Banque de France (capital public en 1946, indépendante en 1994, Eurosystème en 1999)"
+			kind:  "organisation"
 			camp:  "Banque centrale nationale (FR)"
 			phases: [
 				{
@@ -422,7 +423,7 @@ dossier: schema.#DossierModel & {
 						#locator: "loi n° 45-015 du 2 décembre 1945"
 					}
 					camp:    "Banque centrale nationalisée (Circuit du Trésor)"
-					since:   "1945-12-02"
+					since:   "1946-01-01"
 					expired: "1973-01-02"
 				},
 				{
@@ -574,12 +575,78 @@ dossier: schema.#DossierModel & {
 	events: {
 		ev_nationalisation_1945: {
 			id:               "ev_nationalisation_1945"
-			label:            "Loi n° 45-015 du 2 décembre 1945 nationalisant la Banque de France, quatre grandes banques et créant le Conseil national du crédit"
+			label:            "Nationalisation de la Banque de France au 1er janvier 1946. Pour l’indemnisation des actionnaires, l’article 2 de la loi du 2 décembre 1945 prévoit des obligations : intérêt de 2 % au plus et amortissement en cinquante ans au maximum."
 			start:            "1945-12-02"
 			end:              "1946-01-01"
 			certainty:        "established"
 			evidencePieceIds: ["MOD-001", "MOD-002"]
+			evidencePages: {"MOD-001": 304}
+			reading: {
+				title: "La règle initiale"
+				date: "2 décembre 1945"
+				passages: "MOD-001": "Les actionnaires reçoivent des Obligations nominatives négociables délivrées par la Banque"
+				limit: "L’article 2 ne précise pas le nombre d’obligations par action. Le transfert des actions à l’État intervient le 1er janvier 1946."
+			}
 			actorIds: ["etat_francais_tresor", "banque_de_france"]
+		}
+		ev_indemnisation_1946: {
+			label:            "Indemnisation des actionnaires de la Banque de France : la loi du 8 avril 1946 relève de 2 % à 3 % le plafond de l’intérêt des obligations. La durée maximale d’amortissement reste de cinquante ans."
+			start:            "1946-04-08"
+			end:              "1946-04-08"
+			certainty:        "established"
+			evidencePieceIds: ["MOD-001"]
+			evidencePages: {"MOD-001": 308}
+			reading: {
+				title: "Le plafond de l’intérêt"
+				date: "8 avril 1946"
+				passages: "MOD-001": "sans toutefois que le taux d’intérêt alloué puisse excéder trois pour cent."
+				limit: "Un maximum légal ne suffit pas pour connaître le taux appliqué ni la durée de remboursement retenue."
+			}
+			actorIds: ["etat_francais_tresor", "banque_de_france"]
+		}
+		ev_indemnisation_mai: {
+			label: "Indemnisation des actionnaires de la Banque de France : l’article 4 de la loi du 17 mai 1946 écarte la date d’acquisition du calcul du prix de rachat."
+			start: "1946-05-17"
+			end: "1946-05-17"
+			certainty: "established"
+			evidencePieceIds: ["MOD-001"]
+			evidencePages: {"MOD-001": 310}
+			actorIds: ["etat_francais_tresor", "banque_de_france"]
+			reading: {
+				title: "La date d’acquisition"
+				date: "17 mai 1946"
+				passages: "MOD-001": "il ne sera pas tenu compte de la date d’acquisition pour le calcul du prix de rachat des actions de la Banque de France"
+				limit: "Cette dérogation aux articles 2 et 8 ne fixe pas le prix de rachat. Elle ne renseigne pas sur le prix payé par chaque acheteur."
+			}
+		}
+		ev_indemnisation_juillet: {
+			label: "Indemnisation des actionnaires de la Banque de France : Manas cite l’arrêté du 19 juillet 1946 et rapporte un prix de rachat de 28 029 francs par action, dont 28 000 francs en obligations."
+			start: "1946-07-19"
+			end: "1946-07-19"
+			certainty: "probable"
+			evidencePieceIds: ["MOD-029"]
+			actorIds: ["banque_de_france"]
+			reading: {
+				title: "Le prix d’une action"
+				date: "19 juillet 1946"
+				passages: "MOD-029": "Le prix de rachat de l’action a été fixé à 28 029 francs. Les anciens actionnaires reçoivent pour chaque action, à concurrence de 28 000 francs, des obligations nominatives d’un montant nominal de 7 000 francs, amortissables en vingt ans au plus, produisant un intérêt annuel de 3 % avec jouissance du 1er janvier 1946."
+				limit: "Manas, note 7, cite le Compte rendu des opérations 1946, p. 98. Nous n’avons pas lu cette page originale ni l’arrêté. La date est celle de l’arrêté cité, pas celle d’un paiement."
+			}
+		}
+		ev_indemnisation_1965: {
+			label:            "Indemnisation des actionnaires de la Banque de France : en 2005, la Cour des comptes rapporte quatre obligations remboursables en vingt ans par action et le remboursement des dernières obligations à 3 % à compter du 1er janvier 1965. Les registres individuels restent à vérifier."
+			start:            "1965-01-01"
+			end:              "1965-01-01"
+			certainty:        "probable"
+			evidencePieceIds: ["MOD-018"]
+			evidencePages: {"MOD-018": 10}
+			reading: {
+				title: "Les derniers titres"
+				date: "1er janvier 1965"
+				passages: "MOD-018": "Les dernières obligations à 3 % qui restaient en circulation furent remboursées à compter du 1er janvier 1965, date à laquelle elles cessèrent de porter intérêt."
+				limit: "La Cour des comptes écrit en 2005, p. 13. Les obligations étaient négociables : le dernier porteur n’est pas nécessairement l’ancien actionnaire."
+			}
+			actorIds: ["banque_de_france"]
 		}
 		ev_planchers_circuit_1948: {
 			id:               "ev_planchers_circuit_1948"
@@ -636,7 +703,7 @@ dossier: schema.#DossierModel & {
 		}
 		ev_convention_sept_1973: {
 			id:               "ev_convention_sept_1973"
-			label:            "Convention Trésor–Banque de France du 17 septembre 1973 (loi du 21 déc. 1973) maintenant 20,5 Md F de concours directs dont 10,5 Md F à taux zéro"
+			label:            "Convention Trésor–Banque de France du 17 septembre 1973 : plafond initial de 20,5 milliards de francs de concours directs, dont 10,5 milliards sans intérêt"
 			start:            "1973-09-17"
 			end:              "1973-12-21"
 			certainty:        "established"
@@ -807,7 +874,7 @@ dossier: schema.#DossierModel & {
 			start:     "1973-09-17"
 			end:       "1993-07-23"
 			pieceId:   "MOD-005"
-			note:      "En application de l'art. 19 de la loi de 1973, la convention du 17 septembre 1973 maintient 20,5 Md F de concours directs (dont 10,5 Md F gratuits), montés à 36,03 Md F au 31 décembre 1992 (MOD-021)."
+			note:      "L’article 2 de la convention du 17 septembre 1973 fixe un plafond initial de 20,5 milliards de francs, dont 10,5 milliards sans intérêt. L’article 5 prévoit des ajustements. Le plafond ne mesure pas les tirages. Pour l’encours au 31 décembre 1992, voir MOD-021."
 		},
 		{
 			id:        "rel_baumgartner_opposes_tresor_1952"
@@ -927,6 +994,35 @@ dossier: schema.#DossierModel & {
 			verdict:  "refute"
 			pieceIds: ["MOD-003", "MOD-005", "MOD-006", "MOD-021"]
 			note:     "Les planchers de bons du Trésor (25 % dès 1948) ont été supprimés dès janvier 1967 par Michel Debré et Jean-Yves Haberer, six ans avant 1973 ; la convention de sept. 1973 maintient 10,5 Md F gratuits (solde monté à 36,03 Md F en déc. 1992) ; la mise en marché de la dette est l'œuvre de la Direction du Trésor en 1984–1987 (loi bancaire 1984, OAT, MATIF, SVT)."
+		}
+		"MOD-CL-011": {
+			id:       "MOD-CL-011"
+			author:   "Sycophante, reformulation d’une partie du récit MOD-CL-002"
+			text:     "La loi du 3 janvier 1973 a interdit tout concours sans intérêt de la Banque de France au Trésor."
+			verdict:  "refute"
+			pieceIds: ["MOD-004", "MOD-005"]
+			note:     "La loi renvoie les conditions des avances à une convention. Celle du 17 septembre prévoit expressément une tranche sans intérêt."
+			legalProof: {
+				scope: "France, 1973 · Conditions des avances au Trésor"
+				limit: "Un plafond autorisé ne dit pas combien le Trésor a effectivement emprunté, ni pourquoi la dette publique a augmenté."
+				reopenIf: "Revoir la conclusion si le texte approuvé par le Parlement diffère de l’annexe du Sénat sur la rémunération des concours."
+				links: {
+					"loi-1973-art19": {
+						pieceId:   "MOD-004"
+						direction: "contexte"
+						focus:     "Ces conventions doivent être approuvées par le Parlement."
+						reason:    "L’article 19 permet des avances par convention approuvée par le Parlement. Il ne fixe ni montant ni taux."
+						sha256:    "ccdaf8a7e1f9107a8038fa53f1c91310850c0c84a3bd51819185ef9f2c416a01"
+					}
+					"convention-1973-art2": {
+						pieceId:   "MOD-005"
+						direction: "contredit"
+						focus:     "Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés."
+						reason:    "Sur un plafond initial de 20,5 milliards de francs, 10,5 milliards ne portent pas intérêt. Cette seule tranche contredit l’idée d’une interdiction totale. L’article 5 permet d’ajuster les montants."
+						sha256:    "8b2bcb09258bd35a87e1953f553c5f48db5dbb5758618cd297e30626980618b9"
+					}
+				}
+			}
 		}
 		"MOD-CL-003": {
 			id:       "MOD-CL-003"

@@ -6,7 +6,7 @@ import type { CycleTag, DossierCardMeta } from "../framework/dossierTemplate.ts"
  * Le Dossier 07 précède le Dossier 06 dans le cycle « Culture, marché et État » :
  * il en fournit le cadre d'ensemble (binôme affiché côte à côte).
  */
-export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "03", "05", "07", "06"] as const
+export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "04", "03", "05", "07", "06"] as const
 
 export const AVAILABLE_CYCLES: ReadonlyArray<CycleTag> = [
   "Monnaie et État",
@@ -22,9 +22,9 @@ const DOSSIERS_BY_CODE: Readonly<
     code: "01",
     title: "Banque de France, 1796–1945",
     question:
-      "Née privée en 1800 pour tenir l'État à distance, placée sous gouverneur en 1806, capable de faire chuter un gouvernement en 1925 : qui tient l'autre, de l'État ou de la Banque ?",
+      "Qui choisit les régents, qui approuve les crédits et qui touche les dividendes ?",
     result:
-      "L'État l'emporte trois fois par la loi : en avril 1806 (gouverneur à veto absolu), en juillet 1936 (éviction des banquiers du Conseil) et en décembre 1945 (nationalisation du capital). En avril 1925, la Banque exerce une pression documentée en publiant un dépassement jusque-là masqué, suivie de la chute d'Herriot au Sénat le 10 avril.",
+      "Les deux cents plus forts actionnaires élisent les régents. Dès 1806, le gouverneur nommé par l’Empereur doit aussi approuver les escomptes. L’assemblée s’ouvre en 1936. La loi du 2 décembre 1945 transfère le capital à l’État au 1er janvier 1946.",
     proofStatus: "provisoire",
     proofGap:
       "Six exercices de comptes rendus 1800–1815 restent non contrôlés sur Gallica et les Situations générales de 1805 attendent la salle de lecture.",
@@ -35,7 +35,7 @@ const DOSSIERS_BY_CODE: Readonly<
     code: "00",
     title: "Law, Escompte et Assignats, 1716–1797",
     question:
-      "Par quel mécanisme la France brûle-t-elle trois fois son papier-monnaie entre 1716 et 1797, alors que Londres suspend l'or vingt-quatre ans sans faire faillite ?",
+      "Pourquoi les billets de Law, ceux de la Caisse d’Escompte et les assignats ont-ils perdu la confiance de leurs porteurs ?",
     result:
       "La Banque générale (1716–1718) et la Caisse d'Escompte (1776–1783) fonctionnent tant qu'elles restent séparées du déficit public ; chacune s'effondre dès que cette frontière saute (5 mars 1720, février 1787, 29 septembre 1790). La Banque d'Angleterre tient grâce à l'impôt voté par le Parlement.",
     proofStatus: "provisoire",
@@ -56,6 +56,16 @@ const DOSSIERS_BY_CODE: Readonly<
       "La série annuelle continue des concours directs au Trésor 1945–1993 et les procès-verbaux du Conseil national du crédit restent à ouvrir.",
     cycle: "Monnaie et État"
   },
+  "04": {
+    id: "prix-de-la-monnaie",
+    code: "04",
+    title: "Le prix de la monnaie, 1716–2025",
+    question: "Que reste-t-il en 1928 du pouvoir d’achat de cent francs de 1913 ?",
+    result: "Aux prix de gros, cent francs conservés sans intérêt n’achètent plus en 1928 que l’équivalent de seize francs de 1913. Le coût de la vie d’une famille peut évoluer autrement.",
+    proofStatus: "en_cours",
+    proofGap: "Pour chiffrer les pertes par groupe, il manque les encours détenus, leurs dates de remboursement et les revenus perçus.",
+    cycle: "Monnaie et État"
+  },
   "03": {
     id: "synarchie",
     code: "03",
@@ -63,7 +73,7 @@ const DOSSIERS_BY_CODE: Readonly<
     question:
       "Une société secrète unifiée de financiers a-t-elle piloté la défaite de 1940 et Vichy, et les sources d'Annie Lacroix-Riz l'établissent-elles ?",
     result:
-      "Aucun acte fondateur de 1922, aucun registre ni procès-verbal n'est produit. Les réseaux patronaux et bancaires existent, mais neuf appuis majeurs remontent par chaîne de citations à une matrice unique de 1941 (le Pacte et le rapport Chavin).",
+      "Retirer les passages attribués au rapport Chavin laisse d’autres récits, mais leur indépendance reste à établir. L’enquête n’a pas retrouvé l’acte fondateur allégué de 1922.",
     proofStatus: "provisoire",
     proofGap:
       "Le carton AN F/7/15343 (rapport Chavin original, note Martin, notes RG de 1945–1946) et les dossiers de Haute-Cour 3W restent à ouvrir en salle de lecture.",
@@ -87,9 +97,9 @@ const DOSSIERS_BY_CODE: Readonly<
     code: "07",
     title: "Architecture transatlantique, 1945–1995",
     question:
-      "Un prêt de 650 millions de dollars lié à un quota de cinéma, plus de 3 millions de dollars de la CIA versés au Mouvement européen : l'Europe d'après-guerre est-elle une création de Washington, ou un compromis asymétrique que les Européens ont sollicité et combattu ?",
+      "Quelle influence les financements américains ont-ils exercée sur les choix européens ?",
     result:
-      "Washington bâtit trois étages d'influence : commercial (Blum-Byrnes 1946, Plan Marshall, dérogation agricole au GATT 1955), public (Smith-Mundt 1948) et clandestin (NSC 10/2, ACUE, CCF), dont l'art moderne du Dossier 06 est le volet des élites artistiques. Mais Monnet est fédéraliste dès 1940, Paris taxe les billets américains en 1948, la CEE déclenche la guerre du poulet en 1962 et la France obtient l'exception culturelle en 1993.",
+      "Richard Aldrich rapporte plus de trois millions de dollars versés par le comité américain ACUE, en majorité d’origine gouvernementale. La part exacte de la CIA et l’effet sur les décisions restent à établir.",
     proofStatus: "provisoire",
     proofGap:
       "Les cartons ACUE de Georgetown, les comptes AMW de la Fondation Jean Monnet à Lausanne et les comptes IMG de NARA RG 469 restent à ouvrir sur place.",

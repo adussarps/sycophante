@@ -99,7 +99,7 @@ export const DOSSIER07_ENTRY: DossierEntrySpec = {
   code: "07",
   title: "L'architecture transatlantique d'après-guerre",
   question:
-    "Un prêt de 650 millions de dollars lié à un quota de cinéma en 1946, une loi de 1948 qui protège les médias américains, plus de 3 millions de dollars de la CIA versés au Mouvement européen : l'Europe d'après-guerre est-elle une création pilotée par Washington, ou un compromis asymétrique que les Européens ont sollicité, amendé et parfois combattu ?",
+    "Un prêt de 650 millions de dollars lié à un quota de cinéma en 1946, une loi de 1948 qui protège les médias américains, plus de 3 millions de dollars d’aide via l’ACUE selon Aldrich : l'Europe d'après-guerre est-elle une création pilotée par Washington, ou un compromis asymétrique que les Européens ont sollicité, amendé et parfois combattu ?",
   answer:
     "Ni marionnette ni Europe spontanée. Washington bâtit entre 1946 et 1967 une architecture à trois étages : un étage commercial négocié à découvert (Blum-Byrnes, Plan Marshall, dérogation agricole au GATT), un étage public voté par le Congrès (Smith-Mundt) et un étage clandestin (NSC 10/2, ACUE, Congrès pour la liberté de la culture), dont l'art moderne du Dossier 06 constitue le volet destiné aux élites artistiques. Mais les Européens ne sont pas passifs : Monnet est fédéraliste dès 1940, Paris taxe les billets des films américains dès 1948, la CEE déclenche la guerre du poulet en 1962 et la France obtient l'exception culturelle en 1993.",
   contested: [
@@ -112,7 +112,7 @@ export const DOSSIER07_ENTRY: DossierEntrySpec = {
     {
       label: "Thèse contrarienne irénique (TH-02)",
       statement:
-        "décrit une Europe spontanée sans ingérence ; la clause de liaison Blum-Byrnes, la directive NSC 10/2 et plus de 3 millions de dollars ACUE versés au Mouvement européen la réfutent.",
+        "décrit une Europe spontanée sans ingérence ; la clause de liaison Blum-Byrnes, la directive NSC 10/2 et l’aide clandestine décrite par Aldrich la réfutent.",
       sourceIds: ["TRN-002", "TRN-006", "TRN-012"]
     },
     {
@@ -158,7 +158,7 @@ export const DOSSIER07_TIMELINE: DossierTimelineSpec = {
     { year: "1940", label: "Union Monnet", value: 10, targetId: "d7_s4" },
     { year: "1946", label: "Blum-Byrnes", value: 62, targetId: "d7_s1" },
     { year: "1948", label: "NSC 10/2 et IMG", value: 88, targetId: "d7_s3", alert: true },
-    { year: "1952", label: "ACUE 2/3", value: 95, targetId: "d7_s4", alert: true },
+    { year: "1952", label: "Budgets spéciaux", value: 95, targetId: "d7_s4", alert: true },
     { year: "1963", label: "Guerre du poulet", value: 48, targetId: "d7_s5" },
     { year: "1993", label: "Exception culturelle", value: 30, targetId: "d7_s5" }
   ],
@@ -173,7 +173,7 @@ export const DOSSIER07_TIMELINE: DossierTimelineSpec = {
       points: [
         { year: "1946", label: "Blum-Byrnes", value: 62, targetId: "d7_s1" },
         { year: "1948", label: "NSC 10/2 et IMG", value: 88, targetId: "d7_s3", alert: true },
-        { year: "1952", label: "ACUE 2/3", value: 95, targetId: "d7_s4", alert: true },
+        { year: "1952", label: "Budgets spéciaux", value: 95, targetId: "d7_s4", alert: true },
         { year: "1955", label: "Waiver GATT", value: 80, targetId: "d7_s1" }
       ],
       gapAfterLabel: "1957 · Traité de Rome"
@@ -205,7 +205,7 @@ export const DOSSIER07_TIMELINE: DossierTimelineSpec = {
       question:
         "La CIA a-t-elle fabriqué Jean Monnet et le Mouvement européen, ou a-t-elle financé un projet qui existait déjà depuis 1940 ?",
       summary:
-        "Monnet porte un projet d'union franco-britannique dès le 16 juin 1940 et fréquente la banque new-yorkaise depuis 1924. Entre 1949 et 1960, l'ACUE de Donovan et Dulles verse plus de 3 millions de dollars au Mouvement européen, soit au moins la moitié puis environ deux tiers de son budget.",
+        "Monnet porte un projet d’union franco-britannique dès 1940. Aldrich décrit plus de 3 millions de dollars d’aide via l’ACUE en 1949–1960. Quelle part des ressources du Mouvement européen venait de la CIA ?",
       whatChanges:
         "L'argent américain amplifie un fédéralisme européen déjà né : il paie congrès, campagnes de jeunesse et Collège d'Europe, sans dicter les votes nationaux, comme le montre le rejet de la CED par l'Assemblée nationale le 30 août 1954.",
       triggersNext:
@@ -282,7 +282,7 @@ export const DOSSIER07_TIMELINE: DossierTimelineSpec = {
       whatChanges:
         "Trois forces façonnent l'Europe communautaire : l'impulsion atlantique, la matrice ordolibérale allemande et le compromis planificateur français. L'ouverture financière totale n'arrive qu'entre 1984 et 1994, et le cinéma reste protégé.",
       triggersNext:
-        "Le dossier débouche sur trois fonds à ouvrir en salle de lecture (Georgetown, Lausanne, NARA) et sur l'audit formel CUE + Datalog de ses cinq thèses.",
+        "Le dossier débouche sur trois fonds à ouvrir en salle de lecture (Georgetown, Lausanne, NARA) et sur l'audit formel CUE + Datalog de ses six thèses.",
       quote:
         "WHEREAS the European Economic Community maintains unreasonable import restrictions upon imports of poultry from the United States",
       quoteSourceId: "TRN-010",
@@ -300,17 +300,17 @@ export const DOSSIER07_TIMELINE: DossierTimelineSpec = {
       kicker: "Banc de confrontation",
       title: "Banc de confrontation",
       summary:
-        "Cinq thèses passées au banc des pièces : Europe marionnette de la CIA, thèse contrarienne irénique, Empire by Invitation, déterminisme américain exclusif et continuum à trois étages.",
-      sourceIds: ["TRN-001", "TRN-002", "TRN-009", "TRN-012"]
+        "Six thèses passées au banc des pièces : Europe marionnette de la CIA, thèse contrarienne irénique, Empire by Invitation, déterminisme américain exclusif, continuum à trois étages et américanisation institutionnelle (Réveillard).",
+      sourceIds: ["TRN-001", "TRN-002", "TRN-009", "TRN-012", "TRN-023"]
     },
     {
       id: "d7_a3",
       kind: "balance",
       kicker: "Audit CUE v2 + Datalog",
-      title: "Cinq thèses, dix affirmations et invalidations formelles",
+      title: "Six thèses, douze affirmations et invalidations formelles",
       summary:
-        "Deux anachronismes causaux et des contradictions d'alliance dérivés mécaniquement sur TH-01, une hypothèse ouverte bloquée par trois fonds localisés sur TH-03.",
-      sourceIds: ["TRN-001", "TRN-003", "TRN-010", "TRN-020"]
+        "Deux anachronismes causaux et des contradictions d'alliance dérivés mécaniquement sur TH-01, deux hypothèses ouvertes (TH-03 et TH-06) bornées par les fonds localisés.",
+      sourceIds: ["TRN-001", "TRN-003", "TRN-010", "TRN-020", "TRN-023"]
     }
   ],
   annexes: [
@@ -319,21 +319,21 @@ export const DOSSIER07_TIMELINE: DossierTimelineSpec = {
       kind: "annex",
       kicker: "A1",
       title: "Chronologie et affirmations",
-      summary: "Dix-sept jalons datés 1940–1993, les trois étages et les dix affirmations confrontées."
+      summary: "Dix-sept jalons datés 1940–1993, les trois étages et les douze affirmations confrontées."
     },
     {
       id: "d7_a2",
       kind: "annex",
       kicker: "A2",
       title: "Bordereau et salle de lecture",
-      summary: "Les 22 pièces (8 PDF miroirs LFS), les 2 séries CSV et les 3 fonds à ouvrir sur place."
+      summary: "Les 25 pièces (8 PDF miroirs LFS), les 2 séries CSV et les 3 fonds à ouvrir sur place."
     },
     {
       id: "d7_a3",
       kind: "annex",
       kicker: "A3",
       title: "Audit épistémique CUE et Datalog",
-      summary: "Cinq thèses, statuts formels et sortie vérifiée du moteur Datalog stratifié."
+      summary: "Six thèses, statuts formels et sortie vérifiée du moteur Datalog stratifié."
     }
   ]
 }
@@ -381,12 +381,12 @@ export const D7_ACT2_SUBLINKS: ReadonlyArray<EpisodeSubLink> = [
   {
     label: "Acte III : ACUE, CIA et Jean Monnet",
     targetId: "d7_s4",
-    detail: "Plus de 3 millions de dollars versés au Mouvement européen (1949–1960)"
+    detail: "Plus de 3 millions de dollars d’aide via l’ACUE selon Aldrich (1949–1960)"
   },
   {
     label: "Banc de confrontation (T1)",
     targetId: "d7_s2",
-    detail: "Ce qui tient et ce qui cède dans les cinq thèses"
+    detail: "Ce qui tient et ce qui cède dans les six thèses"
   }
 ]
 
@@ -677,7 +677,7 @@ export const D7_SECTION_4: Dossier07SectionSpec = {
   question:
     "La CIA a-t-elle fabriqué Jean Monnet et le Mouvement européen, ou a-t-elle financé un projet qui existait déjà depuis 1940 ?",
   answer:
-    "Elle a financé massivement un projet qui existait déjà. Monnet porte un projet d'union franco-britannique dès le 16 juin 1940 et fréquente la haute finance new-yorkaise depuis 1924. Entre 1949 et 1960, l'ACUE de Donovan et Dulles verse plus de 3 millions de dollars au Mouvement européen, au moins la moitié puis environ deux tiers de son budget, en réponse à des demandes européennes. Cet argent n'empêche pas l'Assemblée nationale de rejeter la CED en 1954.",
+    "Monnet porte un projet d’union franco-britannique dès 1940. Selon Aldrich, l’ACUE soutient ensuite les fédéralistes avec des fonds surtout gouvernementaux, mais aussi privés. La part propre à la CIA reste à établir. Le rejet de la CED en 1954 montre que le financement ne garantissait pas l’issue du vote.",
   contestedTargetId: "d7_s2",
   contestedTag: "Récit confronté",
   fiveSteps: {
@@ -694,16 +694,16 @@ export const D7_SECTION_4: Dossier07SectionSpec = {
         "Entre 1924 et 1940, Monnet mène une carrière de banquier d'affaires international, notamment à New York. Il y côtoie John Foster Dulles, John McCloy et George Ball bien avant la guerre froide, ce qui explique ses réseaux américains sans supposer de recrutement.",
         "Le 16 juin 1940, président du Comité de coordination franco-britannique, il co-élabore à Londres la déclaration d'union indissoluble : organes communs de défense, d'économie et de finance, citoyenneté commune. La CIA n'existe pas encore ; elle naîtra sept ans plus tard.",
         "À l'été 1948, William Donovan (ancien chef de l'OSS) et Allen Dulles fondent l'American Committee on United Europe, avec Thomas Braden comme directeur exécutif. Ils répondent aux sollicitations de fédéralistes européens déjà actifs, comme Churchill et Coudenhove-Kalergi.",
-        "Entre 1949 et 1960, l'ACUE injecte plus de 3 millions de dollars, pour l'essentiel d'origine gouvernementale, dans le Mouvement européen : au moins la moitié de son budget, puis probablement les deux tiers après 1952. L'argent paie congrès, campagnes de jeunesse et Collège d'Europe.",
+        "Aldrich décrit plus de 3 millions de dollars d’aide en 1949–1960. Les fonds destinés à des projets comme la Campagne européenne de la jeunesse ne figurent pas tous au budget ordinaire du Mouvement.",
         "En octobre 1955, Monnet fonde le Comité d'action pour les États-Unis d'Europe, installé à Lausanne, en liaison constante avec Washington ; la part exacte des fonds américains dans ses comptes reste à chiffrer."
       ],
       takeaway:
         "L'argent américain amplifie et oriente un mouvement européen qui existait avant lui ; il ne le crée pas, et il ne commande pas les parlements."
     },
     tippingPoint: [
-      "La preuve la plus nette des limites du levier clandestin tombe le 30 août 1954 : malgré les fonds de l'ACUE mobilisés en faveur de la Communauté européenne de défense, l'Assemblée nationale française rejette la CED.",
-      "L'historien Geir Lundestad propose en 1986 une formule qui rend compte des deux faits à la fois : l'hégémonie américaine en Europe occidentale fut largement un empire par invitation. Les gouvernements européens demandent l'aide américaine, que Washington accorde en orientant les choix.",
-      "Cette thèse reste toutefois une hypothèse ouverte dans le modèle formel : seuls les cartons ACUE de Georgetown (TRN-020) et les comptes AMW de Lausanne (TRN-021) permettront de mesurer la frontière entre soutien sollicité et dépendance politique."
+      "La preuve la plus nette des limites du levier clandestin tombe le 30 août 1954 : malgré les fonds de l'ACUE mobilisés en faveur de la Communauté européenne de défense, l'Assemblée nationale française rejette la CED. L'historien Christophe Réveillard (1995–2002) souligne que ce rejet stoppe la greffe directe d'un modèle constitutionnel fédéral d'inspiration américaine (CED 1952 et Communauté politique européenne 1953), distinct du fonctionnalisme de la CECA, comme le confirme l'enquête sociologique d'Antonin Cohen (2005) sur l'ACUE et les juristes comparatistes.",
+      "L'historien Geir Lundestad propose en 1986 une formule qui rend compte des deux faits à la fois : l'hégémonie américaine en Europe occidentale fut largement un empire par invitation. Les gouvernements européens demandent l'aide américaine, que Washington accorde en orientant les choix, tandis que Réveillard pointe la tension durable entre logique supranationale technicienne et souverainetés nationales.",
+      "Ces lectures (TH-03 et TH-06) restent toutefois des hypothèses ouvertes dans le modèle formel : seuls les cartons ACUE de Georgetown (TRN-020) et les comptes AMW de Lausanne (TRN-021) permettront de mesurer la frontière entre soutien sollicité, circulation institutionnelle et dépendance politique."
     ],
     bridgeToNext: {
       text:
@@ -735,7 +735,7 @@ export const D7_SECTION_4: Dossier07SectionSpec = {
       pieceHeading: "Richard J. Aldrich · « OSS, CIA and European Unity » (1997)",
       sourceId: "TRN-012",
       cote: "Diplomacy & Statecraft, vol. 8, n° 1, mars 1997, pp. 184–227",
-      folio: "pp. 184–185 (PDF miroir local archivé)",
+      folio: "p. 185, vue PDF 3 · réserves p. 212 et 214",
       date: "Mars 1997",
       quoteKind: "archive",
       pieceSays:
@@ -743,7 +743,7 @@ export const D7_SECTION_4: Dossier07SectionSpec = {
       quoteTierNote:
         "Étage interprétation : article universitaire fondé sur archives déclassifiées ; les cartons primaires de l'ACUE (TRN-020) restent à ouvrir.",
       conclusion:
-        "Le financement clandestin américain du Mouvement européen est massif en proportion de son budget, sans être massif en dollars.",
+        "Aldrich estime importante la contribution américaine. Il précise p. 214 que les budgets de 1953 à 1960 ne sont pas connus avec précision.",
       cannotDraw:
         "Aldrich ne montre pas que cet argent a créé le mouvement : il souligne que Donovan et Dulles répondaient à des demandes européennes."
     },
@@ -763,11 +763,29 @@ export const D7_SECTION_4: Dossier07SectionSpec = {
         "La convergence entre besoins européens et puissance américaine explique la période 1945–1952 mieux qu'une contrainte unilatérale.",
       cannotDraw:
         "Le concept ne gomme ni l'asymétrie de négociation ni la clandestinité vis-à-vis des parlements européens."
+    },
+    {
+      contextBefore:
+        "L'historien Christophe Réveillard (Centre Roland Mousnier, CNRS / Sorbonne Université) déplace l'analyse des seuls financements vers le transfert du modèle institutionnel fédéral américain dans les projets de 1952–1954 (CED et CPE), prolongé en sociologie politique par Antonin Cohen (2005).",
+      pieceHeading: "Christophe Réveillard · Modèle américain et fédération (2002)",
+      sourceId: "TRN-023",
+      cote: "Thèse Paris IV (1995PA040059) ; IRHiS / Lille III, 2002, pp. 179–197",
+      folio: "résumé éditeur (DOI 10.4000/books.irhis.1900)",
+      date: "2001–2002",
+      quoteKind: "archive",
+      pieceSays:
+        "American influence on post-war France extended beyond the economic sphere to institutional settings. The fathers of European integration were divided between “functionalists” and “federalists”. The former took their inspiration from 19th Century thinkers ranging from St Simon to Proudhon. Their ideas presided over the creation of the European Community for Coal and Steel. But American influence was greatest amongst the federalists who promoted the project of common European Defence. Their brand of federalism was closest to Jeffersonian and Hamiltonian ideals, although “total federalism” was advocated by a few.",
+      quoteTierNote:
+        "Étage interprétation : travaux universitaires (1995–2002) croisés avec Antonin Cohen (TRN-025), à distinguer des essais souverainistes ultérieurs de l'auteur.",
+      conclusion:
+        "Réveillard rapproche le fédéralisme des promoteurs de la CED des modèles américains. Le vote du 30 août 1954 met en échec la CED, sans prouver la disparition de toute influence américaine.",
+      cannotDraw:
+        "Cette filiation doctrinale n'efface ni l'ancrage européen du fonctionnalisme (CECA), ni le compromis intergouvernemental du Traité de Rome (1957), ni les comptes primaires encore fermés (TRN-020, TRN-021)."
     }
   ],
-  chartTitle: "Part clandestine ACUE du budget du Mouvement européen",
+  chartTitle: "Fonds américains : deux bases de calcul",
   chartCaption:
-    "Part du budget du Mouvement européen couverte par les fonds de l'ACUE selon Richard Aldrich (1997) : au moins 50 % en 1949–1951, puis environ 67 % après 1952. Estimation d'étage interprétation (série mixte), en attente des comptes primaires de Georgetown (TRN-020).",
+    "Aldrich (p. 214) reprend les estimations de Rebattet puis retranche les fonds européens antérieurs à l’aide américaine. Ce changement de base ne mesure ni une hausse annuelle ni la part de la CIA. Pour 1953–1960, il avance deux tiers à titre d’hypothèse, faute de budgets précis.",
   chartSourceIds: ["TRN-012", "TRN-020"],
   gap: {
     text:
@@ -817,7 +835,7 @@ export const D7_SECTION_5: Dossier07SectionSpec = {
     ],
     bridgeToNext: {
       text:
-        "Pour tester les cinq interprétations face à face, de l'Europe marionnette de la CIA au continuum à trois étages, ouvrez le banc de confrontation et l'audit formel CUE + Datalog.",
+        "Pour tester les six interprétations face à face, de l'Europe marionnette de la CIA au continuum à trois étages et à la critique de Réveillard, ouvrez le banc de confrontation et l'audit formel CUE + Datalog.",
       targetId: "d7_s2",
       targetLabel: "Ouvrir le Banc de confrontation (T1)"
     }
@@ -894,9 +912,9 @@ export const D7_SECTION_2_HEADER = {
   code: "T1",
   title: "Banc de confrontation",
   question:
-    "Qu'est-ce qui cède devant les pièces : l'Europe marionnette de la CIA, l'Europe spontanée sans ingérence, ou le seul déterminisme américain ?",
+    "Qu'est-ce qui cède devant les pièces : l'Europe marionnette de la CIA, l'Europe spontanée sans ingérence, le déterminisme américain ou la critique de la supranationalité ?",
   answer:
-    "Cinq récits s'affrontent sur l'Europe d'après-guerre. Passés au banc des pièces primaires et du moteur CUE + Datalog, trois cèdent (le complot maximaliste, la thèse contrarienne irénique et le déterminisme américain exclusif), un reste suspendu à trois fonds fermés (Empire by Invitation) et le continuum à trois étages résiste à l'épreuve."
+    "Six récits s'affrontent sur l'Europe d'après-guerre. Passés au banc des pièces primaires et du moteur CUE + Datalog, trois cèdent (le complot maximaliste, la thèse contrarienne irénique et le déterminisme américain exclusif), deux restent des hypothèses ouvertes (Empire by Invitation et l'américanisation institutionnelle de Réveillard) et le continuum à trois étages résiste à l'épreuve."
 } as const
 
 export interface D7ContestedBlock {
@@ -914,7 +932,7 @@ export const D7_SECTION_2_BLOCKS: ReadonlyArray<D7ContestedBlock> = [
     heading: "L'Europe marionnette de la CIA (TH-01)",
     layer: "memoire",
     holds:
-      "L'ACUE de Donovan et Dulles a bien versé plus de 3 millions de dollars au Mouvement européen entre 1949 et 1960, et Thomas Braden a revendiqué en 1967 le financement secret d'organisations culturelles.",
+      "Aldrich décrit plus de 3 millions de dollars d’aide clandestine via l’ACUE en 1949–1960. Thomas Braden a revendiqué en 1967 le financement secret d’organisations culturelles.",
     breaks:
       "Deux anachronismes causaux la ruinent : NSC 10/2 et l'ACUE (1948) sont postérieurs de huit ans au projet d'union de Monnet (16 juin 1940). Trois ripostes documentées contredisent toute alliance de soumission : la loi cinéma de 1948, la guerre du poulet de 1963 et l'exception culturelle de 1993.",
     sourceIds: ["TRN-001", "TRN-003", "TRN-010", "TRN-015", "TRN-017"]
@@ -958,6 +976,16 @@ export const D7_SECTION_2_BLOCKS: ReadonlyArray<D7ContestedBlock> = [
     breaks:
       "Consensus provisoire : il serait révisé si les fonds TRN-020 à TRN-022 montraient que les flux clandestins dictaient les décisions européennes, ou que les étages n'avaient aucun lien budgétaire.",
     sourceIds: ["TRN-004", "TRN-005", "TRN-006", "TRN-011", "TRN-019", "ART-008"]
+  },
+  {
+    id: "d7c_reveillard",
+    heading: "Américanisation institutionnelle, Réveillard (TH-06)",
+    layer: "interpretation",
+    holds:
+      "Christophe Réveillard (1995–2002) éclaire le clivage entre fonctionnalistes (CECA) et fédéralistes (CED et CPE 1952–1954), chez qui la référence constitutionnelle américaine fut décisive, en convergence avec la sociologie de l'ACUE par Antonin Cohen (2005) et la tension entre supranationalité et souverainetés nationales jusqu'au vote d'août 1954.",
+    breaks:
+      "Hypothèse ouverte et nuancée : le Traité de Rome (1957) réintroduit un compromis intergouvernemental hybride, l'ordolibéralisme allemand répond à une logique propre, la généralisation de la supranationalité en ferment mécanique de conflit reste débattue, et les essais souverainistes ultérieurs de l'auteur doivent être distingués de ses travaux universitaires sur archives.",
+    sourceIds: ["TRN-008", "TRN-009", "TRN-012", "TRN-023", "TRN-024", "TRN-025"]
   }
 ]
 

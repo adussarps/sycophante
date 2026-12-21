@@ -1,6 +1,7 @@
 import { UiSchema, type View } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
+import { CERTAINTY_LABELS, RELATION_KIND_LABELS } from "../data/semantic-labels.ts"
 import {
   SEMANTIC_INDEX,
   type SemanticActor,
@@ -17,6 +18,7 @@ type ExplorerMode = typeof ExplorerMode.Type
 
 const RelationKindFilter = Schema.Literals([
   "all",
+  "assistant_to",
   "targets_for_arrest",
   "hunts",
   "finances",
@@ -92,23 +94,14 @@ const TIMELINE_SHORTCUTS: ReadonlyArray<string> = [
 
 const ACTOR_KIND_LABELS: Readonly<Record<SemanticActor["kind"], string>> = {
   person: "Personne",
+  group: "Groupe de personnes",
   organisation: "Organisation",
   state_service: "Service d'État"
 }
 
-const RELATION_KIND_LABELS: Readonly<Record<string, string>> = {
-  all: "Toutes",
-  targets_for_arrest: "Cible d'arrestation",
-  hunts: "Traque",
-  finances: "Finance",
-  recruits: "Recrute",
-  protects: "Protège",
-  opposes: "S'oppose à",
-  collaborates_with: "Collabore avec"
-}
-
 const RELATION_KIND_OPTIONS: ReadonlyArray<RelationKindFilter> = [
   "all",
+  "assistant_to",
   "targets_for_arrest",
   "hunts",
   "finances",
@@ -117,12 +110,6 @@ const RELATION_KIND_OPTIONS: ReadonlyArray<RelationKindFilter> = [
   "opposes",
   "collaborates_with"
 ]
-
-const CERTAINTY_LABELS: Readonly<Record<SemanticEvent["certainty"], string>> = {
-  established: "Établi",
-  probable: "Probable",
-  alleged: "Allégué"
-}
 
 const REVISION_FIELD_LABELS: Readonly<Record<string, string>> = {
   start: "Date de début",
@@ -156,6 +143,9 @@ const formatPeriod = (start: string, end?: string): string => {
   if (start === end) return start
   return `${start} → ${end}`
 }
+
+const _relationDate = (rel: SemanticRelation) =>
+  (rel.eventKey && EVENTS_BY_KEY.get(rel.eventKey)?.reading?.date) || formatPeriod(rel.start, rel.end)
 
 const relationBadgeClass = (kind: string): string => {
   if (kind === "targets_for_arrest" || kind === "hunts" || kind === "opposes") {
@@ -450,7 +440,7 @@ const renderActorDetail = (
             h.tbody.children(
               ...actorRelations.map((rel) =>
                 h.tr.children(
-                  h.td.class("mono").children(formatPeriod(rel.start, rel.end)),
+                  h.td.class("mono").children(_relationDate(rel)),
                   h.td.children(
                     rel.fromActor === actor.key
                       ? h.strong.children(rel.fromLabel)
@@ -488,7 +478,7 @@ const renderActorDetail = (
           ...actorEvents.map((ev) =>
             h.article.class("card", "milestone-card").children(
               h.div.class("milestone-head").children(
-                h.span.class("milestone-date").children(formatPeriod(ev.start, ev.end)),
+                h.span.class("milestone-date").children(ev.reading?.date ?? formatPeriod(ev.start, ev.end)),
                 h.div.class("claim-badges").children(
                   h.span
                     .class("badge", certaintyBadgeClass(ev.certainty))
@@ -762,7 +752,7 @@ const renderTimelineMode = (
                 ...matchingEvents.map((ev) =>
                   h.article.class("card", "milestone-card").children(
                     h.div.class("milestone-head").children(
-                      h.span.class("milestone-date").children(formatPeriod(ev.start, ev.end)),
+                      h.span.class("milestone-date").children(ev.reading?.date ?? formatPeriod(ev.start, ev.end)),
                       h.div.class("claim-badges").children(
                         h.span
                           .class("badge", certaintyBadgeClass(ev.certainty))
@@ -811,7 +801,7 @@ const renderTimelineMode = (
                   h.tbody.children(
                     ...matchingRelations.map((rel) =>
                       h.tr.children(
-                        h.td.class("mono").children(formatPeriod(rel.start, rel.end)),
+                        h.td.class("mono").children(_relationDate(rel)),
                         h.td.children(ActorLinkButton(h, rel.fromActor, rel.fromLabel)),
                         h.td.children(
                           h.span
@@ -898,7 +888,7 @@ const renderRelationsMode = (
             h.tbody.children(
               ...filtered.map((rel) =>
                 h.tr.children(
-                  h.td.class("mono").children(formatPeriod(rel.start, rel.end)),
+                  h.td.class("mono").children(_relationDate(rel)),
                   h.td.children(ActorLinkButton(h, rel.fromActor, rel.fromLabel)),
                   h.td.children(
                     h.span

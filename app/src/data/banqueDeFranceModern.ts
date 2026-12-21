@@ -6,6 +6,12 @@ import type {
   SourcePiece,
   VerdictPoint
 } from "../framework/types.ts"
+import { LEGAL_PROOFS } from "../generated/legalProofs.ts"
+import { PIECES_INDEX } from "../generated/piecesIndex.ts"
+
+export const PROOF_1973 = LEGAL_PROOFS["02-banque-de-france-1945-2025/MOD-CL-011"]
+export const ARTICLE_2 = PROOF_1973.links["convention-1973-art2"]
+const ARTICLE_19 = PROOF_1973.links["loi-1973-art19"]
 
 export interface ModernTimelineNode {
   readonly year: string
@@ -110,13 +116,14 @@ export interface CentralBankCompareRow {
   readonly sourceIds: ReadonlyArray<string>
 }
 
+const manas = PIECES_INDEX["MOD-029"]!
 export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
   {
     id: "MOD-001",
-    title: "Loi n° 45-015 du 2 décembre 1945 (nationalisation BdF, 4 grandes banques et CNC)",
-    cote: "JORF 3 décembre 1945 / Légifrance LEGITEXT000006072686",
+    title: "Indemnisation des actionnaires : lois des 2 décembre 1945, 8 avril et 17 mai 1946",
+    cote: "JORF / Légifrance LEGITEXT000006072686 ; recueil, p. 304, 308 et 310",
     depot: "Journal officiel / Légifrance",
-    date: "2 décembre 1945",
+    date: "2 décembre 1945, 8 avril et 17 mai 1946",
     period: "1945-1973",
     nature: "Loi de nationalisation et d'organisation du crédit",
     layer: "trace",
@@ -124,19 +131,29 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006072686",
     secondaryUrl: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000313937",
     summary:
-      "Transfère intégralement le capital de la Banque de France à l'État au 1er janvier 1946 (art. 1), met fin aux représentants des actionnaires au 31 décembre 1945, indemnise les porteurs en obligations nominatives amortissables (art. 2 : 4 obligations 3 % sur 20 ans), nationalise les 4 grandes banques de dépôts et crée le Conseil national du crédit.",
-    gap: "Souvent idéalisée en « nationalisation absolue mettant la monnaie au service gratuit du peuple » : les anciens actionnaires sont indemnisés jusqu'en 1965 et la politique monétaire reste encadrée par le CNC et la contrainte extérieure.",
+      "Le capital est transféré à l’État au 1er janvier 1946. L’article 2 prévoit des obligations nominatives négociables : cinquante ans au maximum et un intérêt plafonné à 2 %, puis à 3 % le 8 avril 1946.",
+    gap: "Les plafonds ne donnent pas les modalités appliquées. La Cour des comptes les décrit rétrospectivement (MOD-018, p. 13).",
     limits: "Texte fondateur de la propriété publique ; ne documente pas les tensions ultérieures entre gouverneurs (Baumgartner) et ministres des Finances.",
     excerpts: [
       {
         label: "Article 1er — Transfert intégral du capital à l'État",
         locator: "LEGITEXT000006072686, art. 1",
-        text: "A compter du 1er janvier 1946, la Banque de France est nationalisée. Elle continue à assurer seule l'émission des billets de banque sur l'ensemble du territoire métropolitain. Les actions de la Banque sont transférées à l'État, qui les détient en propriété. Les conseillers et censeurs désignés par les actionnaires cessent d'exercer leurs fonctions le 31 décembre 1945."
+        text: "À compter du 1er janvier 1946, la Banque de France est nationalisée. […] Les actions de la Banque de France sont transférées à l’État, qui les détient en propriété."
       },
       {
         label: "Article 2 — Indemnisation des actionnaires par obligations négociables",
         locator: "LEGITEXT000006072686, art. 2",
-        text: "Les actionnaires reçoivent des obligations nominatives négociables délivrées par la Banque, dont la valeur de remboursement est fixée à la valeur liquidative de l'action telle qu'elle sera déterminée par une commission […] Le montant retenu ne peut, toutefois, dépasser le cours moyen de la période écoulée du 1er septembre 1944 au 31 août 1945."
+        text: "Les actionnaires reçoivent des Obligations nominatives négociables délivrées par la Banque, dont la valeur de remboursement est fixée à la valeur liquidative de l’action telle qu’elle sera déterminée par une commission […]"
+      },
+      {
+        label: "Relèvement du plafond",
+        locator: "Loi du 8 avril 1946, article premier, recueil p. 308",
+        text: "Les caractéristiques des Obligations et les conditions d’amortissement en cinquante ans au plus sont fixées par arrêté du Ministre des Finances, sans toutefois que le taux d’intérêt alloué puisse excéder trois pour cent."
+      },
+      {
+        label: "Prix de rachat",
+        locator: "Loi du 17 mai 1946, art. 4, recueil p. 310",
+        text: "[…] il ne sera pas tenu compte de la date d’acquisition pour le calcul du prix de rachat des actions de la Banque de France […]"
       }
     ]
   },
@@ -205,8 +222,8 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     excerpts: [
       {
         label: "Article 19 — Maintien explicite des avances et prêts à l'État",
-        locator: "Loi n° 73-7, art. 19 (en vigueur 4 janv. 1973 – 1er janv. 1994)",
-        text: "Les conditions dans lesquelles l'État peut obtenir de la Banque des avances et des prêts sont fixées par des conventions passées entre le ministre de l'économie et des finances et le gouverneur, autorisé par délibération du conseil général. Ces conventions doivent être approuvées par le Parlement."
+        locator: ARTICLE_19.locator,
+        text: ARTICLE_19.quote
       },
       {
         label: "Article 24 & Article 25 — Réescompte des titres publics maintenu, présentation directe exclue",
@@ -228,13 +245,13 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     url: "https://www.senat.fr/rap/1973-1974/i1973_1974_0090.pdf",
     summary:
       "Signée huit mois après la loi du 3 janvier 1973 par Valéry Giscard d'Estaing et le gouverneur Olivier Wormser, elle fixe un plafond unique de 20,5 milliards de francs de concours de trésorerie de la Banque au Trésor — dont 10,5 milliards non rémunérés (taux 0 %) et 10 milliards rémunérés au taux le plus bas — avec révision automatique selon les pertes/gains du Fonds de stabilisation des changes (art. 5).",
-    gap: "Preuve irréfutable que la loi du 3 janvier 1973 n'a pas supprimé les avances gratuites à l'État : ce plafond de 20,5 Mds F (dont 10,5 Mds gratuits) a même grimpé par jeu du FSC jusqu'à ~36 Mds F à apurer en 1993.",
-    limits: "L'inflation des années 1970–1980 a toutefois érodé la valeur réelle de ce plafond nominal non indexé sur le PIB.",
+    gap: ARTICLE_2.reason,
+    limits: PROOF_1973.limit,
     excerpts: [
       {
         label: "Article 2 de la Convention du 17 septembre 1973 (verbatim)",
-        locator: "Rapport Sénat n° 90 (1973–1974)",
-        text: "ARTICLE 2. — Les concours de trésorerie apportés par la Banque au Trésor public s'élèvent à un montant maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés. À concurrence de 10 milliards de francs, ils sont rémunérés au taux le plus bas pratiqué par la Banque à l'occasion de ses interventions les plus récentes, au jour le jour ou à très court terme, sur le marché monétaire. Les montants visés aux alinéas précédents sont éventuellement réduits ou majorés conformément aux dispositions de l'article 5."
+        locator: ARTICLE_2.locator,
+        text: ARTICLE_2.quote
       }
     ]
   },
@@ -557,8 +574,13 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
     excerpts: [
       {
         label: "Bertrand Blancheton — Cahiers du GREThA n° 2015-03",
-        locator: "p. 11–12",
-        text: "Une convention de Trésorerie du 17 septembre 1973 fixe ainsi le montant des concours de la Banque à 20,5 milliards de francs dont la moitié à titre gratuit […] La loi de 1973 préserve très clairement la possibilité pour l'État de se financer auprès de la Banque de France."
+        locator: "p. 6–7",
+        text: "Une convention de Trésorerie du 17 septembre 1973 fixe ainsi le montant des concours de la Banque à 20,5 milliards de francs dont la moitié à titre gratuit. […] La loi de 1973 préserve très clairement la possibilité pour l’Etat de se financer auprès de la Banque de France – même gratuitement - et la maintient sous une forte tutelle."
+      },
+      {
+        label: "Cour des comptes — Indemnisation des anciens actionnaires",
+        locator: "Mars 2005, p. 13 (vue 10)",
+        text: "Les dernières obligations à 3 % qui restaient en circulation furent remboursées à compter du 1er janvier 1965, date à laquelle elles cessèrent de porter intérêt."
       }
     ]
   },
@@ -803,6 +825,13 @@ export const MODERN_SOURCES: ReadonlyArray<SourcePiece> = [
         text: "18 mai 1981 (8 jours après Mitterrand) : FOMC porte la bande Fed Funds à 16–22 % (pic hebdo 19,93 % en juil. 1981). Mars 1983 : ~$14 Mds de sorties de devises depuis août 1982, réserves constituées « en totalité par des ressources empruntées ». 19 sept. 1990 : la Bundesbank fixe ses conditions (indépendance absolue, stabilité des prix, interdiction du financement monétaire) qui deviennent les art. 104–107 de Maastricht."
       }
     ]
+  },
+  {
+    ...manas,
+    period: "1945-1973",
+    summary: manas.synthesis,
+    gap: manas.ecart,
+    excerpts: [{ label: manas.firstExcerpt!.heading, locator: manas.firstExcerpt!.locator, text: manas.firstExcerpt!.quote }]
   }
 ]
 
@@ -817,9 +846,9 @@ export const MODERN_TIMELINE: ReadonlyArray<ModernTimelineNode> = [
     title: "Nationalisation & CNC",
     metric: "100 % État (1er janv. 1946)",
     summary:
-      "La loi du 2 décembre 1945 transfère le capital à l'État (indemnisation en 4 obligations 3 % sur 20 ans) et place le crédit sous la tutelle du Conseil national du crédit.",
+      "La loi du 2 décembre 1945 prévoit le transfert du capital à l’État au 1er janvier 1946, l’indemnisation en obligations et la création du Conseil national du crédit.",
     keyShift: "Fin de 145 ans d'actionnariat privé ; naissance du crédit administré.",
-    sourceIds: ["MOD-001", "MOD-002"]
+    sourceIds: ["MOD-001", "MOD-002", "MOD-029", "MOD-018"]
   },
   {
     year: "1948",
@@ -1206,12 +1235,12 @@ export const LAW_1973_COMPARISON: ReadonlyArray<Law1973ComparisonRow> = [
     sourceIds: ["MOD-004"]
   },
   {
-    claim: "« Après 1973, l'État ne dispose plus d'aucune avance gratuite de la Banque de France. »",
-    textQuote: "Convention 17 sept. 1973, art. 2 : « Concours maximum de 20,5 milliards de francs. Dans la limite de 10,5 milliards de francs, ces concours ne sont pas rémunérés. »",
-    articleRef: "Loi n° 73-1121 / Rapport Sénat n° 90",
-    verdict: "refute",
-    gap: "Huit mois après la loi de janvier, Giscard et Wormser consolident 20,5 Md F de concours dont 10,5 Md F à taux zéro, ajustés automatiquement sur le FSC (laissant ~36 Md F à apurer en 1993).",
-    sourceIds: ["MOD-005"]
+    claim: PROOF_1973.text,
+    textQuote: `« ${ARTICLE_2.focus} »`,
+    articleRef: `${ARTICLE_2.locator}, p. ${ARTICLE_2.printedPage}`,
+    verdict: PROOF_1973.verdict,
+    gap: `${PROOF_1973.note} ${PROOF_1973.limit}`,
+    sourceIds: ["MOD-004", "MOD-005"]
   },
   {
     claim: "« La loi de 1973 a interdit à la Banque de France d'acheter des titres de dette de l'État. »",

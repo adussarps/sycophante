@@ -9,8 +9,9 @@ import {
   supportKindTooltip
 } from "../framework/supportBadge.ts"
 import { ARCHIVE_MIRRORS } from "../generated/archiveMirrors.ts"
+import { LEGAL_PROOFS } from "../generated/legalProofs.ts"
 import { PIECES_INDEX } from "../generated/piecesIndex.ts"
-import { LayerBadge, TierMark } from "./SourceChips.ts"
+import { LayerBadge, TierMark, VerdictBadge } from "./SourceChips.ts"
 
 export const SourceDrawerMessage = UiSchema.TaggedEnum({
   ClickedClose: {},
@@ -108,7 +109,9 @@ export const SourceDrawer = SourceDrawerDef.make({
       indexed?.supportKind === "facsimile"
         ? "Ouvrir le fac-similé dans la liseuse →"
         : indexed?.supportKind === "pdf" && defaultPage
-          ? `Ouvrir le PDF dans la liseuse (p. ${defaultPage}) →`
+          ? firstExcerpt?.printedPage && firstExcerpt.page === defaultPage
+            ? `Ouvrir le PDF · vue ${defaultPage} (page imprimée ${firstExcerpt.printedPage}) →`
+            : `Ouvrir le PDF dans la liseuse (p. ${defaultPage}) →`
           : indexed?.supportKind === "iiif"
             ? "Ouvrir l'original IIIF dans la liseuse →"
             : indexed?.supportKind === "salle"
@@ -220,7 +223,11 @@ export const SourceDrawer = SourceDrawerDef.make({
                   h.div.class("archive-quote-head").children(
                     h.span.class("archive-quote-label").children(firstExcerpt.heading),
                     firstExcerpt.locator &&
-                      h.span.class("mono").children(firstExcerpt.locator)
+                      h.span.class("mono").children(
+                        firstExcerpt.locator,
+                        firstExcerpt.printedPage !== undefined &&
+                          ` · p. imprimée ${firstExcerpt.printedPage} · vue PDF ${firstExcerpt.page}`
+                      )
                   ),
                   h.blockquote
                     .class("archive-quote-text")
@@ -278,6 +285,21 @@ export const SourceDrawer = SourceDrawerDef.make({
                   "Cette cote provient de l'appareil de notes d'un auteur et n'a été ni localisée au catalogue ni ouverte. Une cote citée prouve qu'un auteur l'a mentionnée ; elle ne prouve rien du document."
                 )
               ),
+
+            ...Object.values(LEGAL_PROOFS).flatMap((proof) =>
+              Object.values(proof.links).filter((link) => link.pieceId === id).map((link) =>
+                h.section.class("drawer-section", "drawer-gap").children(
+                  h.h3.children(`Affirmation examinée · ${proof.id}`),
+                  h.p.children(h.strong.children(proof.text)),
+                  h.div.children(VerdictBadge(h, proof.verdict)),
+                  h.p.children(link.reason),
+                  h.p.children(proof.limit),
+                  h.button.class("reader-secondary-link").attrs({ type: "button" })
+                    .on("click", SourceDrawerMessage.ClickedOpenReader({ pieceId: id, page: link.page }))
+                    .children(`Lire le passage · vue PDF ${link.page} →`)
+                )
+              )
+            ),
 
             // 4. Synthèse & écart
             synthesis.length > 0 &&

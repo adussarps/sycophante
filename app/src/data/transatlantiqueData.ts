@@ -361,7 +361,7 @@ export const TRANSATLANTIQUE_SOURCES: ReadonlyArray<SourcePiece> = [
     "interpretation",
     "lu",
     "https://warwick.ac.uk/fac/soc/pais/people/aldrich/publications/oss_cia_united_europe_eec_eu.pdf",
-    "S'appuyant sur des archives déclassifiées américaines et britanniques, l'historien du renseignement Richard J. Aldrich (Université de Nottingham / Warwick) établit que l'American Committee on United Europe (ACUE) — fondé à l'été 1948 par William J. Donovan (ancien chef de l'OSS) et Allen W. Dulles (futur directeur de la CIA), avec Thomas W. Braden comme directeur exécutif — a injecté discrètement plus de 3 millions de dollars entre 1949 et 1960, principalement d'origine gouvernementale américaine (CIA), dans le Mouvement européen (qui compte Churchill, Spaak, Adenauer, Blum et De Gasperi comme présidents d'honneur). Cette contribution clandestine a représenté au moins la moitié du budget du Mouvement européen et probablement les deux tiers après 1952, tout en finançant la Campagne européenne de la jeunesse et le Collège d'Europe.",
+    "Aldrich décrit plus de 3 millions de dollars d’aide clandestine via l’ACUE en 1949–1960. Les fonds sont principalement gouvernementaux, mais aussi privés. Pour le Mouvement européen, il estime la part américaine proche de la moitié de fin 1948 à début 1953. Les deux tiers avancés pour 1953–1960 restent une hypothèse.",
     "Aldrich démontre un financement clandestin massif de la campagne fédéraliste européenne, mais souligne lui-même que Donovan et Dulles répondaient à des demandes d'aide de dirigeants européens déjà engagés (Coudenhove-Kalergi, Churchill, fédéralistes) : l'ACUE amplifie et oriente un mouvement européen existant, elle ne le fabrique pas ex nihilo et ne suffit pas à faire adopter la CED (rejetée par l'Assemblée nationale française en août 1954).",
     [
       {
@@ -370,7 +370,7 @@ export const TRANSATLANTIQUE_SOURCES: ReadonlyArray<SourcePiece> = [
         locator: "Diplomacy & Statecraft, vol. 8, n° 1 (mars 1997), pp. 184–227, miroir PDF local disponible"
       }
     ],
-    "Établit sur archives déclassifiées l'injection clandestine de plus de 3 M$ via l'ACUE (Donovan/Dulles) dans le Mouvement européen (>50 % puis ~2/3 du budget), en réponse à des demandes européennes.",
+    "Aide américaine via l’ACUE ; distinguer le cumul en dollars, les estimations de Rebattet et la part de la CIA (p. 185, 207, 212 et 214).",
     "https://doi.org/10.1080/09592299708406035"
   ),
   p(
@@ -569,6 +569,77 @@ export const TRANSATLANTIQUE_SOURCES: ReadonlyArray<SourcePiece> = [
     "Statut localisé (référencé via FRUS et instruments de recherche, cartons non ouverts sur place). Aucune citation verbatim de ces minutes internes n'est présentée dans le dossier.",
     [],
     "Fonds localisé non ouvert sur place : nécessaire pour chiffrer les conversions en dollars versées aux studios hollywoodiens par pays européen via l'IMG et les minutes exactes de mai 1946."
+  ),
+  p(
+    "TRN-023",
+    "Christophe Réveillard (1995 / 2001 / 2002), Les premières tentatives de construction d'une Europe fédérale (1940–1954) & « Le modèle institutionnel américain et les projets de fédération européenne (1952–1954) »",
+    "Thèse Paris IV (1995PA040059) ; F.-X. de Guibert 2001 (421 p.) ; IRHiS / Lille III 2002 pp. 179–197 (DOI 10.4000/books.irhis.1900)",
+    "Theses.fr / Sudoc / Publications de l'IRHiS (OpenEdition) / PUPS",
+    "2002-01",
+    "Thèse de doctorat publiée et chapitre universitaire sur le fédéralisme européen et l'influence du modèle institutionnel américain",
+    "interpretation",
+    "lu",
+    "https://theses.fr/1995PA040059",
+    "Historien au Centre Roland Mousnier (CNRS / Sorbonne Université), Christophe Réveillard distingue dans ses travaux de 1995–2002 les fonctionnalistes (CECA, héritiers de traditions européennes du XIXe siècle) des fédéralistes promoteurs de la CED (1952) et de la Communauté politique européenne (CPE, 1953), sur lesquels l'influence du modèle constitutionnel américain (idéaux hamiltoniens et jeffersoniens) fut la plus marquée, avant le coup d'arrêt du rejet français d'août 1954.",
+    "Étage interprétation : corpus universitaire sur archives (1995–2002) à distinguer des essais et interventions souverainistes ultérieurs de l'auteur dans le débat contemporain ; ne remplace pas les comptes primaires de l'ACUE (TRN-020).",
+    [
+      {
+        label: "Résumé officiel de la thèse (Paris IV-Sorbonne, 1995, theses.fr/1995PA040059)",
+        locator: "Notice Theses.fr 1995PA040059",
+        text: "Le problème des premières communautés européennes a toujours résidé dans l'opposition entre la constitution d'une communauté supranationale, puis fédérale et le maintien de politiques nationales souveraines. Pendant la guerre avec la résistance, puis dans les années d'immédiat après-guerre, c'est essentiellement doctrinalement que se constituera une pesée fédéraliste européenne. Le concept de supranationalité transférant dans un mécanisme commun des pouvoirs ressortant de la souveraineté nationale fut développé. Ce fut l'addition des traites de CECA en 1951, de CED en 1952 et de la CPE en 1953 qui devait permettre la création d'une authentique fédération. Mais l'échec de la CED en août 1954 provoqua également la fin du processus communautaire supranational à vocation fédérale."
+      },
+      {
+        label: "Résumé éditeur du chapitre sur le modèle institutionnel américain (IRHiS, 2002)",
+        locator: "Publications de l'IRHiS, 2002, pp. 179–197 (DOI 10.4000/books.irhis.1900)",
+        text: "American influence on post-war France extended beyond the economic sphere to institutional settings. The fathers of European integration were divided between “functionalists” and “federalists”. The former took their inspiration from 19th Century thinkers ranging from St Simon to Proudhon. Their ideas presided over the creation of the European Community for Coal and Steel. But American influence was greatest amongst the federalists who promoted the project of common European Defence. Their brand of federalism was closest to Jeffersonian and Hamiltonian ideals, although “total federalism” was advocated by a few."
+      }
+    ],
+    "Distingue fonctionnalistes (CECA, XIXe siècle) et fédéralistes (CED/CPE 1952–1954, influencés par le modèle constitutionnel américain) ; corpus universitaire à distinguer des essais souverainistes ultérieurs de l'auteur.",
+    "https://doi.org/10.4000/books.irhis.1900"
+  ),
+  p(
+    "TRN-024",
+    "Christophe Réveillard (1997), « Une source de conflits : la supranationalité et le rôle des nations en Europe »",
+    "Les Champs de Mars, 1997/1, n° 2 ; HAL hal-04417008",
+    "HAL (Centre Roland Mousnier, CNRS / Sorbonne Université) / Cairn.info",
+    "1997",
+    "Article d'histoire politique et de droit international sur le principe de supranationalité",
+    "interpretation",
+    "lu",
+    "https://hal.science/hal-04417008",
+    "Versant théorique des travaux de Christophe Réveillard : la supranationalité (organes indépendants, vote majoritaire, logique fonctionnelle, technicienne et technocratique neutralisant les références nationales) peut, selon lui, susciter des ferments de conflit internes au fur et à mesure des approfondissements et des élargissements.",
+    "Étage interprétation : thèse doctrinale et normative critique de la supranationalité, à confronter au compromis hybride du Traité de Rome (1957, TRN-008) et au rôle persistant du Conseil des ministres.",
+    [
+      {
+        label: "Résumé français officiel déposé sur HAL (hal-04417008)",
+        locator: "Archive ouverte HAL, hal-04417008 (Les Champs de Mars, 1997/1, n° 2)",
+        text: "La supranationalité s'est imposée avec l'objectif de limiter concurrence ou conflit interétatique par l'intégration. Ses critères impliquent notamment une certaine indépendance des organes supranationaux, la multiplication de la procédure de vote à la majorité liée à l'égalité des membres participant à l'Institution communautaire et l'application d'une logique fonctionnelle, technicienne et technocratique neutralisant l'opposition d'éventuelles références nationales distinctes dans le processus décisionnel. Mais appliqué à l'Europe et renforcé par les approfondissements et les élargissements, le principe de supranationalité peut susciter des ferments belligènes au sein même des communautés sur lesquelles il est censé s'appliquer."
+      }
+    ],
+    "Formule la thèse critique de la supranationalité comme logique technicienne et technocratique susceptible d'engendrer des ferments de conflit internes ; thèse doctrinale à confronter au compromis hybride de Rome (1957).",
+    "https://droit.cairn.info/publications-de-christophe-reveillard--677477?lang=fr"
+  ),
+  p(
+    "TRN-025",
+    "Antonin Cohen (2005), « La Constitution européenne. Ordre politique, utopie juridique et guerre froide »",
+    "Critique internationale, 2005/1, n° 26, pp. 119–131 (DOI 10.3917/crii.026.0119)",
+    "Cairn.info / Presses de Sciences Po",
+    "2005-01",
+    "Article de sociologie politique historique sur l'ACUE et le projet de Constitution européenne (1952–1954)",
+    "interpretation",
+    "lu",
+    "https://shs.cairn.info/revue-critique-internationale-2005-1-page-119?lang=fr",
+    "Citant directement Christophe Réveillard (2001), Antonin Cohen documente la composition sociale de l'American Committee on United Europe (William Donovan, Allen Dulles, Herbert Lehman, George Franklin, Thomas Braden) et l'investissement de juristes comparatistes dans la greffe du modèle constitutionnel américain lors du premier projet de Constitution européenne (CPE, 1952–1953).",
+    "Étage interprétation : sociologie politique historique établissant la convergence entre réseaux ACUE et juristes fédéralistes en 1952–1954 ; constate aussi l'échec final du projet en 1954 et ne remplace pas les cartons primaires de Georgetown (TRN-020).",
+    [
+      {
+        label: "Composition du comité exécutif de l'ACUE (Critique internationale, n° 26, 2005, § 4)",
+        locator: "Critique internationale, 2005/1, n° 26, pp. 119–131, § 4",
+        text: "L'ACUE est en effet présidé par le général William Donovan, ancien directeur de l'Office of Strategic Services, tandis qu'Allen Dulles, lui-même ancien de l'OSS, Deputy Director of Operations de la CIA (1950) puis Director of Central Intelligence (1953), en assure la vice-présidence avec le milliardaire Herbert Lehman, gouverneur puis sénateur de l'État de New York. Le comité exécutif se compose de George Franklin (secrétaire général), l'un des principaux animateurs du Council on Foreign Relations, Francis Truslow (trésorier), Thomas Braden (directeur exécutif), qui prend rapidement la tête de l'International Organizations Division au sein de la CIA, et, plus généralement, d'industriels, comme Charles Hook, de syndicalistes, comme David Dubinsky (ou Jay Lovestone), d'intellectuels, comme Arnold Zurcher, ou d'avocats, comme Walter Maguire, George Nebolsine, Charles Spofford et Robert Patterson."
+      }
+    ],
+    "Cite Réveillard (2001) et relie la greffe du modèle constitutionnel américain (CPE 1952–1953) à la sociologie précise de l'ACUE (Donovan, Allen Dulles, Herbert Lehman, George Franklin, Thomas Braden).",
+    "https://doi.org/10.3917/crii.026.0119"
   )
 ]
 
@@ -664,7 +735,7 @@ export const TRANSATLANTIQUE_TIMELINE: ReadonlyArray<TransatlantiqueTimelineItem
     date: "Été 1948",
     tier: "clandestin",
     title: "Fondation de l'ACUE (Donovan, Dulles, Braden)",
-    detail: "Relais secret qui injecte plus de 3 millions de dollars dans le Mouvement européen entre 1949 et 1960.",
+    detail: "Aldrich estime à plus de 3 millions de dollars l’aide clandestine relayée par l’ACUE en 1949–1960.",
     sourceIds: ["TRN-012"]
   },
   {
@@ -686,8 +757,9 @@ export const TRANSATLANTIQUE_TIMELINE: ReadonlyArray<TransatlantiqueTimelineItem
     date: "30 août 1954",
     tier: "riposte",
     title: "Rejet de la CED par l'Assemblée nationale",
-    detail: "Malgré les fonds ACUE mobilisés en sa faveur, la Communauté européenne de défense est rejetée à Paris.",
-    sourceIds: ["TRN-012"]
+    detail:
+      "Malgré les fonds ACUE mobilisés en faveur de la CED et du projet constitutionnel de CPE (1953), l'Assemblée nationale rejette la CED à Paris, stoppant le processus fédéral direct.",
+    sourceIds: ["TRN-012", "TRN-023", "TRN-025"]
   },
   {
     date: "5 mars 1955",
@@ -760,7 +832,7 @@ export const TRANSATLANTIQUE_CLAIMS: ReadonlyArray<TransatlantiqueClaim> = [
     claim:
       "La construction européenne et l'ouverture culturelle d'après-guerre ont été purement spontanées, sans ingérence financière ni fonds secrets américains.",
     whatItSays:
-      "NSC 10/2 (18 juin 1948) autorise les opérations politiques couvertes ; l'ACUE (Donovan, Dulles) injecte plus de 3 millions de dollars dans le Mouvement européen (au moins 50 % puis environ 2/3 du budget, 1949–1960) ; la directive Johnson (29 mars 1967) confirme et interdit ces financements secrets.",
+      "NSC 10/2 autorise les opérations politiques couvertes. Aldrich décrit plus de 3 millions de dollars d’aide via l’ACUE. La directive Johnson de 1967 ne chiffre pas ces versements.",
     gap: "Omission documentée de l'étage clandestin (ACUE et CCF) établi par des archives déclassifiées.",
     verdict: "refute",
     verdictLabel: "Réfuté",
@@ -799,10 +871,10 @@ export const TRANSATLANTIQUE_CLAIMS: ReadonlyArray<TransatlantiqueClaim> = [
     claim:
       "Entre 1949 et 1960, la CIA a financé plus de la moitié du budget du Mouvement européen via l'American Committee on United Europe (Donovan, Allen Dulles).",
     whatItSays:
-      "Établi par Aldrich (1997) sur archives déclassifiées : plus de 3 millions de dollars sur 1949–1960, au moins 50 % puis environ 2/3 après 1952, avec Thomas Braden comme directeur exécutif avant la CIA.",
-    gap: "Fait établi dans son ordre de grandeur ; la comptabilité fine et le degré de pilotage restent à ouvrir à Georgetown (TRN-020).",
+      "Aldrich estime la part américaine proche de la moitié pour fin 1948–début 1953. Les deux tiers ultérieurs sont conjecturaux ; l’ACUE reçoit aussi des dons privés.",
+    gap: "La majorité imputée à la seule CIA n’est pas reconstituée. Rapprocher versements, origine des fonds et budgets du bénéficiaire.",
     verdict: "confirme",
-    verdictLabel: "Confirmé",
+    verdictLabel: "Confirmation à réexaminer",
     status: "lu",
     sourceIds: ["TRN-012", "TRN-019", "TRN-020"]
   },
@@ -870,6 +942,32 @@ export const TRANSATLANTIQUE_CLAIMS: ReadonlyArray<TransatlantiqueClaim> = [
     verdictLabel: "Confirmé",
     status: "lu",
     sourceIds: ["TRN-002", "TRN-003", "TRN-017"]
+  },
+  {
+    id: "CL-11",
+    author: "Christophe Réveillard (2001–2002) et Antonin Cohen (2005)",
+    claim:
+      "L'influence américaine dans les débuts de la construction européenne a aussi porté sur le modèle institutionnel fédéral (CED 1952, CPE 1953), distinct du fonctionnalisme de la CECA, avant d'être stoppée par le rejet français d'août 1954.",
+    whatItSays:
+      "Réveillard distingue les fonctionnalistes (CECA, traditions européennes du XIXe siècle) des fédéralistes (CED et CPE 1952–1954, influencés par le modèle constitutionnel américain) ; Cohen documente l'investissement des réseaux ACUE (Donovan, Dulles, Braden) et des juristes comparatistes autour de la CPE.",
+    gap: "Ni la modification d’un projet à la demande de Washington ni la fin de toute influence en 1954 ne sont établies par ces trois interprétations.",
+    verdict: "confirme",
+    verdictLabel: "Confirmation à réexaminer",
+    status: "lu",
+    sourceIds: ["TRN-012", "TRN-023", "TRN-025"]
+  },
+  {
+    id: "CL-12",
+    author: "Christophe Réveillard (1997–2001)",
+    claim:
+      "Le principe de supranationalité (organes indépendants, vote majoritaire, logique fonctionnaliste et technocratique) entre par nature en contradiction avec la souveraineté nationale et génère des ferments de conflit internes.",
+    whatItSays:
+      "Réveillard montre que la trilogie CECA–CED–CPE opposait supranationalité fédérale et souveraineté nationale (d'où la rupture d'août 1954) ; mais le Traité de Rome (1957) réintroduit un compromis intergouvernemental et une matrice ordolibérale propre.",
+    gap: "Tension institutionnelle établie sur 1951–1954, mais la généralisation doctrinale en source mécanique de conflits reste une interprétation normative débattue.",
+    verdict: "tronque",
+    verdictLabel: "Tronqué",
+    status: "lu",
+    sourceIds: ["TRN-008", "TRN-009", "TRN-023", "TRN-024"]
   }
 ]
 
@@ -948,6 +1046,21 @@ export const TRANSATLANTIQUE_THESES: ReadonlyArray<TransatlantiqueThesisRow> = [
     verdictLabel: "Consensus provisoire",
     modelStatus: "consensus",
     sourceIds: ["TRN-002", "TRN-003", "TRN-004", "TRN-005", "TRN-006", "TRN-007", "TRN-011", "TRN-012", "TRN-017", "TRN-019"]
+  },
+  {
+    id: "TH-06",
+    title: "Américanisation institutionnelle et critique de la supranationalité",
+    authors: "Christophe Réveillard (1995–2002) ; croisement sociologique d'Antonin Cohen (2005)",
+    mechanism:
+      "Au-delà des flux financiers, le modèle constitutionnel américain (idéaux hamiltoniens et jeffersoniens) inspire les projets fédéraux CED et CPE (1952–1954) soutenus par les réseaux ACUE ; la logique supranationale technicienne entre ensuite en tension structurelle avec les souverainetés nationales.",
+    strengths:
+      "Éclaire le clivage entre fonctionnalistes (CECA) et fédéralistes (CED et CPE), le rôle des juristes comparatistes et la rupture française du 30 août 1954 sans verser dans le complotisme policier.",
+    invalidation:
+      "Hypothèse ouverte et nuancée : le Traité de Rome (1957, TRN-008) réintroduit un compromis intergouvernemental hybride, l'ordolibéralisme allemand (TRN-009) relève d'une matrice propre, les essais souverainistes ultérieurs de l'auteur doivent être distingués de son corpus académique de 1995–2002, et les cartons TRN-020 / TRN-021 restent à ouvrir.",
+    verdict: "tronque",
+    verdictLabel: "Hypothèse ouverte",
+    modelStatus: "open_hypothesis",
+    sourceIds: ["TRN-008", "TRN-009", "TRN-012", "TRN-020", "TRN-021", "TRN-023", "TRN-024", "TRN-025"]
   }
 ]
 

@@ -504,6 +504,7 @@ export const renderDossierTimeline = <M>(
   h: Html.H<M>,
   options: {
     readonly entry: DossierEntrySpec
+    readonly opening?: View.Content<M, never>
     readonly timeline: DossierTimelineSpec
     readonly onNavigate: (id: string) => M
     readonly onOpenSource: (id: string) => M
@@ -519,7 +520,7 @@ export const renderDossierTimeline = <M>(
   const isScrollableRail = timeline.episodes.length > 4
 
   return h.div.class("dossier-timeline-page").children(
-    h.header.class("dossier-entry-header").children(
+    options.opening ?? h.header.class("dossier-entry-header").children(
       h.div.class("dossier-entry-kicker").children(
         h.span.class("mono").children(`Dossier ${entry.code} · ${timeline.spanLabel}`),
         h.span.class("kicker-sep").children("·"),

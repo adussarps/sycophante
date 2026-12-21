@@ -1,6 +1,7 @@
 import { UiSchema, type View } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
+import { BankPower } from "./BankPower.ts"
 import { EpistemicAuditSection } from "./EpistemicAuditSection.ts"
 import { BANQUE_DE_FRANCE_INQUIRY } from "../data/banqueDeFrance.ts"
 import {
@@ -196,6 +197,7 @@ export const Dossier01View = Dossier01Def.make({
         case "d1_entree":
           return renderDossierTimeline(h, {
             entry: DOSSIER01_ENTRY,
+            opening: BankPower(h, onOpenSource),
             timeline: DOSSIER01_TIMELINE,
             onNavigate,
             onOpenSource

@@ -290,13 +290,13 @@ dossier: schema.#DossierModel & {
 		}
 		"MOU-021": {
 			id:             "MOU-021"
-			title:          "NARA / CIA — Allen Dulles, chef de la station OSS de Berne (1942-1945)"
-			cote:           "NARA, RG 84 (American Legation, Bern) ; RG 226 (OSS) ; CIA, dossier Dulles"
-			depot:          "NARA (College Park) ; CIA (CREST)"
-			date:           "1942-11-09"
-			layer:          "trace"
+			title:          "Greg Bradsher — Allen Dulles à Berne (1942–1945)"
+			cote:           "NARA, The Text Message, 9 novembre 2012"
+			depot:          "US National Archives"
+			date:           "2012-11-09"
+			layer:          "interpretation"
 			status:         "lu"
-			role:           "intelligence_report"
+			role:           "historiography"
 			country:        "US"
 			excerptCount:   2
 			hasLocalMirror: false
@@ -679,17 +679,26 @@ dossier: schema.#DossierModel & {
 			kind:  "organisation"
 			camp:  "Agents infiltrés (Abwehr / Sipo-SD)"
 		}
-		dulles_oss: {
-			id:    "dulles_oss"
-			label: "Allen Dulles & station OSS de Berne"
+		combat: {
+			label: "Mouvement Combat"
+			kind:  "organisation"
+			camp:  "Résistance intérieure"
+		}
+		oss_berne: {
+			label: "Station OSS de Berne"
 			kind:  "state_service"
+			camp:  "Alliés (États-Unis / OSS)"
+		}
+		allen_dulles: {
+			label: "Allen W. Dulles"
+			kind:  "person"
 			camp:  "Alliés (États-Unis / OSS)"
 			phases: [
 				{
 					role: {
 						"chef de la station OSS de Berne"
 						#source:  "MOU-021"
-						#locator: "NARA RG 84 & RG 226"
+						#locator: "Greg Bradsher, The Text Message, 9 novembre 2012, premier paragraphe"
 						#prev: {
 							"chef de l'OSS-Europe (titre anachronique)"
 							#source: "MOU-014"
@@ -741,7 +750,27 @@ dossier: schema.#DossierModel & {
 			end:              "1942-11-09"
 			certainty:        "established"
 			evidencePieceIds: ["MOU-021"]
-			actorIds: ["dulles_oss"]
+			actorIds: ["allen_dulles", "oss_berne"]
+			reading: {
+				title: "Berne · OSS"
+				date: "9 novembre 1942"
+				passages: "MOU-021": "Allen W. Dulles arrived in Bern, Switzerland to head up the Office of Strategic Services (OSS) operations in Switzerland."
+				limit: "Bradsher décrit en 2012 une mission en Suisse. Rien dans cette phrase ne donne à Dulles la direction de l’OSS en Europe."
+			}
+		}
+		ev_delegation_geneve: {
+			label: "Selon la présentation de L’Affaire suisse, Allen Dulles soutient le projet de délégation de la Résistance à Genève."
+			start: "1943-01-01"
+			end: "1943-12-31"
+			certainty: "probable"
+			actorIds: ["allen_dulles", "frenay"]
+			evidencePieceIds: ["MOU-017"]
+			reading: {
+				title: "Genève · Délégation"
+				date: "1943"
+				passages: "MOU-017": "Elle est soutenue par Allen Dulles"
+				limit: "Nous avons la présentation de l’éditeur, pas le livre. Ce soutien ne prouve ni un versement personnel à Frenay ni une intervention à Caluire."
+			}
 		}
 		ev_groussard_report: {
 			id:               "ev_groussard_report"
@@ -763,12 +792,12 @@ dossier: schema.#DossierModel & {
 		}
 		ev_oss_combat_deal: {
 			id:               "ev_oss_combat_deal"
-			label:            "Accord financier OSS (Dulles) – Combat conclu à Berne (crise de l'affaire suisse)"
+			label:            "Accord financier OSS – Combat rapporté à Berne (affaire suisse). La correspondance signalée dans MOU-027 reste à lire."
 			start:            "1943-04-04"
 			end:              "1943-04-04"
-			certainty:        "established"
-			evidencePieceIds: ["MOU-016", "MOU-017", "MOU-027"]
-			actorIds: ["dulles_oss", "benouville", "frenay"]
+			certainty:        "probable"
+			evidencePieceIds: ["MOU-016", "MOU-017"]
+			actorIds: ["oss_berne", "combat", "benouville", "frenay"]
 		}
 		ev_kaltenbrunner_1: {
 			id:               "ev_kaltenbrunner_1"
@@ -821,7 +850,7 @@ dossier: schema.#DossierModel & {
 			end:              "1943-06-19"
 			certainty:        "alleged"
 			evidencePieceIds: ["MOU-031"]
-			actorIds: ["moulin", "dulles_oss"]
+			actorIds: ["moulin"]
 		}
 		ev_us_agent_parachute_raf: {
 			id:               "ev_us_agent_parachute_raf"
@@ -1026,14 +1055,14 @@ dossier: schema.#DossierModel & {
 			note:      "Américains et Britanniques traquent Barbie (CROWCASS, Marburg août 1946, Hambourg nov. 1946, Operation Selection Board 23 fév. 1947) avant son recrutement par le CIC."
 		},
 		{
-			id:        "rel_dulles_finances_combat"
+			id:        "rel_oss_finances_combat"
 			kind:      "finances"
-			fromActor: "dulles_oss"
-			toActor:   "benouville"
+			fromActor: "oss_berne"
+			toActor:   "combat"
 			start:     "1943-04-04"
 			end:       "1944-08-01"
 			pieceId:   "MOU-016"
-			note:      "La station OSS de Berne (Allen Dulles) finance Combat via les voyages en Suisse de Pierre de Bénouville (accord du 4 avril 1943)."
+			note:      "Financement de Combat par la station OSS de Berne : Bénouville est l’intermédiaire rapporté, pas le bénéficiaire établi. La citation de seconde main ne nomme pas le payeur."
 		},
 		{
 			id:        "rel_frenay_opposes_moulin"

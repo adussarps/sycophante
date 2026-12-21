@@ -167,7 +167,7 @@ dossier: schema.#DossierModel & {
 			status:         "lu"
 			role:           "historiography"
 			country:        "UK"
-			excerptCount:   1
+			excerptCount:   8
 			hasLocalMirror: true
 			cites:          ["TRN-006", "TRN-020"]
 		}
@@ -303,6 +303,45 @@ dossier: schema.#DossierModel & {
 			hasLocalMirror: false
 			cites:          []
 		}
+		"TRN-023": {
+			title:          "Christophe Réveillard (1995 / 2001 / 2002), Les premières tentatives de construction d'une Europe fédérale (1940–1954) & « Le modèle institutionnel américain et les projets de fédération européenne (1952–1954) »"
+			cote:           "Thèse Paris IV (1995PA040059) ; F.-X. de Guibert 2001 (421 p.) ; IRHiS / Lille III 2002 pp. 179–197 (DOI 10.4000/books.irhis.1900)"
+			depot:          "Theses.fr / Sudoc / Publications de l'IRHiS (OpenEdition) / PUPS"
+			date:           "2002-01"
+			layer:          "interpretation"
+			status:         "lu"
+			role:           "historiography"
+			country:        "FR"
+			excerptCount:   2
+			hasLocalMirror: false
+			cites:          []
+		}
+		"TRN-024": {
+			title:          "Christophe Réveillard (1997), « Une source de conflits : la supranationalité et le rôle des nations en Europe »"
+			cote:           "Les Champs de Mars, 1997/1, n° 2 ; HAL hal-04417008"
+			depot:          "HAL (Centre Roland Mousnier, CNRS / Sorbonne Université) / Cairn.info"
+			date:           "1997"
+			layer:          "interpretation"
+			status:         "lu"
+			role:           "historiography"
+			country:        "FR"
+			excerptCount:   1
+			hasLocalMirror: false
+			cites:          []
+		}
+		"TRN-025": {
+			title:          "Antonin Cohen (2005), « La Constitution européenne. Ordre politique, utopie juridique et guerre froide »"
+			cote:           "Critique internationale, 2005/1, n° 26, pp. 119–131 (DOI 10.3917/crii.026.0119)"
+			depot:          "Cairn.info / Presses de Sciences Po"
+			date:           "2005-01"
+			layer:          "interpretation"
+			status:         "lu"
+			role:           "historiography"
+			country:        "FR"
+			excerptCount:   1
+			hasLocalMirror: false
+			cites:          ["TRN-012", "TRN-023"]
+		}
 	}
 
 	actors: {
@@ -320,8 +359,13 @@ dossier: schema.#DossierModel & {
 		}
 		acue_committee: {
 			id:    "acue_committee"
-			label: "American Committee on United Europe (ACUE — William Donovan & Allen Dulles)"
+			label: "American Committee on United Europe (ACUE)"
 			kind:  "organisation"
+			camp:  "passerelle_acue_cia"
+		}
+		william_donovan: {
+			label: "William J. Donovan"
+			kind:  "person"
 			camp:  "passerelle_acue_cia"
 		}
 		allen_dulles: {
@@ -334,7 +378,7 @@ dossier: schema.#DossierModel & {
 					role: {
 						"Co-fondateur et vice-président de l'American Committee on United Europe (ACUE)"
 						#source:  "TRN-012"
-						#locator: "Aldrich 1997, p. 185"
+						#locator: "Aldrich 1997, p. 185 et 192 ; bornes approximatives"
 					}
 					camp:    "passerelle_acue_cia"
 					since:   "1948-06-01"
@@ -352,41 +396,21 @@ dossier: schema.#DossierModel & {
 				},
 			]
 		}
-		thomas_braden_trn: {
-			id:    "thomas_braden_trn"
+		thomas_braden: {
+			id:    "thomas_braden"
 			label: "Thomas W. Braden"
 			kind:  "person"
 			camp:  "passerelle_acue_cia"
 			phases: [
 				{
 					role: {
-						"Secrétaire exécutif du MoMA (New York)"
-						#source:  "TRN-019"
-						#locator: "Saturday Evening Post, 20 mai 1967"
-					}
-					camp:    "philanthropie_us"
-					since:   "1948-04-01"
-					expired: "1949-11-30"
-				},
-				{
-					role: {
 						"Directeur exécutif de l'American Committee on United Europe (ACUE)"
 						#source:  "TRN-012"
-						#locator: "Aldrich 1997"
+						#locator: "Aldrich 1997, p. 192 et 197 ; bornes approximatives"
 					}
 					camp:    "passerelle_acue_cia"
 					since:   "1949-12-01"
 					expired: "1950-12-31"
-				},
-				{
-					role: {
-						"Chef de l'International Organizations Division (IOD) de la CIA (CCF, syndicats, culture)"
-						#source:  "TRN-019"
-						#locator: "Saturday Evening Post, 20 mai 1967"
-					}
-					camp:    "clandestin_cia"
-					since:   "1951-01-01"
-					expired: "1954-12-31"
 				},
 			]
 		}
@@ -516,7 +540,7 @@ dossier: schema.#DossierModel & {
 			id:    "ev_acue_founded"
 			label: "Organisation de l'American Committee on United Europe (ACUE) par William Donovan et Allen Dulles"
 			start: {
-				"1948-07-01"
+				"1948-06-01"
 				#source:  "TRN-012"
 				#locator: "Aldrich 1997, p. 185 (early Summer 1948)"
 				#prev: {
@@ -525,10 +549,76 @@ dossier: schema.#DossierModel & {
 					#locator: "Notice Georgetown Special Collections (constitution publique 1949)"
 				}
 			}
-			end:              "1960-12-31"
+			end:              "1948-07-31"
 			certainty:        "established"
 			evidencePieceIds: ["TRN-012"]
-			actorIds:         ["acue_committee", "allen_dulles", "thomas_braden_trn", "european_movement", "us_cia_opc"]
+			evidencePages: {"TRN-012": 3}
+			actorIds: ["acue_committee", "allen_dulles", "william_donovan"]
+			reading: {
+				title: "Organiser l’ACUE"
+				date: "Début de l’été 1948"
+				passages: "TRN-012": "This body was organized in the early Summer of 1948 by Allen Welsh Dulles"
+				limit: "Aldrich situe les préparatifs au début de l’été, sans jour précis. Il distingue cette étape du lancement public à New York."
+			}
+		}
+		ev_acue_launch: {
+			label: "À New York, Churchill vient discuter avec Donovan et Dulles et assister au lancement public de l’ACUE."
+			start: "1949-03-01"
+			end: "1949-03-31"
+			certainty: "established"
+			actorIds: ["acue_committee", "allen_dulles", "william_donovan"]
+			evidencePieceIds: ["TRN-012"]
+			evidencePages: {"TRN-012": 12}
+			reading: {
+				title: "Le déjeuner de New York"
+				date: "Mars 1949"
+				passages: "TRN-012": "In March 1949 Churchill visited New York to discuss final details with Donovan and Dulles and also to attend the formal launch of ACUE which took the form of a public lunch in his honour."
+				limit: "Le lancement public ne date ni la constitution juridique du comité ni son premier versement."
+			}
+		}
+		ev_acue_mission: {
+			label: "Après une suspension de financement du Mouvement européen, l’ACUE envoie Donovan et Braden en Europe."
+			start: "1950-06-01"
+			end: "1950-06-30"
+			certainty: "established"
+			actorIds: ["acue_committee", "thomas_braden", "william_donovan", "european_movement"]
+			evidencePieceIds: ["TRN-012"]
+			evidencePages: {"TRN-012": 15}
+			reading: {
+				title: "Mission en Europe"
+				date: "Juin 1950"
+				passages: "TRN-012": "In June 1950, the ACUE had abruptly refused to continue funding the discordant European Movement, sending Donovan and Braden back to Europe on a mission to find out what was going on."
+				limit: "Le texte nomme les deux envoyés. Il ne dit pas que Dulles les accompagne ni que cette mission détermine à elle seule la suite des décisions européennes."
+			}
+		}
+		ev_braden_dulles: {
+			label: "Thomas Braden devient l’assistant spécial d’Allen Dulles à la CIA. Aldrich les situe aussi à l’ACUE : Dulles à la vice-présidence et Braden à la direction exécutive."
+			start: "1950-10-01"
+			end: "1950-12-31"
+			certainty: "established"
+			actorIds: ["thomas_braden", "allen_dulles"]
+			evidencePieceIds: ["TRN-012"]
+			evidencePages: {"TRN-012": 10}
+			reading: {
+				title: "L’assistant de Dulles"
+				date: "Fin 1950"
+				passages: "TRN-012": "Braden formally joined the CIA as special assistant to Allen Dulles in late 1950."
+				limit: "Aldrich décrit explicitement un lien de travail. Il ne date pas ici un ordre de paiement. « Fin 1950 » ne donne pas de jour d’entrée en fonctions."
+			}
+		}
+		ev_braden_1967: {
+			label: "Dans le Saturday Evening Post, Thomas W. Braden explique pourquoi il ne comptait pas sur un vote public du Congrès."
+			start: "1967-05-20"
+			end: "1967-05-20"
+			certainty: "established"
+			actorIds: ["thomas_braden"]
+			evidencePieceIds: ["TRN-019"]
+			reading: {
+				title: "Le même plaidoyer"
+				date: "20 mai 1967"
+				passages: "TRN-019": "Does anyone think that congressmen would foster a foreign tour by an artist who has or had had left-wing connections?"
+				limit: "Cette seconde lecture du même article ne fournit pas une confirmation indépendante des comptes de l’ACUE."
+			}
 		}
 		ev_loi_cinema_1948: {
 			id:               "ev_loi_cinema_1948"
@@ -538,6 +628,15 @@ dossier: schema.#DossierModel & {
 			certainty:        "established"
 			evidencePieceIds: ["TRN-003", "TRN-016"]
 			actorIds:         ["french_state_cnc", "hollywood_mpaa"]
+		}
+		ev_ced_cpe_rejection_1954: {
+			id:               "ev_ced_cpe_rejection_1954"
+			label:            "Projets de CED (1952) et de Communauté politique européenne (1953) inspirés du modèle fédéral américain, puis rejet de la CED par l'Assemblée nationale française (30 août 1954)"
+			start:            "1952-05-27"
+			end:              "1954-08-30"
+			certainty:        "established"
+			evidencePieceIds: ["TRN-012", "TRN-023", "TRN-025"]
+			actorIds:         ["french_state_cnc", "european_movement", "acue_committee", "jean_monnet"]
 		}
 		ev_gatt_waiver_1955: {
 			id:               "ev_gatt_waiver_1955"
@@ -588,6 +687,17 @@ dossier: schema.#DossierModel & {
 
 	documentedRelations: [
 		{
+			id: "rel_braden_assistant_dulles"
+			eventId: "ev_braden_dulles"
+			kind: "assistant_to"
+			fromActor: "thomas_braden"
+			toActor: "allen_dulles"
+			start: events.ev_braden_dulles.start
+			end: events.ev_braden_dulles.end
+			pieceId: "TRN-012"
+			note: "Entrée de Braden à la CIA comme assistant spécial de Dulles. L’intervalle situe la nomination, pas la durée de la fonction."
+		},
+		{
 			id:        "rel_us_finances_france_blum_byrnes"
 			kind:      "finances"
 			fromActor: "us_state_trade"
@@ -625,7 +735,7 @@ dossier: schema.#DossierModel & {
 			start:     "1949-01-01"
 			end:       "1960-12-31"
 			pieceId:   "TRN-012"
-			note:      "Injection clandestine de plus de 3 M$ via l'ACUE (Donovan / Allen Dulles) représentant >= 50 % puis ~2/3 du budget du Mouvement européen."
+			note:      "Aldrich décrit plus de 3 M$ d’aide clandestine via l’ACUE ; la part budgétaire estimée ne se confond pas avec celle de la CIA."
 		},
 		{
 			id:        "rel_cia_opposes_soviet_bloc"
@@ -708,7 +818,76 @@ dossier: schema.#DossierModel & {
 			text:     "Entre 1949 et 1960, la CIA a financé plus de la moitié du budget du Mouvement européen via l'American Committee on United Europe (Donovan / Allen Dulles)."
 			verdict:  "confirme"
 			pieceIds: ["TRN-012", "TRN-019", "TRN-020"]
-			note:     "Plus de 3 M$ documentés sur archives déclassifiées (>= 50 % puis ~2/3 après 1952) ; la comptabilité annuelle détaillée reste à dépouiller à Georgetown (TRN-020)."
+			note:     "Verdict initial à réexaminer : Aldrich estime la part de l’ACUE, non la fraction du budget imputable à la seule CIA."
+			influence: {
+				kind:        "part_budget"
+				question:    "La CIA a-t-elle couvert plus de la moitié du budget du Mouvement européen ?"
+				limit:       "Le cumul de plus de 3 millions de dollars sur 1949–1960 ne donne ni la part de la CIA ni les recettes annuelles du Mouvement. « Au moins la moitié » n’implique pas « plus de la moitié »."
+				alternative: "L’aide américaine peut être importante sans que la CIA finance à elle seule une majorité du budget. L’ACUE recevait aussi des dons privés."
+				test:        "Pour chaque exercice, rapprocher versements de l’ACUE et recettes du Mouvement, isoler l’origine CIA et consolider budgets ordinaires et spéciaux sans double compte. Ne pas substituer les comptes du Comité Monnet."
+				rebattet: {
+					unit:       "GBP"
+					usFunds:    440000
+					spending:   1000000
+					priorFunds: 100000
+				}
+				observations: {
+					annonce: {
+						pieceId: "TRN-012"
+						role:    "financement"
+						locator: "Aldrich, p. 185"
+						page:    3
+						marker:  "This covert contribution never formed less than half"
+						reading: "L’introduction parle d’une contribution clandestine surtout gouvernementale. Elle ne donne pas un pourcentage propre à la CIA."
+					}
+					perimetre: {
+						pieceId: "TRN-012"
+						role:    "budget"
+						locator: "Aldrich, p. 207"
+						page:    25
+						marker:  "did not show up in the ordinary budget"
+						reading: "Les budgets spéciaux soustraient une partie des fonds américains au budget ordinaire."
+					}
+					dons: {
+						pieceId: "TRN-012"
+						role:    "attribution"
+						locator: "Aldrich, p. 212"
+						page:    30
+						marker:  "Not all the ACUE's funds came from the CIA"
+						reading: "Toutes les ressources de l’ACUE ne viennent pas de la CIA et toute l’aide clandestine américaine ne passe pas par l’ACUE."
+					}
+					rebattet: {
+						pieceId: "TRN-012"
+						role:    "budget"
+						locator: "Aldrich, p. 214, note 113 : Rebattet, p. 208–210"
+						page:    32
+						marker:  "it appears that ACUE provided almost exactly half"
+						reading: "Aldrich rapporte des montants approximatifs en livres et change le point de départ. Nous n’avons pas consulté les comptes exploités par Rebattet."
+					}
+					lacune: {
+						pieceId: "TRN-012"
+						role:    "objection"
+						locator: "Aldrich, p. 214"
+						page:    32
+						marker:  "There are no precise figures for European Movement budgets between 1953 and 1960"
+						reading: "Deux tiers pour la période suivante : conjecture de l’auteur, sans série budgétaire précise."
+					}
+					braden: {
+						pieceId: "TRN-019"
+						role:    "objection"
+						locator: "Braden, Saturday Evening Post, 20 mai 1967 · extrait de la fiche"
+						marker:  "the idea that Congress would have approved of many of our projects"
+						reading: "Cette défense rétrospective du secret ne chiffre aucun versement au Mouvement."
+					}
+					georgetown: {
+						pieceId: "TRN-020"
+						role:    "versement"
+						locator: "Georgetown, ACUE Collection, boîtes 1–2 · instrument de recherche"
+						marker:  "cartons non ouverts sur place"
+						reading: "Piste pour retrouver les versements. L’inventaire ne remplace pas les écritures."
+					}
+				}
+			}
 		}
 		"CL-06": {
 			id:       "CL-06"
@@ -749,6 +928,68 @@ dossier: schema.#DossierModel & {
 			verdict:  "confirme"
 			pieceIds: ["TRN-002", "TRN-003", "TRN-017"]
 			note:     "Face au 2e poste d'exportation américain, la France et l'UE excluent l'audiovisuel des engagements du GATS en décembre 1993, prolongeant la ligne de 1948."
+		}
+		"CL-11": {
+			id:       "CL-11"
+			author:   "Christophe Réveillard (2001–2002) & Antonin Cohen (2005)"
+			text:     "L'influence américaine dans les débuts de la construction européenne a aussi porté sur le modèle institutionnel fédéral (CED 1952, CPE 1953), distinct du fonctionnalisme de la CECA, avant d'être stoppée par le rejet français d'août 1954."
+			verdict:  "confirme"
+			pieceIds: ["TRN-012", "TRN-023", "TRN-025"]
+			note:     "Réveillard distingue fonctionnalistes (CECA, traditions XIXe siècle) et fédéralistes (CED/CPE 1952–1954, influencés par les idéaux constitutionnels américains) ; Cohen documente l'investissement des réseaux ACUE et juristes comparatistes autour de la CPE."
+			influence: {
+				kind:        "influence"
+				question:    "Une intervention américaine a-t-elle modifié le projet fédéral de 1952–1954 ?"
+				limit:       "L’inspiration constitutionnelle, le financement d’une campagne et la maîtrise d’une décision sont trois propositions distinctes. Le rejet de la CED ne date pas la fin de toute influence."
+				alternative: "Des fédéralistes européens ont pu solliciter une aide pour des choix déjà formés. Un emprunt intellectuel peut aussi se faire sans instruction de Washington."
+				test:        "Identifier une demande américaine datée, comparer les projets avant et après, puis chercher dans les procès-verbaux la raison d’un changement. Examiner séparément la continuité après le 30 août 1954."
+				observations: {
+					campagne: {
+						pieceId: "TRN-012"
+						role:    "financement"
+						locator: "Aldrich, p. 185"
+						page:    3
+						marker:  "efforts to drum up mass support for the Schuman Plan, the European Defence Community"
+						reading: "Le financement vise la mobilisation. Ce passage ne documente pas la rédaction d’un article de traité."
+					}
+					reseaux: {
+						pieceId: "TRN-025"
+						role:    "contact"
+						locator: "Cohen, Critique internationale, 2005, n° 26, § 4"
+						marker:  "Thomas Braden (directeur exécutif)"
+						reading: "La composition de l’ACUE indique des réseaux à explorer, pas une consigne aux rédacteurs."
+					}
+					modele: {
+						pieceId: "TRN-023"
+						role:    "convergence"
+						locator: "Réveillard, IRHiS, 2002, p. 179–197 · résumé éditeur"
+						marker:  "Their brand of federalism was closest to Jeffersonian and Hamiltonian ideals"
+						reading: "Le rapprochement doctrinal ne désigne ni le décideur ni le mécanisme de transmission."
+					}
+					rejet: {
+						pieceId: "TRN-023"
+						role:    "decision"
+						locator: "Réveillard, 1995, notice de thèse 1995PA040059 · résumé"
+						marker:  "l'échec de la CED en août 1954 provoqua également la fin du processus communautaire"
+						reading: "Réveillard y voit la fin d’un processus fédéral. Ce résumé n’est ni le procès-verbal du vote ni une enquête sur l’après-1954."
+					}
+					portee: {
+						pieceId: "TRN-012"
+						role:    "objection"
+						locator: "Aldrich, p. 214"
+						page:    32
+						marker:  "the impact of ACUE-supported activities upon European populations is hard to determine"
+						reading: "L’effet sur les opinions est incertain. Ce n’est pas une mesure de l’influence sur les négociateurs."
+					}
+				}
+			}
+		}
+		"CL-12": {
+			id:       "CL-12"
+			author:   "Christophe Réveillard (1997–2001)"
+			text:     "Le principe de supranationalité (organes indépendants, vote majoritaire, logique fonctionnaliste et technocratique) entre par nature en contradiction avec la souveraineté nationale et génère des ferments de conflit internes."
+			verdict:  "tronque"
+			pieceIds: ["TRN-008", "TRN-009", "TRN-023", "TRN-024"]
+			note:     "Tension juridique réelle et établie sur la séquence 1951–1954 (d'où le rejet de la CED), mais le Traité de Rome (1957) réintroduit un compromis intergouvernemental hybride et la généralisation en source mécanique de conflits reste une interprétation doctrinale débattue."
 		}
 	}
 
@@ -833,6 +1074,17 @@ dossier: schema.#DossierModel & {
 			allegesCauses:            []
 			allegesAlliances:         []
 			requiresUnopenedPieceIds: ["TRN-020", "TRN-021", "TRN-022"]
+		}
+		"TH-06": {
+			id:                       "TH-06"
+			title:                    "Américanisation institutionnelle et contradiction supranationalité / nations : l'influence du modèle constitutionnel américain sur la CED/CPE (1952–1954) et la critique de la logique supranationale"
+			authors:                  "Christophe Réveillard (1995, 1997, 2001, 2002) ; prolongement sociologique d'Antonin Cohen (2005)"
+			status:                   "open_hypothesis"
+			supportingPieceIds:       ["TRN-012", "TRN-023", "TRN-024", "TRN-025"]
+			refutingPieceIds:         ["TRN-008", "TRN-009"]
+			allegesCauses:            []
+			allegesAlliances:         []
+			requiresUnopenedPieceIds: ["TRN-020", "TRN-021"]
 		}
 	}
 }

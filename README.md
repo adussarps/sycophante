@@ -24,7 +24,7 @@ Le dépôt sépare strictement **la vérité brute**, **les enquêtes rédigées
 ```text
 sycophante/
 ├── archives/         # Source unique de vérité & miroir local (anti link-rot)
-│   ├── pieces/       # 1 fichier Markdown + YAML par pièce (75 fiches : PRE-001 … MOD-028)
+│   ├── pieces/       # 1 fichier Markdown + YAML par pièce
 │   ├── series/       # Séries chiffrées brutes en .csv (1716-2026)
 │   ├── facsimiles/   # Planches originales scannées et gravures libres
 │   ├── pdf/          # Miroir local de petits PDF officiels (< 5 Mo)
@@ -48,20 +48,33 @@ sycophante/
 
 À chaque `bun run typecheck`, `bun run dev` ou `bun run build` dans `app/`, `scripts/build-corpus.ts` vérifie la présence d'un `bordereau.csv` par dossier, l'absence de collision de préfixes d'analyses, la présence de chaque pièce et `sourceId` dans `archives/pieces/` et dans un bordereau avec un champ `ecart` renseigné, calcule les empreintes `sha256` et génère les compteurs unifiés par dossier et par palier.
 
-## Enquêtes — Cycle « Monnaie et État »
+## Parcours de lecture
 
-Trois dossiers autonomes rassemblant **29 analyses**, **81 entrées de bordereau** et **75 fiches d'archives** (`archives/pieces/`) :
+L’accueil (`#dossiers`) réunit les huit enquêtes et les filtres par cycle. L’[inventaire généré](archives/manifest.json) donne les effectifs par dossier et par statut.
+
+- `#atlas` : choisir Perregaux pour suivre trois passages de 1800 et 1805. Chaque branche relie un nom à un acte, sans inférer d’alliance entre les personnes citées. Les titres de 1808 restent rapportés.
+- `#edition/chronologie` : interroger les événements et relations des six modèles qui en comportent. Chaque point compte les notices par date de début ; la recherche retient les intervalles qui recoupent la période. « Qui finance Jackson Pollock ? » filtre les destinataires, « Qui est financé par la CIA ? » les financeurs. Les liens codés ne prouvent pas à eux seuls un décaissement.
+- `#edition/parcours` : suivre Dulles, Donovan et Braden. « Quel lien entre Dulles et Braden ? » dans la chronologie cherche une relation explicite dans les deux sens. « Dulles et Braden » retrouve aussi les notices. Le texte de 1967 se retrouve dans deux dossiers, avec le même extrait et la même adresse.
+- `#edition/indemnisation` : comparer les plafonds légaux et le calcul du prix de rachat (`MOD-001`, vues 304, 308 et 310) à l’échange rapporté par Manas (`MOD-029`, note 7) et au remboursement décrit par la Cour des comptes (`MOD-018`, vue 10, p. 13). L’écart de 29 F par action reste à expliquer.
+- Pour servir l’édition sous `/sycophante/`, lancer `bun run dev --base /sycophante/ --port 5193` depuis `app/`. Sans `--base`, ouvrir le site à la racine pour que les chemins relatifs des fiches, des PDF et des décodeurs pointent vers les fichiers publics.
+- Pour « Caluire en 1943 », sélectionner « Source commune ». `event_shared_root` signale deux fiches rattachées à la même notice qui remontent à une même fiche terminale. Chaque chemin affiché suit les citations du modèle ; il ne prouve ni emprunt du passage étudié ni indépendance des autres sources.
+- `#edition/lecture` et `#edition/frise` : du calcul de Neymarck à la frise des preuves du dossier 01. Les courbes relient les usages d’une même fiche, sans inférer de causalité. Les intervalles ne sont pas proportionnels. Les questions servent à retrouver des relevés par mots-clés, pas à produire des réponses inédites.
+- Dans la frise, demander « Les 750 millions ont-ils été versés ? », puis retirer `P2-002`. Datalog calcule les rôles requis qui perdent leur dernière trace lue pour la question entière (`power_loss`). Le vote perd son appui, le paiement restait à établir. Ce test de couverture ne mesure pas l’indépendance des sources.
+- `#prix-de-la-monnaie` : comparer le pouvoir d’achat de 100 F aux prix de gros de 1913 à 1936 et ouvrir les fiches du dossier 04. Cette étude de cas ne dispose pas encore d’un modèle CUE autonome.
+- `#sources`, `#explorateur` et `#methode` : retrouver une fiche, parcourir les événements et contrôler le raisonnement.
+
+## Enquêtes
 
 | Dossier | Question | Période | Analyses & pièces | État |
 | --- | --- | --- | --- | --- |
 | [`enquetes/00-law-caisse-escompte-assignats-1716-1797/`](enquetes/00-law-caisse-escompte-assignats-1716-1797/) | Pourquoi Law, la Caisse d'Escompte et les Assignats ont-ils tous failli avant 1800 ? | 1716–1797 | 4 analyses (dont contre-champ BoE `1797–1815`), 10 entrées au bordereau (`PRE-001`–`PRE-009`, `BF-027`), 3 séries CSV | Établi sur pièces |
-| [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | 18 analyses, 43 entrées au bordereau (37 fiches `.md` + 6 cotes `localise`), 7 fac-similés | Instruit — verdict provisoire |
-| [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | 7 analyses (`01`–`03`, `04a`, `04b`, `05a`, `05b`), 28 entrées au bordereau (`MOD-001`–`MOD-028`), contre-champ BoE/Fed | Instruit — verdict provisoire |
+| [`enquetes/01-banque-de-france-1796-1945/`](enquetes/01-banque-de-france-1796-1945/) | La Banque de France a-t-elle exercé un pouvoir sur l'État, ou l'État sur elle ? | 1796–1945 | 18 analyses, 45 fiches dont 16 localisées mais non ouvertes | Instruit — verdict provisoire |
+| [`enquetes/02-banque-de-france-1945-2025/`](enquetes/02-banque-de-france-1945-2025/) | Du Circuit du Trésor à l'Eurosystème : dépossession de souveraineté ou transfert contradictoire ? | 1945–2025 | 7 analyses (`01`–`03`, `04a`, `04b`, `05a`, `05b`), 29 entrées au bordereau (`MOD-001`–`MOD-029`), contre-champ BoE/Fed | Instruit — verdict provisoire |
 | [`enquetes/03-synarchie/`](enquetes/03-synarchie/) | La « synarchie » est-elle une société secrète réelle, et les sources d'Annie Lacroix-Riz permettent-elles de l'établir ? | 1880–2025 | 5 analyses, 28 entrées au bordereau (`SYN-001`–`SYN-028`), modèle CUE + Datalog, 2 séries CSV | Instruit — verdict provisoire |
 | [`enquetes/04-prix-de-la-monnaie/`](enquetes/04-prix-de-la-monnaie/) | Comment une monnaie répartit-elle les pertes ? Pour chaque épisode daté : quel mécanisme a transféré quoi, de qui vers qui, avec quelle preuve ? | 1716–2025 | 5 analyses + synthèse, 23 entrées au bordereau (`MON-001`–`MON-023`), 2 séries CSV | En cours |
 | [`enquetes/05-mystere-moulin/`](enquetes/05-mystere-moulin/) | Jean Moulin a-t-il été livré à Caluire par René Hardy seul, ou par un accord entre Barbie, Combat et Allen Dulles comme l'affirme Annie Lacroix-Riz ? | 1942–2026 | 7 analyses, 33 entrées au bordereau (`MOU-001`–`MOU-033`), 11 PDF LFS, contre-champ DE/UK/US (TNA, PA AA, Rapport Ryan DOJ 1983), modèle CUE + Datalog | En cours (`AN BB/18/7182` localisé) |
 | [`enquetes/06-art-moderne/`](enquetes/06-art-moderne/) | L'art moderne américain est-il une création de l'État et de la CIA, et comment un prix élevé en vient-il à fabriquer de la valeur ? | 1870–2025 | 5 analyses, 24 entrées au bordereau (`ART-001`–`ART-024`), 2 séries CSV, 6 thèses (dont thèses contrariennes et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
-| [`enquetes/07-architecture-transatlantique/`](enquetes/07-architecture-transatlantique/) | L'Europe d'après-guerre (Blum-Byrnes, GATT, Mouvement européen, Jean Monnet, soft power culturel) est-elle une création pilotée par Washington et la CIA, ou un compromis asymétrique entre puissance américaine, élites européennes convergentes et ripostes nationales ? Cadre d'ensemble du Dossier 06 (`#transatlantique`). | 1940–1995 | 5 analyses, 22 entrées au bordereau (`TRN-001`–`TRN-022`, 8 PDF LFS), 2 séries CSV, 5 thèses (dont thèses contrariennes et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
+| [`enquetes/07-architecture-transatlantique/`](enquetes/07-architecture-transatlantique/) | L'Europe d'après-guerre (Blum-Byrnes, GATT, Mouvement européen, Jean Monnet, soft power culturel) est-elle une création pilotée par Washington et la CIA, ou un compromis asymétrique entre puissance américaine, élites européennes convergentes et ripostes nationales ? Cadre d'ensemble du Dossier 06 (`#transatlantique`). | 1940–1995 | 5 analyses, 25 entrées au bordereau (`TRN-001`–`TRN-025`, 8 PDF LFS), 2 séries CSV, 6 thèses (dont thèses contrariennes, Christophe Réveillard et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
 
 ## Licences
 

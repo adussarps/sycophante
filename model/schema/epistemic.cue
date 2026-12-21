@@ -51,6 +51,7 @@ import "list"
 	"law" |
 	"court_decision" |
 	"financial_statement" |
+	"statistical_study" |
 	"diplomatic_cable" |
 	"police_report" |
 	"court_file" |
@@ -70,6 +71,7 @@ import "list"
 
 #Piece: {
 	id:             string & =~"^[A-Z0-9]+-[0-9]{3}$"
+	ownerSlug?:     string & =~"^[0-9]{2}-[a-z0-9-]+$"
 	title:          string & !=""
 	cote:           string & !=""
 	depot:          string & !=""
@@ -79,13 +81,19 @@ import "list"
 	role:           #ArchiveRole
 	country:        #Country
 	excerptCount:   int & >=0
+	numericNoteCount?: int & >=0
 	hasLocalMirror: bool
 	cites:          [...string]
 
-	// Invariant CUE 1 : impossible de déclarer une pièce "lu" ou "confronte"
-	// sans au moins un extrait verbatim transcrit ou un miroir local archivé.
+	// Les fiches migrées distinguent relevé et transcription. Une copie seule ne suffit pas.
 	if status == "lu" || status == "confronte" {
-		_hasEvidence: true & ((excerptCount >= 1) || hasLocalMirror)
+		// Seul un relevé comptable contrôlé peut tenir lieu d'extrait sans copie locale.
+		if numericNoteCount == _|_ || role != "financial_statement" || status == "lu" {
+			_hasEvidence: true & ((excerptCount >= 1) || hasLocalMirror)
+		}
+		if numericNoteCount != _|_ {
+			_hasObservation: true & (excerptCount + numericNoteCount > 0)
+		}
 	}
 }
 
@@ -97,7 +105,15 @@ import "list"
 	end:              #IsoDate & #MaybeSourced
 	certainty:        "established" | "probable" | "alleged"
 	evidencePieceIds: [...string]
+	evidencePages?: [string]: int & >0
 	actorIds?:        [...string]
+	reading?: {
+		title: string & !=""
+		date: string & !=""
+		limit: string & !=""
+		passages: [string]: string & !=""
+		_hasPassage: true & (len(passages) > 0)
+	}
 
 	// Invariant CUE 2 : un intervalle daté doit être ordonné (start <= end).
 	_validRange: true & (start <= end)
@@ -106,12 +122,13 @@ import "list"
 #Actor: {
 	id:      string & =~"^[a-z0-9_]+$"
 	label:   string & !=""
-	kind:    "person" | "organisation" | "state_service"
+	kind:    "person" | "group" | "organisation" | "state_service"
 	camp:    string & !=""
 	phases?: [...#ActorPhase]
 }
 
 #RelationKind:
+	"assistant_to" |
 	"targets_for_arrest" |
 	"hunts" |
 	"finances" |
@@ -121,6 +138,7 @@ import "list"
 	"collaborates_with"
 
 #DocumentedRelation: {
+	eventId?: string & !=""
 	id:        string & =~"^[a-z0-9_]+$"
 	kind:      #RelationKind
 	fromActor: string & !=""
@@ -133,6 +151,21 @@ import "list"
 	_validRange: true & (start <= end)
 }
 
+#LegalLink: {
+	pieceId:   string & !=""
+	direction: "appuie" | "contredit" | "nuance" | "contexte"
+	focus:     string & !=""
+	reason:    string & !=""
+	sha256:    string & =~"^[0-9a-f]{64}$"
+}
+
+#LegalProof: {
+	scope:    string & !=""
+	limit:    string & !=""
+	reopenIf: string & !=""
+	links: [string]: #LegalLink
+}
+
 #Claim: {
 	id:       string & !=""
 	author:   string & !=""
@@ -140,6 +173,8 @@ import "list"
 	verdict:  #Verdict
 	pieceIds: [string, ...string]
 	note:     string & !=""
+	legalProof?: #LegalProof
+	influence?: #Influence
 }
 
 #AllegedCause: {
@@ -159,6 +194,7 @@ import "list"
 }
 
 #Thesis: {
+	genealogy?:               #Genealogy
 	id:                       string & =~"^TH-[0-9]{2}$"
 	title:                    string & !=""
 	authors:                  string & !=""
@@ -205,6 +241,8 @@ import "list"
 	actors: [string]~(ID, _): #Actor & {id: ID}
 	documentedRelations: [...#DocumentedRelation]
 	claims: [string]~(ID, _): #Claim & {id: ID}
+	conversions?: [string]: #MetalConversion
+	power?: #PowerInquiry
 	theses: [string]~(ID, _): #Thesis & {id: ID}
 
 	// Projections automatiques des définitions `#Sourced` pour export JSON
@@ -270,6 +308,101 @@ import "list"
 	]
 
 	// Intégrité référentielle CUE : toute référence doit exister dans le dossier.
+	if power != _|_ {
+		_checkPower: {
+			atlas: [for entry in power.atlas {
+				_event: events[entry.eventId]
+				known: true & list.Contains([for id, _ in events {id}], entry.eventId)
+				linked: true & list.Contains(_event.evidencePieceIds, entry.pieceId)
+				dated: true & (entry.start >= _event.start && entry.end <= _event.end)
+				distinct: true & list.UniqueItems([for p in entry.participants {p.name}])
+				source: pieces[entry.pieceId]
+				if entry.kind == "titres_rapportes" {
+					source: {role: "member_register", layer: "interpretation", status: "localise"}
+				}
+				if entry.kind != "titres_rapportes" {
+					source: {layer: "trace", status: "lu" | "confronte"}
+					if entry.kind == "nomination" {
+						source: {role: "founding_act", hasLocalMirror: true}
+					}
+					if entry.kind == "association" {
+						source: role: "police_report"
+					}
+					if entry.kind == "vote" || entry.kind == "audience" || entry.kind == "correspondance" {
+						source: role: "minutes"
+					}
+				}
+			}]
+			listed: true & list.Contains(_pieceIdsSorted, power.estimate.pieceId)
+			estimate: pieces[power.estimate.pieceId] & {
+				role:   "statistical_study"
+				status: "lu" | "confronte"
+				numericNoteCount: >0
+			}
+			for id, q in power.cases {
+				(id): [for link in q.links {
+					listed: true & list.Contains(_pieceIdsSorted, link.pieceId)
+					dated: true & (link.locator =~ "\(link.year)")
+					if link.through != _|_ {
+						dated: true & (link.locator =~ "\(link.year)–\(link.through)")
+					}
+					source: pieces[link.pieceId]
+					if link.role == "estimation" {
+						source: {id: power.estimate.pieceId, layer: "interpretation"}
+					}
+					if link.role == "piste" {
+						source: status: "localise" | "a_localiser"
+					}
+					if link.role != "piste" {
+						source: status: "lu" | "confronte"
+						if link.role != "mention" && link.role != "estimation" {
+							source: layer: "trace"
+						}
+					}
+					if link.role == "regle" {
+						source: {role: "founding_act" | "law", hasLocalMirror: true}
+					}
+					if link.role == "mention" {
+						source: {role: "historiography", hasLocalMirror: true}
+					}
+					if link.role == "vote" {
+						source: role: "minutes"
+					}
+					if link.role == "compte" {
+						source: role: "financial_statement"
+					}
+					if link.role == "registre" || link.role == "presence" {
+						source: role: "member_register"
+					}
+					if link.role == "paiement" {
+						source: role: "financial_statement" | "primary_record"
+					}
+					if link.role == "parente" {
+						source: role: "primary_record"
+					}
+					if link.role == "concertation" {
+						source: role: "minutes" | "primary_record"
+					}
+				}]
+			}
+		}
+	}
+	if conversions != _|_ {
+		_checkConversions: {
+			for id, calc in conversions {
+				(id): {
+					for kind, input in calc.inputs {
+						(kind): {
+							listed: true & list.Contains([for pid, _ in pieces if pieces[pid].numericNoteCount != _|_ {pid}], input.pieceId)
+							if input.status == "lu" || input.status == "confronte" {
+								read: pieces[input.pieceId].status & ("lu" | "confronte")
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 	_checkPieces: {
 		for pid, pc in pieces {
 			(pid): {
@@ -285,6 +418,23 @@ import "list"
 			(eid): {
 				for idx, pid in ev.evidencePieceIds {
 					"\(idx)": pieces[pid].id
+				}
+				if ev.evidencePages != _|_ {
+					pagesCheck: {
+						for pid, _ in ev.evidencePages {
+							(pid): true & list.Contains(ev.evidencePieceIds, pid)
+						}
+					}
+				}
+				if ev.reading != _|_ {
+					passagesCheck: {
+						for pid, _ in ev.reading.passages {
+							(pid): {
+								linked: true & list.Contains(ev.evidencePieceIds, pid)
+								status: pieces[pid].status & ("lu" | "confronte")
+							}
+						}
+					}
 				}
 				if ev.actorIds != _|_ {
 					actorsCheck: [for aid in ev.actorIds {actors[aid].id}]
@@ -319,6 +469,19 @@ import "list"
 	_checkRelations: {
 		for idx, rel in documentedRelations {
 			"\(idx)": {
+				if rel.eventId != _|_ {
+					_event: events[rel.eventId]
+					matches: true & (rel.start == _event.start && rel.end == _event.end)
+					fromPresent: true & list.Contains(_event.actorIds, rel.fromActor)
+					toPresent: true & list.Contains(_event.actorIds, rel.toActor)
+					passage: _event.reading.passages[rel.pieceId]
+				}
+				if rel.kind == "assistant_to" {
+					assistant: actors[rel.fromActor].kind & "person"
+					principal: actors[rel.toActor].kind & "person"
+					distinct: true & (rel.fromActor != rel.toActor)
+					event: rel.eventId
+				}
 				from:  actors[rel.fromActor].id
 				to:    actors[rel.toActor].id
 				piece: pieces[rel.pieceId].id
@@ -331,6 +494,39 @@ import "list"
 			(cid): {
 				for idx, pid in cl.pieceIds {
 					"\(idx)": pieces[pid].id
+				}
+				if cl.influence != _|_ {
+					_obs: cl.influence.observations
+					_ids: [for _, obs in _obs {obs.pieceId}]
+					_covered: [for pid in cl.pieceIds {true & list.Contains(_ids, pid)}]
+					for key, obs in _obs {
+						"influence:\(key)": {
+							listed: true & list.Contains(cl.pieceIds, obs.pieceId)
+							found:  true & list.Contains(_pieceIdsSorted, obs.pieceId)
+							if pieces[obs.pieceId].layer == "trace" && (pieces[obs.pieceId].status == "lu" || pieces[obs.pieceId].status == "confronte") {
+								transcribed: true & (pieces[obs.pieceId].excerptCount > 0)
+							}
+						}
+					}
+				}
+				// Le contexte ne remplace pas un passage décisif du texte lu.
+				if cl.legalProof != _|_ {
+					for oid, link in cl.legalProof.links {
+						"observation:\(oid)": {
+							listed: true & list.Contains(cl.pieceIds, link.pieceId)
+							source: pieces[link.pieceId] & {
+								layer:          "trace"
+								role:           "law"
+								status:         "lu" | "confronte"
+								excerptCount:   >=1
+								hasLocalMirror: true
+							}
+						}
+					}
+					_decisive: [for _, link in cl.legalProof.links
+						if (cl.verdict == "refute" && link.direction == "contredit") ||
+						   (cl.verdict == "confirme" && link.direction == "appuie") {link.pieceId}]
+					_required: true & (len(_decisive) > 0)
 				}
 				// Invariant CUE 3 : un verdict "confirme" ou "refute" doit s'appuyer
 				// sur au moins une pièce au palier "lu" ou "confronte" et ne peut pas
@@ -349,6 +545,24 @@ import "list"
 		for tid, th in theses {
 			(tid): {
 				supports: [for pid in th.supportingPieceIds {pieces[pid].id}]
+				if th.genealogy != _|_ {
+					_obs: th.genealogy.observations
+					_supports: [for _, o in _obs {o.pieceId}]
+					_covered: [for pid in th.supportingPieceIds {true & list.Contains(_supports, pid)}]
+					_anchor: true & list.Contains(th.supportingPieceIds, _obs[th.genealogy.exclude].pieceId)
+					_sources: {
+						for oid, o in _obs {
+							(oid): {
+								found: true & list.Contains(_pieceIdsSorted, o.pieceId)
+								if o.account != _|_ {
+									_linkedEvents: [for e, ev in events if list.Contains(ev.evidencePieceIds, o.pieceId) {e}]
+									record:  true & list.Contains(_linkedEvents, o.account.recordEvent)
+									subject: true & list.Contains(_linkedEvents, o.account.subjectEvent)
+								}
+							}
+						}
+					}
+				}
 				refutes: [for pid in th.refutingPieceIds {pieces[pid].id}]
 				unopened: [for pid in th.requiresUnopenedPieceIds {pieces[pid].id}]
 				causes: [for ac in th.allegesCauses {
