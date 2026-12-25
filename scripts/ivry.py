@@ -5,6 +5,7 @@ import hashlib
 import io
 import re
 import sys
+import unicodedata
 import urllib.request
 import zipfile
 from collections import Counter
@@ -56,11 +57,56 @@ def _export(code, directory):
             yield from _records(archive.read(member), f"{code}{part[1]}:")
 
 
+def _fold(name):
+    return "".join(c for c in unicodedata.normalize("NFD", name.upper()) if c.isalnum())
+
+
+def _burials(mont):
+    with TABLE.with_name("ivry-1941.tsv").open(encoding="utf-8") as source:
+        entries = list(csv.DictReader(source, delimiter="\t", strict=True))
+    # Le groupe du 29 décembre se poursuit à la vue 5. La vue 28 est un ajout.
+    expected = [(str(view), str(rank)) for view in (2, 3, 4) for rank in range(1, 34)]
+    if [(e["vue"], e["rang"]) for e in entries] != expected + [("5", "1"), ("5", "2"), ("28", "29")]:
+        raise ValueError("Revoir la continuité des feuillets d’Ivry et le renvoi final")
+    matches = {}
+    counts = Counter()
+    for e in entries:
+        key, status = e["candidat"], e["statut"]
+        if None in e or not all(e.values()) or (status == "Ouvert") != (key == "-"):
+            raise ValueError(e)
+        if status == "Ouvert":
+            counts[status, "sans candidat"] += 1
+            continue
+        row = mont[key]
+        if status == "Renvoi":
+            if any(e[k] != matches[key][k] for k in ("date_lue", "position")):
+                raise ValueError(e)
+            continue
+        if key in matches or status not in {"Concordance", "Variante", "Litige"}:
+            raise ValueError(e)
+        if status == "Concordance":
+            date = "/".join(row[f"bloc_date.date_deces_1:{part}Debut"].zfill(2) for part in ("jour", "mois"))
+            if date != e["date_lue"] or _fold(row["bloc_etat_civil.nom"]) not in _fold(e["lecture"]):
+                raise ValueError(e)
+        matches[key] = e
+        burial = row[INHUMATION]
+        counts[status, "Ivry" if burial.startswith(IVRY + " (") else burial or "vide"] += 1
+    other = {key: r for key, r in mont.items() if key not in matches}
+    print("Ivry 1941 :", len(entries), "inscriptions dont un renvoi ;", counts)
+    print("M 1941 :", len(mont), "dont", len(matches), "candidats distincts ; sans correspondance par mois/jour :",
+          Counter((r["bloc_date.date_deces_1:moisDebut"], r["bloc_date.date_deces_1:jourDebut"]) for r in other.values()))
+    print("M 1941, Ivry déclaré sans correspondance :", [(key, r["bloc_etat_civil.nom"])
+          for key, r in other.items() if r[INHUMATION].startswith(IVRY + " (")])
+    print("M 1941, 15 décembre :", Counter(r[INHUMATION] or "vide" for r in mont.values()
+          if (r["bloc_date.date_deces_1:moisDebut"], r["bloc_date.date_deces_1:jourDebut"]) == ("12", "15")))
+
+
 def _audit(directory):
     with TABLE.open(encoding="utf-8") as source:
         people = list(csv.DictReader(source, delimiter="\t"))
     article = TABLE.parent / "analyses/03-ivry.md"
     citations = TABLE.read_text(encoding="utf-8") + article.read_text(encoding="utf-8")
+    citations += "\n" + TABLE.with_name("ivry-1941.tsv").read_text(encoding="utf-8")
     refs = set(re.findall(r"\b(?:M|[RCD]\d+:)\d+\b", citations))
     print("Plaque :", Counter(p["parcours"] for p in people if p["inscription"] == "Fusillés"))
     towns = Counter()
@@ -68,6 +114,7 @@ def _audit(directory):
     years = Counter()
     september = []
     masset = []
+    mont = {}
     for code in EXPORTS:
         counts = Counter()
         for key, row in _export(code, directory):
@@ -81,6 +128,8 @@ def _audit(directory):
                 print(key, row["bloc_etat_civil.nom"], row["bloc_etat_civil.prenom"],
                       row["bloc_date.date_naissance:anneeDebut"], year, row["bloc_deces.liaison_liste_lieu_deces:titre"])
             if code == "M":
+                if year == "1941":
+                    mont[key] = row
                 burial = row[INHUMATION]
                 local = burial.startswith(IVRY + " (")
                 counts["domicile Ivry"] += home == IVRY
@@ -102,6 +151,7 @@ def _audit(directory):
         print(code, dict(counts))
     if refs:
         raise ValueError(f"Repères introuvables : {sorted(refs)}")
+    _burials(mont)
     print("M, 20 septembre 1941 :", len(september), september)
     print("M, Masset toutes dates :", masset)
     print("M :", mentions, towns, years)

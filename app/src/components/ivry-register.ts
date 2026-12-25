@@ -1,11 +1,63 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
+import burials from "../../../enquetes/08-parti-des-fusilles/ivry-1941.tsv?raw"
 import table from "../../../enquetes/08-parti-des-fusilles/ivry.tsv?raw"
 import { buildWorkfileUrl } from "../framework/dossierTemplate.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 
 const _normalize = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+const _download = (text: string) => `data:text/tab-separated-values;charset=utf-8,${encodeURIComponent(text)}`
+const burialPages = new Map([
+  ["2", buildPieceHash("FUS-034", 2)], ["3", buildPieceHash("FUS-034", 3)],
+  ["4", buildPieceHash("FUS-045", 1)], ["5", buildPieceHash("FUS-045", 2)],
+  ["28", buildPieceHash("FUS-045", 3)]
+])
+const inscriptions = burials.trimEnd().split(/\r?\n/).slice(1).map((line) => {
+  const [view, rank, date, reading, position, candidate, status, note, extra] = line.split("\t")
+  const href = view && burialPages.get(view)
+  if (!href || !rank || !date || !reading || !position || !candidate || !status || !note || extra !== undefined) {
+    throw new Error(`Répertoire d’Ivry : ligne invalide (${view}, ${rank})`)
+  }
+  return { view, rank, date, reading, position, candidate, status, note, href, search: _normalize(line) }
+})
+const IvryBurialsMessage = UiSchema.TaggedEnum({ ChangedSearch: { text: Schema.String } })
+
+export const IvryBurials = Html.component({
+  name: "IvryBurials",
+  props: Schema.Struct({}),
+  model: Schema.Struct({ text: Schema.String }),
+  message: IvryBurialsMessage
+}).make({
+  init: () => ({ text: "" }),
+  update: { ChangedSearch: ($, { text }) => $.evolve({ text }) },
+  view: (h, { text }) => {
+    const query = _normalize(text.trim())
+    const rows = inscriptions.filter((row) => row.search.includes(query))
+    return h.details.class("ivry-burials").children(
+      h.summary.children(`Cimetière parisien d’Ivry · ${inscriptions.length} inscriptions de 1941`),
+      h.div.class("ivry-register").children(
+        h.p.children("Première lecture, à vérifier : 101 lignes suivies et un renvoi. Date d’inhumation, puis division / ligne / numéro. « ? » signale une lecture incertaine ou un prénom manquant. Les liens ouvrent le manuscrit."),
+        h.input.attrs({ type: "search", "aria-label": "Chercher dans le manuscrit", placeholder: "Bonnand, 20/09, M749, litige, 39/4/34…" })
+          .value(text).on("input", ({ value }) => IvryBurialsMessage.ChangedSearch({ text: value })),
+        h.div.class("ivry-total").children(
+          h.strong.attrs({ role: "status" }).children(`${rows.length} / ${inscriptions.length} inscriptions`),
+          h.a.attrs({ href: buildPieceHash("FUS-037") }).children("Fichiers M et R"),
+          h.a.attrs({ href: _download(burials), download: "ivry-1941.tsv" }).children("Transcription TSV ↓")
+        ),
+        rows.length === 0 ? h.p.children("Aucune inscription trouvée. Essayez une autre graphie.") :
+          h.div.class("ivry-scroll").attrs({ tabindex: "0", role: "region", "aria-label": "Inscriptions du cimetière" }).children(
+            ...rows.map((row) => h.div.class("ivry-row").children(
+              h.div.children(h.small.children(`${row.date} · ${row.position}`), h.strong.children(row.reading),
+                h.a.attrs({ href: row.href }).children(`Vue ${row.view} · rang ${row.rank}`)),
+              h.div.children(h.strong.children(row.candidate === "-" ? "Sans candidat M" : `${row.status} · ${row.candidate}`), row.note)
+            ))
+          )
+      )
+    )
+  }
+})
+
 const register = table.trimEnd().split(/\r?\n/).slice(1).map((line) => {
   const [id, name, inscription, outcome, link, sources, note, extra] = line.split("\t")
   if (!id || !name || !inscription || !outcome || !link || !sources || !note || extra !== undefined) {
@@ -63,7 +115,7 @@ export const IvryRegister = Html.component({
       ),
       h.div.class("ivry-total").children(
         h.strong.attrs({ role: "status" }).children(`${visible.length} / ${register.length} parcours`),
-        h.a.attrs({ href: `data:text/tab-separated-values;charset=utf-8,${encodeURIComponent(table)}`, download: "ivry.tsv" }).children("Relevé complet ↓"),
+        h.a.attrs({ href: _download(table), download: "ivry.tsv" }).children("Relevé complet ↓"),
         h.a.attrs({ href: buildWorkfileUrl("scripts/ivry.py") }).children("Script de contrôle ↗"),
         h.a.attrs({ href: buildWorkfileUrl("enquetes/08-parti-des-fusilles/plan-de-recherche.md") }).children("Plan de recherche ↗")
       ),

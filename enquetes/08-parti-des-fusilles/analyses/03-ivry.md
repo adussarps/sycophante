@@ -23,6 +23,36 @@ Dans les **1 009 fiches** du [Mont-Valérien](../../../archives/pieces/FUS-037.m
 | 1944 | 89 | 2 | 93 | 184 |
 | Ensemble | 423 | 148 | 438 | 1 009 |
 
+## Le registre de 1941 : où est Gabriel Péri ?
+
+Sur le [feuillet 3](../../../archives/pieces/FUS-045.md), le regard passe de Louis Stéphan à Roger Pesant. On passe aussi du 10 au 16 décembre. Pas de ligne au 15. Ce jour-là, le [fichier du Mont-Valérien](../../../archives/pieces/FUS-037.md) compte 69 morts. **Une seule fiche indique Ivry comme première inhumation : Gabriel Péri, M526.** Les autres indiquent Suresnes (26), La Garenne-Colombes (7), Puteaux, Nanterre et Neuilly-sur-Seine (3 chacune) ou rien (26).
+
+Le nom de Péri n’apparaît pas dans la séquence de 1941 dépouillée ici. Son exécution n’est pas en question. Pour savoir d’où vient l’indication d’Ivry, il faut remonter à la pièce utilisée pour renseigner M526 et contrôler les registres journaliers d’inhumation, y compris les entrées anonymes, à partir du 15 décembre. Une absence dans ce répertoire ne situe pas une tombe ailleurs.
+
+## Cent une inscriptions, pas cent un fusillés du Mont-Valérien
+
+Les [deux premiers feuillets](../../../archives/pieces/FUS-034.md) et le [troisième](../../../archives/pieces/FUS-045.md) comptent chacun 33 lignes remplies. Le groupe du 29 décembre continue sur deux lignes du feuillet suivant. Un ajout au crayon, vue 28, reprend **Roger Bonnand** : même date du 24 octobre, même division 39, ligne 4, n° 34. Le second prénom Jean rejoint M884. Le relevé garde cette 102e inscription comme renvoi, sans ajouter une personne.
+
+| Comparaison aux fiches M de 1941 | Ivry indiqué dans M | Champ vide dans M | Sans candidat M | Ensemble |
+|---|---:|---:|---:|---:|
+| Concordance du patronyme et de la date, prénoms compatibles | 18 | 42 | — | 60 |
+| Variante de nom, de prénom ou de date à contrôler | 8 | 14 | — | 22 |
+| Rature ou conflit d’identité | 1 | 3 | — | 4 |
+| Aucun candidat retenu | — | — | 15 | 15 |
+| Total hors renvoi | 27 | 59 | 15 | 101 |
+
+Les **42 concordances à champ vide** montrent ce qu’une recherche limitée au champ « première inhumation » aurait manqué. Ce ne sont pas 42 morts supplémentaires : ils figurent déjà dans le fichier M. Les 22 variantes et les quatre litiges restent des hypothèses. L’export et le manuscrit peuvent dépendre de sources communes.
+
+Dans l’autre sens, sur les 156 fiches M de 1941, 86 ont un candidat dans le relevé, litiges compris. Les 70 autres se concentrent sur deux dates : Gérardus Beks le 23 mars, avant le début annoncé du répertoire, et les 69 du 15 décembre. Aucun de ces rapprochements ne dit si la personne appartenait au PCF.
+
+## Trois pièges pour un comptage automatique
+
+**L’intitulé.** Le 24 septembre, Jean Catelas, Jacques Woog et Adolphe Guyot se suivent dans le répertoire des « fusillés ». [Les notices du Maitron, extraits indexés](../../../archives/pieces/FUS-049.md), les donnent guillotinés à la Santé. Pour Catelas, le [journal du PCF](../../../archives/pieces/FUS-047.md) écrit aussi « guillotiné ». Le fichier R9:6035 donne le 23 septembre pour son décès ; l’inhumation du 24 ne suffit pas à rectifier ce jour.
+
+**Le lieu.** Six noms se suivent le 24 octobre. Cinq ont un correspondant dans M. Le sixième, Hubert Sibille, est donné mort à Paris dans R2:762. [Sa notice indexée](../../../archives/pieces/FUS-050.md) précise le stand de tir du ministère de l’Air et la sépulture 39/4/40, entre Paul Keller et Alfred Henry.
+
+**Le patronyme.** Le 20 septembre, on lit Adrien Nain. Le 29 octobre, René Nain. M482 donne le premier. Le second apparaît dans R3:9186, avec Suresnes comme lieu de décès. Deux prénoms, deux dates, deux emplacements : les réunir ferait disparaître une piste de recherche.
+
 ## Georges Masset, le douzième homme
 
 Le 20 septembre 1941, l’[avis allemand](../../../archives/pieces/FUS-007.md) nomme **douze hommes**. On retrouve les douze dans le [répertoire du cimetière](../../../archives/pieces/FUS-034.md) : quatre au bas de la vue 2 et huit en haut de la vue 3. L’export M donne **onze décès** à cette date. Aucun patronyme Masset n’y figure, même en retirant le filtre de date.

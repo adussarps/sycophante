@@ -19,8 +19,9 @@
 .fusilles-names td { vertical-align: top; }
 .fusilles-sources a { display: block; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .fusilles details span { display: block; }
-.ivry-study { border-left: 3px solid var(--accent); padding-left: clamp(12px, 3vw, 28px); }
-.ivry-study summary { color: var(--accent); font-weight: 540; line-height: 1.2; }
+.ivry-study, .ivry-burials { border-left: 3px solid var(--accent); padding-left: clamp(12px, 3vw, 28px); }
+.ivry-study summary, .ivry-burials summary { color: var(--accent); font-weight: 540; line-height: 1.2; }
+.ivry-burials + .ivry-study summary { margin-top: 20px; }
 .ivry-register { font: .94rem/1.5 var(--sans); margin-top: 24px; }
 .ivry-register h3 { font: 530 1.6rem/1.2 var(--serif); margin: 0; }
 .ivry-register input { width: 100%; padding: 10px; color: inherit; background: var(--surface-2); border: 1px solid var(--line-strong); font-size: 1rem; }

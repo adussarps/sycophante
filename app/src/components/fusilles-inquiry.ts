@@ -5,7 +5,7 @@ import ivry from "../../../enquetes/08-parti-des-fusilles/analyses/03-ivry.md?ra
 import { STATUS_SHORT_LABELS } from "../framework/sourceResolver.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 import { BORDEREAU_ENTRIES } from "../generated/archiveMirrors.ts"
-import { IvryRegister } from "./ivry-register.ts"
+import { IvryBurials, IvryRegister } from "./ivry-register.ts"
 import "../styles/fusilles-inquiry.css"
 
 const records = BORDEREAU_ENTRIES.filter((r) => r.dossier === "08-parti-des-fusilles")
@@ -32,8 +32,9 @@ export const FusillesInquiry = <M>(h: Html.H<M>) =>
   h.article.class("wrap", "reading-wrap", "fusilles").children(
     h.div.class("fusilles-label").children("Dossier 08 · Résistance et mémoire · Enquête en cours"),
     renderArticle(h, introduction),
+    IvryBurials(h, {}),
     h.details.class("ivry-study").children(
-      h.summary.children("Ivry · Qui compte-t-on quand on élargit aux morts de la Résistance ?"),
+      h.summary.children("Ivry · Les 57 parcours et l’enquête sur le registre de 1941"),
       IvryRegister(h, {}),
       renderArticle(h, study)
     ),

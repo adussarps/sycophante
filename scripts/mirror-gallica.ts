@@ -413,6 +413,8 @@ export const GALLICA_MIRROR_MANIFEST: ReadonlyArray<MirrorPlateSpec> = [
     }
   },
   humanite({ pieceId: "FUS-033", ark: "bpt6k407917h", page: 2, label: "L’Humanité, 22 août 1944 — Le Parti dans sa maison ! et bulletin d’adhésion" }),
+  humanite({ pieceId: "FUS-047", ark: "bpt6k407927v", page: 1, label: "L’Humanité, 1er septembre 1944 — les morts du comité central, en haut à gauche" }),
+  humanite({ pieceId: "FUS-048", ark: "bpt6k407927v", page: 2, label: "L’Humanité, 1er septembre 1944 — Georges Cogniot, conclusion du compte rendu" }),
   humanite({ pieceId: "FUS-031", ark: "bpt6k407929m", page: 2, label: "L’Humanité, 3 septembre 1944 — intervention de Bossus, sous la photo à gauche" }),
   humanite({ pieceId: "FUS-032", ark: "bpt6k4079342", page: 2, label: "L’Humanité, 8 septembre 1944 — conclusion du rapport de Duclos, au centre" }),
   humanite({ pieceId: "FUS-018", ark: "bpt6k407938k", page: 2, label: "L’Humanité, 12 septembre 1944 — bulletin en bas à gauche" }),

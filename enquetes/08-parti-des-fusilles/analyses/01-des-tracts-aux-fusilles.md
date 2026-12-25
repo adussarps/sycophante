@@ -12,6 +12,14 @@ Le PCF a bien employé la formule « parti des 75.000 fusillés ». Prise à la 
 
 C’est la plus ancienne association du nombre et des fusillés que nous ayons vérifiée sur image dans cette série. Le surnom circulait déjà : [le 22 août](../../../archives/pieces/FUS-033.md), en pleine insurrection, un bulletin invitait à adhérer au « Parti des Fusillés ». [Jacques Duclos](../../../archives/pieces/FUS-032.md) le reprend sans chiffre dans les conclusions de son rapport à la même assemblée, publiées le 8 septembre.
 
+## Deux jours avant Bossus : à qui doit-on le surnom ?
+
+Le 31 août 1944, le comité central se réunit à Paris. À la [une du 1er septembre](../../../archives/pieces/FUS-047.md), Georges Cogniot décrit les noms affichés au mur. Il présente quatre hommes comme fusillés : Pierre Semard, Gabriel Péri, Félix Cadras et Pierre Rebière. Pour les trois autres, il emploie trois termes différents : Georges Wodli « pendu », Jean Catelas « guillotiné », Nédelec « mort de maladie dans la clandestinité ». Ce sont les qualifications du journal.
+
+Dans la [conclusion, page 2](../../../archives/pieces/FUS-048.md), Cogniot rapporte les propos de Jacques Duclos : « le Parti Communiste qui a eu l’honneur d’être appelé, par un écrivain de la Résistance, du beau nom de Parti des Fusillés ». L’écrivain n’est pas nommé. **Le journal lui attribue un surnom, pas un chiffre.** La même livraison distingue donc les modes de décès et emploie collectivement le mot « fusillés ».
+
+Le journal promet des extraits du rapport. Pour vérifier ce que disait Duclos avant la Mutualité, [l’inventaire, fiche 3](../../../archives/pieces/FUS-046.md), donne deux références à confronter : le rapport et la résolution du 31 août aux Archives départementales de la Seine-Saint-Denis, **261 J 2/2**, et la brochure **BrB 397** à la Bibliothèque marxiste. Nous avons lu l’inventaire, pas ces deux exemplaires. Le rapport à la Mutualité du 2 septembre est un autre texte.
+
 ## De la région parisienne à Paris
 
 Sur la [page 2 des 24 et 25 septembre](../../../archives/pieces/FUS-019.md), André Marty accuse l’ancien préfet de police d’avoir participé à « l’assassinat de 75.000 Parisiens ». En bas, au centre, un bulletin invite à rejoindre le « Parti des fusillés ». Réunir ces deux textes en une seule citation changerait le sens de la page.
@@ -19,6 +27,7 @@ Sur la [page 2 des 24 et 25 septembre](../../../archives/pieces/FUS-019.md), And
 | L’Humanité, édition parisienne | Qui parle ? | Que désigne le nombre ? |
 |---|---|---|
 | 22 août, p. 2 | Brève et bulletin | « Parti des Fusillés », sans bilan. |
+| 1er septembre, p. 1 et 2 | Georges Cogniot, compte rendu du comité central | Sept morts nommés ; le surnom est attribué à un écrivain non identifié. |
 | 3 septembre, p. 2 | Bossus, intervention rapportée | 75 000 fusillés de la région parisienne, dont plus de 60 000 membres du parti et des Jeunesses. |
 | 8 septembre, p. 2 | Duclos, rapport du 2 septembre | « qu’on appelle le Parti des Fusillés ». |
 | [12 septembre, p. 2](../../../archives/pieces/FUS-018.md) | Bulletin d’adhésion | « Parti des fusillés », sans nombre. |

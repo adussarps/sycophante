@@ -53,7 +53,7 @@ sycophante/
 
 L’accueil (`#dossiers`) réunit les neuf enquêtes et les filtres par cycle. L’[inventaire généré](archives/manifest.json) donne les effectifs par dossier et par statut.
 
-- `#parti-des-fusilles` : lire onze pages de L’Humanité, vérifier le tableau de Lacroix-Riz et comparer les 48 noms du 22 octobre 1941 aux pièces de Nuremberg.
+- `#parti-des-fusilles` : lire treize pages de L’Humanité, vérifier le tableau de Lacroix-Riz et comparer les 48 noms du 22 octobre 1941 aux pièces de Nuremberg.
 
 - `#atlas` : choisir Perregaux pour suivre trois passages de 1800 et 1805. Chaque branche relie un nom à un acte, sans inférer d’alliance entre les personnes citées. Les titres de 1808 restent rapportés.
 - `#edition/chronologie` : interroger les événements et relations des six modèles qui en comportent. Chaque point compte les notices par date de début ; la recherche retient les intervalles qui recoupent la période. « Qui finance Jackson Pollock ? » filtre les destinataires, « Qui est financé par la CIA ? » les financeurs. Les liens codés ne prouvent pas à eux seuls un décaissement.
@@ -78,7 +78,7 @@ L’accueil (`#dossiers`) réunit les neuf enquêtes et les filtres par cycle. L
 | [`enquetes/05-mystere-moulin/`](enquetes/05-mystere-moulin/) | Jean Moulin a-t-il été livré à Caluire par René Hardy seul, ou par un accord entre Barbie, Combat et Allen Dulles comme l'affirme Annie Lacroix-Riz ? | 1942–2026 | 7 analyses, 33 entrées au bordereau (`MOU-001`–`MOU-033`), 11 PDF LFS, contre-champ DE/UK/US (TNA, PA AA, Rapport Ryan DOJ 1983), modèle CUE + Datalog | En cours (`AN BB/18/7182` localisé) |
 | [`enquetes/06-art-moderne/`](enquetes/06-art-moderne/) | L'art moderne américain est-il une création de l'État et de la CIA, et comment un prix élevé en vient-il à fabriquer de la valeur ? | 1870–2025 | 5 analyses, 24 entrées au bordereau (`ART-001`–`ART-024`), 2 séries CSV, 6 thèses (dont thèses contrariennes et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
 | [`enquetes/07-architecture-transatlantique/`](enquetes/07-architecture-transatlantique/) | L'Europe d'après-guerre (Blum-Byrnes, GATT, Mouvement européen, Jean Monnet, soft power culturel) est-elle une création pilotée par Washington et la CIA, ou un compromis asymétrique entre puissance américaine, élites européennes convergentes et ripostes nationales ? Cadre d'ensemble du Dossier 06 (`#transatlantique`). | 1940–1995 | 5 analyses, 25 entrées au bordereau (`TRN-001`–`TRN-025`, 8 PDF LFS), 2 séries CSV, 6 thèses (dont thèses contrariennes, Christophe Réveillard et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
-| [`enquetes/08-parti-des-fusilles/`](enquetes/08-parti-des-fusilles/) | Que comptent les « 75 000 fusillés » du PCF ? | 1940–1946, débats ultérieurs | 3 analyses, 44 fiches (`FUS-001`–`FUS-044`), [relevé d’Ivry](enquetes/08-parti-des-fusilles/ivry.tsv) | En cours |
+| [`enquetes/08-parti-des-fusilles/`](enquetes/08-parti-des-fusilles/) | Que comptent les « 75 000 fusillés » du PCF ? | 1940–1946, débats ultérieurs | 3 analyses, 50 fiches (`FUS-001`–`FUS-050`), [parcours](enquetes/08-parti-des-fusilles/ivry.tsv) et [cimetière d’Ivry](enquetes/08-parti-des-fusilles/ivry-1941.tsv) | En cours |
 
 ## Licences
 
