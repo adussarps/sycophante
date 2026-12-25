@@ -19,7 +19,23 @@
 .fusilles-names td { vertical-align: top; }
 .fusilles-sources a { display: block; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .fusilles details span { display: block; }
+.ivry-study { border-left: 3px solid var(--accent); padding-left: clamp(12px, 3vw, 28px); }
+.ivry-study summary { color: var(--accent); font-weight: 540; line-height: 1.2; }
+.ivry-register { font: .94rem/1.5 var(--sans); margin-top: 24px; }
+.ivry-register h3 { font: 530 1.6rem/1.2 var(--serif); margin: 0; }
+.ivry-register input { width: 100%; padding: 10px; color: inherit; background: var(--surface-2); border: 1px solid var(--line-strong); font-size: 1rem; }
+.ivry-controls, .ivry-total { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.ivry-controls button { padding: 6px 9px; border: 1px solid var(--line-strong); color: inherit; font: inherit; font-size: .84rem; }
+.ivry-controls button[aria-pressed=true] { color: var(--bg); background: var(--accent); }
+.ivry-total { align-items: baseline; column-gap: 16px; font-size: .85rem; }
+.ivry-total strong { margin-right: auto; font-variant-numeric: tabular-nums; }
+.ivry-scroll { overflow-y: auto; max-height: 62svh; border-block: 1px solid var(--line-strong); }
+.ivry-row { display: grid; grid-template-columns: 30% 1fr; gap: 14px; padding: 14px 10px 14px 0; border-bottom: 1px solid var(--line); }
+.ivry-row small, .ivry-row a { color: var(--accent); font: .76rem/1.6 var(--mono); }
+.ivry-row a { display: inline-block; margin: 6px 12px 0 0; }
+.ivry-row strong { display: block; }
 @media (max-width: 560px) {
+  .ivry-row { grid-template-columns: 1fr; gap: 6px; }
   .fusilles th, .fusilles td { padding: 8px 5px; }
   .fusilles table { font-size: .8rem; }
   .fusilles-table { background: linear-gradient(to left, var(--surface-3), transparent 16px); }
