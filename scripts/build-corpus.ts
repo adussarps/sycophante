@@ -360,6 +360,7 @@ interface BordereauRow {
 const bordereauById = new Map<string, BordereauRow>()
 const bordereauEntries: Array<BordereauRow> = []
 const analysesCountByDossier = new Map<string, number>()
+const analysisCitations = new Map<string, Set<string>>()
 const bordereauCountsByDossier = new Map<string, { entries: number; byStatus: StatusCounts }>()
 
 for (const slug of dossierDirs) {
@@ -473,6 +474,12 @@ for (const slug of dossierDirs) {
     const seenLetteredNumeric = new Map<string, string>()
 
     for (const file of analysisFiles) {
+      const markdown = readFileSync(join(analysesDir, file), "utf8")
+      for (const [, id] of markdown.matchAll(/\]\(\.\.\/\.\.\/\.\.\/archives\/pieces\/([^/)]+)\.md\)/g)) {
+        const paths = analysisCitations.get(id!) ?? new Set<string>()
+        paths.add(`enquetes/${slug}/analyses/${file}`)
+        analysisCitations.set(id!, paths)
+      }
       const m = file.match(/^(\d+)([a-z])?-/)
       if (!m) {
         errors.push(
@@ -565,7 +572,11 @@ const walkTs = (dir: string): Array<string> => {
 }
 
 const idRegex = /"(PRE-\d{3}|BF-\d{3}|POL-\d{3}|CAP-\d{3}|P2-\d{3}|ARC-\d{3}|MOD-\d{3}|SYN-\d{3}|MON-\d{3}|MOU-\d{3})"/g
-const referencedIds = new Set<string>()
+const referencedIds = new Set(analysisCitations.keys())
+for (const [id, paths] of analysisCitations) {
+  if (!validIds.has(id)) errors.push(`Pièce ${id} introuvable : ${[...paths].join(", ")}`)
+  if (!bordereauById.has(id)) errors.push(`Pièce ${id} absente des bordereaux : ${[...paths].join(", ")}`)
+}
 for (const file of walkTs(srcRoot)) {
   const text = readFileSync(file, "utf8")
   let m: RegExpExecArray | null
@@ -635,6 +646,14 @@ if (existsSync(PDF_DIR)) {
 
 // 7. Compiler toutes les pièces en app/public/archives/pieces-json/<id>.json + index léger piecesIndex.ts
 const reverseCitations = computeReverseCitations()
+// Les analyses du dossier 08 sont lues directement dans la même page.
+for (const [id, paths] of analysisCitations) {
+  if ([...paths].some((path) => path.startsWith("enquetes/08-parti-des-fusilles/"))) {
+    const refs = reverseCitations.get(id) ?? []
+    refs.push({ route: "parti-des-fusilles", dossier: "D08", label: "D08 · Le parti des fusillés" })
+    reverseCitations.set(id, refs)
+  }
+}
 
 type SupportKind = "facsimile" | "pdf" | "iiif" | "normatif" | "external" | "salle"
 

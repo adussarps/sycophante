@@ -12,7 +12,7 @@
 .rm-bar button { padding: 7px 0; color: var(--soft); font-size: .85rem; }
 .rm-bar button:hover, .rm-bar button[aria-pressed=true] { color: var(--foil); text-decoration: underline; text-underline-offset: 5px; }
 .rm-bar .rm-reset { margin-left: auto; color: var(--foil); }
-.rm-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(325px, 27vw, 423px); height: clamp(585px, 72svh, 850px); }
+.rm-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(325px, 27vw, 423px); grid-template-rows: minmax(0, 1fr); height: clamp(585px, 72svh, 850px); }
 .rm-plate {
   position: relative;
   display: grid;
@@ -90,7 +90,7 @@ path.rm-target { stroke: transparent; stroke-width: 22; fill: none; }
 .rm-aside .ct-proof { margin: 18px 0 0; padding: 15px 0; background: none; }
 .rm-caption { color: var(--soft); margin: 14px 0 0; font: .84rem/1.55 var(--sans); }
 @media (max-width: 990px) {
-  .rm-layout { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .rm-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; height: auto; }
   .rm-plate { height: clamp(450px, 62svh, 630px); }
   .rm-aside { padding: 12px 16px; }
   .rm-aside article { overflow: visible; }

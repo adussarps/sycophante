@@ -231,16 +231,16 @@ export const Chronology = Html.component({
           h.a.attrs({ href: "#edition/carte" }).children("Carte des relations →"),
           h.a.attrs({ href: "#edition/parcours" }).children("Dulles, Donovan et Braden →"),
           h.a.attrs({ href: "#edition/indemnisation" }).children("Indemnisation des actionnaires →"),
-          h.a.attrs({ href: "#edition/frise" }).children("Pouvoir à la Banque de France →")
+          h.a.attrs({ href: "#edition/lecture" }).children("Les deux cents familles →")
         )
       ),
       h.h1.children("Chronologie ", h.em.children("des enquêtes")),
       h.p.class("ed-intro").children("Chaque ligne suit une enquête. Le chiffre indique combien de notices commencent dans la période. Choisissez un point pour lire les événements, les relations et leurs sources."),
       h.form.on("submit", ChronologyMessage.SubmittedSearch()).children(
         h.input.attrs({
-          type: "search", placeholder: "Votre question…", "aria-label": "Interroger la chronologie"
+          type: "search", placeholder: "Nom, date ou référence…", "aria-label": "Filtrer les notices de la chronologie"
         }).value(text).on("input", ({ value }) => ChronologyMessage.ChangedInput({ text: value })),
-        h.button.attrs({ type: "submit" }).children("Interroger →")
+        h.button.attrs({ type: "submit" }).children("Filtrer")
       ),
       h.div.class("ct-samples").children(...examples.map((q) =>
         h.button.attrs({ type: "button" }).on("click", ChronologyMessage.PickedExample({ query: q })).children(q))),

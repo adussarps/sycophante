@@ -165,19 +165,21 @@ export const ProofTimeline = Html.component({
     const entry = first ?? current.at(0)
     const other = [...new Set(matches.map(_station))].filter((key) => key !== active)
     return h.section.class("pt").children(
-      h.div.class("ed-kicker").children(h.a.attrs({ href: "#edition/chronologie" }).children("← Frise générale"), h.i, "Banque de France"),
-      h.h1.children("Qui dirige ", h.em.children("la Banque de France ?")),
-      h.p.class("ed-intro").children("De 1800 à 1936, qui possède les actions, qui vote et qui décide des crédits ? Choisissez un point pour lire les pièces. La dernière ligne suit aussi les récits sur les « 200 familles » jusqu’en 2018."),
-      h.form.on("submit", ProofTimelineMessage.SubmittedQuestion()).children(
-        h.input.attrs({
-          type: "search", "aria-label": "Poser une question sur les relevés de la frise",
-          placeholder: "Votre question…"
-        }).value(text).on("input", ({ value }) => ProofTimelineMessage.ChangedQuestion({ text: value })),
-        h.button.attrs({ type: "submit" }).children("Interroger →")
+      h.div.class("ed-kicker").children(h.a.attrs({ href: "#edition/lecture" }).children("← Les deux cents familles"), h.i, "Planche III"),
+      h.h1.children("Que prouve ", h.em.children("une pièce ?")),
+      h.p.class("ed-intro").children("Le vote du 15 juin 1936 est documenté. Le versement des 750 millions de francs ne l’est pas ici. Retirez la fiche P2-002 pour distinguer les deux, ou choisissez un autre cas sur la frise."),
+      h.details.class("pt-filter").children(
+        h.summary.children(`Rechercher dans les ${observations.length} relevés de la Banque`),
+        h.form.on("submit", ProofTimelineMessage.SubmittedQuestion()).children(
+          h.input.attrs({
+            type: "search", "aria-label": "Filtrer les relevés", placeholder: "Nom, année, mot-clé…"
+          }).value(text).on("input", ({ value }) => ProofTimelineMessage.ChangedQuestion({ text: value })),
+          h.button.attrs({ type: "submit" }).children("Filtrer")
+        ),
+        h.div.class("pt-examples").children(...examples.map((q) =>
+          h.button.attrs({ type: "button" }).on("click", ProofTimelineMessage.PickedQuestion({ query: q })).children(q)
+        ))
       ),
-      h.div.class("pt-examples").children(...examples.map((q) =>
-        h.button.attrs({ type: "button" }).on("click", ProofTimelineMessage.PickedQuestion({ query: q })).children(q)
-      )),
       query && h.div.class("pt-feedback").attrs({ role: "status" }).children(
         entry ? `${matches.length} relevé${matches.length === 1 ? "" : "s"} par mots-clés · ${labels.get(entry.track)} · ${_period(entry)}`
           : `Aucun résultat parmi les ${observations.length} relevés de cette frise.`,

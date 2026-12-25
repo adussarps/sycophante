@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-21T08:32:51.677Z",
+  "generatedAt": "2026-12-25T11:17:50.364Z",
   "counts": {
-    "dossiers": 8,
-    "analyses": 56,
-    "bordereauEntries": 217,
-    "pieces": 217,
+    "dossiers": 9,
+    "analyses": 58,
+    "bordereauEntries": 250,
+    "pieces": 250,
     "series": 28,
-    "facsimiles": 27,
-    "thumbs": 27,
-    "pdfs": 55
+    "facsimiles": 38,
+    "thumbs": 38,
+    "pdfs": 56
   },
   "dossiers": {
     "00-law-caisse-escompte-assignats-1716-1797": {
@@ -170,28 +170,48 @@
         "lu": 22,
         "confronte": 0
       }
+    },
+    "08-parti-des-fusilles": {
+      "slug": "08-parti-des-fusilles",
+      "analyses": 2,
+      "bordereauEntries": 33,
+      "piecesMd": 33,
+      "byStatus": {
+        "cite": 1,
+        "a_localiser": 0,
+        "localise": 1,
+        "lu": 31,
+        "confronte": 0
+      },
+      "mdByStatus": {
+        "cite": 1,
+        "a_localiser": 0,
+        "localise": 1,
+        "lu": 31,
+        "confronte": 0
+      }
     }
   },
   "totals": {
-    "dossiers": 8,
-    "analyses": 56,
-    "bordereauEntries": 217,
-    "piecesMd": 217,
+    "dossiers": 9,
+    "analyses": 58,
+    "bordereauEntries": 250,
+    "piecesMd": 250,
     "series": 28,
-    "facsimiles": 27,
-    "pdfs": 55,
+    "facsimiles": 38,
+    "pdfs": 56,
     "byStatus": {
-      "cite": 0,
+      "cite": 1,
       "a_localiser": 6,
-      "localise": 66,
-      "lu": 114,
+      "localise": 67,
+      "lu": 145,
       "confronte": 31
     },
     "mdByStatus": {
-      "cite": 0,
+      "cite": 1,
       "a_localiser": 6,
-      "localise": 66,
-      "lu": 114,
+      "localise": 67,
+      "lu": 145,
       "confronte": 31
     }
   },
@@ -417,6 +437,11 @@
       "file": "BF-028_gobin-2025-admissions-2.pdf",
       "kb": 730,
       "sha256": "d48e1aad241ee156"
+    },
+    {
+      "file": "FUS-023_tmi-415-f-199-205.pdf",
+      "kb": 894,
+      "sha256": "d27bf2a3aa06ae40"
     },
     {
       "file": "MOD-003_2_c1516006.pdf",
@@ -684,6 +709,61 @@
       "file": "fouche-bulletin-309-1805.webp",
       "kb": 132,
       "sha256": "8fb014f8b3d4c06a"
+    },
+    {
+      "file": "fus-018-humanite-bpt6k407938k.webp",
+      "kb": 1192,
+      "sha256": "5e212e9fd7f93e6c"
+    },
+    {
+      "file": "fus-019-humanite-bpt6k4079499.webp",
+      "kb": 1218,
+      "sha256": "3796d99f873805f3"
+    },
+    {
+      "file": "fus-020-humanite-bpt6k4079520.webp",
+      "kb": 1136,
+      "sha256": "5320f27df9295aed"
+    },
+    {
+      "file": "fus-021-humanite-bpt6k4079821.webp",
+      "kb": 1191,
+      "sha256": "948478e0d69acf1d"
+    },
+    {
+      "file": "fus-027-humanite-bpt6k407989p.webp",
+      "kb": 1051,
+      "sha256": "471cf6361a9a932f"
+    },
+    {
+      "file": "fus-028-humanite-bpt6k407962b.webp",
+      "kb": 1207,
+      "sha256": "dc97d88e75fff78f"
+    },
+    {
+      "file": "fus-029-humanite-bpt6k407963q.webp",
+      "kb": 1196,
+      "sha256": "6ad92c9d3c33069d"
+    },
+    {
+      "file": "fus-030-humanite-bpt6k4079808.webp",
+      "kb": 1173,
+      "sha256": "34813f61d27293d0"
+    },
+    {
+      "file": "fus-031-humanite-bpt6k407929m.webp",
+      "kb": 1205,
+      "sha256": "cd5b3514de52d268"
+    },
+    {
+      "file": "fus-032-humanite-bpt6k4079342.webp",
+      "kb": 1177,
+      "sha256": "acd52521ccaf4340"
+    },
+    {
+      "file": "fus-033-humanite-bpt6k407917h.webp",
+      "kb": 1217,
+      "sha256": "35646bcdae5e0762"
     },
     {
       "file": "hotel-toulouse-entree.webp",

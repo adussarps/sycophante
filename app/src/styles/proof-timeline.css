@@ -1,16 +1,4 @@
-.ed-essay .ed-chapters { margin-top: 54px; }
-.ed-essay .ed-chapters a:not(.ed-read) {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  border-bottom: 1px solid var(--rule);
-  padding: 16px 0;
-  font: 500 1.32rem/1.25 var(--serif);
-  text-decoration: none;
-}
-.ed-chapters span { font: .8rem var(--mono); min-width: 12ch; }
-.ed-chapters svg { width: 24px; margin-left: auto; flex-shrink: 0; }
-.ed-essay .ed-chapters a:hover { color: var(--pine); }
+.pt-filter summary { color: var(--foil); cursor: pointer; margin-bottom: 20px; font: .95rem var(--sans); }
 
 .pt {
   --accent: var(--foil);

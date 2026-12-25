@@ -29,7 +29,7 @@ sycophante/
 │   ├── facsimiles/   # Planches originales scannées et gravures libres
 │   ├── pdf/          # Miroir local de petits PDF officiels (< 5 Mo)
 │   └── manifest.json # Empreintes sha256, inventaire & compteurs générés au build
-├── enquetes/         # Récits, questions falsifiables, bordereaux CSV et analyses (29 analyses)
+├── enquetes/         # Récits, questions falsifiables, bordereaux CSV et analyses
 │   ├── 00-law-caisse-escompte-assignats-1716-1797/
 │   ├── 01-banque-de-france-1796-1945/
 │   ├── 02-banque-de-france-1945-2025/
@@ -37,7 +37,8 @@ sycophante/
 │   ├── 04-prix-de-la-monnaie/
 │   ├── 05-mystere-moulin/
 │   ├── 06-art-moderne/
-│   └── 07-architecture-transatlantique/
+│   ├── 07-architecture-transatlantique/
+│   └── 08-parti-des-fusilles/
 ├── model/            # Couche épistémique formelle : schéma CUE v2 (#Sourced) + moteur Datalog stratifié
 │   ├── schema/       # epistemic.cue (invariants 3 étages) & rules.dl (circularité, anachronismes, pivots)
 │   ├── dossiers/     # Modèles CUE déclaratifs (01-bdf, 02-bdf, 03-synarchie, 05-mystere-moulin, 06-art-moderne, 07-architecture-transatlantique)
@@ -50,7 +51,9 @@ sycophante/
 
 ## Parcours de lecture
 
-L’accueil (`#dossiers`) réunit les huit enquêtes et les filtres par cycle. L’[inventaire généré](archives/manifest.json) donne les effectifs par dossier et par statut.
+L’accueil (`#dossiers`) réunit les neuf enquêtes et les filtres par cycle. L’[inventaire généré](archives/manifest.json) donne les effectifs par dossier et par statut.
+
+- `#parti-des-fusilles` : lire onze pages de L’Humanité, vérifier le tableau de Lacroix-Riz et comparer les 48 noms du 22 octobre 1941 aux pièces de Nuremberg.
 
 - `#atlas` : choisir Perregaux pour suivre trois passages de 1800 et 1805. Chaque branche relie un nom à un acte, sans inférer d’alliance entre les personnes citées. Les titres de 1808 restent rapportés.
 - `#edition/chronologie` : interroger les événements et relations des six modèles qui en comportent. Chaque point compte les notices par date de début ; la recherche retient les intervalles qui recoupent la période. « Qui finance Jackson Pollock ? » filtre les destinataires, « Qui est financé par la CIA ? » les financeurs. Les liens codés ne prouvent pas à eux seuls un décaissement.
@@ -75,6 +78,7 @@ L’accueil (`#dossiers`) réunit les huit enquêtes et les filtres par cycle. L
 | [`enquetes/05-mystere-moulin/`](enquetes/05-mystere-moulin/) | Jean Moulin a-t-il été livré à Caluire par René Hardy seul, ou par un accord entre Barbie, Combat et Allen Dulles comme l'affirme Annie Lacroix-Riz ? | 1942–2026 | 7 analyses, 33 entrées au bordereau (`MOU-001`–`MOU-033`), 11 PDF LFS, contre-champ DE/UK/US (TNA, PA AA, Rapport Ryan DOJ 1983), modèle CUE + Datalog | En cours (`AN BB/18/7182` localisé) |
 | [`enquetes/06-art-moderne/`](enquetes/06-art-moderne/) | L'art moderne américain est-il une création de l'État et de la CIA, et comment un prix élevé en vient-il à fabriquer de la valeur ? | 1870–2025 | 5 analyses, 24 entrées au bordereau (`ART-001`–`ART-024`), 2 séries CSV, 6 thèses (dont thèses contrariennes et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
 | [`enquetes/07-architecture-transatlantique/`](enquetes/07-architecture-transatlantique/) | L'Europe d'après-guerre (Blum-Byrnes, GATT, Mouvement européen, Jean Monnet, soft power culturel) est-elle une création pilotée par Washington et la CIA, ou un compromis asymétrique entre puissance américaine, élites européennes convergentes et ripostes nationales ? Cadre d'ensemble du Dossier 06 (`#transatlantique`). | 1940–1995 | 5 analyses, 25 entrées au bordereau (`TRN-001`–`TRN-025`, 8 PDF LFS), 2 séries CSV, 6 thèses (dont thèses contrariennes, Christophe Réveillard et invalidations), modèle CUE + Datalog | Instruit — verdict provisoire |
+| [`enquetes/08-parti-des-fusilles/`](enquetes/08-parti-des-fusilles/) | Que comptent les « 75 000 fusillés » du PCF ? | 1940–1946, débats ultérieurs | 2 analyses, 33 fiches (`FUS-001`–`FUS-033`) | En cours |
 
 ## Licences
 

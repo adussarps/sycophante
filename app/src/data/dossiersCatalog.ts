@@ -6,12 +6,13 @@ import type { CycleTag, DossierCardMeta } from "../framework/dossierTemplate.ts"
  * Le Dossier 07 précède le Dossier 06 dans le cycle « Culture, marché et État » :
  * il en fournit le cadre d'ensemble (binôme affiché côte à côte).
  */
-export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "04", "03", "05", "07", "06"] as const
+export const DOSSIERS_EDITORIAL_ORDER = ["01", "00", "02", "04", "03", "05", "07", "06", "08"] as const
 
 export const AVAILABLE_CYCLES: ReadonlyArray<CycleTag> = [
   "Monnaie et État",
   "Réseaux et complots",
-  "Culture, marché et État"
+  "Culture, marché et État",
+  "Résistance et mémoire"
 ]
 
 const DOSSIERS_BY_CODE: Readonly<
@@ -104,6 +105,16 @@ const DOSSIERS_BY_CODE: Readonly<
     proofGap:
       "Les cartons ACUE de Georgetown, les comptes AMW de la Fondation Jean Monnet à Lausanne et les comptes IMG de NARA RG 469 restent à ouvrir sur place.",
     cycle: "Culture, marché et État"
+  },
+  "08": {
+    id: "parti-des-fusilles",
+    code: "08",
+    title: "Le parti des fusillés, 1940–1946",
+    question: "Qui sont les « 75 000 fusillés » du PCF ?",
+    result: "Le 3 septembre 1944, L’Humanité annonce 75 000 fusillés en région parisienne, dont plus de 60 000 membres du PCF et de ses Jeunesses. Les recensements contredisent ces deux chiffres.",
+    proofStatus: "en_cours",
+    proofGap: "Retrouver le passage attribué à Cachin, comparer les 48 noms au dossier allemand RW 35/536 et la note de police à sa traduction.",
+    cycle: "Résistance et mémoire"
   },
   "06": {
     id: "art-moderne",

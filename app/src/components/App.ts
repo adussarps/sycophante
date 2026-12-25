@@ -11,12 +11,14 @@ import { buildPieceHash } from "../framework/supportBadge.ts"
 import { PieceReaderView } from "../views/PieceReaderView.ts"
 import { ArtModerneView } from "./ArtModerneView.ts"
 import { BankAtlas } from "./bank-atlas.ts"
+import { BankOpening } from "./bank-opening.ts"
 import { Chronology } from "./chronology.ts"
 import { Dossier00View } from "./Dossier00View.ts"
 import { Dossier01View } from "./Dossier01View.ts"
 import { Dossier02View } from "./Dossier02View.ts"
 import { DossiersView } from "./DossiersView.ts"
 import { Edition, editionPages } from "./edition.ts"
+import { FusillesInquiry } from "./fusilles-inquiry.ts"
 import { MethodeView } from "./MethodeView.ts"
 import { MoulinView } from "./MoulinView.ts"
 import { PriceInquiry } from "./price-inquiry.ts"
@@ -52,6 +54,7 @@ export const TabId = Schema.Literals([
   "explorateur",
   "atlas",
   "prix",
+  "parti-des-fusilles",
   // Dossier 03 : La synarchie, 1880–2025
   "x_synarchie",
   // Dossier 05 : Le mystère Moulin, 1942–2026
@@ -235,6 +238,7 @@ export const parseHashToTab = (rawHash: string): TabId => {
   const edition = editionPages.find((page) => clean === page)
   if (edition) return edition
   if (clean === "atlas") return "atlas"
+  if (clean === "parti-des-fusilles" || clean === "08-parti-des-fusilles") return "parti-des-fusilles"
   if (clean === "prix-de-la-monnaie" || clean === "04-prix-de-la-monnaie") return "prix"
   if (clean === "sources" || clean === "index-des-sources" || clean === "bordereau") {
     return "sources"
@@ -479,6 +483,7 @@ const tabToHash = (tab: TabId): string => {
   if (tab === "sources") return "#sources"
   if (tab === "explorateur") return "#explorateur"
   if (tab === "atlas") return "#atlas"
+  if (tab === "parti-des-fusilles") return "#parti-des-fusilles"
   if (tab === "prix") return "#prix-de-la-monnaie"
   if (tab === "x_synarchie") return "#synarchie"
   if (tab === "x_moulin") return "#mystere-moulin"
@@ -749,7 +754,8 @@ export const App = AppDef.make({
     const edition = editionPages.find((page) => model.tab === page)
     if (edition && model.pieceId === null) return Edition(h, {
       page: edition,
-      timeline: edition === "edition/chronologie" ? h.keepAlive((s) => Chronology(s, {}))
+      feature: edition === "edition/lecture" ? h.keepAlive((s) => BankOpening(s, {}))
+        : edition === "edition/chronologie" ? h.keepAlive((s) => Chronology(s, {}))
         : edition === "edition/carte" ? h.keepAlive((s) => RelationMap(s, {}))
         : edition === "edition/parcours" ? h.keepAlive((s) => ReadingPath(s, { key: "people", props: { path: "people" } }))
         : edition === "edition/indemnisation" ? h.keepAlive((s) => ReadingPath(s, { key: "bank", props: { path: "bank" } }))
@@ -758,6 +764,7 @@ export const App = AppDef.make({
     const inAnyDossier = !isSiteTab(model.tab) && model.pieceId === null
 
     const resolveDossierTab = (dossierId: string): TabId => {
+      if (dossierId === "parti-des-fusilles" || dossierId === "08-parti-des-fusilles") return "parti-des-fusilles"
       if (dossierId === "prix-de-la-monnaie" || dossierId === "04-prix-de-la-monnaie") return "prix"
       if (dossierId === "explorateur") return "explorateur"
       if (dossierId === "law-escompte-assignats-1716-1797" || dossierId === "00-law-caisse-escompte-assignats-1716-1797") {
@@ -779,7 +786,8 @@ export const App = AppDef.make({
       return "d1_entree"
     }
 
-    const activeDossierTitle = model.tab === "prix" ? "Le prix de la monnaie" : inD0
+    const inFusilles = model.tab === "parti-des-fusilles"
+    const activeDossierTitle = inFusilles ? "Le parti des fusillés" : model.tab === "prix" ? "Le prix de la monnaie" : inD0
       ? "Law, Escompte et Assignats, 1716–1797"
       : inD2
         ? "Banque de France, 1945–2025"
@@ -793,7 +801,7 @@ export const App = AppDef.make({
                 ? "Architecture transatlantique, 1945–1995"
                 : "Banque de France, 1796–1945"
 
-    const activeDossierHome: TabId = model.tab === "prix" ? "prix" : inD0
+    const activeDossierHome: TabId = inFusilles ? "parti-des-fusilles" : model.tab === "prix" ? "prix" : inD0
       ? "d0_entree"
       : inD2
         ? "d2_entree"
@@ -807,7 +815,7 @@ export const App = AppDef.make({
                 ? "d7_entree"
                 : "d1_entree"
 
-    const drawerContextLabel = model.tab === "prix" ? "Dossier 04" : model.tab === "atlas" ? "Atlas des acteurs" : inD0
+    const drawerContextLabel = inFusilles ? "Dossier 08" : model.tab === "prix" ? "Dossier 04" : model.tab === "atlas" ? "Atlas des acteurs" : inD0
       ? "Dossier 00"
       : inD1
         ? "Dossier 01"
@@ -933,6 +941,8 @@ export const App = AppDef.make({
                 AppMessage.ClickedTab({ tab: resolveDossierTab(dossierId) })
             }
           }),
+
+        model.pieceId === null && inFusilles && FusillesInquiry(h),
 
         model.pieceId === null && model.tab === "prix" && PriceInquiry(h, {
           onEmit: { RequestedOpenSource: ({ sourceId }) => AppMessage.OpenedSource({ sourceId }) }

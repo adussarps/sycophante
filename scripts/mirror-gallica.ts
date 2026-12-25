@@ -65,6 +65,25 @@ export interface MirrorPlateSpec {
   readonly fallbackMirror?: PublicMirrorTarget
 }
 
+const humanite = ({ pieceId, ark, page, label }: {
+  readonly pieceId: string
+  readonly ark: string
+  readonly page: number
+  readonly label: string
+}): MirrorPlateSpec => ({
+  pieceId,
+  mediaId: `scan-humanite-${ark}`,
+  slug: `${pieceId.toLowerCase()}-humanite-${ark}`,
+  label,
+  caption: `${label} (BnF Gallica, ark:/12148/${ark}, vue ${page}).`,
+  page,
+  gallica: {
+    ark: `ark:/12148/${ark}`,
+    folio: page,
+    pageUrl: `https://gallica.bnf.fr/ark:/12148/${ark}/f${page}.item`
+  }
+})
+
 /**
  * Manifeste exhaustif des planches Gallica du corpus.
  *
@@ -392,7 +411,18 @@ export const GALLICA_MIRROR_MANIFEST: ReadonlyArray<MirrorPlateSpec> = [
       folio: 31,
       pageUrl: "https://gallica.bnf.fr/ark:/12148/bpt6k10021998/f31.item"
     }
-  }
+  },
+  humanite({ pieceId: "FUS-033", ark: "bpt6k407917h", page: 2, label: "L’Humanité, 22 août 1944 — Le Parti dans sa maison ! et bulletin d’adhésion" }),
+  humanite({ pieceId: "FUS-031", ark: "bpt6k407929m", page: 2, label: "L’Humanité, 3 septembre 1944 — intervention de Bossus, sous la photo à gauche" }),
+  humanite({ pieceId: "FUS-032", ark: "bpt6k4079342", page: 2, label: "L’Humanité, 8 septembre 1944 — conclusion du rapport de Duclos, au centre" }),
+  humanite({ pieceId: "FUS-018", ark: "bpt6k407938k", page: 2, label: "L’Humanité, 12 septembre 1944 — bulletin en bas à gauche" }),
+  humanite({ pieceId: "FUS-019", ark: "bpt6k4079499", page: 2, label: "L’Humanité, 24–25 septembre 1944 — André Marty à Belleville et bulletin d’adhésion" }),
+  humanite({ pieceId: "FUS-020", ark: "bpt6k4079520", page: 1, label: "L’Humanité, 28 septembre 1944 — éditorial de Marcel Cachin à gauche" }),
+  humanite({ pieceId: "FUS-028", ark: "bpt6k407962b", page: 2, label: "L’Humanité, 10 octobre 1944 — L’émouvant cortège, troisième colonne" }),
+  humanite({ pieceId: "FUS-029", ark: "bpt6k407963q", page: 2, label: "L’Humanité, 11 octobre 1944 — revue de presse, cinquième colonne" }),
+  humanite({ pieceId: "FUS-030", ark: "bpt6k4079808", page: 2, label: "L’Humanité, 31 octobre 1944 — déclaration d’André Tollet, sixième colonne" }),
+  humanite({ pieceId: "FUS-021", ark: "bpt6k4079821", page: 2, label: "L’Humanité, 2 novembre 1944 — Au Cimetière d’Ivry, cinquième colonne" }),
+  humanite({ pieceId: "FUS-027", ark: "bpt6k407989p", page: 1, label: "L’Humanité, 10 novembre 1944 — les deux articles voisins, à droite" })
 ]
 
 type SourceMode = "auto" | "gallica" | "mirror"
@@ -608,18 +638,22 @@ const fetchImageWithRetry = async (url: string, maxAttempts = 5): Promise<FetchI
   return { ok: false, status: lastStatus, reason: lastReason }
 }
 
-const detectImageConverter = (): "ffmpeg" | "magick" | "cwebp" => {
-  for (const bin of ["ffmpeg", "magick", "cwebp"] as const) {
+type ImageConverter = "ffmpeg" | "magick" | "cwebp" | "pillow"
+
+const detectImageConverter = (): ImageConverter => {
+  const encoders = spawnSync("ffmpeg", ["-hide_banner", "-encoders"], { encoding: "utf8" })
+  if (encoders.status === 0 && /\blibwebp\b/.test(encoders.stdout)) return "ffmpeg"
+  for (const bin of ["magick", "cwebp"] as const) {
     const res = spawnSync("which", [bin], { stdio: "ignore" })
     if (res.status === 0) return bin
   }
-  throw new Error(
-    "Aucun convertisseur WebP trouvé dans PATH (installer `ffmpeg`, `imagemagick` ou `webp`/`cwebp`)."
-  )
+  const pillow = spawnSync("python3", ["-c", "from PIL import features; exit(not features.check('webp'))"], { stdio: "ignore" })
+  if (pillow.status === 0) return "pillow"
+  throw new Error("Encodeur WebP requis : ffmpeg avec libwebp, magick, cwebp ou Python avec Pillow.")
 }
 
 const convertToWebpPair = (
-  converter: "ffmpeg" | "magick" | "cwebp",
+  converter: ImageConverter,
   rawBytes: Uint8Array,
   ext: "jpg" | "png" | "webp",
   fullDest: string,
@@ -674,6 +708,14 @@ const convertToWebpPair = (
         "5",
         thumbTmp
       ])
+    } else if (converter === "pillow") {
+      run("python3", ["-c", `import sys
+from PIL import Image
+with Image.open(sys.argv[1]) as image:
+    for dest, width, quality in [(sys.argv[2], ${FULL_MAX_WIDTH}, 82), (sys.argv[3], ${THUMB_MAX_WIDTH}, 76)]:
+        frame = image.copy()
+        frame.thumbnail((width, image.height), Image.Resampling.LANCZOS)
+        frame.save(dest, quality=quality, method=5)`, srcPath, fullTmp, thumbTmp])
     } else if (converter === "magick") {
       run("magick", [srcPath, "-resize", `${FULL_MAX_WIDTH}x>`, "-quality", "82", fullTmp])
       run("magick", [srcPath, "-resize", `${THUMB_MAX_WIDTH}x>`, "-quality", "76", thumbTmp])
@@ -907,6 +949,7 @@ const main = async () => {
   console.log(
     `\nRésumé mirror-gallica : téléchargées=${downloaded}, existantes=${skipped}, bloquées_cloudflare=${blocked}, erreurs=${failed} · poids total local=${totalFullKb + totalThumbKb} Ko (${totalFullKb} Ko planches + ${totalThumbKb} Ko vignettes).`
   )
+  if (failed > 0) process.exitCode = 1
   if (blocked > 0) {
     console.log(
       `Conseil : relancer depuis une machine résidentielle (hors IP datacenter) :\n  cd app && bun run mirror:gallica --only=BF-010,BF-011,BF-024 --update-pieces && bun run build:corpus`

@@ -22,7 +22,7 @@ export const proofHeadings = new Map([
   ["acteurs/1936", "Qui soutient la demande de 750 millions de francs de Vincent Auriol ?"],
   ["capital/1808", "Qui figure en tête du registre des dividendes selon les historiens ?"],
   ["capital/1809", "Combien d’actions donnent droit au dividende du second semestre 1808 ?"],
-  ["capital/1896", "Quelle part du capital les 200 premiers actionnaires détiennent-ils en 1895 selon Neymarck ?"],
+  ["capital/1896", "Quelle part du capital Neymarck attribue-t-il aux deux cents premiers actionnaires dans son étude de 1896 ?"],
   ["scrutin/1800", "Quels actionnaires peuvent voter selon les statuts de 1800 ?"],
   ["scrutin/1803", "Combien de temps faut-il détenir ses actions pour voter après la loi de 1803 ?"],
   ["scrutin/1936", "Comment la réforme de 1936 ouvre-t-elle le vote au-delà des 200 premiers actionnaires ?"],

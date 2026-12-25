@@ -6,6 +6,7 @@ import { evaluateDatalog, parseDatalog } from "../model/engine/datalog.ts"
 import { powerReport } from "../model/engine/power.ts"
 import { checkEvidenceMarkers, type CueDossier, projectDossierToEdb, runCue } from "../model/engine/verify-model.ts"
 import { parseBodySections, parseFrontmatter } from "../scripts/corpus-input.ts"
+import { bankMoments } from "./src/data/bank-moments.ts"
 import { findObservations } from "./src/data/proof-timeline.ts"
 
 const root = resolve(import.meta.dirname, "..")
@@ -16,6 +17,19 @@ const dossier: CueDossier = JSON.parse(exported.stdout)
 const power = dossier.power
 if (!power) throw new Error("Enquête sur les deux cents absente")
 const rules = parseDatalog(readFileSync(join(root, "model/schema/rules.dl"), "utf8"))
+
+test("Chaque renvoi paginé de la frise narrative mène à un extrait du bon document", () => {
+  for (const moment of bankMoments) {
+    for (const { piece, page } of moment.sources) {
+      const record = _read(piece)
+      if (page === undefined) continue
+      const excerpts = parseBodySections(record).verbatimExcerpts.filter((excerpt) => excerpt.page === page)
+      const media = parseFrontmatter(record).media
+      expect(excerpts.some((excerpt) => media.some((m) => m.id === excerpt.media && m.kind === "pdf")),
+        `${moment.year} : ${piece}, vue ${page}`).toBe(true)
+    }
+  }
+})
 
 test("Une question de paiement retrouve le vote et sa limite, pas une preuve de paiement", () => {
   const [vote] = findObservations("Les 750 millions ont-ils été versés en 1936 ?")

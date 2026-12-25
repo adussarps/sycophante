@@ -2,7 +2,7 @@
   "00-law-caisse-escompte-assignats-1716-1797": {
     "slug": "00-law-caisse-escompte-assignats-1716-1797",
     "title": "Biens nationaux : simulation d’Anzin",
-    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "generatedAt": "2026-12-25T11:17:50.528Z",
     "readTraceIds": [
       "PRE-007"
     ],
@@ -140,7 +140,7 @@
   "01-banque-de-france-1796-1945": {
     "slug": "01-banque-de-france-1796-1945",
     "title": "Banque de France · 1796–1945",
-    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "generatedAt": "2026-12-25T11:17:50.528Z",
     "readTraceIds": [
       "ARC-003",
       "ARC-004",
@@ -1605,7 +1605,7 @@
   "02-banque-de-france-1945-2025": {
     "slug": "02-banque-de-france-1945-2025",
     "title": "La Banque de France (1945–2025) : du Circuit du Trésor à l'Eurosystème",
-    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "generatedAt": "2026-12-25T11:17:50.528Z",
     "readTraceIds": [
       "MOD-001",
       "MOD-003",
@@ -2419,7 +2419,7 @@
   "03-synarchie": {
     "slug": "03-synarchie",
     "title": "La synarchie, ou le complot introuvable",
-    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "generatedAt": "2026-12-25T11:17:50.528Z",
     "readTraceIds": [
       "SYN-001",
       "SYN-003"
@@ -3372,7 +3372,7 @@
   "05-mystere-moulin": {
     "slug": "05-mystere-moulin",
     "title": "Le mystère Moulin",
-    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "generatedAt": "2026-12-25T11:17:50.528Z",
     "readTraceIds": [
       "MOU-004",
       "MOU-006",
@@ -4351,7 +4351,7 @@
   "06-art-moderne": {
     "slug": "06-art-moderne",
     "title": "Art moderne : État américain, guerre froide et fabrique de la valeur",
-    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "generatedAt": "2026-12-25T11:17:50.528Z",
     "readTraceIds": [
       "ART-001",
       "ART-003",
@@ -5100,7 +5100,7 @@
   "07-architecture-transatlantique": {
     "slug": "07-architecture-transatlantique",
     "title": "Architecture transatlantique d'après-guerre : Plan Marshall, Blum-Byrnes, ACUE/CIA et guerre froide culturelle",
-    "generatedAt": "2026-12-21T08:32:51.717Z",
+    "generatedAt": "2026-12-25T11:17:50.528Z",
     "readTraceIds": [
       "TRN-001",
       "TRN-002",

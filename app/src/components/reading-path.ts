@@ -102,7 +102,7 @@ export const ReadingPath = Html.component({
     const active = path.stops.find((stop) => stop.event.id === (selected || path.initial))!
     return h.section.class("rp", bank && "rp-bank").children(
       h.nav.children(
-        h.a.attrs({ href: "#edition/chronologie" }).children("← Interroger la chronologie"),
+        h.a.attrs({ href: "#edition/chronologie" }).children("← Chronologie générale"),
         h.a.attrs({ href: bank ? "#edition/parcours" : "#edition/indemnisation" }).children(bank ? "Dulles, Donovan et Braden →" : "Indemnisation des actionnaires →")
       ),
       h.div.class("ed-kicker").children("Cahier de recherche", h.i, bank ? "II · 1945 — 1965" : "I · 1942 — 1967"),

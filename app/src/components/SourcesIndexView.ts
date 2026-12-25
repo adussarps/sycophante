@@ -2,6 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { LACROIX_RIZ_NOTES } from "../data/lacroixRizNotes.ts"
+import type { DossierCardMeta } from "../framework/dossierTemplate.ts"
 import {
   supportKindClass,
   supportKindShortLabel,
@@ -45,7 +46,7 @@ const SourcesIndexDef = Html.component({
   events: SourcesIndexEvents
 })
 
-type DossierCode = "00" | "01" | "02" | "03" | "04" | "05" | "06" | "07"
+type DossierCode = DossierCardMeta["code"]
 
 interface IndexedRow {
   readonly id: string
@@ -70,6 +71,7 @@ const dossierCodeFromSlug = (slug: string): DossierCode => {
   if (slug.startsWith("05-")) return "05"
   if (slug.startsWith("06-")) return "06"
   if (slug.startsWith("07-")) return "07"
+  if (slug.startsWith("08-")) return "08"
   return "01"
 }
 
@@ -81,7 +83,8 @@ const DOSSIER_SHORT_LABELS: Readonly<Record<DossierCode, string>> = {
   "04": "Dossier 04 · Prix de la monnaie",
   "05": "Dossier 05 · Mystère Moulin",
   "06": "Dossier 06 · Art moderne",
-  "07": "Dossier 07 · Architecture transatlantique"
+  "07": "Dossier 07 · Architecture transatlantique",
+  "08": "Dossier 08 · Le parti des fusillés"
 }
 
 const ALL_INDEXED_ROWS: ReadonlyArray<IndexedRow> = [
@@ -145,7 +148,8 @@ const DOSSIER_FILTERS: ReadonlyArray<{
   { id: "04", label: "Dossier 04" },
   { id: "05", label: "Dossier 05" },
   { id: "06", label: "Dossier 06" },
-  { id: "07", label: "Dossier 07" }
+  { id: "07", label: "Dossier 07" },
+  { id: "08", label: "Dossier 08" }
 ]
 
 const SUPPORT_FILTERS: ReadonlyArray<{
