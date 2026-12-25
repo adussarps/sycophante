@@ -64,7 +64,8 @@ export const IvryRegister = Html.component({
       h.div.class("ivry-total").children(
         h.strong.attrs({ role: "status" }).children(`${visible.length} / ${register.length} parcours`),
         h.a.attrs({ href: `data:text/tab-separated-values;charset=utf-8,${encodeURIComponent(table)}`, download: "ivry.tsv" }).children("Relevé complet ↓"),
-        h.a.attrs({ href: buildWorkfileUrl("scripts/ivry.py") }).children("Recalculer ↗")
+        h.a.attrs({ href: buildWorkfileUrl("scripts/ivry.py") }).children("Script de contrôle ↗"),
+        h.a.attrs({ href: buildWorkfileUrl("enquetes/08-parti-des-fusilles/plan-de-recherche.md") }).children("Plan de recherche ↗")
       ),
       visible.length === 0 ? h.p.children("Aucun résultat dans ce groupe. Effacez la recherche ou choisissez « Tout ».") :
         h.div.class("ivry-scroll").attrs({ tabindex: "0", role: "region", "aria-label": "Parcours et pièces justificatives" }).children(

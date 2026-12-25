@@ -7,6 +7,7 @@
 - [Enquête et contrôle des calculs](analyses/01-des-tracts-aux-fusilles.md) · [Bordereau](bordereau.csv) · site : `#parti-des-fusilles`.
 - [Les 48 noms en regard](analyses/02-les-48-du-22-octobre.md) · [Jünger](../../archives/pieces/FUS-022.md) · [415-F, extrait du tome XXXVII](../../archives/pdf/FUS-023_tmi-415-f-199-205.pdf) · [Archives de Nantes](../../archives/pieces/FUS-024.md).
 - [Ivry : de la plaque aux parcours](analyses/03-ivry.md) · [Relevé TSV](ivry.tsv) · [Répertoire, vues 1 à 3](../../archives/pdf/FUS-034_ivry-registre-vues-1-3.pdf).
+- [Plan de recherche et premier retour : élus de 1935, variantes de noms et relevés du PCF](plan-de-recherche.md).
 - [Lacroix-Riz, p. 24](../../archives/pieces/FUS-004.md) · [Instruction allemande](../../archives/pieces/FUS-006.md) · [Avis du 20 septembre](../../archives/pieces/FUS-007.md) · [Adrien Nain](../../archives/pieces/FUS-008.md).
 
 **Règle de lecture.** Les fiches indiquent la version effectivement lue : texte, traduction, extrait indexé ou libellé d’inventaire. Une cote citée ou localisée ne vaut pas lecture du document. Une affiche est une source sur la campagne du parti, pas sur le nombre réel de morts.
