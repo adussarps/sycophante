@@ -555,7 +555,7 @@ dossier: schema.#DossierModel & {
 			evidencePages: {"TRN-012": 3}
 			actorIds: ["acue_committee", "allen_dulles", "william_donovan"]
 			reading: {
-				title: "Organiser l’ACUE"
+				title: "Donovan et Dulles organisent le comité pour l’Europe unie"
 				date: "Début de l’été 1948"
 				passages: "TRN-012": "This body was organized in the early Summer of 1948 by Allen Welsh Dulles"
 				limit: "Aldrich situe les préparatifs au début de l’été, sans jour précis. Il distingue cette étape du lancement public à New York."
@@ -570,7 +570,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["TRN-012"]
 			evidencePages: {"TRN-012": 12}
 			reading: {
-				title: "Le déjeuner de New York"
+				title: "Churchill assiste au lancement du comité à New York"
 				date: "Mars 1949"
 				passages: "TRN-012": "In March 1949 Churchill visited New York to discuss final details with Donovan and Dulles and also to attend the formal launch of ACUE which took the form of a public lunch in his honour."
 				limit: "Le lancement public ne date ni la constitution juridique du comité ni son premier versement."
@@ -585,7 +585,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["TRN-012"]
 			evidencePages: {"TRN-012": 15}
 			reading: {
-				title: "Mission en Europe"
+				title: "Le comité envoie Donovan et Braden en Europe"
 				date: "Juin 1950"
 				passages: "TRN-012": "In June 1950, the ACUE had abruptly refused to continue funding the discordant European Movement, sending Donovan and Braden back to Europe on a mission to find out what was going on."
 				limit: "Le texte nomme les deux envoyés. Il ne dit pas que Dulles les accompagne ni que cette mission détermine à elle seule la suite des décisions européennes."
@@ -600,7 +600,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["TRN-012"]
 			evidencePages: {"TRN-012": 10}
 			reading: {
-				title: "L’assistant de Dulles"
+				title: "Braden devient l’assistant de Dulles à la CIA"
 				date: "Fin 1950"
 				passages: "TRN-012": "Braden formally joined the CIA as special assistant to Allen Dulles in late 1950."
 				limit: "Aldrich décrit explicitement un lien de travail. Il ne date pas ici un ordre de paiement. « Fin 1950 » ne donne pas de jour d’entrée en fonctions."
@@ -614,7 +614,7 @@ dossier: schema.#DossierModel & {
 			actorIds: ["thomas_braden"]
 			evidencePieceIds: ["TRN-019"]
 			reading: {
-				title: "Le même plaidoyer"
+				title: "Braden défend le financement secret de tournées culturelles"
 				date: "20 mai 1967"
 				passages: "TRN-019": "Does anyone think that congressmen would foster a foreign tour by an artist who has or had had left-wing connections?"
 				limit: "Cette seconde lecture du même article ne fournit pas une confirmation indépendante des comptes de l’ACUE."

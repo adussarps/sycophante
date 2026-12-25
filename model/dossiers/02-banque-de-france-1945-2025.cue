@@ -582,7 +582,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["MOD-001", "MOD-002"]
 			evidencePages: {"MOD-001": 304}
 			reading: {
-				title: "La règle initiale"
+				title: "La loi prévoit d’indemniser les actionnaires en obligations"
 				date: "2 décembre 1945"
 				passages: "MOD-001": "Les actionnaires reçoivent des Obligations nominatives négociables délivrées par la Banque"
 				limit: "L’article 2 ne précise pas le nombre d’obligations par action. Le transfert des actions à l’État intervient le 1er janvier 1946."
@@ -597,7 +597,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["MOD-001"]
 			evidencePages: {"MOD-001": 308}
 			reading: {
-				title: "Le plafond de l’intérêt"
+				title: "Le taux d’intérêt maximal passe de 2 % à 3 %"
 				date: "8 avril 1946"
 				passages: "MOD-001": "sans toutefois que le taux d’intérêt alloué puisse excéder trois pour cent."
 				limit: "Un maximum légal ne suffit pas pour connaître le taux appliqué ni la durée de remboursement retenue."
@@ -613,7 +613,7 @@ dossier: schema.#DossierModel & {
 			evidencePages: {"MOD-001": 310}
 			actorIds: ["etat_francais_tresor", "banque_de_france"]
 			reading: {
-				title: "La date d’acquisition"
+				title: "La date d’achat ne compte plus dans le calcul du prix"
 				date: "17 mai 1946"
 				passages: "MOD-001": "il ne sera pas tenu compte de la date d’acquisition pour le calcul du prix de rachat des actions de la Banque de France"
 				limit: "Cette dérogation aux articles 2 et 8 ne fixe pas le prix de rachat. Elle ne renseigne pas sur le prix payé par chaque acheteur."
@@ -627,7 +627,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["MOD-029"]
 			actorIds: ["banque_de_france"]
 			reading: {
-				title: "Le prix d’une action"
+				title: "Prix de rachat selon Manas : 28 029 francs par action"
 				date: "19 juillet 1946"
 				passages: "MOD-029": "Le prix de rachat de l’action a été fixé à 28 029 francs. Les anciens actionnaires reçoivent pour chaque action, à concurrence de 28 000 francs, des obligations nominatives d’un montant nominal de 7 000 francs, amortissables en vingt ans au plus, produisant un intérêt annuel de 3 % avec jouissance du 1er janvier 1946."
 				limit: "Manas, note 7, cite le Compte rendu des opérations 1946, p. 98. Nous n’avons pas lu cette page originale ni l’arrêté. La date est celle de l’arrêté cité, pas celle d’un paiement."
@@ -641,7 +641,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["MOD-018"]
 			evidencePages: {"MOD-018": 10}
 			reading: {
-				title: "Les derniers titres"
+				title: "Remboursement des dernières obligations à 3 %"
 				date: "1er janvier 1965"
 				passages: "MOD-018": "Les dernières obligations à 3 % qui restaient en circulation furent remboursées à compter du 1er janvier 1965, date à laquelle elles cessèrent de porter intérêt."
 				limit: "La Cour des comptes écrit en 2005, p. 13. Les obligations étaient négociables : le dernier porteur n’est pas nécessairement l’ancien actionnaire."

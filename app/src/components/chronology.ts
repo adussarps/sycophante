@@ -2,7 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import {
-  chronology, citationPath, coverageOptions, lanes, periods, searchChronology, source, station,
+  chronology, citationPath, coverageOptions, lanes, periods, searchChronology, source, station, stationHeadings,
   type Coverage, type Entry
 } from "../data/chronology.ts"
 import { CERTAINTY_LABELS, RELATION_KIND_LABELS } from "../data/semantic-labels.ts"
@@ -39,6 +39,19 @@ const filters: Readonly<Record<Coverage, string>> = {
 const bySlug = new Map(lanes.map((lane) => [lane.slug, lane]))
 const cells = new Map([...new Set(chronology.map(station))].map((key) =>
   [key, chronology.filter((record) => station(record) === key)]))
+const _heading = (key: string, rows: readonly Entry[]) => {
+  const only = rows.length === 1 && rows[0]
+  if (only && only.relation) {
+    const { fromLabel, toLabel, kind } = only.relation
+    const verb = kind === "targets_for_arrest" ? "Cible pour arrestation" : RELATION_KIND_LABELS[kind]
+    return `${fromLabel} · ${verb} → ${toLabel}`
+  }
+  if (only && only.event?.reading) return only.event.reading.title
+  const [slug, year] = key.split(":")
+  const title = stationHeadings.get(`${slug?.slice(0, 2)}:${year}`)
+  if (!title) throw new Error(`Titre de période absent : ${key}`)
+  return title
+}
 const _date = (value: string) => new Date(value).toLocaleDateString("fr-FR", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
 })
@@ -60,21 +73,25 @@ const TimeMap = (h: H, { records, active }: MapProps) => {
       h.a.attrs({ href: `#${lane.dossier.id}`, "aria-label": lane.dossier.title, title: lane.dossier.title })
         .children(h.span.children(lane.code), h.b.children(lane.label))
     )),
+    h.div.class("ct-codes").attrs({ "aria-hidden": "true" }).children(...lanes.map((lane) => h.span.children(lane.code))),
     h.div.class("ct-grid").children(...lanes.map((lane) => {
       const row = periods.map(({ start, end }) => {
         const key = `${lane.slug}:${start}`
         const items = cells.get(key) ?? []
-        return { key, start, end, total: items.length, count: items.filter((e) => matches.has(e)).length }
+        const matching = items.filter((e) => matches.has(e))
+        return { key, start, end, total: items.length, count: matching.length, matching }
       })
       const stops = row.flatMap((item, i) => item.total ? [i] : [])
       return h.div.class("ct-track", !row.some((item) => item.count) && "ct-muted").children(
-        ...row.map(({ key, start, end, total, count }, i) => {
-          const title = `${lane.label} · ${start}–${end} · ${_count(count, "entrée")}`
+        ...row.map(({ key, start, end, total, count, matching }, i) => {
+          const title = total ? _heading(key, matching) : ""
+          const period = `${start}–${end} · ${_count(count, "notice")}`
           return h.div.class("ct-slot", i > stops[0]! && i <= stops.at(-1)! && "ct-linked").children(
             total > 0 && h.button.class("ct-stop", count > 9 && "ct-large").attrs({
-              type: "button", title, "aria-label": title, "aria-pressed": active === key ? "true" : "false"
+              type: "button", "aria-label": `${lane.label} · ${period} · ${title}`, "aria-pressed": active === key ? "true" : "false"
             }).disabled(!count).on("click", ChronologyMessage.PickedCell({ key })).children(
-              h.span.children(count ? String(count) : "")
+              h.span.children(count ? String(count) : ""),
+              count > 0 && h.strong.class("ed-tip").attrs({ "aria-hidden": "true" }).children(h.small.children(period), title)
             )
           )
         })
@@ -83,14 +100,14 @@ const TimeMap = (h: H, { records, active }: MapProps) => {
   )
 }
 
-const PathView = (h: H, path: readonly string[]) => h.div.class("ct-path").children(
+const PathView = <M>(h: Html.H<M>, path: readonly string[]) => h.div.class("ct-path").children(
   ...path.flatMap((id, index) => [
     index > 0 && h.span.children("cite"),
     h.a.attrs({ href: buildPieceHash(id), title: source(id).title }).children(id)
   ])
 )
 
-const Provenance = (h: H, row: Entry) => h.aside.class("ct-proof").children(
+export const Provenance = <M>(h: Html.H<M>, row: Entry) => h.aside.class("ct-proof").children(
   h.h3.children("Les pièces à l’appui"),
   h.p.children(row.traces.length
     ? `${_count(row.traces.length, "trace")} sur ${_count(row.evidence.length, "fiche")} : lecture ou confrontation attestée.`
@@ -122,14 +139,15 @@ const EntryDetail = (h: H, row: Entry) => {
   return h.div.class("ct-document").children(
     h.article.children(
       h.div.class("ct-meta").children(`${lane.code} / ${lane.label} · ${_dates(row)}`),
-      h.h2.children(event ? `Événement · ${CERTAINTY_LABELS[event.certainty].toLowerCase()}`
+      h.h2.class(event && !event.reading && "ct-event-title").children(event ? event.reading?.title ?? row.text
         : `Relation · ${RELATION_KIND_LABELS[relation!.kind]}`),
+      event && h.div.class("ct-meta").children(`Événement · ${CERTAINTY_LABELS[event.certainty].toLowerCase()}`),
       relation && h.div.class("ct-link").children(
         h.strong.children(relation.fromLabel),
         h.span.children(relation.kind === "targets_for_arrest" ? "Cible pour arrestation" : RELATION_KIND_LABELS[relation.kind]),
         h.strong.children(relation.toLabel)
       ),
-      h.p.children(row.text),
+      (relation || event?.reading) && h.p.children(row.text),
       row.basis?.reading && h.p.class("ct-note").children(row.basis.reading.limit),
       relation?.eventKey && h.p.class("ct-note").children("Cette relation reprend la même pièce que la notice de nomination."),
       event?.id === "ev_oss_combat_deal" && h.a.attrs({ href: buildPieceHash("MOU-027") }).children("Piste à ouvrir · RG 226, Entry 123, Box 9, Folder 95 ↗"),
@@ -210,12 +228,14 @@ export const Chronology = Html.component({
       h.div.class("ct-top").children(
         h.div.class("ed-kicker").children("Les enquêtes", h.i, `${periods[0]!.start} — ${periods.at(-1)!.end}`),
         h.nav.class("ct-tours").children(
-          h.a.attrs({ href: "#edition/parcours" }).children("Parcours croisés →"),
-          h.a.attrs({ href: "#edition/indemnisation" }).children("Une action en 1946 →"),
-          h.a.attrs({ href: "#edition/frise" }).children("Frise de la Banque de France →")
+          h.a.attrs({ href: "#edition/carte" }).children("Carte des relations →"),
+          h.a.attrs({ href: "#edition/parcours" }).children("Dulles, Donovan et Braden →"),
+          h.a.attrs({ href: "#edition/indemnisation" }).children("Indemnisation des actionnaires →"),
+          h.a.attrs({ href: "#edition/frise" }).children("Pouvoir à la Banque de France →")
         )
       ),
-      h.h1.children("Les fils ", h.em.children("de l’histoire")),
+      h.h1.children("Chronologie ", h.em.children("des enquêtes")),
+      h.p.class("ed-intro").children("Chaque ligne suit une enquête. Le chiffre indique combien de notices commencent dans la période. Choisissez un point pour lire les événements, les relations et leurs sources."),
       h.form.on("submit", ChronologyMessage.SubmittedSearch()).children(
         h.input.attrs({
           type: "search", placeholder: "Votre question…", "aria-label": "Interroger la chronologie"
@@ -240,10 +260,15 @@ export const Chronology = Html.component({
         fundingActors && fundingActors.length > 0 && h.p.children(
           direction === "to" ? "Financeurs indexés : " : "Destinataires indexés : ", fundingActors.join(" ; "))
       ),
-      TimeMap(h, { records, active }),
+      h.div.class("ed-stations").children(
+        TimeMap(h, { records, active }),
+        cell && h.div.class("ed-selection").attrs({ role: "status" }).children(
+          h.small.children(heading ?? ""), _heading(cell, rows)
+        )
+      ),
       h.div.class("ct-key").children(
-        h.span.children("Nombre de notices par période de début · Cliquez sur un point pour isoler la période."),
-        h.span.children("Échelle non proportionnelle")
+        h.span.children("Sélectionnez de nouveau le point pour élargir la recherche."),
+        h.span.children("Les colonnes couvrent des durées différentes.")
       ),
       h.div.class("ct-summary").attrs({ "aria-live": "polite" }).children(
         heading && h.button.attrs({ type: "button" }).on("click", ChronologyMessage.PickedCell({ key: cell }))
@@ -256,7 +281,7 @@ export const Chronology = Html.component({
         h.p.children("Les lignes regroupent les notices d’un dossier, sans lien de causalité. Les nombres portent sur les notices et non sur les faits distincts. Les dates sont celles des événements et relations, pas celles des publications."),
         h.p.children("La recherche croise tous les mots significatifs avec les textes et les libellés d’acteurs. Une année ou une période retient tout intervalle qui la recoupe, même s’il commence plus tôt. « Qui finance X ? » cherche X du côté destinataire ; « Qui est financé par X ? » du côté financeur. La catégorie financement ne signifie pas qu’un paiement précis a été vérifié."),
         h.p.children("Les filtres portent sur les fiches directement reliées. Une trace lue ne valide pas tous les détails d’une notice. « Source commune » suit les citations jusqu’à une fiche qui n’en cite pas d’autre dans le modèle. L’absence de lien connu ne prouve pas l’indépendance."),
-        h.p.children("Six dossiers comportent des événements ou des relations datés. Le modèle d’Anzin porte sur un calcul ; le prix de la monnaie repose sur les séries de prix. ", h.a.attrs({ href: "#edition/sommaire" }).children("Voir les huit enquêtes ↗"))
+        h.p.children(`${lanes.length} dossiers comportent des événements ou des relations datés. Le modèle d’Anzin porte sur un calcul ; le prix de la monnaie repose sur les séries de prix. `, h.a.attrs({ href: "#edition/sommaire" }).children("Voir toutes les enquêtes ↗"))
       )
     )
   }

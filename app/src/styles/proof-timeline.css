@@ -53,7 +53,7 @@
 .pt-chart {
   display: grid;
   grid-template-areas: ". dates" "names rails";
-  grid-template-columns: 115px 1fr;
+  grid-template-columns: clamp(185px, 19vw, 245px) 1fr;
   background: linear-gradient(100deg, #041d1c77, #08292694);
   border-block: 1px solid var(--rule);
   padding: 16px 20px 12px;
@@ -61,15 +61,19 @@
 .pt-axis, .pt-labels, .pt-rails, .pt-line { display: flex; }
 .pt-axis { grid-area: dates; color: var(--soft); font: .76rem var(--mono); padding-bottom: 8px; }
 .pt-axis span { flex: 1; min-width: 0; text-align: center; }
-.pt-labels { grid-area: names; flex-direction: column; font-size: 1.12rem; }
+.pt-labels { grid-area: names; flex-direction: column; font-size: 1.05rem; line-height: 1.12; text-wrap: balance; }
 .pt-labels div { flex: 1; display: flex; align-items: center; }
 .pt-labels .selected { color: var(--foil); font-style: italic; }
-.pt-labels abbr { display: none; }
+.pt-labels small, .pt-codes { display: none; }
+.pt-node:is(:hover, :focus-visible) { z-index: 4; }
+@media (min-width: 681px) {
+  .pt-node:nth-last-child(-n+4) .ed-tip { left: auto; right: 0; transform: none; }
+}
 .pt-rails { grid-area: rails; position: relative; flex-direction: column; }
 .pt-rails svg { position: absolute; width: 100%; height: 100%; pointer-events: none; }
 .pt-rails path { stroke: var(--sea); fill: none; stroke-width: 1.5; opacity: .72; }
 .pt-rails path.selected { stroke: var(--foil); opacity: 1; }
-.pt-line { height: 42px; position: relative; }
+.pt-line { height: 49px; position: relative; }
 .pt-line::before {
   content: "";
   position: absolute;
@@ -152,16 +156,20 @@
 @media (max-width: 840px) {
   .pt-result { grid-template-columns: 1fr; gap: 22px; }
   .pt-key span:last-child { margin-left: 0; }
-  .pt-chart { padding-inline: 0; grid-template-columns: 90px 1fr; }
+  .pt-chart { padding-inline: 0; grid-template-columns: 170px 1fr; }
+  .pt-labels { font-size: .94rem; }
 }
 @media (max-width: 680px) {
-  .pt-chart { grid-template-areas: ". names" "dates rails"; grid-template-columns: 40px 1fr; padding: 10px 0; }
+  .pt-chart { grid-template-areas: "names names" ". codes" "dates rails"; grid-template-columns: 40px 1fr; padding: 10px 0; }
   .pt-axis, .pt-line { flex-direction: column; padding: 0; }
   .pt-axis span { display: grid; align-items: center; font-size: .69rem; line-height: 1.15; }
-  .pt-labels, .pt-rails { flex-direction: row; }
-  .pt-labels div { justify-content: center; font-size: .85rem; }
-  .pt-labels span { display: none; }
-  .pt-labels abbr { display: block; text-decoration: none; }
+  .pt-rails { flex-direction: row; }
+  .pt-labels div { gap: 10px; font-size: 1rem; padding: 6px 12px; border-bottom: 1px solid var(--faint); }
+  .pt-labels small { display: block; font: 500 .78rem var(--mono); color: var(--foil); }
+  .pt-codes { grid-area: codes; display: flex; font: 500 .78rem var(--mono); padding: 12px 0 6px; }
+  .pt-codes span { flex: 1; text-align: center; }
+  .pt-codes .selected { color: var(--foil); }
+  .pt-line .ed-tip { position: fixed; bottom: 12px; width: 90vw; left: 5vw; transform: none; }
   .pt-line { height: auto; flex: 1; }
   .pt-line > * { flex-basis: 35px; }
   .pt-line::before { height: 100%; width: 1px; top: 0; left: 50%; }

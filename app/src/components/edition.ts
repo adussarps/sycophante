@@ -43,7 +43,7 @@ const covers = [
   }
 ] as const
 
-export const editionPages = [...covers.map(({ page }) => page), "edition/sommaire", "edition/lecture", "edition/frise", "edition/chronologie", "edition/parcours", "edition/indemnisation"] as const
+export const editionPages = [...covers.map(({ page }) => page), "edition/sommaire", "edition/lecture", "edition/frise", "edition/chronologie", "edition/parcours", "edition/indemnisation", "edition/carte"] as const
 type EditionPage = (typeof editionPages)[number]
 type Cover = (typeof covers)[number]
 const _number = (n: number) => n.toLocaleString("fr-FR")
@@ -181,7 +181,8 @@ export const Edition = <M>(h: Html.H<M>, { page, timeline }: EditionProps<M>) =>
       h.nav.attrs({ "aria-label": "Édition illustrée" }).children(
         h.a.attrs({ href: "#edition", "aria-current": cover ? "page" : "false" }).children("À la une"),
         h.a.attrs({ href: "#edition/sommaire", "aria-current": page === "edition/sommaire" ? "page" : "false" }).children("Enquêtes"),
-        h.a.attrs({ href: "#edition/chronologie", "aria-current": timeline ? "page" : "false" }).children("Frises"),
+        h.a.attrs({ href: "#edition/chronologie", "aria-current": timeline && page !== "edition/carte" ? "page" : "false" }).children("Frises"),
+        h.a.attrs({ href: "#edition/carte", "aria-current": page === "edition/carte" ? "page" : "false" }).children("Carte"),
         h.a.attrs({ href: "#atlas" }).children("Atlas"),
         h.a.attrs({ href: "#methode" }).children("Méthode")
       ),

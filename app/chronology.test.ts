@@ -1,7 +1,25 @@
 import { expect, test } from "bun:test"
-import { chronology, citationPath, lanes, periods, searchChronology, source, station } from "./src/data/chronology.ts"
+import { chronology, citationPath, lanes, periods, searchChronology, source, station, stationHeadings } from "./src/data/chronology.ts"
+import { observations, proofHeadings } from "./src/data/proof-timeline.ts"
 import { exchangeTerms, pathways } from "./src/data/reading-paths.ts"
+import { edges, matchingEdges, places } from "./src/data/relation-map.ts"
 import { SEMANTIC_INDEX } from "./src/generated/semanticIndex.ts"
+
+test("Chaque point des deux frises a un intitulé, sans titre orphelin", () => {
+  const keys = chronology.map((row) => `${row.dossierSlug.slice(0, 2)}:${station(row).split(":")[1]}`)
+  expect(new Set(stationHeadings.keys())).toEqual(new Set(keys))
+  expect(new Set(proofHeadings.keys())).toEqual(new Set(observations.map((o) => `${o.track}/${o.year}`)))
+})
+
+test("La carte conserve les relations parallèles et leur sens, sans créer de lien par simple mention", () => {
+  expect(edges.map((edge) => edge.row.relation!.id).sort()).toEqual(SEMANTIC_INDEX.relations.map((r) => r.id).sort())
+  expect(new Set(edges.map(({ x, y }) => `${x}:${y}`)).size).toBe(edges.length)
+  expect(new Set(places.keys())).toEqual(new Set(SEMANTIC_INDEX.relations.flatMap((r) => [r.fromActor, r.toActor])))
+  const credit = matchingEdges("Banque de France et Trésor", "etat_francais_tresor")
+  expect(credit.map((e) => e.year)).toEqual(["1948", "1952", "1973", "2015"])
+  expect(matchingEdges("Qui finance Combat ?", "").map((e) => e.from.id)).toEqual(["oss_berne"])
+  expect(matchingEdges("Qui finance Combat ?", "allen_dulles")).toHaveLength(0)
+})
 
 test("Chaque entrée appartient à un seul repère, y compris les deux lectures de la loi de 1945", () => {
   const cells = new Set(lanes.flatMap((lane) => periods.map((period) => `${lane.slug}:${period.start}`)))

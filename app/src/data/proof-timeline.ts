@@ -6,13 +6,32 @@ if (!report) throw new Error("La frise requiert le rapport formel du dossier 01"
 export const bankInquiry = report
 
 export const tracks = [
-  { id: "acteurs", name: "Acteurs", short: "Noms" },
-  { id: "capital", name: "Capital", short: "Titres" },
-  { id: "scrutin", name: "Assemblée", short: "Voix" },
-  { id: "conseil", name: "Conseil", short: "Crédit" },
-  { id: "tresor", name: "Trésor", short: "État" },
-  { id: "familles", name: "Familles", short: "Liens" }
+  { id: "acteurs", name: "Personnes citées dans les archives" },
+  { id: "capital", name: "Actionnaires et dividendes" },
+  { id: "scrutin", name: "Droit de vote à l’assemblée" },
+  { id: "conseil", name: "Pouvoirs du Conseil de la Banque" },
+  { id: "tresor", name: "Crédits au Trésor public" },
+  { id: "familles", name: "La thèse des « 200 familles »" }
 ] as const
+
+export const proofHeadings = new Map([
+  ["acteurs/1800", "Les premiers régents et censeurs de la Banque de France"],
+  ["acteurs/1805", "La lettre de Perregaux à Napoléon et l’arrestation de deux commissionnaires"],
+  ["acteurs/1808", "Trois titulaires de dividendes cités dans les études du registre de 1808"],
+  ["acteurs/1925", "Le gouverneur et deux régents rencontrent le président de la République"],
+  ["acteurs/1936", "Qui soutient la demande de 750 millions de francs de Vincent Auriol ?"],
+  ["capital/1808", "Qui figure en tête du registre des dividendes selon les historiens ?"],
+  ["capital/1809", "Combien d’actions donnent droit au dividende du second semestre 1808 ?"],
+  ["capital/1896", "Quelle part du capital les 200 premiers actionnaires détiennent-ils en 1895 selon Neymarck ?"],
+  ["scrutin/1800", "Quels actionnaires peuvent voter selon les statuts de 1800 ?"],
+  ["scrutin/1803", "Combien de temps faut-il détenir ses actions pour voter après la loi de 1803 ?"],
+  ["scrutin/1936", "Comment la réforme de 1936 ouvre-t-elle le vote au-delà des 200 premiers actionnaires ?"],
+  ["conseil/1806", "Qui nomme les dirigeants et qui autorise les crédits après la réforme de Napoléon ?"],
+  ["conseil/1936", "Combien de sièges les actionnaires conservent-ils au Conseil général ?"],
+  ["tresor/1936", "Les 750 millions de francs votés en juin 1936 ont-ils été versés au Trésor ?"],
+  ["familles/1936", "Que dit la brochure de Francis Delaisi sur les « 200 familles » ?"],
+  ["familles/2012", "La reprise de Delaisi par Annie Lacroix-Riz apporte-t-elle une preuve indépendante ?"]
+])
 
 export const roles = new Map([
   ["compte", "Compte de résultat"], ["registre", "Registre nominatif"],

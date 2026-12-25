@@ -89,6 +89,45 @@
   letter-spacing: -.055em;
 }
 .edition h1 em { color: var(--foil); font-weight: 350; }
+.ed-intro { font: 410 clamp(1.14rem, 1.6vw, 1.45rem)/1.35 var(--serif); max-width: 83ch; margin: 0 0 22px; }
+.ed-tip, .ed-selection { font: 475 1.2rem/1.25 var(--serif); text-align: left; }
+.ed-tip small, .ed-selection small { display: block; font: 500 .73rem/1.4 var(--mono); text-transform: uppercase; color: var(--foil); margin-bottom: 7px; }
+.ed-tip {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  bottom: calc(50% + 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(330px, 75vw);
+  padding: 15px 18px;
+  background: #092f29;
+  color: var(--type);
+  border: 1px solid var(--foil);
+  box-shadow: 0 5px 16px #041b1955;
+  pointer-events: none;
+}
+.edition button:focus-visible .ed-tip { display: block; }
+@media (hover: hover) {
+  .edition button:hover .ed-tip { display: block; }
+  .edition :is(.pt-chart, .ct-map):has(button:hover) button:not(:hover) .ed-tip { display: none; }
+}
+.ed-selection { padding-top: 18px; }
+.pt-selection { display: none; }
+@media (hover: none) {
+  .ed-stations:focus-within .ed-selection {
+    display: block;
+    position: sticky;
+    z-index: 5;
+    bottom: 0;
+    background: var(--pine);
+    border: 1px solid var(--foil);
+    padding: 12px;
+    font-size: 1.06rem;
+    pointer-events: none;
+  }
+  .ed-stations:has(:focus-visible) .ed-selection { position: static; }
+}
 .ed-cover h1 em, .ed-essay h1 em { display: block; }
 .ed-cover h1 em { font-size: 1.12em; }
 .ed-copy p {
@@ -224,7 +263,7 @@
 @media (max-width: 760px) {
   .edition { --gutter: max(18px, 5vw); }
   .ed-mast { flex-wrap: wrap; min-height: 0; padding-top: 13px; font-size: .82rem; }
-  .ed-mast nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; margin: 6px 0; }
+  .ed-mast nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; margin: 6px 0; font-size: clamp(.7rem, 3.4vw, .82rem); }
   .ed-name { font-size: 1.68rem; gap: 7px; }
   .ed-cover { grid-template-columns: 100%; padding: 26px 0; gap: 16px; text-align: center; }
   .ed-cover figure { grid-row: 1; }

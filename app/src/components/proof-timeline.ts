@@ -1,7 +1,7 @@
 import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
-import { bankInquiry, findObservations, observations, roles, tracks, type Observation } from "../data/proof-timeline.ts"
+import { bankInquiry, findObservations, observations, proofHeadings, roles, tracks, type Observation } from "../data/proof-timeline.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 import { STATUS_LABELS } from "../framework/types.ts"
 import { CORPUS_STATS } from "../generated/archiveMirrors.ts"
@@ -59,11 +59,13 @@ const Chart = (h: H, { active, matches }: ChartProps) => {
   const activePieces = new Set(stations.get(active)?.map((o) => o.piece.id))
   return h.div.class("pt-chart").attrs({ role: "group", "aria-label": "Frise par thème et année. Choisir un point." }).children(
     h.div.class("pt-axis").children(...periods.map((period) => h.span.children(period))),
-    h.div.class("pt-labels").children(...tracks.map((track) =>
+    h.div.class("pt-labels").children(...tracks.map((track, i) =>
       h.div.class(active.startsWith(`${track.id}/`) && "selected").children(
-        h.span.children(track.name), h.abbr.attrs({ title: track.name }).children(track.short)
+        h.small.attrs({ "aria-hidden": "true" }).children(String(i + 1)), h.span.children(track.name)
       )
     )),
+    h.div.class("pt-codes").attrs({ "aria-hidden": "true" }).children(...tracks.map((track, i) =>
+      h.span.class(active.startsWith(`${track.id}/`) && "selected").children(String(i + 1)))),
     h.div.class("pt-rails").children(
       h.svg.attrs({ viewBox: "0 0 1000 1000", preserveAspectRatio: "none", "aria-hidden": "true" }).children(
         h.g.children(...bridges.map((bridge) =>
@@ -78,12 +80,15 @@ const Chart = (h: H, { active, matches }: ChartProps) => {
           const items = stations.get(key)
           const first = items?.at(0)
           if (!items || !first) return h.span.class("pt-empty")
-          const label = `${name}, ${_period(first)} · ${items.map((o) => o.locator).join(" ; ")}`
+          const heading = proofHeadings.get(key)
+          if (!heading) throw new Error(`Titre de repère absent : ${key}`)
+          const label = `${name}, ${_period(first)} · ${heading}`
           return h.button.class("pt-node", !_isTrace(first) && "secondary",
             highlighted.has(key) && "matched").attrs({
-            type: "button", "aria-label": label, title: label, "aria-pressed": key === active ? "true" : "false"
+            type: "button", "aria-label": label, "aria-pressed": key === active ? "true" : "false"
           }).on("click", ProofTimelineMessage.SelectedStation({ station: key })).children(
-            h.span.children(items.length > 1 ? String(items.length) : "")
+            h.span.children(items.length > 1 ? String(items.length) : ""),
+            h.strong.class("ed-tip").attrs({ "aria-hidden": "true" }).children(h.small.children(_period(first)), heading)
           )
         })
       ))
@@ -161,7 +166,8 @@ export const ProofTimeline = Html.component({
     const other = [...new Set(matches.map(_station))].filter((key) => key !== active)
     return h.section.class("pt").children(
       h.div.class("ed-kicker").children(h.a.attrs({ href: "#edition/chronologie" }).children("← Frise générale"), h.i, "Banque de France"),
-      h.h1.children("La frise ", h.em.children("des preuves")),
+      h.h1.children("Qui dirige ", h.em.children("la Banque de France ?")),
+      h.p.class("ed-intro").children("De 1800 à 1936, qui possède les actions, qui vote et qui décide des crédits ? Choisissez un point pour lire les pièces. La dernière ligne suit aussi les récits sur les « 200 familles » jusqu’en 2018."),
       h.form.on("submit", ProofTimelineMessage.SubmittedQuestion()).children(
         h.input.attrs({
           type: "search", "aria-label": "Poser une question sur les relevés de la frise",
@@ -177,16 +183,20 @@ export const ProofTimeline = Html.component({
           : `Aucun résultat parmi les ${observations.length} relevés de cette frise.`,
         h.button.attrs({ type: "button" }).on("click", ProofTimelineMessage.PickedQuestion({ query: "" })).children("Effacer ×")
       ),
-      Chart(h, { active, matches }),
+      h.div.class("ed-stations").children(
+        Chart(h, { active, matches }),
+        selected && entry && h.div.class("ed-selection", "pt-selection").attrs({ "aria-hidden": "true" }).children(
+          h.small.children(`${labels.get(entry.track)} · ${_period(entry)}`), proofHeadings.get(active)
+        )
+      ),
       h.div.class("pt-key").children(
         h.span.children("● Trace lue"), h.span.children("◇ Interprétation ou piste"),
-        h.span.children("⌒ Même fiche"), h.span.children("Années non proportionnelles · choisir un point")
+        h.span.children("⌒ Même fiche"), h.span.children("Chiffre : nombre de relevés · Intervalles de durée variable")
       ),
       h.div.class("pt-result").children(
         h.div.children(
           entry && h.div.class("pt-ref").children(`${labels.get(entry.track)} · ${_period(entry)}`),
-          entry ? h.h2.children(entry.role === "estimation" ? "Quelle part du capital représentent les deux cents ?" :
-            entry.question?.question.replace(/ \?$/, "\u00a0?") ?? (entry.entry?.kind === "nomination" ? "Qui siège au premier Conseil\u00a0?" : "Qui intervient dans les documents\u00a0?"))
+          entry ? h.h2.attrs({ "aria-live": "polite" }).children(proofHeadings.get(active)!.replace(/ \?$/, "\u00a0?"))
             : h.h2.children("Aucun passage correspondant dans cette frise."),
           !entry && h.p.children("Ce résultat concerne seulement les relevés sélectionnés. Essayez la ", h.a.attrs({ href: "#edition/chronologie" }).children("frise générale"), " ou ", h.a.attrs({ href: "#sources" }).children("l’index complet ↗")),
           entry && entry.entry?.kind === "nomination" && h.p.children(`Les deux listes de février réunissent ${bankInquiry.founding.regents} régents, dont ${bankInquiry.founding.bankers} qualifiés de banquiers. Les ${bankInquiry.founding.censors} censeurs sont comptés séparément.`),

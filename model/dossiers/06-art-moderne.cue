@@ -517,7 +517,7 @@ dossier: schema.#DossierModel & {
 			actorIds: ["thomas_braden"]
 			evidencePieceIds: ["ART-010"]
 			reading: {
-				title: "Un plaidoyer public"
+				title: "Braden défend le financement secret de tournées culturelles"
 				date: "20 mai 1967"
 				passages: "ART-010": "Does anyone think that congressmen would foster a foreign tour by an artist who has or had had left-wing connections?"
 				limit: "Braden justifie ses méthodes après les révélations de 1967. Il ne nomme ici aucun peintre bénéficiaire."

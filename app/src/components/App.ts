@@ -22,6 +22,7 @@ import { MoulinView } from "./MoulinView.ts"
 import { PriceInquiry } from "./price-inquiry.ts"
 import { ProofTimeline } from "./proof-timeline.ts"
 import { ReadingPath } from "./reading-path.ts"
+import { RelationMap } from "./relation-map.ts"
 import { SemanticExplorerView } from "./SemanticExplorerView.ts"
 import { SourceDrawer } from "./SourceDrawer.ts"
 import { SourcesIndexView } from "./SourcesIndexView.ts"
@@ -749,6 +750,7 @@ export const App = AppDef.make({
     if (edition && model.pieceId === null) return Edition(h, {
       page: edition,
       timeline: edition === "edition/chronologie" ? h.keepAlive((s) => Chronology(s, {}))
+        : edition === "edition/carte" ? h.keepAlive((s) => RelationMap(s, {}))
         : edition === "edition/parcours" ? h.keepAlive((s) => ReadingPath(s, { key: "people", props: { path: "people" } }))
         : edition === "edition/indemnisation" ? h.keepAlive((s) => ReadingPath(s, { key: "bank", props: { path: "bank" } }))
         : edition === "edition/frise" && h.keepAlive((s) => ProofTimeline(s, {}))

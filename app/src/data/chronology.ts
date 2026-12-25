@@ -36,8 +36,47 @@ export const citationPath = (from: string, root: string) => {
 }
 
 const laneNames = new Map([
-  ["01", "Banque · I"], ["02", "Banque · II"], ["03", "Synarchie"],
-  ["05", "Jean Moulin"], ["06", "Art moderne"], ["07", "Transatlantique"]
+  ["01", "Banque de France : les actionnaires privés"],
+  ["02", "Banque de France : de la nationalisation à l’euro"],
+  ["03", "La synarchie : enquête sur un complot allégué"],
+  ["05", "L’arrestation de Jean Moulin et ses suites"],
+  ["06", "Qui finance l’art moderne aux États-Unis ?"],
+  ["07", "Les États-Unis et la construction européenne"]
+])
+
+// These are headings for whole periods, not claims about an individual result.
+export const stationHeadings = new Map([
+  ["01:1796", "La fondation de la Banque de France et les pouvoirs de Bonaparte"],
+  ["01:1815", "Les billets en 1848 et le crédit accordé à la Commune de Paris en 1871"],
+  ["01:1914", "Les crises du franc, le prêt Morgan et la réforme de 1936"],
+  ["01:1945", "La loi qui transfère les actions de la Banque à l’État"],
+  ["02:1945", "La nationalisation de la Banque et l’indemnisation des actionnaires"],
+  ["02:1948", "Comment le Trésor finance ses dépenses avec l’aide des banques"],
+  ["02:1960", "L’or, le remboursement des anciens actionnaires et la fin des achats obligatoires de bons du Trésor"],
+  ["02:1973", "Les avances de la Banque à l’État et le recours aux marchés financiers"],
+  ["02:1992", "Le traité de Maastricht, l’indépendance de la Banque et la naissance de l’euro"],
+  ["02:2009", "Les banques centrales face aux crises des dettes publiques en Europe"],
+  ["03:1815", "La publication de la doctrine synarchique en 1882"],
+  ["03:1914", "Les origines supposées du Mouvement synarchique d’Empire"],
+  ["03:1940", "Le rapport Chavin et les accusations contre le gouvernement de Vichy"],
+  ["03:1945", "Les enquêtes d’après-guerre et la publication du Pacte synarchique"],
+  ["05:1940", "Allen Dulles à Berne et les renseignements transmis à Londres"],
+  ["05:1943", "L’arrestation de Jean Moulin à Caluire et les soupçons visant René Hardy"],
+  ["05:1945", "Le premier procès de René Hardy et le recrutement de Klaus Barbie par les Américains"],
+  ["05:1948", "Le second procès de René Hardy et la fuite de Klaus Barbie en Bolivie"],
+  ["05:1992", "La justice face aux récits sur René Hardy et les époux Aubrac"],
+  ["05:2009", "Jean Moulin au cinéma : la fiction de László Nemes"],
+  ["06:1914", "Duchamp, les avantages fiscaux des donateurs et le salaire fédéral de Pollock"],
+  ["06:1943", "Le contrat de Jackson Pollock avec Peggy Guggenheim"],
+  ["06:1945", "La controverse sur l’exposition Advancing American Art et la création de la CIA"],
+  ["06:1948", "La guerre froide culturelle et les expositions américaines en Europe"],
+  ["06:1960", "Les financements clandestins de la CIA et la fiscalité des dons d’art"],
+  ["06:1973", "La vente aux enchères de la collection Scull à New York"],
+  ["07:1940", "Le projet d’union franco-britannique de juin 1940"],
+  ["07:1945", "Les accords financiers Blum-Byrnes et les débuts des opérations clandestines américaines"],
+  ["07:1948", "Du plan Marshall au traité de Rome : le financement américain de l’unité européenne"],
+  ["07:1960", "Le conflit commercial sur la volaille et les révélations sur les financements de la CIA"],
+  ["07:1992", "L’exception culturelle dans les négociations commerciales de 1993"]
 ])
 const datedSlugs = new Set([...events, ...relations].map((row) => row.dossierSlug))
 export const lanes = [...datedSlugs].sort().map((slug) => {

@@ -25,8 +25,8 @@
   border: 4px double var(--ochre);
   box-shadow: inset 0 0 52px #b4803026;
 }
-.rp-names, .rp-map button { display: grid; grid-template-rows: 46px auto 58px; }
-.rp-names { grid-template-rows: 46px repeat(var(--tracks), 40px) 58px; padding-left: 8px; }
+.rp-names, .rp-map button { display: grid; grid-template-rows: 46px auto 110px; }
+.rp-names { grid-template-rows: 46px repeat(var(--tracks), 40px) 110px; padding-left: 8px; }
 .rp-names::before { content: ""; }
 .rp-names span, .rp-rail { color: var(--thread); }
 .rp-names span:nth-child(2), .rp-rail:nth-child(2) { color: var(--ochre); }
@@ -45,7 +45,7 @@
 .rp-map button:focus-visible { outline: 2px solid var(--copper); outline-offset: -2px; }
 .rp-year, .rp-label { align-self: center; padding: 0 4px; text-wrap: balance; }
 .rp-year { font: 500 clamp(.64rem, .82vw, .8rem)/1.25 var(--mono); text-transform: uppercase; }
-.rp-label { font: 540 clamp(.86rem, 1.1vw, 1.12rem)/1.14 var(--serif); }
+.rp-label { font: 540 clamp(.86rem, 1.1vw, 1.12rem)/1.14 var(--serif); overflow-wrap: anywhere; }
 .rp-rails { display: grid; position: relative; }
 .rp-rail { display: grid; place-items: center; height: 40px; position: relative; }
 .rp-rail::before { content: ""; position: absolute; inset-inline: -1px; height: 2px; background: currentColor; opacity: .52; }
@@ -70,7 +70,7 @@
 .rp-account div:nth-child(3) { color: var(--copper); }
 .rp-account strong { font: 550 1.03rem var(--mono); white-space: nowrap; }
 .rp-account p { color: inherit; margin: 12px 0 0; }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .rp-map { display: block; }
   .rp-names { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 7px 0 14px; }
   .rp-names::before { display: none; }

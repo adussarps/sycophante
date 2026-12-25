@@ -103,13 +103,13 @@ export const ReadingPath = Html.component({
     return h.section.class("rp", bank && "rp-bank").children(
       h.nav.children(
         h.a.attrs({ href: "#edition/chronologie" }).children("← Interroger la chronologie"),
-        h.a.attrs({ href: bank ? "#edition/parcours" : "#edition/indemnisation" }).children(bank ? "Parcours croisés →" : "Une action en 1946 →")
+        h.a.attrs({ href: bank ? "#edition/parcours" : "#edition/indemnisation" }).children(bank ? "Dulles, Donovan et Braden →" : "Indemnisation des actionnaires →")
       ),
       h.div.class("ed-kicker").children("Cahier de recherche", h.i, bank ? "II · 1945 — 1965" : "I · 1942 — 1967"),
-      h.h1.children(bank ? "Le prix " : "Parcours ", h.em.children(bank ? "d’une action" : "croisés")),
+      h.h1.children(bank ? "Banque de France : " : "Dulles, Donovan ", h.em.children(bank ? "le prix du rachat" : "et Braden")),
       h.p.class("rp-intro").children(bank
         ? "Que reçoit un actionnaire quand l’État devient propriétaire de la Banque de France ?"
-        : "De Berne à Washington, où se croisent Dulles, Donovan et Braden ?"),
+        : "Des services de renseignement américains (OSS puis CIA) au Comité américain pour l’Europe unie (ACUE), quels liens les archives permettent-elles d’établir entre ces trois hommes ?"),
       Diagram(h, { path, active }),
       h.p.class("rp-key").children(bank
         ? "Sélectionnez une date pour distinguer les lois, l’échange rapporté et le remboursement."

@@ -752,7 +752,7 @@ dossier: schema.#DossierModel & {
 			evidencePieceIds: ["MOU-021"]
 			actorIds: ["allen_dulles", "oss_berne"]
 			reading: {
-				title: "Berne · OSS"
+				title: "Dulles prend la tête de l’OSS à Berne"
 				date: "9 novembre 1942"
 				passages: "MOU-021": "Allen W. Dulles arrived in Bern, Switzerland to head up the Office of Strategic Services (OSS) operations in Switzerland."
 				limit: "Bradsher décrit en 2012 une mission en Suisse. Rien dans cette phrase ne donne à Dulles la direction de l’OSS en Europe."
@@ -766,7 +766,7 @@ dossier: schema.#DossierModel & {
 			actorIds: ["allen_dulles", "frenay"]
 			evidencePieceIds: ["MOU-017"]
 			reading: {
-				title: "Genève · Délégation"
+				title: "Dulles et le projet de délégation de la Résistance à Genève"
 				date: "1943"
 				passages: "MOU-017": "Elle est soutenue par Allen Dulles"
 				limit: "Nous avons la présentation de l’éditeur, pas le livre. Ce soutien ne prouve ni un versement personnel à Frenay ni une intervention à Caluire."
