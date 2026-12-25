@@ -2,10 +2,9 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { bankMoments } from "../data/bank-moments.ts"
+import { analysis17, bankPlates, exchange } from "../data/bank-plates.ts"
 import { DOSSIER01_NAV_ITEMS } from "../data/dossier01Content.ts"
 import { bankInquiry } from "../data/proof-timeline.ts"
-import { exchangeTerms, pathways } from "../data/reading-paths.ts"
-import { buildWorkfileUrl } from "../framework/dossierTemplate.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
 import "../styles/bank-opening.css"
 
@@ -15,7 +14,6 @@ const BankOpeningMessage = UiSchema.TaggedEnum({ PickedYear: { year: Schema.Stri
 type H = Html.H<typeof BankOpeningMessage.Type>
 
 const _fr = (value: number) => value.toLocaleString("fr-FR")
-const analysis17 = buildWorkfileUrl("enquetes/01-banque-de-france-1796-1945/analyses/17-pole-central-1815-1914-autonomie-relative-et-richesse.md")
 const { holders, members, represented, shares, pieceId } = bankInquiry.estimate
 const measures = [
   { name: "Parmi les actionnaires", count: members, total: holders, caption: `${members} places pour ${_fr(holders)} actionnaires en 1895`,
@@ -29,8 +27,8 @@ const measures = [
 const Capital = (h: H) => h.section.class("bo-capital").children(
   h.div.children(
     h.div.class("bo-index").children("Planche I", h.i, "1895–1896"),
-    h.h2.children("Toute l’assemblée,", h.br, "une minorité du capital"),
-    h.p.children("En 1896, le statisticien Alfred Neymarck estime le poids des deux cents plus gros porteurs. Il ne date pas précisément son estimation des actions représentées."),
+    h.h2.children("Deux cents places pour ", _fr(holders), " actionnaires"),
+    h.p.children("En 1895, la Banque compte ", _fr(holders), " actionnaires. Les deux cents qui peuvent voter possèdent-ils la majorité des actions ? Selon le statisticien Alfred Neymarck, ils en représentent environ une sur six. Il publie ce chiffre en 1896 sans donner la date précise du calcul."),
     h.a.attrs({ href: buildPieceHash(pieceId) }).children("Lire Neymarck, § VII · fiche ", pieceId, " ↗")
   ),
   h.figure.children(
@@ -128,9 +126,7 @@ const Vote = (h: H, withdrawn: boolean) => {
 }
 
 const Exchange = (h: H) => {
-  const quote = pathways.bank.stops.find(({ event }) => event.id === "ev_indemnisation_juillet")?.reading.passages["MOD-029"]
-  if (!quote) throw new Error("Planche IV : citation du compte rendu de 1946 absente")
-  const { price, bonds, face, principal, difference } = exchangeTerms(quote)
+  const { price, bonds, face, principal, difference } = exchange
   return h.div.children(
     h.div.class("bo-index").children("Planche IV", h.i, "1945–1965"),
     h.h3.children("Que reçoit un ancien actionnaire ?"),
@@ -166,21 +162,44 @@ export const BankOpening = Html.component({
   view: (h, { year, withdrawn }) => h.article.class("bo").children(
     h.header.children(
       h.div.children(
-        h.div.class("bo-index").children("Enquête 01", h.i, "Banque de France"),
+        h.div.class("bo-index").children("Enquête 01", h.i, "1800–1946"),
         h.h1.children("Les deux cents ", h.em.children("familles")),
-        h.p.class("bo-lead").children("Deux cents actionnaires élisaient les régents. Ces derniers pouvaient-ils décider seuls d’un crédit ?"),
-        h.p.children("Dès 1806, pour avancer de l’argent contre un effet de commerce, il faut aussi l’accord du gouverneur nommé par Napoléon. En 1936, les deux cents perdent leur privilège de vote. La Banque reste pourtant privée jusqu’au 1er janvier 1946.")
+        h.p.class("bo-subtitle").children("Une histoire de la Banque de France"),
+        h.p.children("Printemps 1936. Le Front populaire fait campagne pour les élections législatives. Le Parti communiste français a commandé un film de propagande à Jean Renoir : ",
+          h.a.attrs({ href: buildPieceHash("BF-034") }).children(h.em.children("La Vie est à nous")), "."),
+        h.p.children("À la sortie de l’école, des enfants passent devant des boutiques fermées. Le maître vient de leur expliquer combien la France est riche. Leurs pères sont au chômage. Où va donc toute cette richesse ? Une voix répond :"),
+        h.blockquote.children("« La France n’est pas aux Français, car elle est à 200 familles. »"),
+        h.p.children("Pourquoi deux cents ? La même année, Francis Delaisi publie une brochure intitulée ",
+          h.a.attrs({ href: buildPieceHash("BF-033") }).children(h.em.children("La Banque de France aux mains des 200 familles")), "."),
+        h.p.children("La Banque qui émet les billets du pays appartient alors à des actionnaires privés. La ",
+          h.a.attrs({ href: buildPieceHash("BF-002", 8) }).children("loi de 1803"),
+          " réserve les deux cents places de son assemblée aux plus gros actionnaires. Eux seuls élisent les quinze administrateurs de la Banque, appelés régents.")
       ),
       h.figure.children(
         h.a.attrs({ href: buildPieceHash("BF-031") }).children(
           h.img.attrs({ src: "./archives/facsimiles/ag-banque-1852.webp", alt: "Les actionnaires réunis face à la tribune, dans la galerie de la Banque de France." })),
         h.figcaption.children("Assemblée générale des actionnaires, 1852. ", h.a.attrs({ href: buildPieceHash("BF-031") }).children("Gravure · BF-031 ↗"))
+      ),
+      h.div.class("bo-question").children(
+        h.p.children("La loi compte des actionnaires. Le film parle de familles et leur attribue le pouvoir sur un pays entier."),
+        h.p.class("bo-lead").children("Qui étaient donc ces « deux cents familles » ? Quelle était leur fortune et quel pouvoir exerçaient-elles réellement ?"),
+        h.details.class("bo-contents").children(
+          h.summary.children("Feuilleter les planches V à X"),
+          h.nav.attrs({ "aria-label": "Accès direct aux planches" }).children(
+            ...bankPlates.map(({ number, route, title }) => h.a.attrs({ href: `#${route}` }).children(`${number} · ${title}`))
+          )
+        )
       )
     ),
     Capital(h),
     h.p.class("bo-conclusion").children("Deux cents places ne font pas deux cents familles. Les liens de parenté demandent une enquête généalogique. Une entente de vote exige d’autres preuves, par exemple des consignes échangées avant l’assemblée."),
     Moments(h, year),
     h.section.class("bo-after").children(Vote(h, withdrawn), Exchange(h)),
+    h.nav.class("bo-chapters", "bo-plates").attrs({ "aria-label": "Planches V à X" }).children(
+      h.h2.children("Six questions sur l’argent et le pouvoir"),
+      ...bankPlates.map(({ number, title, period, route }) =>
+        h.a.attrs({ href: `#${route}` }).children(h.span.children(`${number} · ${period}`), title, h.i.children("→")))
+    ),
     h.nav.class("bo-chapters").attrs({ "aria-label": "Chapitres de la Banque de France" }).children(
       h.h2.children("Lire l’enquête complète"),
       ...DOSSIER01_NAV_ITEMS.filter((item) => item.kind === "section").map((item) =>

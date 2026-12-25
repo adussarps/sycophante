@@ -68,7 +68,7 @@ export const bankMoments: readonly Moment[] = [
     continuity: "La Banque continue de servir le gouvernement de Versailles.",
     limit: "Comparer les sommes brutes des deux camps confond dépôts et nouveaux crédits.",
     check: "Reprendre les comptes des deux bénéficiaires sur les mêmes dates.",
-    sources: [{ piece: "BF-031", label: "Fiche de synthèse" }],
+    sources: [{ piece: "BF-036", label: "Lissagaray, chap. XVIII" }, { piece: "BF-031", label: "Fiche de synthèse" }],
     analysis: { from: 81, to: 86, label: "Voir le calcul · analyse 17, § 1.4" }, chapter: "d1_s6"
   },
   {

@@ -497,6 +497,21 @@ const dividendesDfih1815 = getRecs("1815-1913-dividendes-dfih.csv").map((r, i) =
   sourceIds: splitIds(r["source_ids"])
 }))
 
+const distributionFile = "1800-1945-distributions-dfih.csv"
+const distributions = getRecs(distributionFile).map((r, i) => ({
+  year: numReq(distributionFile, i, "year", r["year"]),
+  amount: numReq(distributionFile, i, "amount_f", r["amount_f"]),
+  item: r["item"],
+  yearbook: r["yearbook"]
+}))
+
+const redemptionFile = "1946-1965-indice-insee.csv"
+const redemptionPrices = getRecs(redemptionFile).map((r, i) => {
+  const index = numReq(redemptionFile, i, "index_value", r["index_value"])
+  if (r["base"] !== "2025" || index <= 0) throw new Error(`${redemptionFile} : indice incompatible ligne ${i + 2}`)
+  return { year: numReq(redemptionFile, i, "year", r["year"]), index }
+})
+
 const redevance1897 = getRecs("1897-1913-redevance-bdf.csv").map((r, i) => ({
   year: numReq("1897-1913-redevance-bdf.csv", i, "year", r["year"]),
   redevanceOnlyM: numOrNull(r["redevance_only_m"]),
@@ -649,6 +664,10 @@ export const SERIES_BDF_1800_1815 = ${JSON.stringify(bdf1800, null, 2)} as const
 export const SERIES_BDF_1815_1913 = ${JSON.stringify(bdf1815, null, 2)} as const
 
 export const SERIES_DIVIDENDES_DFIH_1815_1913 = ${JSON.stringify(dividendesDfih1815, null, 2)} as const
+
+export const DISTRIBUTIONS_DFIH = ${JSON.stringify(distributions, null, 2)} as const
+
+export const REDEMPTION_PRICES = ${JSON.stringify(redemptionPrices, null, 2)} as const
 
 export const SERIES_REDEVANCE_BDF_1897_1913 = ${JSON.stringify(redevance1897, null, 2)} as const
 

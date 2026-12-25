@@ -7,7 +7,9 @@ import { powerReport } from "../model/engine/power.ts"
 import { checkEvidenceMarkers, type CueDossier, projectDossierToEdb, runCue } from "../model/engine/verify-model.ts"
 import { parseBodySections, parseFrontmatter } from "../scripts/corpus-input.ts"
 import { bankMoments } from "./src/data/bank-moments.ts"
+import { dividends, exchange, founding, holders1808, paid1808, redemptions } from "./src/data/bank-plates.ts"
 import { findObservations } from "./src/data/proof-timeline.ts"
+import { DISTRIBUTIONS_DFIH, REDEMPTION_PRICES } from "./src/generated/series.generated.ts"
 
 const root = resolve(import.meta.dirname, "..")
 const _read = (id: string) => readFileSync(join(root, "archives/pieces", `${id}.md`), "utf8")
@@ -17,6 +19,28 @@ const dossier: CueDossier = JSON.parse(exported.stdout)
 const power = dossier.power
 if (!power) throw new Error("Enquête sur les deux cents absente")
 const rules = parseDatalog(readFileSync(join(root, "model/schema/rules.dl"), "utf8"))
+
+test("Les actions rémunérées ne se confondent pas avec le plafond statutaire", () => {
+  expect(founding[0].publicShares / founding[0].paidSharesS2).toBeCloseTo(0.65876, 5)
+  expect(founding[0].publicShares / founding[0].capShares).toBeCloseTo(1 / 6)
+  expect(paid1808).toBe(73449)
+  expect(holders1808.reduce((sum, { count }) => sum + count, 0) * 35).toBe(120050)
+})
+
+test("Les deux annuaires se recoupent sans doubler les dividendes, les écarts restent visibles", () => {
+  expect(dividends.flatMap((r) => r.entries)).toEqual([...DISTRIBUTIONS_DFIH])
+  expect(dividends.filter((r) => r.entries.length > 1).map((r) => [r.year, r.amount])).toEqual([[1906, 156.24], [1907, 182.29]])
+  expect(dividends.filter((r) => r.account !== undefined && r.amount !== r.account)
+    .map((r) => [r.year, r.amount, r.account])).toEqual([[1806, 72, 92], [1812, 69, 69.75]])
+  expect(dividends.filter((r) => r.year >= 1871 && r.year <= 1874).reduce((sum, r) => sum + r.amount, 0)).toBeCloseTo(1244.61)
+})
+
+test("Le changement de franc en 1960 ne divise pas le pouvoir d’achat par cent", () => {
+  expect(REDEMPTION_PRICES.map((r) => r.year)).toEqual(Array.from({ length: 20 }, (_, i) => 1946 + i))
+  expect(redemptions[0]!.purchasingPower).toBe(exchange.face)
+  expect(redemptions.find((r) => r.year === 1960)?.nominal).toBe(70)
+  expect(redemptions.find((r) => r.year === 1965)?.purchasingPower).toBeCloseTo(1119.12)
+})
 
 test("Chaque renvoi paginé de la frise narrative mène à un extrait du bon document", () => {
   for (const moment of bankMoments) {

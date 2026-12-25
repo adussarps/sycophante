@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T11:17:50.364Z",
+  "generatedAt": "2026-12-25T11:34:55.757Z",
   "counts": {
     "dossiers": 9,
     "analyses": 58,
-    "bordereauEntries": 250,
-    "pieces": 250,
-    "series": 28,
+    "bordereauEntries": 255,
+    "pieces": 255,
+    "series": 30,
     "facsimiles": 38,
     "thumbs": 38,
     "pdfs": 56
@@ -34,40 +34,40 @@
     "01-banque-de-france-1796-1945": {
       "slug": "01-banque-de-france-1796-1945",
       "analyses": 18,
-      "bordereauEntries": 45,
-      "piecesMd": 45,
+      "bordereauEntries": 49,
+      "piecesMd": 49,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 16,
-        "lu": 14,
+        "lu": 18,
         "confronte": 15
       },
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 16,
-        "lu": 14,
+        "lu": 18,
         "confronte": 15
       }
     },
     "02-banque-de-france-1945-2025": {
       "slug": "02-banque-de-france-1945-2025",
       "analyses": 7,
-      "bordereauEntries": 29,
-      "piecesMd": 29,
+      "bordereauEntries": 30,
+      "piecesMd": 30,
       "byStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 1,
-        "lu": 12,
+        "lu": 13,
         "confronte": 16
       },
       "mdByStatus": {
         "cite": 0,
         "a_localiser": 0,
         "localise": 1,
-        "lu": 12,
+        "lu": 13,
         "confronte": 16
       }
     },
@@ -195,23 +195,23 @@
   "totals": {
     "dossiers": 9,
     "analyses": 58,
-    "bordereauEntries": 250,
-    "piecesMd": 250,
-    "series": 28,
+    "bordereauEntries": 255,
+    "piecesMd": 255,
+    "series": 30,
     "facsimiles": 38,
     "pdfs": 56,
     "byStatus": {
       "cite": 1,
       "a_localiser": 6,
       "localise": 67,
-      "lu": 145,
+      "lu": 150,
       "confronte": 31
     },
     "mdByStatus": {
       "cite": 1,
       "a_localiser": 6,
       "localise": 67,
-      "lu": 145,
+      "lu": 150,
       "confronte": 31
     }
   },
@@ -245,6 +245,11 @@
       "file": "1800-1815-bdf.csv",
       "bytes": 1880,
       "sha256": "7fe7cc526947e0e5"
+    },
+    {
+      "file": "1800-1945-distributions-dfih.csv",
+      "bytes": 10279,
+      "sha256": "732616f2786b57eb"
     },
     {
       "file": "1815-1913-bdf.csv",
@@ -290,6 +295,11 @@
       "file": "1945-1983-devaluations-franc.csv",
       "bytes": 966,
       "sha256": "64f3388ca90485d2"
+    },
+    {
+      "file": "1946-1965-indice-insee.csv",
+      "bytes": 490,
+      "sha256": "ee4b36cb1ad46b31"
     },
     {
       "file": "1950-2026-dette-france.csv",

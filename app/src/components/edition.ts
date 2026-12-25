@@ -1,5 +1,6 @@
 import type { View } from "@effect/ui"
 import type { Html } from "@effect/ui/html"
+import { bankPlates } from "../data/bank-plates.ts"
 import { DOSSIERS_CATALOG } from "../data/dossiersCatalog.ts"
 import { PROOF_STATUS_LABELS } from "../framework/dossierTemplate.ts"
 import { buildPieceHash } from "../framework/supportBadge.ts"
@@ -12,7 +13,7 @@ const covers = [
     period: "1800 — 1946",
     title: "Les deux cents",
     italic: "familles",
-    lead: "Deux cents actionnaires élisaient les régents de la Banque de France. Jusqu’où allait leur pouvoir\u00a0?",
+    lead: "En 1936, un film de campagne accuse deux cents familles de posséder la France. Qui étaient-elles et que pouvaient-elles décider à la Banque de France\u00a0?",
     href: "#edition/lecture",
     image: "ag-banque-1852",
     legend: "Assemblée générale des actionnaires, 1852",
@@ -42,7 +43,7 @@ const covers = [
   }
 ] as const
 
-export const editionPages = [...covers.map(({ page }) => page), "edition/sommaire", "edition/lecture", "edition/frise", "edition/chronologie", "edition/parcours", "edition/indemnisation", "edition/carte"] as const
+export const editionPages = [...covers.map(({ page }) => page), ...bankPlates.map(({ route }) => route), "edition/sommaire", "edition/lecture", "edition/frise", "edition/chronologie", "edition/parcours", "edition/indemnisation", "edition/carte"] as const
 type EditionPage = (typeof editionPages)[number]
 type Cover = (typeof covers)[number]
 const _folio = (n: number) => String(n).padStart(2, "0")
@@ -131,7 +132,7 @@ interface EditionProps<M> {
 
 export const Edition = <M>(h: Html.H<M>, { page, feature }: EditionProps<M>) => {
   const cover = covers.find((c) => c.page === page)
-  const reading = page === "edition/lecture"
+  const reading = page === "edition/lecture" || page.startsWith("edition/planche/")
   return h.div.class("edition", reading && "ed-paper").attrs({ "data-folio": page }).children(
     !reading && h.svg.class("ed-lines").attrs({
       viewBox: "0 0 1500 900", preserveAspectRatio: "none", "aria-hidden": "true",

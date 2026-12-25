@@ -29,7 +29,7 @@ export const proofHeadings = new Map([
   ["conseil/1806", "Qui nomme les dirigeants et qui autorise les crédits après la réforme de Napoléon ?"],
   ["conseil/1936", "Combien de sièges les actionnaires conservent-ils au Conseil général ?"],
   ["tresor/1936", "Les 750 millions de francs votés en juin 1936 ont-ils été versés au Trésor ?"],
-  ["familles/1936", "Que dit la brochure de Francis Delaisi sur les « 200 familles » ?"],
+  ["familles/1936", "Qu’affirme le titre de la brochure de Francis Delaisi sur les « 200 familles » ?"],
   ["familles/2012", "La reprise de Delaisi par Annie Lacroix-Riz apporte-t-elle une preuve indépendante ?"]
 ])
 

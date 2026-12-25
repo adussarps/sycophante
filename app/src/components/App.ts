@@ -12,6 +12,7 @@ import { PieceReaderView } from "../views/PieceReaderView.ts"
 import { ArtModerneView } from "./ArtModerneView.ts"
 import { BankAtlas } from "./bank-atlas.ts"
 import { BankOpening } from "./bank-opening.ts"
+import { BankPlate } from "./bank-plate.ts"
 import { Chronology } from "./chronology.ts"
 import { Dossier00View } from "./Dossier00View.ts"
 import { Dossier01View } from "./Dossier01View.ts"
@@ -755,6 +756,7 @@ export const App = AppDef.make({
     if (edition && model.pieceId === null) return Edition(h, {
       page: edition,
       feature: edition === "edition/lecture" ? h.keepAlive((s) => BankOpening(s, {}))
+        : edition.startsWith("edition/planche/") ? h.keepAlive((s) => BankPlate(s, { key: edition, props: { route: edition } }))
         : edition === "edition/chronologie" ? h.keepAlive((s) => Chronology(s, {}))
         : edition === "edition/carte" ? h.keepAlive((s) => RelationMap(s, {}))
         : edition === "edition/parcours" ? h.keepAlive((s) => ReadingPath(s, { key: "people", props: { path: "people" } }))
