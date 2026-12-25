@@ -1,6 +1,6 @@
 import * as pdfjsLib from "pdfjs-dist"
 import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url"
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist/types/src/display/api"
+import type { PDFDocumentProxy } from "pdfjs-dist/types/src/display/api"
 
 let workerConfigured = false
 
@@ -11,7 +11,6 @@ const ensureWorker = (): void => {
 }
 
 const pdfDocCache = new Map<string, Promise<PDFDocumentProxy>>()
-const activeRenderTasks = new WeakMap<HTMLCanvasElement, RenderTask>()
 
 export const loadPdfDocument = (url: string): Promise<PDFDocumentProxy> => {
   ensureWorker()
@@ -46,24 +45,19 @@ export const renderPdfPageToCanvas = async (options: {
   readonly scale: number
   readonly rotation: number
   readonly canvas: HTMLCanvasElement
+  readonly signal: AbortSignal
   readonly textLayer?: HTMLElement | null
 }): Promise<PdfRenderResult> => {
-  const { url, scale, rotation, canvas, textLayer } = options
+  const { url, scale, rotation, canvas, textLayer, signal } = options
+  signal.throwIfAborted()
   const doc = await loadPdfDocument(url)
+  signal.throwIfAborted()
   const numPages = doc.numPages
   const targetPage = Math.min(Math.max(1, Math.floor(options.page || 1)), numPages)
 
-  const prevTask = activeRenderTasks.get(canvas)
-  if (prevTask !== undefined) {
-    try {
-      prevTask.cancel()
-    } catch {
-      // ignore cancellation race
-    }
-    activeRenderTasks.delete(canvas)
-  }
-
   const pdfPage = await doc.getPage(targetPage)
+  // A pane or page change can supersede this render while PDF.js loads the page.
+  signal.throwIfAborted()
   const cssScale = Math.min(Math.max(scale, 0.5), 4.0)
   const cssViewport = pdfPage.getViewport({ scale: cssScale, rotation })
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -81,33 +75,20 @@ export const renderPdfPageToCanvas = async (options: {
     canvas,
     viewport: renderViewport
   })
-  activeRenderTasks.set(canvas, renderTask)
-
+  const cancel = () => renderTask.cancel()
+  signal.addEventListener("abort", cancel)
   try {
     await renderTask.promise
-  } catch (err) {
-    if (
-      err instanceof Error &&
-      err.name === "RenderingCancelledException"
-    ) {
-      return {
-        numPages,
-        page: targetPage,
-        width: cssViewport.width,
-        height: cssViewport.height
-      }
-    }
-    throw err
   } finally {
-    if (activeRenderTasks.get(canvas) === renderTask) {
-      activeRenderTasks.delete(canvas)
-    }
+    signal.removeEventListener("abort", cancel)
   }
 
+  signal.throwIfAborted()
   // Lightweight selectable text overlay so users can copy verbatim quotes directly
   if (textLayer) {
     try {
       const textContent = await pdfPage.getTextContent()
+      signal.throwIfAborted()
       textLayer.innerHTML = ""
       textLayer.style.width = `${Math.floor(cssViewport.width)}px`
       textLayer.style.height = `${Math.floor(cssViewport.height)}px`
@@ -129,6 +110,7 @@ export const renderPdfPageToCanvas = async (options: {
       }
       textLayer.appendChild(frag)
     } catch {
+      signal.throwIfAborted()
       // Text layer is optional enhancement; canvas already rendered
     }
   }

@@ -656,7 +656,8 @@ export const PieceReaderView = PieceReaderDef.make({
             ],
             undefined,
             (_ctx, controls) => {
-              let cancelled = false
+              const controller = new AbortController()
+              const { signal } = controller
               const pdfUrl = activeMedia.url!
               const page = $.model.currentPage
               const zoom = $.model.zoom
@@ -664,7 +665,7 @@ export const PieceReaderView = PieceReaderDef.make({
               controls.emit(PieceReaderMessage.PdfStarted())
 
               const renderWhenMounted = (attempt: number) => {
-                if (cancelled) return
+                if (signal.aborted) return
                 const canvas = document.getElementById(
                   "reader-pdf-canvas"
                 ) as HTMLCanvasElement | null
@@ -698,11 +699,12 @@ export const PieceReaderView = PieceReaderDef.make({
                       scale: baseScale * zoom,
                       rotation,
                       canvas,
+                      signal,
                       textLayer
                     })
                   )
                   .then((res) => {
-                    if (cancelled) return
+                    if (signal.aborted) return
                     controls.emit(
                       PieceReaderMessage.PdfRendered({
                         numPages: res.numPages,
@@ -711,7 +713,7 @@ export const PieceReaderView = PieceReaderDef.make({
                     )
                   })
                   .catch((err) => {
-                    if (cancelled) return
+                    if (signal.aborted) return
                     controls.emit(
                       PieceReaderMessage.PdfFailed({
                         error:
@@ -725,9 +727,7 @@ export const PieceReaderView = PieceReaderDef.make({
 
               window.requestAnimationFrame(() => renderWhenMounted(0))
 
-              return () => {
-                cancelled = true
-              }
+              return () => controller.abort()
             }
           )
         : false
